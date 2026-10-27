@@ -1,0 +1,77 @@
+{
+  "checked_at": "2026-10-27T22:16:43.320Z",
+  "source_commit": "ac21ce177b40beb95af56d3c63bf4bf18729c59e",
+  "runtime_equivalent_to": "f90616abf4375c64a2d9d389a01460c0324eb70d",
+  "scope": "protected_Preview_only",
+  "deployments": {
+    "api": {
+      "id": "dpl_A85whPqDChAFVHmpLYBgi1RB48Wz",
+      "url": "https://backstage-staging-qt0lfdgyf-franciscogloopez-8505s-projects.vercel.app",
+      "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+      "target": "preview",
+      "readyState": "READY",
+      "protected_all": true,
+      "guest_status": 302,
+      "health_status": 200,
+      "mongodb": "healthy",
+      "manifest_sha256": "1dc3e2f11a6b0aef1db2ffa708c2893c654c6273fcd0a0c106cc22374042521d",
+      "source_files": 307
+    },
+    "web": {
+      "id": "dpl_9BiZwcZoY5P5N1VSU76Sze7HqwKu",
+      "url": "https://backstage-staging-11wbor7p2-franciscogloopez-8505s-projects.vercel.app",
+      "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+      "target": "preview",
+      "readyState": "READY",
+      "protected_all": true,
+      "guest_status": 302,
+      "health_status": 200,
+      "mongodb": "healthy",
+      "manifest_sha256": "d03b058b73b2a81bb36e7d73cb8983620f05aa91134b2343d2dadebd4c745973",
+      "source_files": 198
+    }
+  },
+  "checks": [
+    "api_new_READY_Preview_and_provider_protection",
+    "api_actual_Atlas_health_200",
+    "api_native_private_routes_deny_anonymous_access",
+    "api_complete_source_manifest_matches_accepted_release",
+    "web_new_READY_Preview_and_provider_protection",
+    "web_actual_Atlas_health_200",
+    "web_native_private_routes_deny_anonymous_access",
+    "frontend_HTML_and_built_JavaScript_asset_200",
+    "web_complete_source_manifest_matches_accepted_release",
+    "all_four_existing_aliases_unchanged"
+  ],
+  "health_attempts": {
+    "api": [
+      {
+        "status": 200,
+        "code": null
+      }
+    ],
+    "web": [
+      {
+        "status": 200,
+        "code": null
+      }
+    ]
+  },
+  "production_changes": 0,
+  "alias_changes": 0,
+  "GitHub_changes": 0,
+  "real_user_data_used": false,
+  "new_application_records": 0,
+  "status": "passed",
+  "completed_at": "2026-10-27T22:17:02.368Z",
+  "prior_acceptance": {
+    "file": "../live/remote-acceptance-sanitized.json",
+    "backend_passed": 509,
+    "backend_skipped": 1,
+    "frontend_passed": 52,
+    "remote_acceptance_checks": 13,
+    "remote_browser_checks": 16,
+    "runtime_sources_unchanged": true,
+    "reexecuted_for_new_deployments": false
+  }
+}

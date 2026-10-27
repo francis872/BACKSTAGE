@@ -1,0 +1,53 @@
+{
+  "completed_at": "2026-10-27T22:17:02.368Z",
+  "authorization": "Owner requested despliega; existing protected Preview scope retained",
+  "source_commit": "ac21ce177b40beb95af56d3c63bf4bf18729c59e",
+  "runtime_equivalent_to": "f90616abf4375c64a2d9d389a01460c0324eb70d",
+  "target": "preview",
+  "projects": {
+    "api": {
+      "id": "dpl_A85whPqDChAFVHmpLYBgi1RB48Wz",
+      "url": "https://backstage-staging-qt0lfdgyf-franciscogloopez-8505s-projects.vercel.app",
+      "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+      "target": "preview",
+      "readyState": "READY",
+      "protected_all": true,
+      "guest_status": 302,
+      "health_status": 200,
+      "mongodb": "healthy",
+      "manifest_sha256": "1dc3e2f11a6b0aef1db2ffa708c2893c654c6273fcd0a0c106cc22374042521d",
+      "source_files": 307,
+      "previous_deployment": {
+        "id": "dpl_A8raTexpW5oZB9jgFhGrQraWkShF",
+        "url": "backstage-staging-3sqyr66vy-franciscogloopez-8505s-projects.vercel.app",
+        "readyState": "READY",
+        "target": "preview"
+      },
+      "prepared_source": ".vercel/soi-api-1793139232928"
+    },
+    "web": {
+      "id": "dpl_9BiZwcZoY5P5N1VSU76Sze7HqwKu",
+      "url": "https://backstage-staging-11wbor7p2-franciscogloopez-8505s-projects.vercel.app",
+      "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+      "target": "preview",
+      "readyState": "READY",
+      "protected_all": true,
+      "guest_status": 302,
+      "health_status": 200,
+      "mongodb": "healthy",
+      "manifest_sha256": "d03b058b73b2a81bb36e7d73cb8983620f05aa91134b2343d2dadebd4c745973",
+      "source_files": 198,
+      "previous_deployment": {
+        "id": "dpl_5e9nbExbDwAfVnpqu6ehrFG8SKXr",
+        "url": "backstage-staging-59kyoq1mq-franciscogloopez-8505s-projects.vercel.app",
+        "readyState": "READY",
+        "target": "preview"
+      },
+      "prepared_source": ".vercel/soi-web-1793139340940"
+    }
+  },
+  "production_changes": 0,
+  "alias_changes": 0,
+  "GitHub_changes": 0,
+  "new_application_records": 0
+}

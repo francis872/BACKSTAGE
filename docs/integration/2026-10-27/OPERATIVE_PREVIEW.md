@@ -1,19 +1,21 @@
 # BACKSTAGE Intelligence: Preview protegido operativo
 
-**Verificado el 27 de octubre de 2026, 22:04 UTC.** La web y la API completas están desplegadas y aceptadas con MongoDB Atlas de staging. La conexión funciona con Vercel Hobby y Atlas M0, sin contratar servicios ni habilitar `0.0.0.0/0`. Este resultado habilita pruebas protegidas; producción y los datos reales continúan fuera del alcance autorizado.
+**Redespliegue comprobado el 27 de octubre de 2026, 5:17 p. m., hora de Bogotá.** La web y la API completas están desplegadas y aceptadas con MongoDB Atlas de staging. La conexión funciona con Vercel Hobby y Atlas M0, sin contratar servicios ni habilitar `0.0.0.0/0`. Este resultado habilita pruebas protegidas; producción y los datos reales continúan fuera del alcance autorizado.
 
-- **Web:** https://backstage-staging-59kyoq1mq-franciscogloopez-8505s-projects.vercel.app
-- **API:** https://backstage-staging-3sqyr66vy-franciscogloopez-8505s-projects.vercel.app
-- **Código desplegado:** `f90616abf4375c64a2d9d389a01460c0324eb70d`.
+- **Web:** https://backstage-staging-11wbor7p2-franciscogloopez-8505s-projects.vercel.app
+- **API:** https://backstage-staging-qt0lfdgyf-franciscogloopez-8505s-projects.vercel.app
+- **Código desplegado:** `ac21ce177b40beb95af56d3c63bf4bf18729c59e`, con runtime idéntico a `f90616abf4375c64a2d9d389a01460c0324eb70d`.
 - **Acceso:** cuenta autorizada en Vercel y autenticación nativa de BACKSTAGE. El enlace conserva protección SSO; no es una publicación abierta. Los usuarios sintéticos de aceptación se eliminaron.
 
 Los alias anteriores siguen apuntando a sus despliegues originales. No se publicó en GitHub ni se cambió producción. Se trabajó en el checkout aislado `integration/backstage-comparison-staging-20261027`, conservando los cambios del checkout original. El [plan inicial](PREVIEW_PLAN.json), las autorizaciones y las evidencias históricas conservan sus fechas; la [evidencia actual](execution/live/INDEX.json) sustituye el estado anterior de bloqueo.
+
+El redespliegue solicitado creó esta nueva pareja con el mismo runtime ya aceptado. Pasaron diez comprobaciones nuevas de despliegue, HTTP, Atlas, protección y manifiestos. Las 13 comprobaciones remotas y 16 de navegador de la matriz corresponden a la pareja anterior del mismo código; no se repitió esa batería completa para las nuevas URLs. [Evidencia de este redespliegue](execution/redeploy-2213/README.md).
 
 ## Matriz de preparación
 
 | Comprobación | Estado | Evidencia y alcance |
 |---|---|---|
-| Web/API completas y protección de Preview | **verificado** | Ambos despliegues `READY`, proyectos previstos, SSO en todos los despliegues. Solicitud sin acceso Vercel: 302. [Proveedor](execution/live/final-provider-sanitized.json). |
+| Web/API completas y protección de Preview | **verificado** | Ambos despliegues `READY`, proyectos previstos, SSO en todos los despliegues. Solicitud sin acceso Vercel: 302. [Proveedor y salud actual](execution/redeploy-2213/verification.json). |
 | Proyecto, clúster, usuario y base de staging | **verificado** | Proyecto `BACKSTAGE-STAGING` / `6ae0e2120349e62a8663053c`, clúster `6ae0e23c0349e62a8663ebe8`, base `backstage_staging_20261027`. Usuario `backstage_staging_app`: solo `readWrite` sobre esa base, restringido a `Cluster0`. Plano administrativo y permisos efectivos contrastados. |
 | Persistencia y esquema | **verificado** | Base inicialmente vacía, esquema 2 y 68 colecciones inicializadas; prueba acotada de escritura/lectura/eliminación. Guardado y recuperación remotos reales. [Aceptación](execution/live/remote-acceptance-sanitized.json). |
 | Conexión gratuita sin acceso mundial | **verificado** | Admisión y renovación automática de `/32` individuales comprobadas desde Vercel. Entradas administradas de dos horas, renovables durante el uso. Las reglas manuales permanecen intactas. [Renovación real](execution/live/current-ip-renewal-sanitized.json). |
@@ -43,7 +45,7 @@ Durante la aceptación cambió la IP pública del equipo local y su conexión Mo
 
 Se reutilizaron Identity, Hebra, el almacenamiento MongoDB, los motores y el Explorador existentes. Se añadió la admisión de red descrita y su cobertura de rechazo, renovación y preservación de reglas. También se corrigió la redirección del directorio estático `assets`, que podía interceptar la ruta nativa `/api/assets` al servir el frontend compilado.
 
-El empaquetado verifica manifiestos y despliega desde directorios sin repositorio Git, con los dos IDs permitidos y destino Preview. Se prohíbe modificar alias desde la herramienta de staging. La API completa contiene 307 archivos de manifiesto y la web 198; [registro de entrega](execution/protected-preview-deployment.json). Las salidas crudas del proveedor no se guardan y el proxy web conserva su credencial de acceso al backend exclusivamente en servidor.
+El empaquetado verifica manifiestos y despliega desde directorios sin repositorio Git, con los dos IDs permitidos y destino Preview. Se prohíbe modificar alias desde la herramienta de staging. La API completa contiene 307 archivos de manifiesto y la web 198; [registro de entrega actual](execution/redeploy-2213/deployment.json). Las salidas crudas del proveedor no se guardan y el proxy web conserva su credencial de acceso al backend exclusivamente en servidor.
 
 La separación de staging se comprueba positivamente con los IDs administrativos, host, base y credencial mínima autorizados. La revisión automática rechazó leer una URI productiva para derivar su huella; esa operación no se ejecutó. Se descartó ese procedimiento y se mantuvieron las restricciones del runtime productivo. No se obtuvo una credencial de producción para completar este Preview.
 

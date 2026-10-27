@@ -1,5 +1,11 @@
 # Preparación de publicación: estado comprobado
 
+## Redespliegue protegido solicitado · 27 de octubre de 2026
+
+Nueva pareja desplegada desde `ac21ce1`, con runtime idéntico a `f90616a`. Pasaron diez comprobaciones nuevas: ambos READY, salud Atlas 200 desde API y proxy web, protección Vercel, rechazo 401 sin sesión nativa, recursos HTML/JavaScript y manifiestos completos iguales a los aceptados. La batería anterior de 509 backend, 52 frontend y aceptación 13/16 no se repitió para estas URLs; sus fuentes permanecen idénticas.
+
+**Web:** https://backstage-staging-11wbor7p2-franciscogloopez-8505s-projects.vercel.app · **API:** https://backstage-staging-qt0lfdgyf-franciscogloopez-8505s-projects.vercel.app. Acceso Vercel autorizado; solo pruebas. Alias, producción y GitHub permanecen intactos. [Evidencia y alcance del redespliegue](../integration/2026-10-27/execution/redeploy-2213/README.md). **NO_GO productivo vigente.**
+
 ## Preview operativo con Atlas mínimo y red /32 · 27 de octubre de 2026
 
 **Web y API completas desplegadas y aceptadas en Preview protegido.** Código `f90616a`, 509 pruebas backend aprobadas y una externa optativa omitida, 52 frontend y compilación correcta. Pasaron 13 comprobaciones remotas y 16 de navegador con MapLibre, API y Atlas reales: guardado cifrado, reapertura, aislamiento, revocación y auditoría. La captura confirma que el mapa y el panel contextual permanecen juntos. Los datos sintéticos se retiraron y sus sesiones se rechazaron.
