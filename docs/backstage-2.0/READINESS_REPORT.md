@@ -1,5 +1,13 @@
 # Preparación de publicación: estado comprobado
 
+## Integración controlada para staging · 27 de octubre de 2026
+
+**Preparación local validada; aceptación remota pendiente.** Se verificó `9e2c0bd` en el checkout aislado y se creó `integration/backstage-comparison-staging-20261027` sin alterar el checkout original, que conserva 505 rutas modificadas. El comparador mantiene sus hashes de runtime. Se corrigió la configuración Preview para exigir nombres MongoDB coherentes, exclusión explícita de producción y claves Hebra válidas, y restringir la operación a los dos proyectos protegidos conocidos.
+
+Pasaron **489 backend y una live omitida, 52 frontend y compilación**. La integración HTTP nueva prueba el proxy/API reales con almacenamiento y protección de hosting de ensayo; no certifica Vercel o Atlas remotos. Se prepararon 304 y 198 archivos de manifiesto API/web sin enlaces a proyectos ni secretos. **No se desplegó ni se usaron credenciales de proveedor.** Faltan autorización expresa y una conexión Atlas exclusiva y limitada de staging.
+
+La investigación DANE localizó fuentes oficiales, pero las tres consultas directas de metadatos devolvieron HTTP 503. No se implementó un conector ni una capa ficticia y se conserva la secuencia del mandato. [Auditoría y estados](../integration/2026-10-27/REPORT.md), [paquetes y propuesta concreta](../integration/2026-10-27/PREVIEW_PLAN.json), [investigación DANE](../integration/2026-10-27/DANE_SOURCE_RESEARCH.md). **NO_GO productivo vigente.**
+
 ## Comparación territorial integrada · incremento local del 27 de octubre de 2026
 
 **Implementación inicial comprobada localmente; NO APTO PARA PRODUCCIÓN.** Comparar permite puntos, polígonos, círculos y selección combinada dentro del Explorador; conserva los comparadores anteriores y el contexto en 2D, 3D y globo. Incluye cálculos financieros con datos explícitos, trazabilidad de fuentes, persistencia cifrada Hebra e historia por organización sobre MongoDB Atlas de pruebas.

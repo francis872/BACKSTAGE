@@ -1,0 +1,98 @@
+{
+  "checked_at": "2026-10-27T16:45:47.372Z",
+  "branch": "integration/backstage-comparison-staging-20261027",
+  "integration_source_commit": "3cd8020e07d71507bacce25745e33a8fb28297c0",
+  "comparison_commit": "9e2c0bd84c51b78ccff5376bc32e682522e45c8a",
+  "comparison_is_ancestor": true,
+  "original_checkout": {
+    "branch": "recovery/backstage-2-audit-20261021",
+    "modified_paths": 505,
+    "writes_performed": false
+  },
+  "baseline": {
+    "backend": {
+      "tests": 486,
+      "passed": 485,
+      "failed": 0,
+      "skipped": 1
+    },
+    "frontend": {
+      "tests": 51,
+      "passed": 51,
+      "failed": 0,
+      "skipped": 0
+    },
+    "build": true
+  },
+  "final": {
+    "backend": {
+      "tests": 490,
+      "passed": 489,
+      "failed": 0,
+      "skipped": 1
+    },
+    "frontend": {
+      "tests": 52,
+      "passed": 52,
+      "failed": 0,
+      "skipped": 0
+    },
+    "build": true,
+    "local_HTTP_proxy_contract": true,
+    "comparator_runtime_files_unchanged": 16,
+    "prior_native_Atlas_acceptance": "docs/stabilization/2026-10-27/evidence/study.json"
+  },
+  "cloud": {
+    "provider_API_calls": 0,
+    "deployed": false,
+    "remote_acceptance": "pending",
+    "production_modified": false,
+    "code_published": false,
+    "shared_data_mutations": 0,
+    "provider_credentials_used": false
+  },
+  "dane": {
+    "implemented": false,
+    "public_metadata_only": true,
+    "dataset_downloaded": false,
+    "provider_results": [
+      {
+        "url": "https://portalgis.dane.gov.co/mparcgis/rest/services/MARCO_INTEGRADO/Serv_DatosCNPV2018_Integrados_MGN2018/MapServer?f=pjson",
+        "status": 503,
+        "json": false,
+        "code": null
+      },
+      {
+        "url": "https://portalgis.dane.gov.co/mparcgis/rest/services/MARCO_INTEGRADO/Serv_DatosCNPV2018_Integrados_MGN2018/MapServer/800?f=pjson",
+        "status": 503,
+        "json": false,
+        "code": null
+      },
+      {
+        "url": "https://portalgis.dane.gov.co/mparcgis/rest/services/MARCO_INTEGRADO/Serv_DatosCNPV2018_Integrados_MGN2018/MapServer/317?f=pjson",
+        "status": 503,
+        "json": false,
+        "code": null
+      }
+    ],
+    "licensing": "Official general policy referenced; direct current text and dataset-specific terms still pending"
+  },
+  "sources": [
+    {
+      "file": "scripts/stagingContract.js",
+      "sha256": "f6c6a3b8fc68cfcccb037e7a32edcbb4b51058aabf35a9d890baf8a9c44e514d"
+    },
+    {
+      "file": "scripts/staging-vercel.js",
+      "sha256": "3635b3ff0252503a10b3ad9d81f73179f84e6b1daef3c7805cf9a072a5c3ecad"
+    },
+    {
+      "file": "backend/domain/stagingContract.test.js",
+      "sha256": "960ed0dcb6503ca5e0456dd1c99ceee2960b7193ce6ed0011a9618309794d3e8"
+    },
+    {
+      "file": "frontend/tests/previewIntegration.test.mjs",
+      "sha256": "c0d3e1a229366d6d351ce63c35d98608f0c249445ca785f925c57a24971b8afb"
+    }
+  ]
+}

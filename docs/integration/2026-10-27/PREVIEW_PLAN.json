@@ -1,0 +1,67 @@
+{
+  "prepared_at": "2026-10-27T16:45:47.372Z",
+  "source_commit": "3cd8020e07d71507bacce25745e33a8fb28297c0",
+  "comparison_commit": "9e2c0bd84c51b78ccff5376bc32e682522e45c8a",
+  "packages": {
+    "api": {
+      "directory": ".vercel/soi-api-1793119426320",
+      "manifest_sha256": "00e02e00471db82e48b8245f15b72ea7e2dbf1bf0a746de1ff48f1b7ba890205",
+      "files": 304,
+      "linked_to_provider": false
+    },
+    "web": {
+      "directory": ".vercel/soi-web-1793119433564",
+      "manifest_sha256": "3b29101c9c9731b1c8c996446085e43c0c208c433cd9821e5c3557d34e1700e9",
+      "files": 198,
+      "linked_to_provider": false
+    }
+  },
+  "proposed_target": "protected_preview_only",
+  "projects": {
+    "api": {
+      "id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+      "name": "backstage-staging-api"
+    },
+    "web": {
+      "id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+      "name": "backstage-staging-web"
+    }
+  },
+  "change_aliases": false,
+  "publish_to_GitHub": false,
+  "modify_production": false,
+  "real_user_data": false,
+  "authorization_required": true,
+  "authorized_in_this_turn": false,
+  "required_before_execution": [
+    "Explicit permission to use provider credentials and create protected immutable Preview deployments",
+    "Dedicated authorized Atlas staging connection, separate from production and scoped to the staging database",
+    "Read-only live verification of both project IDs, protection and initialized hosting before mutations",
+    "Explicit test target fingerprint and all required runtime encryption/session/science secrets",
+    "Create schema only in an authorized empty staging database and retain ownership evidence",
+    "Capture baseline and previous immutable pair; run native HTTP/browser acceptance before any alias consideration"
+  ],
+  "api_required_keys": [
+    "MONGODB_URI",
+    "MONGODB_DB",
+    "MONGODB_SPATIAL_DB",
+    "BACKSTAGE_RUNTIME_ENV",
+    "BACKSTAGE_STAGING_TARGET_SHA256",
+    "BACKSTAGE_PRODUCTION_TARGET_SHA256",
+    "JWT_SECRET",
+    "HEBRA_ACTIVE_KEY_ID",
+    "HEBRA_ENCRYPTION_KEYS",
+    "SOI_SCIENCE_RPC_SECRET"
+  ],
+  "web_required_keys": [
+    "BACKEND_URL",
+    "BACKEND_PROTECTION_BYPASS"
+  ],
+  "secret_values_in_plan": false,
+  "rollback": {
+    "alias_changes": false,
+    "scope": "Do not promote an unaccepted immutable Preview; keep the previous protected pair and data untouched. No deployment deletion or alias mutation.",
+    "executed": false
+  },
+  "production_ready": false
+}

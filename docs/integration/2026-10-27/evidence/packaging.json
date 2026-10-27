@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-10-27T16:43:55.149Z",
+  "mode": "source_manifest_integrity",
+  "checks": [
+    {
+      "type": "api",
+      "source": "soi-api-1793119426320",
+      "files_verified": 304,
+      "passed": true
+    },
+    {
+      "type": "web",
+      "source": "soi-web-1793119433564",
+      "files_verified": 198,
+      "passed": true
+    }
+  ]
+}

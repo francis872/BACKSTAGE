@@ -1,0 +1,12 @@
+✔ Preview environment includes both Mongo names, runtime target and explicitly supplied historical encryption keys (17.1909ms)
+✔ staging preparation rejects missing encryption, mismatched Mongo targets and production without returning private values (1.7779ms)
+✔ only the two dedicated protected Preview projects can be targeted; production and arbitrary names are rejected (2.047ms)
+✔ a web Preview cannot point to an unverified, production or foreign backend deployment (2.0774ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 170.5181

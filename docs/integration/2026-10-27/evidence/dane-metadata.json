@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-10-27T16:39:47.916Z",
+  "mode": "public_metadata_only_no_credentials_no_dataset_download",
+  "results": [
+    {
+      "url": "https://portalgis.dane.gov.co/mparcgis/rest/services/MARCO_INTEGRADO/Serv_DatosCNPV2018_Integrados_MGN2018/MapServer?f=pjson",
+      "status": 503,
+      "json": false,
+      "bytes": 53537,
+      "sha256": "ed3327b7fe5a88a1fda82a01d100626c6ad81397b5144989c839f46d3e75172c"
+    },
+    {
+      "url": "https://portalgis.dane.gov.co/mparcgis/rest/services/MARCO_INTEGRADO/Serv_DatosCNPV2018_Integrados_MGN2018/MapServer/800?f=pjson",
+      "status": 503,
+      "json": false,
+      "bytes": 53541,
+      "sha256": "692df86d50119a1fa23c98dbf291e9a494505458342ba988018f8129a0332aed"
+    },
+    {
+      "url": "https://portalgis.dane.gov.co/mparcgis/rest/services/MARCO_INTEGRADO/Serv_DatosCNPV2018_Integrados_MGN2018/MapServer/317?f=pjson",
+      "status": 503,
+      "json": false,
+      "bytes": 53541,
+      "sha256": "a61c0f28a4f30e83bce1b257bf5484c3be1b4b6ee8e43e5aff247764a90827d1"
+    }
+  ]
+}
