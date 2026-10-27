@@ -1,0 +1,348 @@
+{
+  "recorded_at": "2026-10-27T19:40:47.839Z",
+  "status": "partially_completed_deployment_blocked",
+  "authorization": {
+    "protected_preview_only": true,
+    "projects": {
+      "api": {
+        "id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+        "name": "backstage-staging-api"
+      },
+      "web": {
+        "id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+        "name": "backstage-staging-web"
+      }
+    },
+    "change_aliases": false,
+    "publish_GitHub": false,
+    "modify_production": false,
+    "previous_global_Atlas_account_authorized": false
+  },
+  "owner_follow_up": "Creará el usuario y configurará Vercel Preview; todavía no confirmó finalización",
+  "atlas": {
+    "administrative_connector_available": false,
+    "administrative_cli_found": false,
+    "administrative_environment_names_found": false,
+    "new_identity_verified": false,
+    "connections_this_increment": 0,
+    "documents_read": 0,
+    "writes": 0,
+    "required_user": "backstage_staging_app",
+    "required_database": "backstage_staging_20261027",
+    "required_role": "readWrite",
+    "physical_cluster_separation": "blocked_pending_control_plane_evidence",
+    "network_access": "blocked_pending_control_plane_evidence",
+    "preflight_without_credentials": "STAGING_ATLAS_CONFIGURATION_INVALID_before_client_construction"
+  },
+  "vercel_read_only": {
+    "checked_at": "2026-10-27T18:21:01.383Z",
+    "mode": "read_only_authenticated_cli",
+    "projects": [
+      {
+        "type": "api",
+        "id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+        "name": "backstage-staging-api",
+        "protected_all": true,
+        "git_linked": false,
+        "framework": null,
+        "root_directory": null,
+        "build_command": null,
+        "environment_metadata": [
+          {
+            "key": "BACKSTAGE_DATA_STORE",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          },
+          {
+            "key": "BACKSTAGE_RUNTIME_ENV",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          },
+          {
+            "key": "BSIE_REQUEST_WORKER",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          },
+          {
+            "key": "HEBRA_ACTIVE_KEY_ID",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          },
+          {
+            "key": "HEBRA_ENCRYPTION_KEYS",
+            "type": "sensitive",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          },
+          {
+            "key": "JWT_ISSUER",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          },
+          {
+            "key": "JWT_SECRET",
+            "type": "sensitive",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          },
+          {
+            "key": "MAPBOX_ACCESS_TOKEN",
+            "type": "sensitive",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          },
+          {
+            "key": "MAPBOX_GEOCODING_PERMANENT",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          },
+          {
+            "key": "MONGODB_DB",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          },
+          {
+            "key": "MONGODB_DNS_SERVERS",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          },
+          {
+            "key": "MONGODB_SPATIAL_DB",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          },
+          {
+            "key": "MONGODB_URI",
+            "type": "sensitive",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          },
+          {
+            "key": "NODE_ENV",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          },
+          {
+            "key": "SOI_SCIENCE_RPC_SECRET",
+            "type": "sensitive",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          },
+          {
+            "key": "SOI_SCIENCE_RPC_URL",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          },
+          {
+            "key": "SPATIAL_STORE",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          },
+          {
+            "key": "VERCEL_SUPPORT_LARGE_FUNCTIONS",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          }
+        ]
+      },
+      {
+        "type": "web",
+        "id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+        "name": "backstage-staging-web",
+        "protected_all": true,
+        "git_linked": false,
+        "framework": null,
+        "root_directory": null,
+        "build_command": null,
+        "environment_metadata": [
+          {
+            "key": "BACKEND_PROTECTION_BYPASS",
+            "type": "sensitive",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          },
+          {
+            "key": "BACKEND_URL",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "backstage-staging-api.vercel.app",
+        "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+        "deployment_id": "dpl_3UCZHLatCJz2cnQ3EsA6gv9VNmnv",
+        "unchanged": true
+      },
+      {
+        "alias": "backstage-staging-web.vercel.app",
+        "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+        "deployment_id": "dpl_6c168X4e52wSU4DdvmKCmSkjFt6K",
+        "unchanged": true
+      },
+      {
+        "alias": "backstage-api.vercel.app",
+        "project_id": "prj_jjeZc5dTOxYm4yD5jgfGfdEAAB4O",
+        "deployment_id": "dpl_FfGqHQQk5CEXGjcsje9yqaUSC1VE",
+        "unchanged": true
+      },
+      {
+        "alias": "backstage-web-seven.vercel.app",
+        "project_id": "prj_9IJyARVoFEpyYnhoXmnZ6G0uXtDQ",
+        "deployment_id": "dpl_BCE7C3mvdoR4ftrRAahTiE78XHpo",
+        "unchanged": true
+      }
+    ],
+    "mutations": 0,
+    "atlas_connections": 0,
+    "new_deployments": 0,
+    "aliases_unchanged": true
+  },
+  "missing_preview_keys_at_observation": {
+    "api": [
+      "BACKSTAGE_STAGING_TARGET_SHA256",
+      "BACKSTAGE_PRODUCTION_TARGET_SHA256"
+    ],
+    "web": []
+  },
+  "tests": {
+    "backend": {
+      "tests": 499,
+      "pass": 498,
+      "fail": 0,
+      "skipped": 1
+    },
+    "frontend": {
+      "tests": 52,
+      "pass": 52,
+      "fail": 0,
+      "skipped": 0
+    },
+    "build": true,
+    "backend_live_network_skip": "explicit OSRM opt-in",
+    "Atlas_and_hosting_in_test_suites": "isolated fixtures; not new live Atlas/Vercel acceptance"
+  },
+  "packages": {
+    "api": {
+      "directory": ".vercel/soi-api-1793119426320",
+      "manifest_sha256": "00e02e00471db82e48b8245f15b72ea7e2dbf1bf0a746de1ff48f1b7ba890205",
+      "files": 304,
+      "linked_to_provider": false,
+      "files_verified": 304,
+      "current_repository_runtime_sources_matched": 300
+    },
+    "web": {
+      "directory": ".vercel/soi-web-1793119433564",
+      "manifest_sha256": "3b29101c9c9731b1c8c996446085e43c0c208c433cd9821e5c3557d34e1700e9",
+      "files": 198,
+      "linked_to_provider": false,
+      "files_verified": 198,
+      "current_repository_runtime_sources_matched": 195
+    }
+  },
+  "sources": [
+    {
+      "file": "scripts/vercelSession.js",
+      "sha256": "6f1a5d22bb603b62583c6d71d233515f35fc0dc06eb2354694698c732be139fa"
+    },
+    {
+      "file": "scripts/stagingAtlasPreflight.js",
+      "sha256": "e5010fa74670c03266e23256012cd9116864685b99bd303c70b29ecbbe66d915"
+    },
+    {
+      "file": "scripts/stagingContract.js",
+      "sha256": "b3c09399e00564a2a6b3a6340b33bdf6b3c365ca70d5e5ad23cfcf91edd01500"
+    },
+    {
+      "file": "scripts/staging-vercel.js",
+      "sha256": "22ede2f50f6e73e45490211ca29df935f1d7234c09c514675e52320e65526067"
+    },
+    {
+      "file": "backend/domain/vercelSession.test.js",
+      "sha256": "1175e6b2a820534baf10ad051431757d34f52911b2a43974e3fff7ef912c189a"
+    },
+    {
+      "file": "backend/domain/stagingAtlasPreflight.test.js",
+      "sha256": "7d612455f1216775ead9a47178f1e014e096f27037aca20255d5afddd46e6a98"
+    },
+    {
+      "file": "backend/domain/stagingContract.test.js",
+      "sha256": "ca97fb2254dc655aa9444387ea31bce4ecb0c184e88dfb4e2ca88101d15b56cc"
+    }
+  ],
+  "execution": {
+    "cloud_mutations": 0,
+    "new_deployments": 0,
+    "new_preview_urls": {
+      "api": null,
+      "web": null
+    },
+    "alias_changes": 0,
+    "production_changes": 0,
+    "GitHub_pushes": 0
+  },
+  "remaining": [
+    "exclusive Atlas user and bounded grants",
+    "staging infrastructure and network ownership evidence",
+    "runtime target pins and environment values",
+    "schema initialization and synthetic persistence/authentication acceptance with the new identity",
+    "new protected immutable Preview pair and browser acceptance"
+  ],
+  "production_ready": false
+}

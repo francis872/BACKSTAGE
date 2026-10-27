@@ -14,15 +14,9 @@ const save = () => fs.writeFileSync(stateFile, JSON.stringify(state, null, 2), {
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 const progress = (stage, detail = {}) => console.log(JSON.stringify({ stage, ...detail }));
 async function api(endpoint, method = 'GET', body) {
-  const auth = JSON.parse(fs.readFileSync(path.join(process.env.APPDATA, 'com.vercel.cli/Data/auth.json'), 'utf8'));
-  let response;
-  for(let attempt=0;attempt<3;attempt++){
-    try{response=await fetch(`https://api.vercel.com${endpoint}${endpoint.includes('?') ? '&' : '?'}teamId=${teamId}`, { method, headers: { Authorization: `Bearer ${auth.token}`, 'Content-Type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(60000) });break;}
-    catch(error){if(method!=='GET'||attempt===2)throw error;progress('vercel_read_retry',{attempt:attempt+1,code:error.cause?.code||error.name});await new Promise(resolve=>setTimeout(resolve,750*(attempt+1)));}
-  }
-  const output = await response.json();
-  if (!response.ok) { const error = new Error(`Vercel API ${method} ${endpoint} HTTP ${response.status}: ${output.error?.code || 'REQUEST_FAILED'}; ${String(output.error?.message || '').slice(0, 250)}`); error.status = response.status; throw error; }
-  return output;
+  const cliIndex=process.argv.indexOf('--cli');
+  const cli=cliIndex>=0?process.argv[cliIndex+1]:process.env.BACKSTAGE_VERCEL_CLI;
+  return require('./vercelSession').createVercelApi({cli,teamId,cwd:root})(endpoint,method,body);
 }
 function baseline(project, domains) {
   return { id: project.id, production: project.targets?.production ? { id: project.targets.production.id, url: project.targets.production.url } : null, domains: domains.domains.map(d => ({ name: d.name, redirect: d.redirect || null, gitBranch: d.gitBranch || null })).sort((a, b) => a.name.localeCompare(b.name)) };
@@ -39,12 +33,13 @@ async function configure(type, values) {
   const project = contract.validateProject(type,state.projects[type]);
   contract.validateProtectedProject(type,await api(`/v9/projects/${project.id}`));
   for (const [key, value] of Object.entries(values)) {
-    await api(`/v10/projects/${project.id}/env?upsert=true`, 'POST', { key, value: String(value), type: /SECRET|URI|BYPASS/.test(key) ? 'sensitive' : 'encrypted', target: ['preview'] });
+    await api(`/v10/projects/${project.id}/env?upsert=true`, 'POST', { key, value: String(value), type: /SECRET|URI|BYPASS|ENCRYPTION_KEYS/.test(key) ? 'sensitive' : 'encrypted', target: ['preview'] });
     project.configured_keys = [...new Set([...(project.configured_keys || []), key])]; save();
   }
   progress('preview_configuration_ready', { type, keys: Object.keys(values) });
 }
 async function deploy(type) {
+  contract.validateAtlasVerification(state.atlas_scope_check,state.target_fingerprint);
   const project=contract.validateProject(type,state.projects[type]);
   const current=await api(`/v9/projects/${project.id}`);
   contract.validateProtectedProject(type,current);
@@ -58,18 +53,18 @@ async function deploy(type) {
   project.source = path.relative(root, source).replaceAll('\\', '/'); project.manifest_sha256 = hash(fs.readFileSync(path.join(source, 'source-manifest.json'))); save(); writeEvidence();
   progress('building_preview', { type, source: project.source });
   const args = contract.previewArguments(cli,type,project,scope);
-  if (process.argv.includes('--diagnostic')) args.push('--debug');
   const result = await new Promise((resolve, reject) => {
     const child = spawn(process.execPath, args, { cwd: source, windowsHide: true, shell: false }); let stdout = '', stderr = '';
     child.stdout.on('data', b => { stdout += b; }); child.stderr.on('data', b => { stderr += b; });
     child.on('error', reject); child.on('close', status => resolve({ status, stdout, stderr }));
   });
-  fs.writeFileSync(path.join(root, `.vercel/backstage-staging-${type}-build.log`), result.stdout + result.stderr);
+  // Build output can contain provider payloads. Keep it in memory only.
+  fs.writeFileSync(path.join(root, `.vercel/backstage-staging-${type}-build.log`), JSON.stringify({type,exit_code:result.status,raw_output_saved:false}));
   let output; try { output = JSON.parse(result.stdout); } catch {}
   const d = output?.deployment;
   if (d?.id) project.deployment = { id: d.id, url: d.url, readyState: d.readyState, target: d.target ?? null };
   save(); writeEvidence();
-  assert.equal(result.status, 0, `Preview ${type} build failed; inspect private build log`);
+  assert.equal(result.status, 0, `Preview ${type} build failed; inspect the authorized Vercel build console`);
   assert.equal(d?.readyState, 'READY');
   const inspected = await api(`/v13/deployments/${d.id}`); assert.equal(inspected.projectId, project.id);
   contract.validateDeployment(type,inspected);
@@ -79,15 +74,13 @@ async function deploy(type) {
 async function main() {
   contract.requireMutationFlag(action,process.argv);
   if (action === 'setup') {
-    require('../backend/node_modules/dotenv').config({ path: path.join(root, 'backend/.env') });
-    const uri = process.env.MONGODB_URI, db = process.env.MONGODB_DB || process.env.MONGODB_SPATIAL_DB || 'backstage_spatial'; assert(uri?.startsWith('mongodb+srv://'));
-    const validated = JSON.parse(fs.readFileSync(path.join(root, 'docs/backstage-2.0/evidence/atlas-core-preflight.json'), 'utf8'));
     state.jwt_secret ||= crypto.randomBytes(48).toString('hex');state.rpc_secret ||= crypto.randomBytes(48).toString('hex');
     // Validate the full runtime contract before accessing provider credentials or changing cloud settings.
     // Historical Hebra keys must be supplied explicitly: never rotate or replace them in setup.
     const values=contract.apiEnvironment(process.env,{jwt:state.jwt_secret,rpc:state.rpc_secret});
     for(const type of ['api','web'])contract.validateProject(type,state.projects[type]);
-    state.target_fingerprint = hash(`${uri}\n${db}`); assert.equal(state.target_fingerprint, validated.target_fingerprint);
+    const atlasScope=await require('./stagingAtlasPreflight').inspectStagingAtlas(process.env);
+    state.target_fingerprint=atlasScope.target_sha256;delete state.atlas_scope_check;
     for (const type of ['api', 'web']) {
       const current = await originalSnapshot(type); if (state.baseline[type]) assert.deepEqual(current, state.baseline[type]); else state.baseline[type] = current;
       save();
@@ -102,9 +95,11 @@ async function main() {
     state.jwt_secret ||= crypto.randomBytes(48).toString('hex'); state.rpc_secret ||= crypto.randomBytes(48).toString('hex'); save();
     // Preserve an explicit DNS override when the authorized test connection uses it.
     for (const key of ['MONGODB_DNS_SERVERS']) if (process.env[key]) values[key] = process.env[key];
-    await configure('api', values); writeEvidence();
+    await configure('api', values);
+    state.atlas_scope_check=atlasScope;save();writeEvidence();
   } else if (action === 'deploy-api') await deploy('api');
   else if (action === 'deploy-web') {
+    contract.validateAtlasVerification(state.atlas_scope_check,state.target_fingerprint);
     assert.equal(state.projects.api.deployment.readyState, 'READY');
     contract.validateProject('api',state.projects.api);
     const backend=contract.validateDeployment('api',await api(`/v13/deployments/${state.projects.api.deployment.id}`));

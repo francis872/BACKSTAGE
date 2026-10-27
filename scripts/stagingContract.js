@@ -14,7 +14,13 @@ function validateDeployment(type,deployment){
  if(typeof deployment.url!=='string'||!/^backstage-staging-[a-z0-9-]+\.vercel\.app$/.test(deployment.url))reject();
  return deployment;
 }
+function validateAtlasVerification(report,fingerprint,now=Date.now()){
+ const {USER,DATABASE}=require('./stagingAtlasPreflight'),checked=Date.parse(report?.checked_at),age=now-checked;
+ if(report?.status!=='verified'||report.user!==USER||report.database!==DATABASE||!/^[a-f0-9]{64}$/.test(fingerprint||'')||report.target_sha256!==fingerprint||!Number.isFinite(age)||age<0||age>3600000||report.roles?.length!==1||report.roles[0]?.role!=='readWrite'||report.roles[0]?.db!==DATABASE)reject();
+ return report;
+}
 function apiEnvironment(env,secrets){
+ try{require('./stagingAtlasPreflight').assertStagingIdentity(env);}catch{reject();}
  const database=env.MONGODB_DB||env.MONGODB_SPATIAL_DB;
  if(env.BACKSTAGE_RUNTIME_ENV!=='staging'||!env.MONGODB_URI||!database||env.MONGODB_DB&&env.MONGODB_SPATIAL_DB&&env.MONGODB_DB!==env.MONGODB_SPATIAL_DB)reject();
  let actual;try{actual=target(env.MONGODB_URI,database);}catch{reject();}
@@ -32,4 +38,4 @@ function apiEnvironment(env,secrets){
  if(env.MONGODB_DNS_SERVERS)values.MONGODB_DNS_SERVERS=env.MONGODB_DNS_SERVERS;
  return values;
 }
-module.exports={PROJECTS,validateProject,validateProtectedProject,validateDeployment,requireMutationFlag,previewArguments,apiEnvironment};
+module.exports={PROJECTS,validateProject,validateProtectedProject,validateDeployment,validateAtlasVerification,requireMutationFlag,previewArguments,apiEnvironment};

@@ -1,5 +1,13 @@
 # Preparación de publicación: estado comprobado
 
+## Cierre de Preview protegido · 27 de octubre de 2026
+
+**Preparación local completada; despliegue bloqueado por el nuevo acceso Atlas.** El propietario confirmó que creará `backstage_staging_app` y configurará Vercel Preview; todavía no confirmó su finalización. La cuenta anterior con permisos globales está excluida y no volvió a utilizarse. No se realizaron conexiones Atlas ni mutaciones cloud en este incremento. La autorización Preview sigue vigente para los dos proyectos conocidos, sin cambios de alias, publicación en GitHub o producción.
+
+Se corrigió el transporte Vercel para usar la sesión CLI comprobada y enviar cuerpos con secretos por stdin. Se añadieron comprobaciones de identidad, base, TLS y permisos efectivos antes de configurar; los despliegues requieren evidencia reciente. No se guardan salidas crudas del proveedor. **498 backend aprobadas y una externa omitida; 52 frontend y compilación aprobadas.** Los paquetes API/web conservan su integridad y sus fuentes de runtime coinciden con el repositorio.
+
+Lectura Vercel: ambos proyectos protegidos, secretos limitados a Preview y cuatro alias sin cambios. La metadata no permite verificar los valores secretos; faltan las variables de huellas de destino. Persistencia con la identidad nueva, aislamiento remoto, clúster/red y aceptación de la nueva pareja siguen pendientes. **No hay nuevas URLs y producción permanece sin modificaciones.** [Matriz, evidencias y pasos concretos](../integration/2026-10-27/OPERATIVE_PREVIEW.md). Los apartados siguientes conservan sus fechas y alcance históricos.
+
 ## Conexión Atlas recibida · permisos no aptos para staging
 
 La identidad suministrada autentica correctamente, pero la inspección de permisos efectivos confirmó `atlasAdmin` en `admin` y escritura global. No está limitada a una base de staging. Se consultó únicamente metadata de autenticación; no se leyeron documentos operativos ni se modificaron Atlas, Vercel o producción. La contraseña no se guardó en archivos y no se configuró en el despliegue. Se requiere un usuario exclusivo acotado y una contraseña nueva guardada mediante el almacén de secretos. **Preview sigue autorizado; el despliegue permanece pendiente de esta condición.** [Evidencia y pasos concretos](../integration/2026-10-27/approval/ATLAS_SCOPE_CHECK.md).

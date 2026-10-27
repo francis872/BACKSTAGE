@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const contract=require('../../scripts/stagingContract'),{target}=require('./deploymentTarget');
 const key=crypto.randomBytes(32).toString('base64'),secrets={jwt:crypto.randomBytes(48).toString('hex'),rpc:crypto.randomBytes(48).toString('hex')};
-function env(){const e={BACKSTAGE_RUNTIME_ENV:'staging',MONGODB_URI:'mongodb+srv://local-contract.example.invalid/',MONGODB_DB:'isolated_staging_contract',MONGODB_SPATIAL_DB:'isolated_staging_contract',HEBRA_ACTIVE_KEY_ID:'contract',HEBRA_ENCRYPTION_KEYS:JSON.stringify({contract:key})};e.BACKSTAGE_STAGING_TARGET_SHA256=target(e.MONGODB_URI,e.MONGODB_DB);e.BACKSTAGE_PRODUCTION_TARGET_SHA256=target(e.MONGODB_URI,'separate_production_contract');return e;}
+function env(){const uri=new URL('mongodb+srv://unit-test.mongodb.net/');uri.username='backstage_staging_app';uri.password=crypto.randomBytes(20).toString('hex');const e={BACKSTAGE_RUNTIME_ENV:'staging',MONGODB_URI:uri.href,MONGODB_DB:'backstage_staging_20261027',MONGODB_SPATIAL_DB:'backstage_staging_20261027',HEBRA_ACTIVE_KEY_ID:'contract',HEBRA_ENCRYPTION_KEYS:JSON.stringify({contract:key})};e.BACKSTAGE_STAGING_TARGET_SHA256=target(e.MONGODB_URI,e.MONGODB_DB);e.BACKSTAGE_PRODUCTION_TARGET_SHA256=target(e.MONGODB_URI,'separate_production_contract');return e;}
 test('Preview environment includes both Mongo names, runtime target and explicitly supplied historical encryption keys',()=>{
  const e=env(),v=contract.apiEnvironment(e,secrets);assert.equal(v.MONGODB_DB,v.MONGODB_SPATIAL_DB);assert.equal(v.BACKSTAGE_RUNTIME_ENV,'staging');assert.equal(v.HEBRA_ENCRYPTION_KEYS,e.HEBRA_ENCRYPTION_KEYS);assert.equal(v.BACKSTAGE_STAGING_TARGET_SHA256,e.BACKSTAGE_STAGING_TARGET_SHA256);assert.equal(v.JWT_SECRET,secrets.jwt);
  require('../infrastructure/runtimeConfiguration').assertRuntimeConfiguration({...v,VERCEL:'1',VERCEL_ENV:'preview'});
@@ -22,4 +22,13 @@ test('a web Preview cannot point to an unverified, production or foreign backend
  const d={projectId:contract.PROJECTS.api.id,readyState:'READY',target:null,url:'backstage-staging-isolated-contract.vercel.app'};
  assert.equal(contract.validateDeployment('api',d),d);
  for(const override of [{target:'production'},{projectId:contract.PROJECTS.web.id},{readyState:'BUILDING'},{url:'backend.example.invalid'},{url:'backstage-api.vercel.app'}])assert.throws(()=>contract.validateDeployment('api',{...d,...override}));
+});
+
+test('deployments reject old staging journals, broad roles and expired Atlas verification',()=>{
+ const e=env(),fingerprint=e.BACKSTAGE_STAGING_TARGET_SHA256,now=Date.now();
+ const report={checked_at:new Date(now-1000).toISOString(),status:'verified',user:'backstage_staging_app',database:e.MONGODB_DB,target_sha256:fingerprint,roles:[{role:'readWrite',db:e.MONGODB_DB}]};
+ assert.equal(contract.validateAtlasVerification(report,fingerprint,now),report);
+ for(const override of [{status:'pending_configuration'},{user:'other'},{database:'other'},{target_sha256:''},{roles:[{role:'atlasAdmin',db:'admin'}]},{checked_at:new Date(now-3600001).toISOString()},{checked_at:new Date(now+1000).toISOString()},{checked_at:'invalid'}])assert.throws(()=>contract.validateAtlasVerification({...report,...override},fingerprint,now));
+ assert.throws(()=>contract.validateAtlasVerification(undefined,fingerprint,now));
+ assert.throws(()=>contract.validateAtlasVerification(report,'',now));
 });
