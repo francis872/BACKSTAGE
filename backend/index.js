@@ -66,7 +66,7 @@ app.use('/cleancom', (req, res) => res.status(404).json({ error: 'Archivo intern
 // Serve static files from frontend/dist
 const frontendDistPath = path.join(__dirname, '..', 'frontend', 'dist');
 if (fs.existsSync(frontendDistPath)) {
-  app.use(express.static(frontendDistPath));
+  app.use(require('./middleware/frontendStatic').frontendStatic(frontendDistPath));
 }
 
 app.get('/health', (req, res) => readinessResponse(req, res, getMongoDatabase));

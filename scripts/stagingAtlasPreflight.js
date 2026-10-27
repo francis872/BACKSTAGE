@@ -1,4 +1,5 @@
 const { target } = require('../backend/domain/deploymentTarget');
+const { ATLAS } = require('./stagingAtlasTarget');
 const USER = 'backstage_staging_app';
 const DATABASE = 'backstage_staging_20261027';
 
@@ -12,7 +13,7 @@ function assertStagingIdentity(env) {
   try {
     if (env.BACKSTAGE_RUNTIME_ENV !== 'staging' || env.MONGODB_DB !== DATABASE || env.MONGODB_SPATIAL_DB && env.MONGODB_SPATIAL_DB !== DATABASE) throw invalid();
     const uri = new URL(env.MONGODB_URI);
-    if (uri.protocol !== 'mongodb+srv:' || !/^[a-z0-9.-]+\.mongodb\.net$/i.test(uri.hostname) || uri.port || uri.hash || decodeURIComponent(uri.username) !== USER || !uri.password) throw invalid();
+    if (uri.protocol !== 'mongodb+srv:' || uri.hostname !== ATLAS.host || uri.port || uri.hash || decodeURIComponent(uri.username) !== USER || !uri.password) throw invalid();
     if (!['', '/', '/' + DATABASE].includes(uri.pathname)) throw invalid();
     const options = new Map();
     for (const [key, value] of uri.searchParams) {
@@ -24,7 +25,7 @@ function assertStagingIdentity(env) {
     for (const key of ['tlsinsecure', 'tlsallowinvalidcertificates', 'tlsallowinvalidhostnames', 'directconnection']) if (options.has(key) && options.get(key) !== 'false') throw invalid();
     if (options.has('authsource') && options.get('authsource') !== 'admin' || options.has('authmechanism') && options.get('authmechanism') !== 'SCRAM-SHA-256' || options.has('authmechanismproperties')) throw invalid();
     const actual = target(env.MONGODB_URI, DATABASE);
-    if (actual !== env.BACKSTAGE_STAGING_TARGET_SHA256 || !/^[a-f0-9]{64}$/.test(env.BACKSTAGE_PRODUCTION_TARGET_SHA256 || '') || actual === env.BACKSTAGE_PRODUCTION_TARGET_SHA256) throw invalid();
+    if (actual !== env.BACKSTAGE_STAGING_TARGET_SHA256 || env.BACKSTAGE_PRODUCTION_TARGET_SHA256 && (!/^[a-f0-9]{64}$/.test(env.BACKSTAGE_PRODUCTION_TARGET_SHA256) || actual === env.BACKSTAGE_PRODUCTION_TARGET_SHA256)) throw invalid();
     return { user: USER, database: DATABASE, target_sha256: actual };
   } catch { throw invalid(); }
 }
@@ -51,7 +52,10 @@ async function inspectStagingAtlas(env = process.env, dependencies = {}) {
     return { checked_at: new Date().toISOString(), status: 'verified', ...identity, roles: [{ role: 'readWrite', db: DATABASE }], command: 'connectionStatus', show_privileges: true, application_documents_read: false, writes: 0, physical_cluster_separation: 'requires_control_plane_evidence', network_access_list: 'requires_control_plane_evidence' };
   } catch (error) {
     if (error?.code === 'STAGING_ATLAS_GRANTS_INVALID') throw error;
-    throw invalid('STAGING_ATLAS_CONNECTION_UNVERIFIED');
+    const failure=invalid('STAGING_ATLAS_CONNECTION_UNVERIFIED');
+    const code=error?.code||error?.cause?.code;
+    failure.diagnostic={driver:typeof error?.name==='string'&&/^(Mongo|Error)/.test(error.name)?error.name:'unknown',code:typeof code==='number'||/^[A-Z_]{2,40}$/.test(code||'')?code:null};
+    throw failure;
   } finally { if (client) await client.close().catch(() => {}); }
 }
 

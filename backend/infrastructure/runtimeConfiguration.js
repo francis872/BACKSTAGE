@@ -7,6 +7,8 @@ function assertRuntimeConfiguration(env=process.env) {
   if (!hardened) return;
   if (typeof env.JWT_SECRET!=='string' || Buffer.byteLength(env.JWT_SECRET)<32 || !env.MONGODB_URI || (env.SPATIAL_STORE && env.SPATIAL_STORE!=='atlas')) invalid();
   if (!['staging','production'].includes(env.BACKSTAGE_RUNTIME_ENV)) invalid();
+  if(env.BACKSTAGE_ATLAS_NETWORK_MODE&&!['direct','dynamic-ip'].includes(env.BACKSTAGE_ATLAS_NETWORK_MODE))invalid();
+  if(env.BACKSTAGE_ATLAS_NETWORK_MODE==='dynamic-ip')try{require('./atlasNetworkAdmission').configuration(env);}catch{invalid();}
   if (env.VERCEL_ENV==='production' && env.BACKSTAGE_RUNTIME_ENV!=='production') invalid();
   if (env.VERCEL_ENV && env.VERCEL_ENV!=='production' && env.BACKSTAGE_RUNTIME_ENV==='production') invalid();
   const db=env.MONGODB_DB || env.MONGODB_SPATIAL_DB;

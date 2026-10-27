@@ -20,7 +20,7 @@ async function getMongoDatabase({ requireSchema = true } = {}) {
   }
   let db;
   try { db = await connected.promise; }
-  catch (cause) { connected = null; const error=new ApiError(503, 'MongoDB no está disponible. Verifica la conexión autorizada.');error.diagnostic={name:cause.name,code:cause.code||cause.cause?.code||'MONGO_CONNECTION_FAILED'};throw error; }
+  catch (cause) { connected = null; require('./atlasNetworkAdmission').invalidateAtlasNetworkAdmission();const error=new ApiError(503, 'MongoDB no está disponible. Verifica la conexión autorizada.');error.diagnostic={name:cause.name,code:cause.code||cause.cause?.code||'MONGO_CONNECTION_FAILED'};throw error; }
   if (requireSchema) {
     const schema = await db.collection('soi_schema_versions').findOne({ _id: 'soi', version: SCHEMA_VERSION });
     if (!schema) throw new ApiError(503, 'La persistencia de BACKSTAGE no está preparada. Contacta al administrador.');

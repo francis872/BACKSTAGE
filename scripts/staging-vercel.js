@@ -1,10 +1,11 @@
 // Dedicated protected Preview projects. Never changes an existing production project.
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), assert = require('node:assert/strict');
 const { spawn } = require('node:child_process');
+const os = require('node:os');
 const contract=require('./stagingContract');
 const root = path.resolve(__dirname, '..');
 const stateFile = path.join(root, '.vercel/backstage-staging-private.json');
-const evidenceFile = path.join(root, `docs/backstage-2.0/evidence/${process.argv.includes('--backend-phase2') ? 'backend-phase2' : process.argv.includes('--unified') ? 'unified' : process.argv.includes('--origin') ? 'origin' : process.argv.includes('--readiness') ? 'readiness' : process.argv.includes('--spatial') ? 'phase-5-spatial' : process.argv.includes('--engines') ? 'phase-5-engines' : process.argv.includes('--phase5') ? 'phase-5' : 'staging'}-deployment.json`);
+const evidenceFile = process.argv.includes('--intelligence') ? path.join(root,'docs/integration/2026-10-27/execution/protected-preview-deployment.json') : path.join(root, `docs/backstage-2.0/evidence/${process.argv.includes('--backend-phase2') ? 'backend-phase2' : process.argv.includes('--unified') ? 'unified' : process.argv.includes('--origin') ? 'origin' : process.argv.includes('--readiness') ? 'readiness' : process.argv.includes('--spatial') ? 'phase-5-spatial' : process.argv.includes('--engines') ? 'phase-5-engines' : process.argv.includes('--phase5') ? 'phase-5' : 'staging'}-deployment.json`);
 const originals = { api: 'prj_jjeZc5dTOxYm4yD5jgfGfdEAAB4O', web: 'prj_9IJyARVoFEpyYnhoXmnZ6G0uXtDQ' };
 const teamId = 'team_ZhNzYGEKOt2giE4lhRQdm1Lp';
 const scope = 'franciscogloopez-8505s-projects';
@@ -47,11 +48,17 @@ async function deploy(type) {
   const prepare = type === 'api' ? 'prepare-soi-deployment.js' : 'prepare-soi-web-deployment.js';
   const prepared = require('node:child_process').spawnSync(process.execPath, [path.join(__dirname, prepare), '--unlinked'], { cwd: root, encoding: 'utf8', windowsHide: true, timeout: 30000 });
   assert.equal(prepared.status, 0, 'Source preparation failed');
-  const source = JSON.parse(prepared.stdout.trim().split(/\r?\n/).at(-1)).directory;
+  const preparedSource = JSON.parse(prepared.stdout.trim().split(/\r?\n/).at(-1)).directory;
+  const manifest=JSON.parse(fs.readFileSync(path.join(preparedSource,'source-manifest.json'),'utf8'));
+  const source=fs.mkdtempSync(path.join(os.tmpdir(),`backstage-preview-${type}-`));
+  // A Git-free source prevents implicit branch aliases and source-provider publication.
+  for(const file of manifest.files){const input=path.resolve(preparedSource,file.path),output=path.resolve(source,file.path);assert(input.startsWith(preparedSource+path.sep)&&output.startsWith(source+path.sep));assert.equal(hash(fs.readFileSync(input)),file.sha256);fs.mkdirSync(path.dirname(output),{recursive:true});fs.copyFileSync(input,output);}
+  fs.copyFileSync(path.join(preparedSource,'source-manifest.json'),path.join(source,'source-manifest.json'));
+  const gitCheck=require('node:child_process').spawnSync('git',['rev-parse','--show-toplevel'],{cwd:source,encoding:'utf8',windowsHide:true});assert(gitCheck.status!==0&&gitCheck.stderr.includes('not a git repository'),'Preview source must not inherit Git metadata');
   fs.mkdirSync(path.join(source, '.vercel'), { recursive: true });
   fs.writeFileSync(path.join(source, '.vercel/project.json'), JSON.stringify({ orgId: teamId, projectId: project.id, projectName: project.name }));
-  project.source = path.relative(root, source).replaceAll('\\', '/'); project.manifest_sha256 = hash(fs.readFileSync(path.join(source, 'source-manifest.json'))); save(); writeEvidence();
-  progress('building_preview', { type, source: project.source });
+  project.source=source;project.prepared_source=path.relative(root,preparedSource).replaceAll('\\','/');project.manifest_sha256 = hash(fs.readFileSync(path.join(source, 'source-manifest.json'))); save(); writeEvidence();
+  progress('building_preview', { type, source: project.prepared_source,git_metadata:false });
   const args = contract.previewArguments(cli,type,project,scope);
   const result = await new Promise((resolve, reject) => {
     const child = spawn(process.execPath, args, { cwd: source, windowsHide: true, shell: false }); let stdout = '', stderr = '';
@@ -80,6 +87,9 @@ async function main() {
     const values=contract.apiEnvironment(process.env,{jwt:state.jwt_secret,rpc:state.rpc_secret});
     for(const type of ['api','web'])contract.validateProject(type,state.projects[type]);
     const atlasScope=await require('./stagingAtlasPreflight').inspectStagingAtlas(process.env);
+    const atlasCliIndex=process.argv.indexOf('--atlas-cli');
+    const controlPlane=await require('./stagingAtlasControlPlane').inspectStagingControlPlane({cli:atlasCliIndex>=0?process.argv[atlasCliIndex+1]:process.env.BACKSTAGE_ATLAS_CLI});
+    Object.assign(atlasScope,controlPlane,{physical_cluster_separation:'verified_dedicated_staging_project',network_access_list:'verified_control_plane'});
     state.target_fingerprint=atlasScope.target_sha256;delete state.atlas_scope_check;
     for (const type of ['api', 'web']) {
       const current = await originalSnapshot(type); if (state.baseline[type]) assert.deepEqual(current, state.baseline[type]); else state.baseline[type] = current;
@@ -103,7 +113,9 @@ async function main() {
     assert.equal(state.projects.api.deployment.readyState, 'READY');
     contract.validateProject('api',state.projects.api);
     const backend=contract.validateDeployment('api',await api(`/v13/deployments/${state.projects.api.deployment.id}`));
-    await configure('web', { BACKEND_URL:`https://${backend.url}`, BACKEND_PROTECTION_BYPASS: state.projects.api.bypass });
+    const metadata=await api(`/v9/projects/${contract.PROJECTS.api.id}`);contract.validateProtectedProject('api',metadata);
+    const bypass=state.projects.api.bypass||Object.entries(metadata.protectionBypass||{}).find(([key,value])=>value.scope==='automation-bypass')?.[0];assert(typeof bypass==='string'&&bypass.length>=16,'Authorized backend automation access required');
+    await configure('web', { BACKEND_URL:`https://${backend.url}`, BACKEND_PROTECTION_BYPASS:bypass });
     await deploy('web');
   } else if (action === 'verify-production') {
     if (process.argv.includes('--origin')) {

@@ -39,6 +39,10 @@ function getMongoClient(uri, env = process.env) {
     connectTimeoutMS: Number(env.MONGODB_CONNECT_TIMEOUT_MS || 10000),
     serverSelectionTimeoutMS: Number(env.MONGODB_SERVER_SELECTION_TIMEOUT_MS || 15000),
   });
+  if(env.BACKSTAGE_ATLAS_NETWORK_MODE==='dynamic-ip'){
+    const connect=client.connect.bind(client);
+    client.connect=async()=>{await require('../infrastructure/atlasNetworkAdmission').ensureAtlasNetworkAdmission(env);return connect();};
+  }
 
   globalThis.__backstageAtlasClient = client;
   return client;
