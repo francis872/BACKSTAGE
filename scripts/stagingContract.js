@@ -1,0 +1,35 @@
+// Pure contract for the existing dedicated Preview projects. No credentials or network reads.
+const {target}=require('../backend/domain/deploymentTarget');
+const PROJECTS=Object.freeze({
+ api:Object.freeze({id:'prj_b8QR9h6618xv5xhAdAWLGheZhJsO',name:'backstage-staging-api'}),
+ web:Object.freeze({id:'prj_Adl43dUBZ79gEmihyrCVCyYC80eA',name:'backstage-staging-web'}),
+});
+function reject(){const e=new Error('La preparación de Preview no coincide con el contrato de staging. Revisa las variables requeridas y el destino autorizado.');e.code='STAGING_CONTRACT_INVALID';throw e;}
+function validateProject(type,project){if(!Object.hasOwn(PROJECTS,type))reject();const expected=PROJECTS[type];if(project?.id!==expected.id||project?.name!==expected.name)reject();return project;}
+function validateProtectedProject(type,project){validateProject(type,project);if(project.ssoProtection?.deploymentType!=='all'||!project.targets?.production?.id)reject();return project;}
+function requireMutationFlag(action,args){if(['setup','deploy-api','deploy-web','alias-staging'].includes(action)&&!args.includes('--apply')){const e=new Error('La operación de staging requiere autorización expresa y el indicador --apply.');e.code='STAGING_APPROVAL_REQUIRED';throw e;}}
+function previewArguments(cli,type,project,scope){validateProject(type,project);if(typeof cli!=='string'||!cli||cli.startsWith('-')||typeof scope!=='string'||!/^[a-z0-9][a-z0-9-]{0,100}$/.test(scope))reject();return[cli,'deploy','--target','preview','--yes','--scope',scope,'--format','json'];}
+function validateDeployment(type,deployment){
+ if(!Object.hasOwn(PROJECTS,type)||deployment?.projectId!==PROJECTS[type].id||deployment?.readyState!=='READY'||!['preview',null,undefined].includes(deployment.target))reject();
+ if(typeof deployment.url!=='string'||!/^backstage-staging-[a-z0-9-]+\.vercel\.app$/.test(deployment.url))reject();
+ return deployment;
+}
+function apiEnvironment(env,secrets){
+ const database=env.MONGODB_DB||env.MONGODB_SPATIAL_DB;
+ if(env.BACKSTAGE_RUNTIME_ENV!=='staging'||!env.MONGODB_URI||!database||env.MONGODB_DB&&env.MONGODB_SPATIAL_DB&&env.MONGODB_DB!==env.MONGODB_SPATIAL_DB)reject();
+ let actual;try{actual=target(env.MONGODB_URI,database);}catch{reject();}
+ if(actual!==env.BACKSTAGE_STAGING_TARGET_SHA256||actual===env.BACKSTAGE_PRODUCTION_TARGET_SHA256)reject();
+ const values={
+  MONGODB_URI:env.MONGODB_URI,MONGODB_DB:database,MONGODB_SPATIAL_DB:database,
+  JWT_SECRET:secrets?.jwt,JWT_ISSUER:'backstage-staging',NODE_ENV:'production',BACKSTAGE_RUNTIME_ENV:'staging',
+  BACKSTAGE_STAGING_TARGET_SHA256:actual,SPATIAL_STORE:'atlas',BACKSTAGE_DATA_STORE:'mongodb',
+  HEBRA_ENCRYPTION_KEYS:env.HEBRA_ENCRYPTION_KEYS,HEBRA_ACTIVE_KEY_ID:env.HEBRA_ACTIVE_KEY_ID,
+  SOI_SCIENCE_RPC_SECRET:secrets?.rpc,SOI_SCIENCE_RPC_URL:'self',BSIE_REQUEST_WORKER:'true',VERCEL_SUPPORT_LARGE_FUNCTIONS:'1',
+ };
+ if(typeof secrets?.rpc!=='string'||Buffer.byteLength(secrets.rpc)<32)reject();
+ if(!require('../backend/services/hebraCipher.service').createHebraCipher(values).configured())reject();
+ try{require('../backend/infrastructure/runtimeConfiguration').assertRuntimeConfiguration({...values,VERCEL:'1',VERCEL_ENV:'preview'});}catch{reject();}
+ if(env.MONGODB_DNS_SERVERS)values.MONGODB_DNS_SERVERS=env.MONGODB_DNS_SERVERS;
+ return values;
+}
+module.exports={PROJECTS,validateProject,validateProtectedProject,validateDeployment,requireMutationFlag,previewArguments,apiEnvironment};
