@@ -1,5 +1,9 @@
 # Preparación de publicación: estado comprobado
 
+## Conexión Atlas recibida · permisos no aptos para staging
+
+La identidad suministrada autentica correctamente, pero la inspección de permisos efectivos confirmó `atlasAdmin` en `admin` y escritura global. No está limitada a una base de staging. Se consultó únicamente metadata de autenticación; no se leyeron documentos operativos ni se modificaron Atlas, Vercel o producción. La contraseña no se guardó en archivos y no se configuró en el despliegue. Se requiere un usuario exclusivo acotado y una contraseña nueva guardada mediante el almacén de secretos. **Preview sigue autorizado; el despliegue permanece pendiente de esta condición.** [Evidencia y pasos concretos](../integration/2026-10-27/approval/ATLAS_SCOPE_CHECK.md).
+
 ## Preview autorizado · Atlas de staging pendiente
 
 El propietario autorizó únicamente Preview protegido en los dos proyectos de staging, conservando alias y producción y sin publicar en GitHub. La lectura mediante la sesión CLI comprobó que ambos proyectos están protegidos, inicializados y sin integración Git; los cuatro alias se consultaron sin cambios. El propietario confirmó que la conexión Atlas exclusiva de staging todavía no está disponible. **No se creó un nuevo despliegue ni se utilizó la conexión de pruebas con `atlasAdmin`.** La autorización queda vigente para el mismo alcance; falta completar la conexión y la aceptación operativa. [Autorización y comprobaciones](../integration/2026-10-27/approval/STATUS.md).

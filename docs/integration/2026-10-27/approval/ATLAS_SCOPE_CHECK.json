@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-10-27T17:50:46.568Z",
+  "mode": "read_only_new_supplied_cluster_scope_audit",
+  "connected": true,
+  "authenticated_user_confirmed": true,
+  "roles": [
+    {
+      "role": "atlasAdmin",
+      "database": "admin"
+    }
+  ],
+  "effective_scope": {
+    "global_write": true,
+    "administrative_or_cross_database_role": true,
+    "limited_to_one_database": false
+  },
+  "password_written_to_project_files": false,
+  "application_documents_read": 0,
+  "Atlas_mutations": 0,
+  "production_operations": 0,
+  "deployments": 0,
+  "staging_ready": false,
+  "status": "overprivileged_for_staging",
+  "rotation_required_before_deployment": true,
+  "Preview_authorization_still_valid": true
+}

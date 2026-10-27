@@ -1,5 +1,7 @@
 # Preview autorizado; Atlas de staging pendiente
 
+**Actualización:** se recibió una conexión y se confirmó autenticación, pero su usuario tiene `atlasAdmin` y escritura global. No se configuró en Vercel ni se usó para pruebas de aplicación o escrituras. Falta una identidad exclusiva y acotada, además del reemplazo de la contraseña expuesta en la conversación. La autorización Preview permanece vigente. [Comprobación y configuración necesaria](ATLAS_SCOPE_CHECK.md). Los párrafos siguientes conservan la evidencia anterior.
+
 El propietario autorizó expresamente usar Vercel para Preview protegido en `backstage-staging-api` y `backstage-staging-web`. Se mantienen excluidos los cambios de alias, publicación en GitHub y modificaciones de producción. Esta autorización queda registrada y no debe solicitarse de nuevo para el mismo alcance.
 
 El propietario confirmó que preparará la conexión exclusiva de MongoDB Atlas de staging y que todavía no está disponible. No se sustituyó por la conexión de pruebas auditada con `atlasAdmin`, ni por una conexión de producción.
