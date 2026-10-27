@@ -1,0 +1,21 @@
+node : file:///C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repositor
+y/frontend/scripts/audit-explorer-browser.mjs:32
+En línea: 2 Carácter: 1
++ node frontend/scripts/audit-explorer-browser.mjs > .vercel/audit-prem ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (file:///C:/User...-browser.mjs:32:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ const call=(method,params={})=>new Promise((resolve,reject)=>{const 
+id=++sequence,timer=setTimeout(()=>reject(Error('CDP '+method+' timed out')),30000);pending.set(id,{resolve:v=>{clearTi
+meout(timer);resolve(v);},reject:e=>{clearTimeout(timer);reject(e);}});socket.send(JSON.stringify({id,method,params}));
+});
+                                                                                                               ^
+
+Error: CDP Page.captureScreenshot timed out
+    at Timeout._onTimeout (file:///C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-p
+ublication/repository/frontend/scripts/audit-explorer-browser.mjs:32:112)
+    at listOnTimeout (node:internal/timers:605:17)
+    at process.processTimers (node:internal/timers:541:7)
+
+Node.js v24.13.0

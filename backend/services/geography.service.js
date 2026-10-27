@@ -253,9 +253,10 @@ function createGeographyService({
 
   async function surface(organizationId, query = {}) {
     requireOrganization(organizationId);
-    const bbox = String(query.bbox || '').split(',').map(Number);
+    const fields = String(query.bbox || '').split(',');
+    const bbox = fields.map(Number);
     const [west, south, east, north] = bbox;
-    if (bbox.length !== 4 || !bbox.every(Number.isFinite) || west < -180 || east > 180 || south < -85 || north > 85 || west >= east || south >= north) throw new ApiError(400, 'bbox debe ser west,south,east,north con latitud entre -85 y 85.');
+    if (bbox.length !== 4 || fields.some(value => !value.trim()) || !bbox.every(Number.isFinite) || west < -180 || east > 180 || south < -85 || north > 85 || west >= east || south >= north) throw new ApiError(400, 'bbox debe ser west,south,east,north con latitud entre -85 y 85.');
     const resolution = integer(query.resolution, 8, 2, 10, 'resolution');
     const key = `${organizationId}:${bbox.join(',')}:${resolution}`;
     const cached = surfaceCache.get(key);

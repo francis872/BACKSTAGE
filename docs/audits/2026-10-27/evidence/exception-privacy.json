@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-10-27T05:35:20.648Z",
+  "source": "backend/middleware/errorHandler.js",
+  "mode": "isolated_synthetic_exception_no_real_secret",
+  "http_status": 500,
+  "response_omits_raw_exception": true,
+  "console_receives_raw_exception_content": true,
+  "real_credentials_used": false,
+  "production_logs_read": false,
+  "conclusion": "HTTP sanitization does not sanitize generic server error logs; implement structured allowlisted logging before claiming secret-safe logs"
+}

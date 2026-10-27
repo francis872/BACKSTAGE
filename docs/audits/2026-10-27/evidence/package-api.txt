@@ -1,0 +1,1 @@
+{"status":"prepared_not_deployed","directory":"C:\\Users\\Usuario\\OneDrive\\Escritorio\\backstage_v310\\BACKSTAGE-3.1.0\\.vercel\\github-publication\\repository\\.vercel\\soi-api-1793078726277","files":298,"source_bytes":1611670}

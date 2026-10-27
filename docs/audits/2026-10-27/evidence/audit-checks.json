@@ -1,0 +1,124 @@
+{
+  "checked_at": "2026-10-27T05:34:04.253Z",
+  "decision": "NO APTO PARA FUSIÓN",
+  "base_sha": "aec20ffbf63dd9a82d6e94bedc3c767c085f2ac1",
+  "review_sha": "c1a53851d472d9193e7b4427e27accb0dd3bb651",
+  "local_audit_branch": "audit/backstage-2-premerge-20261027",
+  "changes_pushed": false,
+  "merged": false,
+  "deployed": false,
+  "real_user_activation": false,
+  "database_writes": 0,
+  "tests": {
+    "initial_backend_default_scientific_environment": {
+      "total": 471,
+      "passed": 468,
+      "failed": 2,
+      "skipped": 1
+    },
+    "initial_frontend_sandbox": {
+      "total": 40,
+      "passed": 38,
+      "failed": 2,
+      "skipped": 0
+    },
+    "baseline_backend_with_scientific_env": {
+      "total": 471,
+      "passed": 470,
+      "failed": 0,
+      "skipped": 1
+    },
+    "baseline_frontend_authorized": {
+      "total": 41,
+      "passed": 41,
+      "failed": 0,
+      "skipped": 0
+    },
+    "final_backend": {
+      "total": 473,
+      "passed": 472,
+      "failed": 0,
+      "skipped": 1
+    },
+    "final_frontend": {
+      "total": 47,
+      "passed": 47,
+      "failed": 0,
+      "skipped": 0
+    },
+    "scientific": {
+      "passed": 39,
+      "failed": 0
+    },
+    "probability_system_python": {
+      "passed": 6,
+      "failed": 0
+    },
+    "probability_scientific_venv_missing_matplotlib": true,
+    "build_final_passed": true,
+    "browser_origin": {
+      "passed": 21,
+      "api_fixtures": true,
+      "webgl_disabled": true
+    },
+    "browser_account_security": {
+      "passed": 13,
+      "api_fixtures": true,
+      "real_mail_delivery": false
+    },
+    "live_osrm_test_skipped": 1
+  },
+  "previous_accepted_application_changed_files": [
+    "frontend/src/pages/NativeTerritorialExplorer.jsx"
+  ],
+  "local_correction_sources": [
+    {
+      "file": "frontend/src/lib/demViewport.mjs",
+      "sha256": "74c9e4032efbeced1bf8376078a1435a225866ae75f2ea27ee46eda6eec8f66d"
+    },
+    {
+      "file": "frontend/src/pages/NativeTerritorialExplorer.jsx",
+      "sha256": "50dcb3aedb4e6f7b91fb800caa7a4051f5314bafb0a005af0037d1add01c9427"
+    },
+    {
+      "file": "backend/services/geography.service.js",
+      "sha256": "5332fafc7a488e76e6b9589ad83e4b9034d5e609c6d835337deb2d7744c29a60"
+    },
+    {
+      "file": "frontend/tests/demViewport.test.mjs",
+      "sha256": "5bb7248be3f104fa42aed9630d9ee20e35eb3e158b5c08a6b5d75c9dfb18e466"
+    },
+    {
+      "file": "backend/domain/demViewport.test.js",
+      "sha256": "e9fe3b6f89b3a004eeffbc4d751ee705f9d31d48197106e93d2666add4c264fe"
+    },
+    {
+      "file": "frontend/scripts/audit-explorer-browser.mjs",
+      "sha256": "59a8cb0d1c71637d75ca649bd0fd57dfe195a90dbd0c83762929c387ae7cc776"
+    }
+  ],
+  "dependency_locks": [
+    {
+      "file": "backend/package-lock.json",
+      "sha256": "a01b64fd327041033dc42f05052eb2532332059cd0fa97e95ebd3ee7f4252865",
+      "lock_unchanged": true
+    },
+    {
+      "file": "frontend/package-lock.json",
+      "sha256": "c5e3b76084903922d688f193c6d0f6cbcc9df11e52b3eab44dea63caf4b2bf14",
+      "lock_unchanged": true
+    }
+  ],
+  "limitations": [
+    "No end-to-end Atlas acceptance or database modification in this audit",
+    "No updated Preview deployment",
+    "No production backup/restore/rotation or rollback performed",
+    "Remote CI did not execute validation steps",
+    "Public provider responses do not certify authenticated application integration or continuous availability"
+  ],
+  "final_selection_reset_verified_by": [
+    "frontend 47 tests",
+    "frontend build"
+  ],
+  "final_selection_reset_cross_hemisphere_browser_acceptance": false
+}

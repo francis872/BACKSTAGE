@@ -1,0 +1,122 @@
+
+> backstage-intelligence-frontend@3.1.0 test
+> node --test tests/*.test.mjs
+
+(node:31256) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/lib/territory.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ map retains composite identity and real line/polygon geometry; camera centers are not point observations (4.608ms)
+✔ candidate selection keeps sanitary and general identities separate and never converts missing coordinates to zero (0.9314ms)
+✔ context distinguishes assets at the same point and clears asset identity when selecting a new territory (1.0046ms)
+C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\node_modules\esbuild\lib\main.js:1472
+  let error = new Error(text);
+              ^
+
+Error: Build failed with 2 errors:
+error: Cannot read directory "../../../../../../../..": Acceso denegado.
+error: Could not resolve "C:\\Users\\Usuario\\OneDrive\\Escritorio\\backstage_v310\\BACKSTAGE-3.1.0\\.vercel\\github-publication\\repository\\frontend\\src\\components\\CommunityKnowledgePanel.jsx"
+    at failureErrorWithLog (C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\node_modules\esbuild\lib\main.js:1472:15)
+    at C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\node_modules\esbuild\lib\main.js:945:25
+    at C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\node_modules\esbuild\lib\main.js:897:52
+    at buildResponseToResult (C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\node_modules\esbuild\lib\main.js:943:7)
+    at C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\node_modules\esbuild\lib\main.js:970:16
+    at responseCallbacks.<computed> (C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\node_modules\esbuild\lib\main.js:622:9)
+    at handleIncomingPacket (C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\node_modules\esbuild\lib\main.js:677:12)
+    at Socket.readFromStdout (C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\node_modules\esbuild\lib\main.js:600:7)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v24.13.0
+✖ tests\communityRendering.test.mjs (958.4659ms)
+✔ shared controls retain readable contrast in normal, hover, pressed and semantic states (4.6807ms)
+✔ legacy consumers resolve to the authorized Origin monochrome identity (0.5783ms)
+✔ economic UI supports zero, signed openings and exact large string money without changing payment validation (5.1325ms)
+✔ economic map uses only own geometries and clears private overlay for another object, organization or role (2.0168ms)
+(node:31408) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/lib/territory.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ an unlocated PH unit opens its ancestor geometry while keeping the unit selection and project context (3.9838ms)
+✔ PH remains a map layer and does not add a fifth primary destination (1.7954ms)
+✔ operational money converts decimal text into exact minor units and displays it without binary rounding (27.9554ms)
+✔ normative UI requires an explicit evidenced value and preserves false rather than inventing an answer (3.5784ms)
+✔ normative UI preserves exact money, coefficient units and scoped document revisions (0.7886ms)
+C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\node_modules\esbuild\lib\main.js:1472
+  let error = new Error(text);
+              ^
+
+Error: Build failed with 2 errors:
+error: Cannot read directory "../../../../../../../..": Acceso denegado.
+error: Could not resolve "C:\\Users\\Usuario\\OneDrive\\Escritorio\\backstage_v310\\BACKSTAGE-3.1.0\\.vercel\\github-publication\\repository\\frontend\\src\\pages\\AdvancedComparator.jsx"
+    at failureErrorWithLog (C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\node_modules\esbuild\lib\main.js:1472:15)
+    at C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\node_modules\esbuild\lib\main.js:945:25
+    at C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\node_modules\esbuild\lib\main.js:897:52
+    at buildResponseToResult (C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\node_modules\esbuild\lib\main.js:943:7)
+    at C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\node_modules\esbuild\lib\main.js:970:16
+    at responseCallbacks.<computed> (C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\node_modules\esbuild\lib\main.js:622:9)
+    at handleIncomingPacket (C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\node_modules\esbuild\lib\main.js:677:12)
+    at Socket.readFromStdout (C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\node_modules\esbuild\lib\main.js:600:7)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v24.13.0
+✖ tests\originRendering.test.mjs (825.8108ms)
+(node:33640) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/lib/auth.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ restricted browser storage cannot crash login, territory, project or comparison navigation (6.0688ms)
+✔ regional exploration retains a project, its canonical site and comparison without assigning them to another organization (1.7285ms)
+✔ quota exhaustion preserves a workspace in memory and clearing it does not revive stale values (0.9425ms)
+✔ map coordinates and provider URLs become stable candidate identities accepted by the existing engine (1.3085ms)
+✔ late project recovery cannot erase evidence opened through navigation or force the legacy comparator (0.9387ms)
+✔ four primary destinations integrate existing capabilities and retain deep links (3.859ms)
+✔ neutral views consume platform contracts while historical comparison algorithm imports remain compatible (19.5465ms)
+✔ protected requests preserve Headers, application token and selected organization (70.4556ms)
+✔ concurrent unauthorized requests clear one session and emit one recovery event (1.9879ms)
+✔ late failure from a previous token cannot log out a new session (1.349ms)
+✔ login rejection, permission denial and temporary service failure do not expire an existing session (2.3351ms)
+✔ access is stored only after the backend verifies the exact user and organization (6.5875ms)
+✔ progress follows road segments and recognizes a deviation (1.822ms)
+✔ GPS rejects stale positions and invalid accuracy (0.7916ms)
+✔ los selectores de mapa de módulos distintos no compiten y conservan el borrador (4.9269ms)
+✔ cambiar de territorio descarta proyectos y coordenadas del objetivo anterior (0.786ms)
+✔ mantiene el borrador y permite abrir un proyecto nuevo en un territorio nuevo (0.6196ms)
+✔ no hereda contexto de otra organización (0.9932ms)
+✔ la asociación territorial excluye registros sin ubicación y homónimos extranjeros (5.9758ms)
+✔ acepta cero geográfico pero rechaza null, texto vacío y pares inválidos (1.4889ms)
+(node:36372) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/lib/territory.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ context persists composite identities and zero coordinates within the active user and tenant (30.565ms)
+✔ unowned legacy context is ignored, and logout removes browser workspace references (1.5649ms)
+✔ recovering a project uses its canonical territory, assets and comparison without inheriting another project (3.1677ms)
+✔ selecting a new territory invalidates stale project and analysis references (1.201ms)
+✔ starting an analysis without an existing territory retains its declared draft name (0.6937ms)
+✔ reopening the same canonical project restores its reference after a territory change (0.6827ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 38
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1543.01
+
+✖ failing tests:
+
+test at tests\communityRendering.test.mjs:1:1
+✖ tests\communityRendering.test.mjs (958.4659ms)
+  'test failed'
+
+test at tests\originRendering.test.mjs:1:1
+✖ tests\originRendering.test.mjs (825.8108ms)
+  'test failed'

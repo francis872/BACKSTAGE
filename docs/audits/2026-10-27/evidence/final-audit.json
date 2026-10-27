@@ -1,0 +1,70 @@
+{
+  "checked_at": "2026-10-27T05:47:17.677Z",
+  "decision": "NO APTO PARA FUSIÓN",
+  "review_sha": "c1a53851d472d9193e7b4427e27accb0dd3bb651",
+  "base_main_sha": "aec20ffbf63dd9a82d6e94bedc3c767c085f2ac1",
+  "local_branch": "audit/backstage-2-premerge-20261027",
+  "remote_changes": false,
+  "merged": false,
+  "deployed": false,
+  "database_writes": 0,
+  "production_mutations": 0,
+  "real_user_activation": false,
+  "local_evidence_links_checked": 34,
+  "increment_files_scanned": 54,
+  "private_values_checked": 11,
+  "private_value_matches": 0,
+  "backend": {
+    "total": 473,
+    "passed": 472,
+    "failed": 0,
+    "skipped": 1
+  },
+  "frontend": {
+    "total": 47,
+    "passed": 47,
+    "failed": 0,
+    "skipped": 0
+  },
+  "scientific_passed": 39,
+  "probability_passed": 6,
+  "browser_fixture_checks": 34,
+  "real_explorer_webgl_modes": 3,
+  "screenshot_status": "unavailable",
+  "ci_steps_executed": 0,
+  "source_fingerprints": [
+    {
+      "file": "backend/services/geography.service.js",
+      "sha256": "5332fafc7a488e76e6b9589ad83e4b9034d5e609c6d835337deb2d7744c29a60"
+    },
+    {
+      "file": "frontend/src/pages/NativeTerritorialExplorer.jsx",
+      "sha256": "50dcb3aedb4e6f7b91fb800caa7a4051f5314bafb0a005af0037d1add01c9427"
+    },
+    {
+      "file": "backend/domain/demViewport.test.js",
+      "sha256": "e9fe3b6f89b3a004eeffbc4d751ee705f9d31d48197106e93d2666add4c264fe"
+    },
+    {
+      "file": "frontend/scripts/audit-explorer-browser.mjs",
+      "sha256": "59a8cb0d1c71637d75ca649bd0fd57dfe195a90dbd0c83762929c387ae7cc776"
+    },
+    {
+      "file": "frontend/scripts/audit-map-bbox.mjs",
+      "sha256": "024cf7ada6d2daf29da86a242b7e44d6ac1164d38d995c2c61a6c45866b704fa"
+    },
+    {
+      "file": "frontend/src/lib/demViewport.mjs",
+      "sha256": "74c9e4032efbeced1bf8376078a1435a225866ae75f2ea27ee46eda6eec8f66d"
+    },
+    {
+      "file": "frontend/tests/demViewport.test.mjs",
+      "sha256": "5bb7248be3f104fa42aed9630d9ee20e35eb3e158b5c08a6b5d75c9dfb18e466"
+    },
+    {
+      "file": "scripts/audit-repository-inventory.cjs",
+      "sha256": "e05dfb4fd9e0e4cb7292f6840ce89ad5328840edf751ff214171ac8f143637d0"
+    }
+  ],
+  "report_sha256": "cd188c4809ba99e5eacacc239f1ef6524584c9727e87dee951109b674b232b2e"
+}

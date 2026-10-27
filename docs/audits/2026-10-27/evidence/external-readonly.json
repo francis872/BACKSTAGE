@@ -1,0 +1,456 @@
+{
+  "checked_at": "2026-10-27T05:22:50.765Z",
+  "mode": "read_only_public_geography_and_control_plane_metadata",
+  "production_mutations": 0,
+  "database_writes": 0,
+  "deployments": 0,
+  "providers": [
+    {
+      "provider": "OpenFreeMap",
+      "purpose": "cartographic_style",
+      "url": "https://tiles.openfreemap.org/styles/dark",
+      "status": 200,
+      "ok": true,
+      "duration_ms": 287,
+      "authentication": "public_no_credentials",
+      "runtime_integration_certified": false,
+      "commercial_entitlement_verified": false,
+      "style_version": 8,
+      "source_count": 2
+    },
+    {
+      "provider": "Open-Meteo DEM",
+      "purpose": "public_elevation",
+      "url": "https://api.open-meteo.com/v1/elevation?latitude=4.71&longitude=-74.07",
+      "status": 200,
+      "ok": true,
+      "duration_ms": 726,
+      "authentication": "public_no_credentials",
+      "runtime_integration_certified": false,
+      "commercial_entitlement_verified": false,
+      "samples": 1,
+      "elevation_m": 2558
+    },
+    {
+      "provider": "Open-Meteo weather",
+      "purpose": "public_weather",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=4.71&longitude=-74.07&current=temperature_2m&forecast_days=1",
+      "status": 200,
+      "ok": true,
+      "duration_ms": 183,
+      "authentication": "public_no_credentials",
+      "runtime_integration_certified": false,
+      "commercial_entitlement_verified": false,
+      "current_timestamp": "2026-10-27T05:15",
+      "units_present": true
+    },
+    {
+      "provider": "Nominatim",
+      "purpose": "public_geocoding",
+      "url": "https://nominatim.openstreetmap.org/search?q=Bogota&countrycodes=co&format=jsonv2&limit=1",
+      "status": 200,
+      "ok": true,
+      "duration_ms": 721,
+      "authentication": "public_no_credentials",
+      "runtime_integration_certified": false,
+      "commercial_entitlement_verified": false,
+      "matches": 1
+    },
+    {
+      "provider": "OSRM driving",
+      "purpose": "road_network_planning",
+      "url": "https://router.project-osrm.org/route/v1/driving/-74.07,4.71;-74.06,4.72?overview=false",
+      "status": 200,
+      "ok": true,
+      "duration_ms": 795,
+      "authentication": "public_no_credentials",
+      "runtime_integration_certified": false,
+      "commercial_entitlement_verified": false,
+      "provider_code": "Ok",
+      "route_count": 1,
+      "distance_m": 3399.1,
+      "live_traffic": false
+    },
+    {
+      "provider": "Element84 Earth Search",
+      "purpose": "satellite_catalog_root",
+      "url": "https://earth-search.aws.element84.com/v1",
+      "status": 200,
+      "ok": true,
+      "duration_ms": 595,
+      "authentication": "public_no_credentials",
+      "runtime_integration_certified": false,
+      "commercial_entitlement_verified": false,
+      "stac_version": "1.0.0",
+      "link_count": 21,
+      "scene_search_executed": false
+    }
+  ],
+  "vercel": [
+    {
+      "name": "production_api",
+      "id": "prj_jjeZc5dTOxYm4yD5jgfGfdEAAB4O",
+      "production_target": "dpl_FfGqHQQk5CEXGjcsje9yqaUSC1VE",
+      "protection": null,
+      "git_linked": false,
+      "node_version": "24.x",
+      "root_directory": null,
+      "framework": null,
+      "build_command": null,
+      "install_command": null,
+      "output_directory": null,
+      "domains": [
+        "backstage-api.vercel.app"
+      ],
+      "environment_keys": [
+        {
+          "name": "AUTH_PUBLIC_APP_URL",
+          "type": "encrypted",
+          "target": [
+            "production"
+          ]
+        },
+        {
+          "name": "BACKSTAGE_DATA_STORE",
+          "type": "encrypted",
+          "target": [
+            "production"
+          ]
+        },
+        {
+          "name": "BSIE_REQUEST_WORKER",
+          "type": "encrypted",
+          "target": [
+            "production"
+          ]
+        },
+        {
+          "name": "DATABASE_URL",
+          "type": "sensitive",
+          "target": [
+            "production"
+          ]
+        },
+        {
+          "name": "HEBRA_ACTIVE_KEY_ID",
+          "type": "encrypted",
+          "target": [
+            "production"
+          ]
+        },
+        {
+          "name": "HEBRA_ENCRYPTION_KEYS",
+          "type": "sensitive",
+          "target": [
+            "production"
+          ]
+        },
+        {
+          "name": "JWT_ISSUER",
+          "type": "sensitive",
+          "target": [
+            "production"
+          ]
+        },
+        {
+          "name": "JWT_SECRET",
+          "type": "sensitive",
+          "target": [
+            "production"
+          ]
+        },
+        {
+          "name": "MONGODB_SPATIAL_DB",
+          "type": "encrypted",
+          "target": [
+            "production"
+          ]
+        },
+        {
+          "name": "MONGODB_URI",
+          "type": "sensitive",
+          "target": [
+            "production"
+          ]
+        },
+        {
+          "name": "NODE_ENV",
+          "type": "sensitive",
+          "target": [
+            "production"
+          ]
+        },
+        {
+          "name": "SOI_SCIENCE_RPC_SECRET",
+          "type": "sensitive",
+          "target": [
+            "production"
+          ]
+        },
+        {
+          "name": "SOI_SCIENCE_RPC_URL",
+          "type": "encrypted",
+          "target": [
+            "production"
+          ]
+        },
+        {
+          "name": "SPATIAL_STORE",
+          "type": "sensitive",
+          "target": [
+            "production"
+          ]
+        },
+        {
+          "name": "VERCEL_SUPPORT_LARGE_FUNCTIONS",
+          "type": "encrypted",
+          "target": [
+            "production"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "production_web",
+      "id": "prj_9IJyARVoFEpyYnhoXmnZ6G0uXtDQ",
+      "production_target": "dpl_BCE7C3mvdoR4ftrRAahTiE78XHpo",
+      "protection": null,
+      "git_linked": false,
+      "node_version": "24.x",
+      "root_directory": null,
+      "framework": null,
+      "build_command": null,
+      "install_command": null,
+      "output_directory": null,
+      "domains": [
+        "backstage-web-seven.vercel.app"
+      ],
+      "environment_keys": [
+        {
+          "name": "BACKEND_URL",
+          "type": "encrypted",
+          "target": [
+            "production"
+          ]
+        },
+        {
+          "name": "VITE_SECURITY_WS_URL",
+          "type": "encrypted",
+          "target": [
+            "production"
+          ]
+        },
+        {
+          "name": "VITE_WS_BASE_URL",
+          "type": "encrypted",
+          "target": [
+            "production"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "preview_api",
+      "id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+      "production_target": "dpl_7krqxsyTUpmJeWT7AvKYyBKrLM8K",
+      "protection": "all",
+      "git_linked": false,
+      "node_version": "24.x",
+      "root_directory": null,
+      "framework": null,
+      "build_command": null,
+      "install_command": null,
+      "output_directory": null,
+      "domains": [
+        "backstage-staging-api.vercel.app"
+      ],
+      "environment_keys": [
+        {
+          "name": "BACKSTAGE_DATA_STORE",
+          "type": "encrypted",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "name": "BACKSTAGE_RUNTIME_ENV",
+          "type": "encrypted",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "name": "BSIE_REQUEST_WORKER",
+          "type": "encrypted",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "name": "HEBRA_ACTIVE_KEY_ID",
+          "type": "encrypted",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "name": "HEBRA_ENCRYPTION_KEYS",
+          "type": "sensitive",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "name": "JWT_ISSUER",
+          "type": "encrypted",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "name": "JWT_SECRET",
+          "type": "sensitive",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "name": "MAPBOX_ACCESS_TOKEN",
+          "type": "sensitive",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "name": "MAPBOX_GEOCODING_PERMANENT",
+          "type": "encrypted",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "name": "MONGODB_DB",
+          "type": "encrypted",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "name": "MONGODB_DNS_SERVERS",
+          "type": "encrypted",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "name": "MONGODB_SPATIAL_DB",
+          "type": "encrypted",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "name": "MONGODB_URI",
+          "type": "sensitive",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "name": "NODE_ENV",
+          "type": "encrypted",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "name": "SOI_SCIENCE_RPC_SECRET",
+          "type": "sensitive",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "name": "SOI_SCIENCE_RPC_URL",
+          "type": "encrypted",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "name": "SPATIAL_STORE",
+          "type": "encrypted",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "name": "VERCEL_SUPPORT_LARGE_FUNCTIONS",
+          "type": "encrypted",
+          "target": [
+            "preview"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "preview_web",
+      "id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+      "production_target": "dpl_84mL7n9tzpACuuaY94U9cLopoHRa",
+      "protection": "all",
+      "git_linked": false,
+      "node_version": "24.x",
+      "root_directory": null,
+      "framework": null,
+      "build_command": null,
+      "install_command": null,
+      "output_directory": null,
+      "domains": [
+        "backstage-staging-web.vercel.app"
+      ],
+      "environment_keys": [
+        {
+          "name": "BACKEND_PROTECTION_BYPASS",
+          "type": "sensitive",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "name": "BACKEND_URL",
+          "type": "encrypted",
+          "target": [
+            "preview"
+          ]
+        }
+      ]
+    }
+  ],
+  "vercel_deployments_and_protection_unchanged": true,
+  "public_http": [
+    {
+      "url": "https://backstage-web-seven.vercel.app/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "real_user_session_used": false
+    },
+    {
+      "url": "https://backstage-api.vercel.app/health",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "real_user_session_used": false
+    },
+    {
+      "url": "https://backstage-staging-web.vercel.app/",
+      "status": 302,
+      "content_type": "text/plain",
+      "real_user_session_used": false
+    },
+    {
+      "url": "https://backstage-staging-api.vercel.app/health",
+      "status": 302,
+      "content_type": "text/plain",
+      "real_user_session_used": false
+    }
+  ]
+}

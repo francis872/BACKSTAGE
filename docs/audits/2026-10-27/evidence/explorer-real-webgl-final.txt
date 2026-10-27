@@ -1,0 +1,58 @@
+{
+  "checked_at": "2026-10-27T05:32:07.150Z",
+  "mode": "real_built_React_and_MapLibre_WebGL_public_cartography_isolated_application_API_and_synthetic_DEM",
+  "checks": [
+    {
+      "view": "2D",
+      "canvas_webgl2": true,
+      "button_selected": true,
+      "surface_requests_so_far": 0
+    },
+    {
+      "view": "3D",
+      "canvas_webgl2": true,
+      "button_selected": true,
+      "surface_requests_so_far": 2
+    },
+    {
+      "view": "Globo",
+      "canvas_webgl2": true,
+      "button_selected": true,
+      "surface_requests_so_far": 2
+    }
+  ],
+  "surface_requests": [
+    {
+      "bbox": [
+        -105.73242187500021,
+        -34.42883022772134,
+        105.73242187499903,
+        61.029463858968484
+      ],
+      "status": 200,
+      "fixture": true
+    },
+    {
+      "bbox": [
+        -180,
+        -46.063736910674294,
+        180,
+        85
+      ],
+      "status": 200,
+      "fixture": true
+    }
+  ],
+  "synthetic_dem_upstream_calls": 2,
+  "real_runtime_exceptions": [],
+  "public_cartography_responses": {
+    "tiles.openfreemap.org:200": 27,
+    "s3.amazonaws.com:200": 18
+  },
+  "atlas_writes": 0,
+  "mutation_attempts": 0,
+  "live_application_dem_certified": false,
+  "production_or_preview_modified": false,
+  "screenshot_status": "unavailable",
+  "screenshot_failure": "Software WebGL compositor capture timed out; not counted as visual acceptance"
+}

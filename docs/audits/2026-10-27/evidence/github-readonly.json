@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-10-27T05:47:17.476Z",
+  "pr": "https://github.com/francis872/BACKSTAGE/pull/2",
+  "state": "OPEN",
+  "draft": true,
+  "review_sha": "c1a53851d472d9193e7b4427e27accb0dd3bb651",
+  "main_sha": "aec20ffbf63dd9a82d6e94bedc3c767c085f2ac1",
+  "ci": {
+    "conclusion": "failure",
+    "validation_steps_executed": 0
+  },
+  "remote_branch_mutations": 0
+}

@@ -1,0 +1,179 @@
+{
+  "checked_at": "2026-10-27T05:34:04.191Z",
+  "source": "online_npm_advisory_queries",
+  "backend_production": {
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 130,
+        "dev": 0,
+        "optional": 0,
+        "peer": 1,
+        "peerOptional": 0,
+        "total": 130
+      }
+    },
+    "vulnerabilities": []
+  },
+  "frontend_all": {
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "high": 3,
+        "critical": 0,
+        "total": 4
+      },
+      "dependencies": {
+        "prod": 36,
+        "dev": 105,
+        "optional": 50,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 140
+      }
+    },
+    "vulnerabilities": [
+      {
+        "name": "esbuild",
+        "is_direct": false,
+        "severity": "moderate",
+        "affected_range": "<=0.24.2",
+        "fix_available": {
+          "name": "vite",
+          "version": "8.3.5",
+          "isSemVerMajor": true
+        },
+        "advisories": [
+          {
+            "title": "esbuild enables any website to send any requests to the development server and read the response",
+            "url": "https://github.com/advisories/GHSA-67mh-4wv8-2f99",
+            "severity": "moderate",
+            "range": "<=0.24.2"
+          }
+        ]
+      },
+      {
+        "name": "nanoid",
+        "is_direct": false,
+        "severity": "high",
+        "affected_range": "<3.3.18",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "nanoid: custom generators can loop indefinitely when size is zero",
+            "url": "https://github.com/advisories/GHSA-2v37-7h3g-55p8",
+            "severity": "high",
+            "range": "<3.3.18"
+          }
+        ]
+      },
+      {
+        "name": "source-map-js",
+        "is_direct": false,
+        "severity": "high",
+        "affected_range": "1.0.0 - 1.2.1",
+        "fix_available": true,
+        "advisories": [
+          {
+            "title": "source-map-js allows event-loop denial of service through indexed source-map section offsets",
+            "url": "https://github.com/advisories/GHSA-68fv-2mgg-jv7q",
+            "severity": "high",
+            "range": ">=1.0.0 <1.2.2"
+          }
+        ]
+      },
+      {
+        "name": "vite",
+        "is_direct": true,
+        "severity": "high",
+        "affected_range": "<=6.4.3",
+        "fix_available": {
+          "name": "vite",
+          "version": "8.3.5",
+          "isSemVerMajor": true
+        },
+        "advisories": [
+          {
+            "title": "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling",
+            "url": "https://github.com/advisories/GHSA-4w7w-66w2-5vf9",
+            "severity": "moderate",
+            "range": "<=6.4.1"
+          },
+          {
+            "title": "launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows",
+            "url": "https://github.com/advisories/GHSA-v6wh-96g9-6wx3",
+            "severity": "moderate",
+            "range": "<=6.4.2"
+          },
+          {
+            "title": "vite: `server.fs.deny` bypass on Windows alternate paths",
+            "url": "https://github.com/advisories/GHSA-fx2h-pf6j-xcff",
+            "severity": "high",
+            "range": "<=6.4.2"
+          },
+          {
+            "title": "launch-editor: escapeCmdArgs() omits % escaping on Windows",
+            "url": "https://github.com/advisories/GHSA-698v-4r3x-3vcv",
+            "severity": "moderate",
+            "range": "<=6.4.3"
+          },
+          {
+            "title": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors",
+            "url": "https://github.com/advisories/GHSA-r825-w8mm-5pxw",
+            "severity": "moderate",
+            "range": "<=6.4.3"
+          },
+          {
+            "title": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows",
+            "url": "https://github.com/advisories/GHSA-587h-7wmj-h5pm",
+            "severity": "high",
+            "range": "<=6.4.3"
+          },
+          {
+            "title": "Vite: Cross origin script execution through Vite custom middleware",
+            "url": "https://github.com/advisories/GHSA-9jrq-w75r-8gcw",
+            "severity": "low",
+            "range": "<=6.4.3"
+          },
+          {
+            "title": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine",
+            "url": "https://github.com/advisories/GHSA-rq7h-c2jc-7f22",
+            "severity": "moderate",
+            "range": "<=6.4.3"
+          }
+        ]
+      }
+    ]
+  },
+  "frontend_production": {
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 36,
+        "dev": 105,
+        "optional": 50,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 140
+      }
+    },
+    "vulnerabilities": []
+  },
+  "offline_zero_results_not_used_as_security_proof": true
+}

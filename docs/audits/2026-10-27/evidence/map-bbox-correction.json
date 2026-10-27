@@ -1,0 +1,285 @@
+{
+  "checked_at": "2026-10-27T05:34:04.046Z",
+  "source_camera": "real_MapLibre_cases_plus_explicit_edge_cases",
+  "dem_samples": "synthetic_plane_only_for_input_and_numeric_contract_no_external_DEM_claim",
+  "cases": [
+    {
+      "name": "initial_mercator",
+      "bbox": [
+        -87.89062499999946,
+        -37.97381072770344,
+        87.89062499999943,
+        63.08770465043463
+      ],
+      "before_status": 503,
+      "viewport": {
+        "boxes": [
+          [
+            -87.89062499999946,
+            -37.97381072770344,
+            87.89062499999943,
+            63.08770465043463
+          ]
+        ],
+        "coverage": "full"
+      },
+      "accepted_boxes": [
+        {
+          "bbox": [
+            -87.89062499999946,
+            -37.97381072770344,
+            87.89062499999943,
+            63.08770465043463
+          ],
+          "status": 200
+        }
+      ],
+      "outside_coverage": false
+    },
+    {
+      "name": "north_mercator",
+      "bbox": [
+        -87.8906249999994,
+        49.38237444868895,
+        87.89062499999937,
+        85.051129
+      ],
+      "before_status": 400,
+      "viewport": {
+        "boxes": [
+          [
+            -87.8906249999994,
+            49.38237444868895,
+            87.89062499999937,
+            85
+          ]
+        ],
+        "coverage": "latitude_clipped"
+      },
+      "accepted_boxes": [
+        {
+          "bbox": [
+            -87.8906249999994,
+            49.38237444868895,
+            87.89062499999937,
+            85
+          ],
+          "status": 200
+        }
+      ],
+      "outside_coverage": false
+    },
+    {
+      "name": "dateline_mercator",
+      "bbox": [
+        92.10937499989694,
+        -29.382175075144843,
+        179.99999999989643,
+        29.38217507514601
+      ],
+      "before_status": 503,
+      "viewport": {
+        "boxes": [
+          [
+            92.10937499989694,
+            -29.382175075144843,
+            179.99999999989643,
+            29.38217507514601
+          ]
+        ],
+        "coverage": "full"
+      },
+      "accepted_boxes": [
+        {
+          "bbox": [
+            92.10937499989694,
+            -29.382175075144843,
+            179.99999999989643,
+            29.38217507514601
+          ],
+          "status": 200
+        }
+      ],
+      "outside_coverage": false
+    },
+    {
+      "name": "world_globe",
+      "bbox": [
+        -180,
+        -61.850296994494386,
+        180,
+        90
+      ],
+      "before_status": 400,
+      "viewport": {
+        "boxes": [
+          [
+            -180,
+            -61.850296994494386,
+            180,
+            85
+          ]
+        ],
+        "coverage": "latitude_clipped"
+      },
+      "accepted_boxes": [
+        {
+          "bbox": [
+            -180,
+            -61.850296994494386,
+            180,
+            85
+          ],
+          "status": 200
+        }
+      ],
+      "outside_coverage": false
+    },
+    {
+      "name": "regional_3d",
+      "bbox": [
+        -74.20307758936026,
+        4.524061092936066,
+        -73.79692241064075,
+        4.883335295973026
+      ],
+      "before_status": 503,
+      "viewport": {
+        "boxes": [
+          [
+            -74.20307758936026,
+            4.524061092936066,
+            -73.79692241064075,
+            4.883335295973026
+          ]
+        ],
+        "coverage": "full"
+      },
+      "accepted_boxes": [
+        {
+          "bbox": [
+            -74.20307758936026,
+            4.524061092936066,
+            -73.79692241064075,
+            4.883335295973026
+          ],
+          "status": 200
+        }
+      ],
+      "outside_coverage": false
+    },
+    {
+      "name": "explicit_antimeridian",
+      "bbox": [
+        170,
+        -10,
+        -170,
+        10
+      ],
+      "viewport": {
+        "boxes": [
+          [
+            170,
+            -10,
+            180,
+            10
+          ],
+          [
+            -180,
+            -10,
+            -170,
+            10
+          ]
+        ],
+        "coverage": "full"
+      },
+      "accepted_boxes": [
+        {
+          "bbox": [
+            170,
+            -10,
+            180,
+            10
+          ],
+          "status": 200
+        },
+        {
+          "bbox": [
+            -180,
+            -10,
+            -170,
+            10
+          ],
+          "status": 200
+        }
+      ],
+      "outside_coverage": false
+    },
+    {
+      "name": "unwrapped_antimeridian",
+      "bbox": [
+        170,
+        -10,
+        190,
+        10
+      ],
+      "viewport": {
+        "boxes": [
+          [
+            170,
+            -10,
+            180,
+            10
+          ],
+          [
+            -180,
+            -10,
+            -170,
+            10
+          ]
+        ],
+        "coverage": "full"
+      },
+      "accepted_boxes": [
+        {
+          "bbox": [
+            170,
+            -10,
+            180,
+            10
+          ],
+          "status": 200
+        },
+        {
+          "bbox": [
+            -180,
+            -10,
+            -170,
+            10
+          ],
+          "status": 200
+        }
+      ],
+      "outside_coverage": false
+    },
+    {
+      "name": "polar_only",
+      "bbox": [
+        -10,
+        86,
+        10,
+        90
+      ],
+      "viewport": {
+        "boxes": [],
+        "coverage": "outside_dem_coverage",
+        "message": "Esta vista está fuera de la cobertura DEM de −85° a 85°. El mapa sigue disponible."
+      },
+      "accepted_boxes": [],
+      "outside_coverage": true
+    }
+  ],
+  "provider_requests": 7,
+  "server_validation_preserved": true,
+  "projection_conversion_attempted": false
+}

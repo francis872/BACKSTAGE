@@ -1,5 +1,6 @@
 import { coordinatesOf, belongsToTerritory, territoryType } from '../lib/territory';
 import { sourceLabel } from '../lib/sourceLabel.mjs';
+import { demViewport, combineDemSurfaces } from '../lib/demViewport.mjs';
 import MapLayerControl from '../components/MapLayerControl';
 import { PROPERTY_LAYER_PATH } from '../lib/horizontalProperty.mjs';
 import { assetsToGeoJSON as locationsToGeoJSON, assetMapTarget } from '../lib/assetGeometry.mjs';
@@ -42,12 +43,13 @@ function comparisonCandidatesToGeoJSON(candidates) {
   return { type: 'FeatureCollection', features };
 }
 
-function terrainToGeoJSON(terrain, metric = 'relief') {
+function terrainToGeoJSON(terrain, metric = 'relief', statistics = terrain.statistics) {
+  if (terrain.parts) return { type: 'FeatureCollection', features: terrain.parts.flatMap(part => terrainToGeoJSON(part, metric, statistics).features) };
   const [minLng, minLat, maxLng, maxLat] = terrain.bbox;
   const rows = terrain.elevation.length;
   const columns = terrain.elevation[0].length;
-  const min = terrain.statistics.minElevation;
-  const elevationRange = Math.max(1, terrain.statistics.maxElevation - min);
+  const min = statistics.minElevation;
+  const elevationRange = Math.max(1, statistics.maxElevation - min);
   const features = [];
   for (let row = 0; row < rows - 1; row += 1) {
     for (let col = 0; col < columns - 1; col += 1) {
@@ -70,6 +72,7 @@ function terrainToGeoJSON(terrain, metric = 'relief') {
 }
 
 function contoursToGeoJSON(terrain) {
+  if (terrain?.parts) return { type: 'FeatureCollection', features: terrain.parts.flatMap(part => contoursToGeoJSON(part).features) };
   return {
     type: 'FeatureCollection',
     features: (terrain?.contours || []).flatMap((contour) => contour.lines
@@ -357,6 +360,8 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
   const [selected, setSelected] = useState(null);
   const [message, setMessage] = useState('');
   const [terrain, setTerrain] = useState(null);
+  const [terrainPartIndex, setTerrainPartIndex] = useState(0);
+  const analysisTerrain = terrain?.parts ? terrain.parts[terrainPartIndex] || terrain.parts[0] : terrain;
   const [terrainLoading, setTerrainLoading] = useState(true);
   const [terrainError, setTerrainError] = useState('');
   const [terrainMode, setTerrainMode] = useState('none');
@@ -499,10 +504,11 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
 
     const loadTerrain = async () => {
       const bounds = map.getBounds();
-      const bbox = [bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()];
-      const zoom = map.getZoom();
+      let viewport;
+      try { viewport = demViewport([bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()]); }
+      catch (error) { setTerrainLoading(false); setTerrainError(error.message); return; }
       const resolution = 8;
-      const requestKey = `${bbox.map((value) => value.toFixed(3)).join(',')}:${resolution}`;
+      const requestKey = `${viewport.boxes.map(bbox => bbox.map(value => value.toFixed(3)).join(',')).join(';')}:${resolution}`;
       if (requestKey === terrainRequestKeyRef.current) return;
       terrainRequestKeyRef.current = requestKey;
       const requestId = ++requestRef.current;
@@ -511,13 +517,24 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
       terrainAbortRef.current = controller;
       setTerrainLoading(true);
       setTerrainError('');
+      if (!viewport.boxes.length) {
+        terrainRef.current = null; setTerrain(null); setTerrainPartIndex(0);
+        map.getSource('backstage-terrain')?.setData(EMPTY_COLLECTION);
+        map.getSource('backstage-contours')?.setData(EMPTY_COLLECTION);
+        setTerrainLoading(false); setTerrainError(viewport.message); return;
+      }
       try {
-        const response = await apiRequest(`/geography/surface?bbox=${bbox.join(',')}&resolution=${resolution}&contourInterval=25`, { signal: controller.signal });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || 'No fue posible generar el terreno.');
+        const parts = await Promise.all(viewport.boxes.map(async bbox => {
+          const response = await apiRequest(`/geography/surface?bbox=${bbox.join(',')}&resolution=${resolution}`, { signal: controller.signal });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || 'No fue posible generar el terreno.');
+          return data;
+        }));
+        const data = combineDemSurfaces(parts, viewport);
         if (requestId !== requestRef.current) return;
         terrainRef.current = data;
         setTerrain(data);
+        setTerrainPartIndex(0);
         setTerrainLoading(false);
         map.getSource('backstage-terrain')?.setData(terrainToGeoJSON(data, terrainModeRef.current));
         map.getSource('backstage-contours')?.setData(contoursToGeoJSON(data));
@@ -907,6 +924,7 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
       {terrain?.dataMode === 'procedural' && (
         <p className="auth-hint" role="status">Vista orientativa: las alturas, pendientes y curvas son simuladas. No representan mediciones reales del terreno.</p>
       )}
+      {terrain?.viewportCoverage === 'latitude_clipped' && <p className="auth-hint">El relieve calculado cubre hasta −85° y 85° de latitud. Las zonas polares de la vista no tienen muestras DEM.</p>}
       <details className="advanced-map-search"><summary>Búsqueda y rutas avanzadas</summary><SpatialSearch
         center={mapCenter}
         geocodingContext={{
@@ -965,13 +983,23 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
       <details className="advanced-territorial-tools">
         <summary>Herramientas avanzadas</summary>
         <div className="advanced-territorial-tools-content">
+          {terrain?.parts && <label>Zona para análisis local: la vista cruza el antimeridiano
+            <select value={terrainPartIndex} onChange={event => {
+              setTerrainPartIndex(Number(event.target.value));
+              for (const source of ['backstage-risk-scenario', 'backstage-landforms', 'backstage-drainage']) mapRef.current?.getSource(source)?.setData(EMPTY_COLLECTION);
+            }}>
+              {terrain.parts.map((part, index) => <option key={index} value={index}>{part.bbox[0]}° a {part.bbox[2]}°</option>)}
+            </select>
+          </label>}
           <TerritorialRiskAnalyzer center={mapCenter} />
           <RiskScenarioMap
-            terrain={terrain}
+            key={terrainPartIndex}
+            terrain={analysisTerrain}
             onResult={(result) => mapRef.current?.getSource('backstage-risk-scenario')?.setData(result)}
           />
           <TerrainHydrologyAnalyzer
-            terrain={terrain}
+            key={terrainPartIndex}
+            terrain={analysisTerrain}
             onHydrology={(result) => {
               mapRef.current?.getSource('backstage-landforms')?.setData(result.features);
               mapRef.current?.getSource('backstage-drainage')?.setData(result.drainage);
@@ -995,7 +1023,7 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
       </details>
 
       {terrain && (
-        <p className="auth-hint">{terrain.dataMode === 'procedural' ? 'Elevación procedimental, no DEM' : `Fuente: ${terrain.source?.name || terrain.provenance?.name || terrain.provenance?.source || 'sin especificar'}`} · {terrain.statistics.minElevation.toFixed(0)}–{terrain.statistics.maxElevation.toFixed(0)} m · relieve {terrain.statistics.relief.toFixed(0)} m · malla {terrain.resolution}×{terrain.resolution}</p>
+        <p className="auth-hint">{terrain.dataMode === 'procedural' ? 'Elevación procedimental, no DEM' : `Fuente: ${terrain.source?.name || terrain.provenance?.name || terrain.provenance?.source || 'sin especificar'}`} · {terrain.statistics.minElevation.toFixed(0)}–{terrain.statistics.maxElevation.toFixed(0)} m · relieve {terrain.statistics.relief.toFixed(0)} m · {terrain.parts?.length || 1} malla(s) de {terrain.resolution}×{terrain.resolution}</p>
       )}
       <details><summary>Información cartográfica avanzada</summary><p className="auth-hint">Teselas XYZ nivel {dataZoom} · {visibleFeatureCount} objetos importados visibles. La fecha y precisión dependen de cada fuente. Globo conserva el territorio; no incluye telemetría orbital.</p></details>
       {message && <p className="message">{message}</p>}

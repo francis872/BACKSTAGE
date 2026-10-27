@@ -1,0 +1,154 @@
+{
+  "checked_at": "2026-10-27T05:17:26.552Z",
+  "scope": "real_installed_MapLibre_software_WebGL_camera_empty_style_no_external_map_data",
+  "version": "6.11.2",
+  "external_dem_calls_blocked": 3,
+  "results": [
+    {
+      "name": "initial_mercator",
+      "center": [
+        0,
+        20
+      ],
+      "zoom": 2,
+      "projection": "mercator",
+      "pitch": 0,
+      "actual": {
+        "bbox": [
+          -87.89062499999946,
+          -37.97381072770344,
+          87.89062499999943,
+          63.08770465043463
+        ],
+        "center": [
+          0,
+          20
+        ],
+        "projection": "mercator",
+        "zoom": 2,
+        "pitch": 0
+      },
+      "before_fix": {
+        "status": 503,
+        "message": "Provider intentionally blocked after input accepted"
+      }
+    },
+    {
+      "name": "north_mercator",
+      "center": [
+        0,
+        84
+      ],
+      "zoom": 2,
+      "projection": "mercator",
+      "pitch": 0,
+      "actual": {
+        "bbox": [
+          -87.8906249999994,
+          49.38237444868895,
+          87.89062499999937,
+          85.051129
+        ],
+        "center": [
+          0,
+          75.58493804411606
+        ],
+        "projection": "mercator",
+        "zoom": 2,
+        "pitch": 0
+      },
+      "before_fix": {
+        "status": 400,
+        "message": "bbox debe ser west,south,east,north con latitud entre -85 y 85."
+      }
+    },
+    {
+      "name": "dateline_mercator",
+      "center": [
+        179,
+        0
+      ],
+      "zoom": 3,
+      "projection": "mercator",
+      "pitch": 0,
+      "actual": {
+        "bbox": [
+          92.10937499989694,
+          -29.382175075144843,
+          179.99999999989643,
+          29.38217507514601
+        ],
+        "center": [
+          136.05468749989996,
+          0
+        ],
+        "projection": "mercator",
+        "zoom": 3,
+        "pitch": 0
+      },
+      "before_fix": {
+        "status": 503,
+        "message": "Provider intentionally blocked after input accepted"
+      }
+    },
+    {
+      "name": "world_globe",
+      "center": [
+        0,
+        20
+      ],
+      "zoom": 1,
+      "projection": "globe",
+      "pitch": 0,
+      "actual": {
+        "bbox": [
+          -180,
+          -61.850296994494386,
+          180,
+          90
+        ],
+        "center": [
+          0,
+          20
+        ],
+        "projection": "globe",
+        "zoom": 1,
+        "pitch": 0
+      },
+      "before_fix": {
+        "status": 400,
+        "message": "bbox debe ser west,south,east,north con latitud entre -85 y 85."
+      }
+    },
+    {
+      "name": "regional_3d",
+      "center": [
+        -74,
+        4.6
+      ],
+      "zoom": 12,
+      "projection": "mercator",
+      "pitch": 62,
+      "actual": {
+        "bbox": [
+          -74.20307758936026,
+          4.524061092936066,
+          -73.79692241064075,
+          4.883335295973026
+        ],
+        "center": [
+          -74,
+          4.6
+        ],
+        "projection": "mercator",
+        "zoom": 12,
+        "pitch": 60
+      },
+      "before_fix": {
+        "status": 503,
+        "message": "Provider intentionally blocked after input accepted"
+      }
+    }
+  ],
+  "map_errors": []
+}
