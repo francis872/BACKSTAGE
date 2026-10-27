@@ -59,7 +59,7 @@ export default async function handler(req, res) {
     if (contentType.includes('application/json')) return res.json(await response.json());
     return res.send(await response.text());
   } catch (error) {
-    console.error('Proxy error:', error.message);
+    console.error(JSON.stringify({event:'proxy.request.failed',code:'BACKEND_UNAVAILABLE'}));
     return res.status(502).json({ error: 'Backend no disponible.' });
   }
 }

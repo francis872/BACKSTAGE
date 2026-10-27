@@ -2,7 +2,7 @@ const { setTimeout: delay } = require('node:timers/promises');
 const { createHostedMonitor, monitorConfiguration } = require('../services/hostedMonitor.service');
 const mongo = require('../infrastructure/platformMongo');
 async function main() {
-  require('../domain/deploymentTarget').assertRuntimeTarget(process.env);
+  require('../infrastructure/runtimeConfiguration').assertRuntimeConfiguration(process.env);
   monitorConfiguration(process.env);
   const stop = new AbortController();
   for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => stop.abort());

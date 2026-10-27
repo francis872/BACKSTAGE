@@ -59,7 +59,7 @@ async function getMongoHealthState(env = process.env) {
   try {
     const client = getMongoClient(uri, env);
     await client.connect();
-    await client.db(env.MONGODB_SPATIAL_DB || 'backstage_spatial').command({ ping: 1 });
+    await client.db(env.MONGODB_DB || env.MONGODB_SPATIAL_DB || 'backstage_spatial').command({ ping: 1 });
     return { status: 'healthy', provider };
   } catch (error) {
     console.error('[Atlas health]', JSON.stringify({
@@ -205,7 +205,7 @@ function createSpatialStore(env = process.env) {
       error.statusCode = 503;
       throw error;
     }
-    const dbName = env.MONGODB_SPATIAL_DB || 'backstage_spatial';
+    const dbName = env.MONGODB_DB || env.MONGODB_SPATIAL_DB || 'backstage_spatial';
     if (!atlasStoreSingleton || atlasStoreSingleton.uri !== uri || atlasStoreSingleton.dbName !== dbName) {
       atlasStoreSingleton = new AtlasSpatialStore({ uri, dbName, client: getMongoClient(uri, env) });
     }

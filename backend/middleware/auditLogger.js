@@ -52,7 +52,7 @@ module.exports = function auditLogger(req, res, next) {
       status_code: res.statusCode,
       metadata,
     }).catch((error) => {
-      console.error('No se pudo persistir el audit log:', error.message);
+      require('../infrastructure/safeLogger').logFailure('audit.persistence.failed',error,{requestId:req.requestId});
     });
     if(process.env.VERCEL)waitUntil(auditTask);
   });

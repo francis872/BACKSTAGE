@@ -107,8 +107,7 @@ function authenticate(req, res, next) {
     next();
   } catch (error) {
     if (!JWT_SECRET) return res.status(503).json({ error: 'El servicio de acceso no está disponible.', code: 'AUTH_UNAVAILABLE' });
-    const reason = ['jwt malformed', 'jwt signature is required', 'invalid signature', 'jwt expired', 'invalid algorithm'].includes(error.message) ? error.message : error.name;
-    console.warn('[auth] session rejected', JSON.stringify({ reason, request_id: req.requestId }));
+    require('./infrastructure/safeLogger').logFailure('auth.session.rejected',error,{requestId:req.requestId});
     return res.status(401).json({ error: 'Tu sesión venció o no es válida. Inicia sesión de nuevo.', code: error.name === 'TokenExpiredError' ? 'SESSION_EXPIRED' : 'SESSION_INVALID', request_id: req.requestId });
   }
 }

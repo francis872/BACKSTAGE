@@ -150,12 +150,12 @@ function startOperationalSupervisor(options = {}) {
   const intervalMs = Math.max(Number(options.intervalMs || process.env.OPERATIONAL_SUPERVISOR_INTERVAL_MS || DEFAULT_INTERVAL_MS), 60000);
 
   runSupervisorCycle().catch((error) => {
-    console.error('Operational supervisor initial cycle failed:', error);
+    require('../infrastructure/safeLogger').logFailure('supervisor.cycle.failed',error);
   });
 
   timer = setInterval(() => {
     runSupervisorCycle().catch((error) => {
-      console.error('Operational supervisor cycle failed:', error);
+      require('../infrastructure/safeLogger').logFailure('supervisor.cycle.failed',error);
     });
   }, intervalMs);
   timer.unref?.();

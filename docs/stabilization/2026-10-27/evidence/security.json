@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-10-27T14:42:05.301Z",
+  "increment": "security_and_build_dependencies",
+  "backend_passed": 475,
+  "backend_skipped": 1,
+  "frontend_passed": 47,
+  "build_passed": true,
+  "frontend_all_dependency_vulnerabilities": 0,
+  "deployed": false,
+  "production_changes": false,
+  "credentials_created": false,
+  "checks": [
+    "serverless_rejects_invalid_configuration_before_app_loading",
+    "direct_server_validates_the_same_environment",
+    "production_and_staging_database_pins_are_separate",
+    "spatial_and_core_database_names_agree",
+    "exception_message_stack_cause_and_untrusted_identifiers_not_logged",
+    "legacy_api_wrappers_reuse_the_canonical_handler"
+  ],
+  "limitations": [
+    "Atlas control-plane permissions, real mail delivery, custody and production activation not certified"
+  ],
+  "sources": [
+    {
+      "file": "backend/infrastructure/runtimeConfiguration.js",
+      "sha256": "85b8483cef5df53eb74140638352f66acec9c7b15f70653c9831056bc0d0156c"
+    },
+    {
+      "file": "backend/infrastructure/safeLogger.js",
+      "sha256": "a7284d7ae7983c6cf9f7946d6368ffaa39e88f89c0dcfea6b9628a0991d9808a"
+    },
+    {
+      "file": "backend/api/index.js",
+      "sha256": "a10500e69748553707ffd90cacee6f6ac93d6170dfdf9591d71fa719bf83b1bc"
+    },
+    {
+      "file": "backend/middleware/errorHandler.js",
+      "sha256": "f29ff3d5fbf8f7dee2f7dd69bdf99908a8a585bafbef8661527c9fa801029db8"
+    },
+    {
+      "file": "backend/domain/runtimeSafety.test.js",
+      "sha256": "153368863c7765c97ab1c4e6c35928b6afbded072ee8a7701b5d4b0c25b0a997"
+    },
+    {
+      "file": "frontend/package.json",
+      "sha256": "15ce4a41e6c5970d8bf58376edfa23a09403bcf2a1a07e830988de9c74234a2e"
+    },
+    {
+      "file": "frontend/package-lock.json",
+      "sha256": "cb223c78d97c5518802f5867281eb9093d383cb6338d5d6cecb00b8632758613"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ const {closeMongoConnection}=require('../infrastructure/platformMongo');
 const {runComputationalLoop}=require('../workers/computationalLoop');
 let stopping=false;for(const signal of['SIGINT','SIGTERM'])process.once(signal,()=>{stopping=true;});
 async function main(){
- require('../domain/deploymentTarget').assertRuntimeTarget(process.env);
+ require('../infrastructure/runtimeConfiguration').assertRuntimeConfiguration(process.env);
  const at=process.argv.indexOf('--organization'),organizationId=at>=0?Number(process.argv[at+1]):undefined;
  if(at>=0&&(!Number.isSafeInteger(organizationId)||organizationId<=0))throw Error('Invalid organization');
  let heartbeatTimer,heartbeatBusy=false,heartbeatPending=Promise.resolve();
