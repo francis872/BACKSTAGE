@@ -1,0 +1,65 @@
+{
+  "updated_at": "2026-10-27T21:48:26.201Z",
+  "mode": "dedicated_protected_staging_preview",
+  "target_fingerprint": "cf31d5fd64e950838a28ebf77029dbcc2f971bfe0575f827bd1b93780704f669",
+  "original_projects": {},
+  "projects": {
+    "api": {
+      "id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+      "name": "backstage-staging-api",
+      "protection": "vercel_auth_all_deployments",
+      "environment": "preview",
+      "configured_keys": [
+        "MONGODB_DB",
+        "MONGODB_SPATIAL_DB",
+        "JWT_SECRET",
+        "JWT_ISSUER",
+        "NODE_ENV",
+        "BACKSTAGE_RUNTIME_ENV",
+        "BACKSTAGE_STAGING_TARGET_SHA256",
+        "SPATIAL_STORE",
+        "BACKSTAGE_DATA_STORE",
+        "HEBRA_ENCRYPTION_KEYS",
+        "HEBRA_ACTIVE_KEY_ID",
+        "SOI_SCIENCE_RPC_SECRET",
+        "SOI_SCIENCE_RPC_URL",
+        "BSIE_REQUEST_WORKER",
+        "VERCEL_SUPPORT_LARGE_FUNCTIONS",
+        "MONGODB_DNS_SERVERS",
+        "MONGODB_URI"
+      ],
+      "source": ".vercel/soi-api-1793137404227",
+      "manifest_sha256": "6ba5be7e851cff85e68bd74c5d81028215796ad295fbc3f80143b84ca5bd3262",
+      "deployment": {
+        "id": "dpl_A8raTexpW5oZB9jgFhGrQraWkShF",
+        "url": "backstage-staging-3sqyr66vy-franciscogloopez-8505s-projects.vercel.app",
+        "readyState": "READY",
+        "target": "preview"
+      },
+      "files": 307
+    },
+    "web": {
+      "id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+      "name": "backstage-staging-web",
+      "protection": "vercel_auth_all_deployments",
+      "environment": "preview",
+      "configured_keys": [
+        "BACKEND_URL",
+        "BACKEND_PROTECTION_BYPASS"
+      ],
+      "source": ".vercel/soi-web-1793137674436",
+      "manifest_sha256": "a203ed828b2927b0317bc7c37f5b3f1ee3bea3ed4069e5bfe3f2fa2e6999c2cb",
+      "deployment": {
+        "id": "dpl_5e9nbExbDwAfVnpqu6ehrFG8SKXr",
+        "url": "backstage-staging-59kyoq1mq-franciscogloopez-8505s-projects.vercel.app",
+        "readyState": "READY",
+        "target": "preview"
+      },
+      "files": 198
+    }
+  },
+  "production_unchanged": null,
+  "source_commit": "f90616abf4375c64a2d9d389a01460c0324eb70d",
+  "production_aliases_unchanged": true,
+  "validation": "live/remote-acceptance-sanitized.json"
+}

@@ -1,5 +1,15 @@
 # Preparación de publicación: estado comprobado
 
+## Preview operativo con Atlas mínimo y red /32 · 27 de octubre de 2026
+
+**Web y API completas desplegadas y aceptadas en Preview protegido.** Código `f90616a`, 509 pruebas backend aprobadas y una externa optativa omitida, 52 frontend y compilación correcta. Pasaron 13 comprobaciones remotas y 16 de navegador con MapLibre, API y Atlas reales: guardado cifrado, reapertura, aislamiento, revocación y auditoría. La captura confirma que el mapa y el panel contextual permanecen juntos. Los datos sintéticos se retiraron y sus sesiones se rechazaron.
+
+La conexión gratuita emplea un usuario `readWrite` exclusivo de staging y una cuenta técnica limitada a su red para admitir y renovar IPv4 individuales `/32`; no se abrió `0.0.0.0/0` ni se contrataron servicios. La contraseña compartida se rotó después de confirmar que no tenía otros consumidores. La alternativa puede responder 503 durante descubrimiento/propagación; no constituye una garantía de continuidad. El secreto de la cuenta de red vence el **25 de enero de 2027, 21:03 UTC** y requiere rotación previa.
+
+**Web:** https://backstage-staging-59kyoq1mq-franciscogloopez-8505s-projects.vercel.app · **API:** https://backstage-staging-3sqyr66vy-franciscogloopez-8505s-projects.vercel.app. Requieren acceso Vercel autorizado; siguen reservadas para pruebas. Los cuatro alias anteriores, producción y GitHub permanecieron sin cambios. **NO_GO productivo vigente.** [Matriz, evidencias, límites y reversión](../integration/2026-10-27/OPERATIVE_PREVIEW.md).
+
+Los apartados siguientes son históricos; sus bloqueos de acceso a Atlas ya fueron resueltos para este Preview, sin certificar las condiciones productivas pendientes.
+
 ## Cierre de Preview protegido · 27 de octubre de 2026
 
 **Preparación local completada; despliegue bloqueado por el nuevo acceso Atlas.** El propietario confirmó que creará `backstage_staging_app` y configurará Vercel Preview; todavía no confirmó su finalización. La cuenta anterior con permisos globales está excluida y no volvió a utilizarse. No se realizaron conexiones Atlas ni mutaciones cloud en este incremento. La autorización Preview sigue vigente para los dos proyectos conocidos, sin cambios de alias, publicación en GitHub o producción.

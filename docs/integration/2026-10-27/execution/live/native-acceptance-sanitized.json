@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-10-27T20:37:45.781Z",
+  "status": "passed",
+  "mode": "native_local_HTTP_actual_dedicated_Atlas_staging_no_API_fixtures",
+  "checks": [
+    "native_API_and_authorized_Atlas_schema_healthy",
+    "two_synthetic_organizations_registered_with_native_Identity",
+    "native_password_authentication_rejects_wrong_and_accepts_actual_password",
+    "private_routes_require_active_authenticated_session",
+    "real_geometric_and_exact_financial_computation_matches_known_results",
+    "native_save_persists_Hebra_ciphertext_without_plaintext_study",
+    "encrypted_history_recovers_exact_study_with_integrity_and_no_cache",
+    "foreign_organization_and_spoofed_context_are_denied",
+    "current_membership_permission_is_enforced_after_revocation",
+    "Hebra_organization_audit_chain_verified",
+    "actual_MapLibre_browser_points_polygon_circle_and_encrypted_history"
+  ],
+  "browser_checks": [
+    "actual_maplibre_webgl_canvas",
+    "compare_opens_context_panel_without_replacing_map",
+    "two_points_selected_by_actual_map_clicks",
+    "individual_replacement_preserves_other_selections",
+    "individual_removal_and_addition",
+    "polygon_and_geodesic_circle_mixed_with_points",
+    "partial_geometry_results_without_fabricated_financial_rank",
+    "native_api_encrypted_save",
+    "reload_reopens_organization_saved_historical_result",
+    "2d_3d_globe_keep_comparison_context",
+    "edited_historical_study_recalculates_current_geometry",
+    "financial_drafts_absent_from_persisted_browser_history",
+    "declared_financial_inputs_reach_native_calculation_without_being_zero_filled",
+    "weight_controls_remain_editable_until_explicit_recalculation",
+    "financial_study_saved_and_reopened_from_Atlas_ciphertext",
+    "study_http_responses_and_runtime_without_errors"
+  ],
+  "browser_runtime_errors": [],
+  "Atlas_project": "6ae0e2120349e62a8663053c",
+  "Atlas_cluster": "6ae0e23c0349e62a8663ebe8",
+  "database": "backstage_staging_20261027",
+  "synthetic_organization_ids": [
+    1,
+    2
+  ],
+  "synthetic_user_ids": [
+    1,
+    2
+  ],
+  "production_modified": false,
+  "deployed": false
+}

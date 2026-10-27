@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-10-27T21:47:41.244Z",
+  "status": "passed",
+  "deployment": {
+    "id": "dpl_A8raTexpW5oZB9jgFhGrQraWkShF",
+    "url": "backstage-staging-3sqyr66vy-franciscogloopez-8505s-projects.vercel.app",
+    "target": "preview",
+    "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO"
+  },
+  "unauthenticated_status": 302,
+  "attempts": [
+    {
+      "status": 200,
+      "code": null
+    }
+  ],
+  "health": {
+    "mongodb": "healthy",
+    "primaryStore": "mongodb",
+    "status": "ok"
+  },
+  "protected_all": true,
+  "existing_alias_unchanged": true,
+  "production_changes": 0
+}

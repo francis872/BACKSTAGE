@@ -1,0 +1,90 @@
+{
+  "checked_at": "2026-10-27T22:03:04.655Z",
+  "mode": "actual_protected_Vercel_frontend_native_API_dedicated_Atlas_real_MapLibre",
+  "checks": [
+    "actual_maplibre_webgl_canvas",
+    "compare_opens_context_panel_without_replacing_map",
+    "two_points_selected_by_actual_map_clicks",
+    "individual_replacement_preserves_other_selections",
+    "individual_removal_and_addition",
+    "polygon_and_geodesic_circle_mixed_with_points",
+    "partial_geometry_results_without_fabricated_financial_rank",
+    "native_api_encrypted_save",
+    "reload_reopens_organization_saved_historical_result",
+    "2d_3d_globe_keep_comparison_context",
+    "edited_historical_study_recalculates_current_geometry",
+    "financial_drafts_absent_from_persisted_browser_history",
+    "declared_financial_inputs_reach_native_calculation_without_being_zero_filled",
+    "weight_controls_remain_editable_until_explicit_recalculation",
+    "financial_study_saved_and_reopened_from_Atlas_ciphertext",
+    "study_http_responses_and_runtime_without_errors"
+  ],
+  "runtime_errors": [],
+  "api_responses": [
+    {
+      "path": "/api/comparisons/studies",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies",
+      "status": 201
+    },
+    {
+      "path": "/api/comparisons/studies",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies/11",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies",
+      "status": 201
+    },
+    {
+      "path": "/api/comparisons/studies",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies/12",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies",
+      "status": 200
+    }
+  ],
+  "public_cartography_responses": {
+    "tiles.openfreemap.org:200": 16,
+    "s3.amazonaws.com:200": 49
+  },
+  "screenshot_status": "captured_requires_visual_review",
+  "production_modified": false,
+  "deployed": true,
+  "API_response_interception": false,
+  "visual_review": {
+    "checked_at": "2026-10-27T22:06:46.841Z",
+    "status": "passed",
+    "observations": "Actual Bogota MapLibre map and contextual comparison panel remain visible together; historical financial inputs show 10000 and 15000 COP per square metre per month; synthetic organization only"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "recorded_at": "2026-10-27T22:06:46.843Z",
+  "source_commit": "f90616abf4375c64a2d9d389a01460c0324eb70d",
+  "scope": "protected_Preview_only",
+  "status": "passed",
+  "backend": {
+    "tests": 510,
+    "passed": 509,
+    "skipped": 1,
+    "failed": 0,
+    "skip": "external opt-in live OSRM route"
+  },
+  "frontend": {
+    "tests": 52,
+    "passed": 52,
+    "failed": 0
+  },
+  "build": "passed",
+  "real_remote_acceptance_checks": 13,
+  "real_remote_browser_checks": 16,
+  "API_response_interception": false,
+  "synthetic_records_cleaned": true,
+  "production_changes": 0,
+  "alias_changes": 0,
+  "GitHub_changes": 0,
+  "owner_confirmed_old_account_no_other_consumers": true,
+  "permissions": {
+    "Preview": true,
+    "paid_services": false,
+    "worldwide_access": false,
+    "individual_IP_trial_and_conditional_network_identity": true
+  },
+  "operational_limitations": [
+    "Dynamic egress discovery and Atlas network propagation can return 503; retries may be needed",
+    "Network service account secret expires 2027-01-25T21:03:27Z and must be rotated beforehand",
+    "No production or load/SLA certification; no real user data authorized"
+  ],
+  "evidence": [
+    "api-release-sanitized.json",
+    "backend-release-final.txt",
+    "build-summary.json",
+    "current-ip-renewal-sanitized.json",
+    "exposed-user-rotation-sanitized.json",
+    "final-provider-sanitized.json",
+    "frontend-release-final.txt",
+    "native-acceptance-sanitized.json",
+    "network-identity-sanitized.json",
+    "post-cleanup-sanitized.json",
+    "release-api-source-manifest.json",
+    "release-web-source-manifest.json",
+    "remote-acceptance-sanitized.json",
+    "remote-browser.json",
+    "remote-results.png",
+    "synthetic-cleanup-sanitized.json",
+    "validation-retirement-sanitized.json"
+  ],
+  "temporary_validation_removed": true,
+  "post_cleanup_health": "passed",
+  "original_checkout_modified_paths_preserved": 505
+}

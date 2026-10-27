@@ -1,0 +1,89 @@
+
+> backstage-intelligence-frontend@3.1.0 test
+> node --test tests/*.test.mjs
+
+(node:25768) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<repository>/frontend/src/lib/territory.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <repository>\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ map retains composite identity and real line/polygon geometry; camera centers are not point observations (6.6406ms)
+✔ candidate selection keeps sanitary and general identities separate and never converts missing coordinates to zero (1.2763ms)
+✔ context distinguishes assets at the same point and clears asset identity when selecting a new territory (1.782ms)
+✔ Community is contextual and initially closed, and private controls are absent for viewers (16.7928ms)
+✔ regional camera bounds preserve CRS84 axis order and exact source coordinates (3.7541ms)
+✔ actual Mercator and globe polar bounds are clipped to the DEM contract (0.6493ms)
+✔ wrapped and unwrapped antimeridian cameras keep both hemispheres without covering Greenwich (2.6135ms)
+✔ polar-only coverage produces no provider request or fabricated grid (0.4399ms)
+✔ invalid, projected, empty, and reversed latitude bounds are rejected (0.8517ms)
+✔ split surfaces retain two independent matrices and the true range of both parts (1.0791ms)
+✔ shared controls retain readable contrast in normal, hover, pressed and semantic states (4.8368ms)
+✔ legacy consumers resolve to the authorized Origin monochrome identity (0.5209ms)
+✔ economic UI supports zero, signed openings and exact large string money without changing payment validation (3.648ms)
+✔ economic map uses only own geometries and clears private overlay for another object, organization or role (2.5135ms)
+(node:1240) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<repository>/frontend/src/lib/territory.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <repository>\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ an unlocated PH unit opens its ancestor geometry while keeping the unit selection and project context (4.191ms)
+✔ PH remains a map layer and does not add a fifth primary destination (1.7425ms)
+✔ operational money converts decimal text into exact minor units and displays it without binary rounding (3.7619ms)
+✔ normative UI requires an explicit evidenced value and preserves false rather than inventing an answer (5.2895ms)
+✔ normative UI preserves exact money, coefficient units and scoped document revisions (1.5474ms)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Modal (<repository>\frontend\origin-rendering-check.cjs:848:18)
+    at section
+    at ConfigurableComparator (<repository>\frontend\origin-rendering-check.cjs:1616:35)
+    at AdvancedComparator2 (<repository>\frontend\origin-rendering-check.cjs:2274:61)
+✔ the real comparator renders geographic provider source objects from a saved project (35.6509ms)
+✔ an existing project can open Reports with its operational completion action (16.759ms)
+(node:14516) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<repository>/frontend/src/lib/auth.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <repository>\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ restricted browser storage cannot crash login, territory, project or comparison navigation (13.4289ms)
+✔ regional exploration retains a project, its canonical site and comparison without assigning them to another organization (3.1603ms)
+✔ quota exhaustion preserves a workspace in memory and clearing it does not revive stale values (2.6269ms)
+✔ map coordinates and provider URLs become stable candidate identities accepted by the existing engine (1.9649ms)
+✔ late project recovery cannot erase evidence opened through navigation or force the legacy comparator (4.8797ms)
+✔ four primary destinations integrate existing capabilities and retain deep links (4.1192ms)
+✔ neutral views consume platform contracts while historical comparison algorithm imports remain compatible (23.1769ms)
+✔ prepared web proxy preserves protected native study operations, current tenancy and every-request runtime guards (819.0716ms)
+✔ protected requests preserve Headers, application token and selected organization (75.9527ms)
+✔ concurrent unauthorized requests clear one session and emit one recovery event (2.7478ms)
+✔ late failure from a previous token cannot log out a new session (1.914ms)
+✔ login rejection, permission denial and temporary service failure do not expire an existing session (4.5405ms)
+✔ access is stored only after the backend verifies the exact user and organization (8.7031ms)
+✔ progress follows road segments and recognizes a deviation (4.5255ms)
+✔ GPS rejects stale positions and invalid accuracy (0.9226ms)
+(node:15612) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<repository>/frontend/src/lib/operationalContext.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <repository>\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ financial drafts are omitted from browser history and local storage without mutating the active study (7.2592ms)
+✔ map point selection, individual replacement and removal retain unrelated alternatives and clear stale property assumptions (2.9707ms)
+✔ polygon and geodesic circle drawing keep point and area selections in one model (5.5332ms)
+✔ projected coordinates, self crossings, antimeridian polygons, non-finite inputs and malicious identifiers cannot enter the study (2.2128ms)
+✔ los selectores de mapa de módulos distintos no compiten y conservan el borrador (2.0185ms)
+✔ cambiar de territorio descarta proyectos y coordenadas del objetivo anterior (0.6514ms)
+✔ mantiene el borrador y permite abrir un proyecto nuevo en un territorio nuevo (0.574ms)
+✔ no hereda contexto de otra organización (0.5948ms)
+✔ la asociación territorial excluye registros sin ubicación y homónimos extranjeros (0.8602ms)
+✔ acepta cero geográfico pero rechaza null, texto vacío y pares inválidos (1.6554ms)
+(node:22096) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<repository>/frontend/src/lib/territory.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <repository>\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ context persists composite identities and zero coordinates within the active user and tenant (8.4989ms)
+✔ unowned legacy context is ignored, and logout removes browser workspace references (1.0472ms)
+✔ recovering a project uses its canonical territory, assets and comparison without inheriting another project (1.8839ms)
+✔ selecting a new territory invalidates stale project and analysis references (0.815ms)
+✔ starting an analysis without an existing territory retains its declared draft name (0.8068ms)
+✔ reopening the same canonical project restores its reference after a territory change (0.5239ms)
+ℹ tests 52
+ℹ suites 0
+ℹ pass 52
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1767.5628

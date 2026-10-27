@@ -1,0 +1,160 @@
+{
+  "checked_at": "2026-10-27T22:03:33.461Z",
+  "status": "passed",
+  "projects": {
+    "api": {
+      "id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+      "name": "backstage-staging-api",
+      "protected_all": true,
+      "git_linked": false,
+      "deployment_id": "dpl_A8raTexpW5oZB9jgFhGrQraWkShF",
+      "url": "https://backstage-staging-3sqyr66vy-franciscogloopez-8505s-projects.vercel.app",
+      "target": "preview",
+      "readyState": "READY",
+      "managed_environment_metadata": [
+        {
+          "key": "BACKSTAGE_ATLAS_NETWORK_MODE",
+          "type": "encrypted",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "key": "BACKSTAGE_ATLAS_NETWORK_SECRET_EXPIRES_AT",
+          "type": "encrypted",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "key": "BACKSTAGE_ATLAS_NETWORK_CLIENT_SECRET",
+          "type": "sensitive",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "key": "BACKSTAGE_ATLAS_NETWORK_CLIENT_ID",
+          "type": "sensitive",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "key": "HEBRA_ENCRYPTION_KEYS",
+          "type": "sensitive",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "key": "MONGODB_DB",
+          "type": "encrypted",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "key": "SOI_SCIENCE_RPC_SECRET",
+          "type": "sensitive",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "key": "JWT_SECRET",
+          "type": "sensitive",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "key": "MONGODB_SPATIAL_DB",
+          "type": "encrypted",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "key": "MONGODB_URI",
+          "type": "sensitive",
+          "target": [
+            "preview"
+          ]
+        }
+      ],
+      "secret_values_disclosed": false
+    },
+    "web": {
+      "id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+      "name": "backstage-staging-web",
+      "protected_all": true,
+      "git_linked": false,
+      "deployment_id": "dpl_5e9nbExbDwAfVnpqu6ehrFG8SKXr",
+      "url": "https://backstage-staging-59kyoq1mq-franciscogloopez-8505s-projects.vercel.app",
+      "target": "preview",
+      "readyState": "READY",
+      "managed_environment_metadata": [
+        {
+          "key": "BACKEND_PROTECTION_BYPASS",
+          "type": "sensitive",
+          "target": [
+            "preview"
+          ]
+        },
+        {
+          "key": "BACKEND_URL",
+          "type": "encrypted",
+          "target": [
+            "preview"
+          ]
+        }
+      ],
+      "secret_values_disclosed": false
+    }
+  },
+  "aliases": [
+    {
+      "alias": "backstage-staging-api.vercel.app",
+      "deployment_id": "dpl_3UCZHLatCJz2cnQ3EsA6gv9VNmnv",
+      "unchanged": true
+    },
+    {
+      "alias": "backstage-staging-web.vercel.app",
+      "deployment_id": "dpl_6c168X4e52wSU4DdvmKCmSkjFt6K",
+      "unchanged": true
+    },
+    {
+      "alias": "backstage-api.vercel.app",
+      "deployment_id": "dpl_FfGqHQQk5CEXGjcsje9yqaUSC1VE",
+      "unchanged": true
+    },
+    {
+      "alias": "backstage-web-seven.vercel.app",
+      "deployment_id": "dpl_BCE7C3mvdoR4ftrRAahTiE78XHpo",
+      "unchanged": true
+    }
+  ],
+  "production_changes": 0,
+  "GitHub_changes": 0,
+  "atlas": {
+    "checked_at": "2026-10-27T22:03:51.916Z",
+    "project_id": "6ae0e2120349e62a8663053c",
+    "cluster_id": "6ae0e23c0349e62a8663ebe8",
+    "host": "cluster0.qkymb6v.mongodb.net",
+    "control_plane_verified": true,
+    "role_and_cluster_scope_verified": true,
+    "network_access_list_verified": true,
+    "network_entries": 10,
+    "permanent_worldwide_access": false
+  },
+  "network": {
+    "worldwide_access": false,
+    "all_entries_individual_32": true,
+    "entries": 10,
+    "managed_entries": 9,
+    "managed_entries_have_expiry": true,
+    "network_identity_secret_expires_at": "2027-01-25T21:03:27Z",
+    "new_local_IP_not_added": true
+  }
+}

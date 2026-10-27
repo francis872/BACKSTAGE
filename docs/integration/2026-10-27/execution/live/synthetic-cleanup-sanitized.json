@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-10-27T22:04:20.176Z",
+  "status": "passed",
+  "scope": "only_synthetic_owned_users_1_2_and_organizations_1_2",
+  "deleted": {
+    "soi_comparisons": 12,
+    "identity_memberships": 2,
+    "identity_users": 2,
+    "identity_organizations": 2,
+    "soi_audit_events": 42,
+    "soi_audit_heads": 1
+  },
+  "remaining": {
+    "users": 0,
+    "organizations": 0,
+    "studies": 0
+  },
+  "schema_preserved": true,
+  "counters_preserved": true,
+  "global_audit_and_TTL_operational_metadata_preserved": true,
+  "dropped_collections": 0,
+  "deleted_synthetic_session_rejected_status": 401,
+  "production_changes": 0,
+  "other_organizations_modified": false
+}

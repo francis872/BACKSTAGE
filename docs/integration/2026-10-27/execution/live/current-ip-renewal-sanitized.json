@@ -1,0 +1,59 @@
+{
+  "checked_at": "2026-10-27T21:35:33.954Z",
+  "status": "passed",
+  "mode": "real_protected_Vercel_service_account_renews_owned_IP_without_broad_access",
+  "deployment_id": "dpl_CnX6T6FNYfATt6ZCB6ttTfJs3p1J",
+  "observation": {
+    "http_status": 200,
+    "kind": "protected_staging_egress_diagnostic",
+    "instance": "1aa8baae-60e8-4f75-8042-282261bae8d5",
+    "environment": "preview",
+    "region": "iad1",
+    "addresses": [
+      "34.233.135.77"
+    ],
+    "providers_agree": true
+  },
+  "responses": [
+    {
+      "http_status": 503,
+      "kind": "protected_staging_egress_diagnostic",
+      "instance": "1aa8baae-60e8-4f75-8042-282261bae8d5",
+      "environment": "preview",
+      "region": "iad1",
+      "addresses": [
+        "34.233.135.77"
+      ],
+      "providers_agree": true,
+      "code": "ATLAS_NETWORK_UNAVAILABLE",
+      "reason": "ATLAS_ACCESS_LIST_PROPAGATING"
+    },
+    {
+      "http_status": 200,
+      "kind": "protected_staging_egress_diagnostic",
+      "instance": "1aa8baae-60e8-4f75-8042-282261bae8d5",
+      "environment": "preview",
+      "region": "iad1",
+      "addresses": [
+        "34.233.135.77"
+      ],
+      "providers_agree": true,
+      "network_admission": {
+        "mode": "dynamic-ip",
+        "verified": true,
+        "created": false,
+        "expires_at": "2026-10-27T23:34:44Z"
+      },
+      "database_connected": true,
+      "least_privilege": true
+    }
+  ],
+  "entry": {
+    "cidr": "34.233.135.77/32",
+    "expires_at": "2026-10-27T23:34:44Z",
+    "comment": "BACKSTAGE managed Preview egress /32"
+  },
+  "manual_rules_unchanged": true,
+  "worldwide_access": false,
+  "production_changes": 0
+}

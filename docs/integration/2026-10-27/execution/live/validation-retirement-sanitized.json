@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-10-27T22:07:38.023Z",
+  "status": "passed",
+  "temporary_validation_deployment_id": "dpl_9oKdx1LXeNz37a9GxcXJUWHEaKMe",
+  "temporary_validation_removed": true,
+  "retired_endpoint_status": 404,
+  "full_release_deployments_preserved": true,
+  "alias_changes": 0,
+  "production_changes": 0
+}

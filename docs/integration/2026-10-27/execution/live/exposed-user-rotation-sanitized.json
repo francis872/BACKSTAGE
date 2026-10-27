@@ -1,0 +1,14 @@
+{
+  "rotated_at": "2026-10-27T21:24:24.619Z",
+  "project_id": "6ae0e2120349e62a8663053c",
+  "username": "franciscogloopez_db_user",
+  "owner_confirmed_no_other_consumers": "Solo se compartió para este trabajo",
+  "rotated_via": "authenticated_Atlas_control_plane",
+  "previous_password_used": false,
+  "new_password_disclosed": false,
+  "new_password_persisted": false,
+  "roles_and_scopes_unchanged": true,
+  "application_identity_changed": false,
+  "production_changes": 0,
+  "recovery": "Project owner retains Atlas administrative access to reset this unused identity if needed"
+}

@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-10-27T22:09:58.442Z",
+  "status": "passed",
+  "projects": {
+    "api": {
+      "deployment_id": "dpl_A8raTexpW5oZB9jgFhGrQraWkShF",
+      "readyState": "READY",
+      "guest_status": 302,
+      "health_status": 200,
+      "mongodb": "healthy"
+    },
+    "web": {
+      "deployment_id": "dpl_5e9nbExbDwAfVnpqu6ehrFG8SKXr",
+      "readyState": "READY",
+      "guest_status": 302,
+      "health_status": 200,
+      "mongodb": "healthy"
+    }
+  },
+  "aliases_unchanged": true,
+  "production_changes": 0,
+  "GitHub_changes": 0,
+  "temporary_validation_removed": true,
+  "synthetic_cleanup_verified": true
+}

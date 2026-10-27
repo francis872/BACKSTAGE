@@ -1,0 +1,8 @@
+{
+  "source_commit": "f90616abf4375c64a2d9d389a01460c0324eb70d",
+  "status": "passed",
+  "bundler": "vite 7.3.7",
+  "modules": 169,
+  "warning": "Some chunks exceed 500 kB after minification; remote capacity was not load-tested",
+  "build_output_sha256": "f2892a8b21d2a53826b72b99ea366417f23ae961c72f421c42df3d9717aad872"
+}

@@ -1,0 +1,21 @@
+{
+  "created_at": "2026-10-27T21:03:26.082Z",
+  "project_id": "6ae0e2120349e62a8663053c",
+  "name": "backstage-staging-egress",
+  "roles": [
+    "GROUP_NETWORK_ACCESS_MANAGER"
+  ],
+  "secret_expires_at": "2027-01-25T21:03:27Z",
+  "client_secret_disclosed": false,
+  "client_secret_persisted_to_files": false,
+  "other_projects_granted": 0,
+  "configured_preview_keys": [
+    "BACKSTAGE_ATLAS_NETWORK_CLIENT_ID",
+    "BACKSTAGE_ATLAS_NETWORK_CLIENT_SECRET",
+    "BACKSTAGE_ATLAS_NETWORK_SECRET_EXPIRES_AT"
+  ],
+  "production_changes": 0,
+  "oauth_token_issued": true,
+  "access_list_http_status": 200,
+  "access_list_read_verified": true
+}

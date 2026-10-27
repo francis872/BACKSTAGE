@@ -1,0 +1,73 @@
+{
+  "checked_at": "2026-10-27T22:03:15.244Z",
+  "status": "passed",
+  "source_commit": "f90616a",
+  "mode": "real_protected_Vercel_Preview_native_API_Atlas_and_MapLibre",
+  "deployments": {
+    "api": {
+      "id": "dpl_A8raTexpW5oZB9jgFhGrQraWkShF",
+      "url": "https://backstage-staging-3sqyr66vy-franciscogloopez-8505s-projects.vercel.app",
+      "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+      "target": "preview",
+      "readyState": "READY"
+    },
+    "web": {
+      "id": "dpl_5e9nbExbDwAfVnpqu6ehrFG8SKXr",
+      "url": "https://backstage-staging-59kyoq1mq-franciscogloopez-8505s-projects.vercel.app",
+      "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+      "target": "preview",
+      "readyState": "READY"
+    }
+  },
+  "guest_status": 302,
+  "checks": [
+    "full_frontend_and_API_are_READY_protected_Preview_in_approved_projects",
+    "deployed_frontend_proxy_reaches_native_API_and_Atlas",
+    "remote_native_Identity_and_private_routes_enforced",
+    "deployed_password_login_rejects_invalid_and_accepts_actual_credentials",
+    "remote_computation_matches_known_geometry_and_exact_financial_results",
+    "remote_save_persists_Hebra_ciphertext_in_actual_staging_Atlas",
+    "remote_history_recovers_exact_content_with_integrity_and_no_cache",
+    "remote_foreign_tenant_and_spoofed_organization_denied",
+    "remote_authorization_observes_actual_membership_revocation",
+    "legitimate_provider_cookie_obtained_without_disabling_deployment_protection",
+    "actual_deployed_MapLibre_browser_and_native_encrypted_history_passed",
+    "Hebra_chain_verifies_after_remote_API_and_browser_operations",
+    "all_existing_staging_and_production_aliases_unchanged"
+  ],
+  "browser_checks": [
+    "actual_maplibre_webgl_canvas",
+    "compare_opens_context_panel_without_replacing_map",
+    "two_points_selected_by_actual_map_clicks",
+    "individual_replacement_preserves_other_selections",
+    "individual_removal_and_addition",
+    "polygon_and_geodesic_circle_mixed_with_points",
+    "partial_geometry_results_without_fabricated_financial_rank",
+    "native_api_encrypted_save",
+    "reload_reopens_organization_saved_historical_result",
+    "2d_3d_globe_keep_comparison_context",
+    "edited_historical_study_recalculates_current_geometry",
+    "financial_drafts_absent_from_persisted_browser_history",
+    "declared_financial_inputs_reach_native_calculation_without_being_zero_filled",
+    "weight_controls_remain_editable_until_explicit_recalculation",
+    "financial_study_saved_and_reopened_from_Atlas_ciphertext",
+    "study_http_responses_and_runtime_without_errors"
+  ],
+  "browser_runtime_errors": [],
+  "API_response_interception": false,
+  "database": "backstage_staging_20261027",
+  "atlas_project": "6ae0e2120349e62a8663053c",
+  "atlas_cluster": "6ae0e23c0349e62a8663ebe8",
+  "production_changes": 0,
+  "alias_changes": 0,
+  "GitHub_changes": 0,
+  "secrets_disclosed": false,
+  "synthetic_organization_ids": [
+    1,
+    2
+  ],
+  "synthetic_user_ids": [
+    1,
+    2
+  ]
+}
