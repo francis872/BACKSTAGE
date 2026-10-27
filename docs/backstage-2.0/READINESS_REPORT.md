@@ -1,5 +1,9 @@
 # Preparación de publicación: estado comprobado
 
+## Preview autorizado · Atlas de staging pendiente
+
+El propietario autorizó únicamente Preview protegido en los dos proyectos de staging, conservando alias y producción y sin publicar en GitHub. La lectura mediante la sesión CLI comprobó que ambos proyectos están protegidos, inicializados y sin integración Git; los cuatro alias se consultaron sin cambios. El propietario confirmó que la conexión Atlas exclusiva de staging todavía no está disponible. **No se creó un nuevo despliegue ni se utilizó la conexión de pruebas con `atlasAdmin`.** La autorización queda vigente para el mismo alcance; falta completar la conexión y la aceptación operativa. [Autorización y comprobaciones](../integration/2026-10-27/approval/STATUS.md).
+
 ## Integración controlada para staging · 27 de octubre de 2026
 
 **Preparación local validada; aceptación remota pendiente.** Se verificó `9e2c0bd` en el checkout aislado y se creó `integration/backstage-comparison-staging-20261027` sin alterar el checkout original, que conserva 505 rutas modificadas. El comparador mantiene sus hashes de runtime. Se corrigió la configuración Preview para exigir nombres MongoDB coherentes, exclusión explícita de producción y claves Hebra válidas, y restringir la operación a los dos proyectos protegidos conocidos.

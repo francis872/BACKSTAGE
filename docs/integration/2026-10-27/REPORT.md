@@ -2,6 +2,8 @@
 
 **Preparación local validada. Aceptación remota de staging pendiente. Producción bloqueada.**
 
+**Actualización posterior:** el propietario ya autorizó únicamente Preview protegido y confirmó que la conexión Atlas exclusiva de staging todavía no está disponible. Se verificó la lectura de ambos proyectos protegidos y los alias existentes; no se desplegó ni modificó ningún recurso. La autorización no debe pedirse de nuevo para el mismo alcance. [Estado y evidencia posteriores](approval/STATUS.md). Los puntos de preparación que siguen conservan su contexto histórico.
+
 ## Checkout y protección
 
 Se localizó el comparador en el checkout aislado `BACKSTAGE-3.1.0/.vercel/github-publication/repository`. El commit `9e2c0bd84c51b78ccff5376bc32e682522e45c8a` existe y es antecesor de la nueva rama `integration/backstage-comparison-staging-20261027`. No fue necesario duplicarlo, reconstruir el comparador ni hacer cherry-pick.

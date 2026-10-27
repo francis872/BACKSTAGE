@@ -1,0 +1,107 @@
+{
+  "recorded_at": "2026-10-27T17:37:44.880Z",
+  "source_plan": "docs/integration/2026-10-27/PREVIEW_PLAN.json",
+  "source_plan_sha256": "4562396ed4b1a61212fa122f9b13c1c4fb0b36cb3dc9277bbc99c657980a2235",
+  "owner_approval": {
+    "answer": "Autorizar únicamente Preview protegido",
+    "approved": true,
+    "target": "preview",
+    "projects": {
+      "api": {
+        "id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+        "name": "backstage-staging-api"
+      },
+      "web": {
+        "id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+        "name": "backstage-staging-web"
+      }
+    },
+    "change_aliases": false,
+    "publish_GitHub": false,
+    "modify_production": false
+  },
+  "atlas_status": {
+    "owner_answer": "La prepararé; aún no está disponible",
+    "exclusive_staging_connection_available": false,
+    "existing_atlasAdmin_connection_used": false,
+    "credentials_requested_in_chat": false
+  },
+  "provider_readiness": {
+    "direct_legacy_token_read": {
+      "http_status": 403,
+      "code": "forbidden"
+    },
+    "authenticated_CLI": {
+      "checked_at": "2026-10-27T17:34:55.408Z",
+      "mode": "authorized_cli_read_only",
+      "results": [
+        {
+          "type": "api",
+          "exit_code": 0,
+          "readable": true,
+          "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+          "name": "backstage-staging-api",
+          "protected_all": true,
+          "initialized": true,
+          "git_linked": false,
+          "provider_code": null
+        },
+        {
+          "type": "web",
+          "exit_code": 0,
+          "readable": true,
+          "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+          "name": "backstage-staging-web",
+          "protected_all": true,
+          "initialized": true,
+          "git_linked": false,
+          "provider_code": null
+        }
+      ],
+      "mutations": 0,
+      "atlas_used": false
+    },
+    "alias_read_baseline": [
+      {
+        "alias": "backstage-staging-api.vercel.app",
+        "readable": true,
+        "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+        "deployment_id": "dpl_3UCZHLatCJz2cnQ3EsA6gv9VNmnv",
+        "exit_code": 0
+      },
+      {
+        "alias": "backstage-staging-web.vercel.app",
+        "readable": true,
+        "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+        "deployment_id": "dpl_6c168X4e52wSU4DdvmKCmSkjFt6K",
+        "exit_code": 0
+      },
+      {
+        "alias": "backstage-api.vercel.app",
+        "readable": true,
+        "project_id": "prj_jjeZc5dTOxYm4yD5jgfGfdEAAB4O",
+        "deployment_id": "dpl_FfGqHQQk5CEXGjcsje9yqaUSC1VE",
+        "exit_code": 0
+      },
+      {
+        "alias": "backstage-web-seven.vercel.app",
+        "readable": true,
+        "project_id": "prj_9IJyARVoFEpyYnhoXmnZ6G0uXtDQ",
+        "deployment_id": "dpl_BCE7C3mvdoR4ftrRAahTiE78XHpo",
+        "exit_code": 0
+      }
+    ]
+  },
+  "execution": {
+    "new_deployments": 0,
+    "cloud_resource_mutations": 0,
+    "project_environment_changes": 0,
+    "alias_changes": 0,
+    "Atlas_connections": 0,
+    "production_changes": 0,
+    "reason": "The approved operational Preview requires an exclusive staging Atlas connection; that prerequisite remains unavailable"
+  },
+  "approval_must_not_be_requested_again_for_same_scope": true,
+  "first_milestone_complete": false,
+  "production_ready": false
+}
