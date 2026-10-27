@@ -1,6 +1,7 @@
 import { coordinatesOf, belongsToTerritory, territoryType } from '../lib/territory';
 import { sourceLabel } from '../lib/sourceLabel.mjs';
 import { demViewport, combineDemSurfaces } from '../lib/demViewport.mjs';
+import { newStudy, studyMapClick, studyFeatures } from '../../../shared/territorialStudy.mjs';
 import MapLayerControl from '../components/MapLayerControl';
 import { PROPERTY_LAYER_PATH } from '../lib/horizontalProperty.mjs';
 import { assetsToGeoJSON as locationsToGeoJSON, assetMapTarget } from '../lib/assetGeometry.mjs';
@@ -164,6 +165,7 @@ function visibleTiles(bounds, zoom, maximum = 36) {
 }
 
 function addBackstageLayers(map) {
+  map.addSource('backstage-study-selections',{type:'geojson',data:EMPTY_COLLECTION});
   map.addSource('backstage-terrain', { type: 'geojson', data: EMPTY_COLLECTION });
   map.addSource('backstage-contours', { type: 'geojson', data: EMPTY_COLLECTION });
   map.addSource('backstage-locations', { type: 'geojson', data: EMPTY_COLLECTION });
@@ -334,9 +336,14 @@ function addBackstageLayers(map) {
     filter: ['==', ['geometry-type'], 'Point'],
     paint: { 'circle-color': '#ff2b2b', 'circle-radius': 8, 'circle-stroke-color': '#fff4f4', 'circle-stroke-width': 2 },
   });
+  map.addLayer({id:'backstage-study-fill',type:'fill',source:'backstage-study-selections',filter:['==',['geometry-type'],'Polygon'],paint:{'fill-color':'#E5E7EB','fill-opacity':0.18}});
+  map.addLayer({id:'backstage-study-lines',type:'line',source:'backstage-study-selections',filter:['!=',['geometry-type'],'Point'],paint:{'line-color':'#FFFFFF','line-width':3}});
+  map.addLayer({id:'backstage-study-points',type:'circle',source:'backstage-study-selections',filter:['==',['geometry-type'],'Point'],paint:{'circle-color':'#08090B','circle-radius':12,'circle-stroke-color':'#FFFFFF','circle-stroke-width':3}});
+  map.addLayer({id:'backstage-study-labels',type:'symbol',source:'backstage-study-selections',layout:{'text-field':['get','label'],'text-font':['Noto Sans Regular'],'text-size':13,'text-allow-overlap':true},paint:{'text-color':'#FFFFFF','text-halo-color':'#08090B','text-halo-width':2}});
 }
 
-function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialData, onNavigate, embedded = false, onCameraChange, economicOverlay }) {
+function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialData, onNavigate, embedded = false, onCameraChange, economicOverlay, studySelectionEnabled=false, workspacePage='territorial-explorer' }) {
+  const studyEnabledRef=useRef(studySelectionEnabled);studyEnabledRef.current=studySelectionEnabled;
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const terrainRef = useRef(null);
@@ -627,11 +634,12 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
       applyTerrainMode(map, terrainModeRef.current);
       map.addSource('backstage-live-places', { type: 'geojson', data: EMPTY_COLLECTION, attribution: 'OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors · ODbL' });
       map.addLayer({ id: 'backstage-live-places-points', type: 'circle', source: 'backstage-live-places', paint: { 'circle-radius': 5, 'circle-color': '#afc5ee', 'circle-stroke-color': '#162441', 'circle-stroke-width': 2 } });
+      ['backstage-study-fill','backstage-study-lines','backstage-study-points','backstage-study-labels'].forEach(id=>map.moveLayer(id));
       setMapReady(true);
       const initialBounds = map.getBounds();
       setGeocodingViewbox([initialBounds.getWest(), initialBounds.getSouth(), initialBounds.getEast(), initialBounds.getNorth()]);
       map.getSource('backstage-locations').setData(locationsToGeoJSON(locationsRef.current));
-      map.getSource('backstage-comparison-candidates')?.setData(comparisonCandidatesToGeoJSON(operationalContextRef.current?.candidates));
+      map.getSource('backstage-comparison-candidates')?.setData(operationalContextRef.current?.comparison_mode==='visual'?EMPTY_COLLECTION:comparisonCandidatesToGeoJSON(operationalContextRef.current?.candidates));
       map.getSource('backstage-economics')?.setData(economicOverlayRef.current?.geojson||EMPTY_COLLECTION);
       const context = operationalContextRef.current;
       const territory = context?.territory;
@@ -666,6 +674,18 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
     });
     map.on('click', (event) => {
       const context = operationalContextRef.current;
+      if(studyEnabledRef.current&&context?.territorialTool){
+        try{
+          const layers=['backstage-location-points','backstage-location-lines','backstage-location-polygons'].filter(id=>map.getLayer(id));
+          const features=layers.length?map.queryRenderedFeatures(event.point,{layers}):[],assetId=features[0]?.properties?.asset_id;
+          const asset=assetId?locationsRef.current.find(a=>a.asset_id===assetId):null;
+          const usable=asset&&['Point','Polygon'].includes(asset.geometry?.type)?{asset_id:asset.asset_id,name:asset.name,geometry:asset.geometry}:asset&&Number.isFinite(asset.longitude)&&Number.isFinite(asset.latitude)?{asset_id:asset.asset_id,name:asset.name,geometry:{type:'Point',coordinates:[asset.longitude,asset.latitude]}}:null;
+          const p=[((event.lngLat.lng+540)%360)-180,event.lngLat.lat],next=studyMapClick(context.territorialStudy||newStudy(),context.territorialTool,p,`selection:${crypto.randomUUID()}`,usable);
+          onNavigateRef.current?.('portfolio-comparator',{...context,comparison_mode:'visual',territorialStudy:next.study,territorialTool:next.tool,replaceWorkspace:true});
+          setMessage(next.tool.points.length?`${next.tool.points.length} vértices marcados en el estudio.`:'Alternativa incorporada al comparador.');
+        }catch(error){setMessage(error.message);}
+        return;
+      }
       if (context?.soiPicker) {
         const selection = { coordinates: [event.lngLat.lng, event.lngLat.lat], name: 'Punto seleccionado en mapa', source: 'map_selection', precision: 'user_selected', selectedAt: new Date().toISOString() };
         if (context.soiPicker === 'route') selection.stopIndex = context.routeStopIndex;
@@ -726,13 +746,13 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
       onNavigateRef.current?.('portfolio-comparator', { ...context, candidatePicker: false, candidates: candidates.slice(0, 6) });
     });
     ['backstage-location-points', 'backstage-location-lines', 'backstage-location-polygons'].forEach(layerId => map.on('click', layerId, (event) => {
-      if (operationalContextRef.current?.candidatePicker || operationalContextRef.current?.assetPicker || operationalContextRef.current?.projectPicker) return;
+      if (studyEnabledRef.current&&operationalContextRef.current?.territorialTool || operationalContextRef.current?.candidatePicker || operationalContextRef.current?.assetPicker || operationalContextRef.current?.projectPicker) return;
       const feature = event.features?.[0];
       if (feature) activateTerritory({ ...feature.properties, geometry: feature.geometry }, [event.lngLat.lng, event.lngLat.lat]);
     }));
     ['backstage-ph-points', 'backstage-ph-lines', 'backstage-ph-polygons'].forEach(layerId => map.on('click', layerId, event => {
       const context = operationalContextRef.current;
-      if (context?.candidatePicker || context?.assetPicker || context?.projectPicker || context?.soiPicker) return;
+      if (studyEnabledRef.current&&context?.territorialTool || context?.candidatePicker || context?.assetPicker || context?.projectPicker || context?.soiPicker) return;
       const id = Number(event.features?.[0]?.properties?.location_id);
       const feature = propertyFeaturesRef.current.features.find(row => Number(row.properties.location_id) === id);
       if (!feature) return;
@@ -740,13 +760,13 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
         territory: { location_id: id, asset_id: `platform:${id}`, name: feature.properties.name, geometry: feature.geometry } });
     }));
     map.on('click', 'backstage-comparison-candidate-points', (event) => {
-      if (operationalContextRef.current?.candidatePicker || operationalContextRef.current?.assetPicker || operationalContextRef.current?.projectPicker) return;
+      if (studyEnabledRef.current&&operationalContextRef.current?.territorialTool || operationalContextRef.current?.candidatePicker || operationalContextRef.current?.assetPicker || operationalContextRef.current?.projectPicker) return;
       const feature = event.features?.[0];
       if (feature?.geometry?.type === 'Point') activateTerritory({ ...feature.properties, id: feature.id, type: 'comparison_candidate', geometry: feature.geometry }, feature.geometry.coordinates);
     });
     ['backstage-imported-points', 'backstage-imported-lines', 'backstage-imported-polygons'].forEach((layerId) => {
       map.on('click', layerId, (event) => {
-        if (operationalContextRef.current?.candidatePicker || operationalContextRef.current?.assetPicker || operationalContextRef.current?.projectPicker) return;
+        if (studyEnabledRef.current&&operationalContextRef.current?.territorialTool || operationalContextRef.current?.candidatePicker || operationalContextRef.current?.assetPicker || operationalContextRef.current?.projectPicker) return;
         const feature = event.features?.[0];
         if (!feature) return;
         activateTerritory({
@@ -759,7 +779,7 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
       });
     });
     map.on('click', 'backstage-live-places-points', (event) => {
-      if (operationalContextRef.current?.candidatePicker || operationalContextRef.current?.assetPicker || operationalContextRef.current?.projectPicker) return;
+      if (studyEnabledRef.current&&operationalContextRef.current?.territorialTool || operationalContextRef.current?.candidatePicker || operationalContextRef.current?.assetPicker || operationalContextRef.current?.projectPicker) return;
       const feature = event.features?.[0];
       if (feature) activateTerritory({ ...feature.properties, id: feature.properties.providerFeatureId || feature.properties.osmId || feature.id, geometry: feature.geometry, type: 'mapped_place' }, feature.geometry.coordinates);
     });
@@ -782,8 +802,8 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
   }, [dataZoom, catalogRevision, operationalContext?.organization_id]);
 
   useEffect(() => {
-    mapRef.current?.getSource('backstage-comparison-candidates')?.setData(comparisonCandidatesToGeoJSON(operationalContext?.candidates));
-  }, [operationalContext?.candidates]);
+    mapRef.current?.getSource('backstage-comparison-candidates')?.setData(operationalContext?.comparison_mode==='visual'?EMPTY_COLLECTION:comparisonCandidatesToGeoJSON(operationalContext?.candidates));
+  }, [operationalContext?.candidates,operationalContext?.comparison_mode]);
   useEffect(()=>{
     if(!mapReady)return;
     const geometry=operationalContext?.plannedRoute?.geometry;
@@ -814,6 +834,15 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
     if (!mapReady) return;
     mapRef.current?.getSource('backstage-live-places')?.setData(publicPlaces.data?.cartography?.geojson || EMPTY_COLLECTION);
   }, [publicPlaces.data, mapReady]);
+  useEffect(()=>{
+    const map=mapRef.current;if(!mapReady||!map)return;
+    map.getSource('backstage-study-selections')?.setData(operationalContext?.comparison_mode==='visual'?studyFeatures(operationalContext?.territorialStudy,studySelectionEnabled?operationalContext?.territorialTool?.points||[]:[]):EMPTY_COLLECTION);
+  },[mapReady,operationalContext?.territorialStudy,operationalContext?.territorialTool,operationalContext?.comparison_mode,studySelectionEnabled]);
+  useEffect(()=>{
+    const map=mapRef.current;if(!mapReady||!map||!studySelectionEnabled||!operationalContext?.territorialTool)return;
+    const wasEnabled=map.doubleClickZoom.isEnabled();map.doubleClickZoom.disable();map.getCanvas().style.cursor='crosshair';
+    return()=>{if(wasEnabled)map.doubleClickZoom.enable();map.getCanvas().style.cursor='';};
+  },[mapReady,studySelectionEnabled,Boolean(operationalContext?.territorialTool)]);
   useEffect(() => {
     const map = mapRef.current;
     if (!mapReady || !map) return;
@@ -883,7 +912,7 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
     const map = mapRef.current;
     const hover = event => { const f=map.queryRenderedFeatures(event.point).find(f=>f.properties?.name||f.properties?.['name:es']); setHoverName(f?.properties?.name || f?.properties?.['name:es'] || ''); };
     const leave = () => setHoverName('');
-    const openProject = event => { const id=Number(event.features?.[0]?.properties?.project_id);const project=projects.find(p=>Number(p.analysis_run_id)===id); if(project)onNavigateRef.current?.('portfolio-projects',{analysis_run_id:id,project,project_name:project.project_name,territory:project.metadata?.territory||null}); };
+    const openProject = event => { if(studyEnabledRef.current&&operationalContextRef.current?.territorialTool)return;const id=Number(event.features?.[0]?.properties?.project_id);const project=projects.find(p=>Number(p.analysis_run_id)===id); if(project)onNavigateRef.current?.('portfolio-projects',{analysis_run_id:id,project,project_name:project.project_name,territory:project.metadata?.territory||null}); };
     map.on('mousemove',hover);map.getCanvas().addEventListener('mouseleave',leave);map.on('click','backstage-project-points',openProject);
     return()=>{map.off('mousemove',hover);map.getCanvas().removeEventListener('mouseleave',leave);map.off('click','backstage-project-points',openProject);};
   }, [mapReady,projects]);
@@ -906,7 +935,7 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
           {operationalContext?.returnPage && <button type="button" onClick={() => onNavigate?.(operationalContext.returnPage, { soiPicker: null, returnPage: null })}>Regresar sin cambiar la selección</button>}
         </div>
         <div className="form-actions">
-          {['2d','3d','globe'].map(view=><button type="button" key={view} aria-pressed={mapView===view} onClick={()=>{setMapView(view);onNavigate?.('territorial-explorer',{mapView:view});}}>{view==='globe'?'Globo':view.toUpperCase()}</button>)}
+          {['2d','3d','globe'].map(view=><button type="button" key={view} aria-pressed={mapView===view} onClick={()=>{setMapView(view);onNavigate?.(workspacePage,{mapView:view,replaceWorkspace:true});}}>{view==='globe'?'Globo':view.toUpperCase()}</button>)}
           <details><summary>Visualización del terreno</summary>
           <button type="button" className="secondary" aria-pressed={terrainMode === 'none'} onClick={() => setTerrainMode('none')}>Sin superposición de relieve</button>
           {['relief', 'slope', 'contours'].map((mode) => (
@@ -918,7 +947,7 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
         </div>
       </div>
       {mapView === '3d' && <div className="form-actions"><label>Resaltar alturas <input type="range" min="0.5" max="3" step="0.25" defaultValue="1" onChange={(event) => {const map=mapRef.current;if(map?.isStyleLoaded()&&map.getSource('soi-dem'))map.setTerrain({ source: 'soi-dem', exaggeration: Number(event.target.value) });}} /></label><p>Permite resaltar visualmente las diferencias de altura del terreno.</p></div>}
-      <MapLayerControl layers={layerList} values={layerValues} onChange={(key,value)=>onNavigate?.('territorial-explorer',{layers:{...layerValues,[key]:value}})} onManage={key=>{if(key==='horizontal_property')onNavigate?.('territorial-explorer',{property_layer_open:true});}} />
+      <MapLayerControl layers={layerList} values={layerValues} onChange={(key,value)=>onNavigate?.(workspacePage,{layers:{...layerValues,[key]:value},replaceWorkspace:true})} onManage={key=>{if(key==='horizontal_property')onNavigate?.('territorial-explorer',{property_layer_open:true});}} />
       {terrainLoading && <p className="auth-hint" role="status">Cargando terreno para esta vista…</p>}
       {terrainError && <div className="message" role="alert"><p>No pudimos cargar el terreno de este lugar. {terrainError}</p><button type="button" className="secondary" disabled={terrainLoading} onClick={() => reloadTerrainRef.current?.()}>Volver a cargar el terreno</button></div>}
       {terrain?.dataMode === 'procedural' && (
@@ -1005,7 +1034,7 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
               mapRef.current?.getSource('backstage-drainage')?.setData(result.drainage);
             }}
           />
-          <MapDrawingTools map={mapReady ? mapRef.current : null} />
+          <MapDrawingTools map={mapReady ? mapRef.current : null} exclusiveMode={studySelectionEnabled&&Boolean(operationalContext?.territorialTool)} />
           {canManageSpatialData && (
             <>
               <SpatialDataImporter

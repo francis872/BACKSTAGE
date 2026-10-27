@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-10-27T16:03:18.274Z",
+  "provider": "MongoDB Atlas authorized test cluster, new owned database",
+  "synthetic_records_only": true,
+  "schema": 2,
+  "collections": 68,
+  "native_register_login": true,
+  "encrypted_save": true,
+  "historical_reopen": true,
+  "integrity_verified": true,
+  "foreign_organization_status": 404,
+  "persisted_without_plaintext_financial_data": true,
+  "audit_found": true,
+  "http_request_body_omitted": true,
+  "dropped_databases": 0,
+  "existing_database_writes": 0,
+  "production_modified": false,
+  "deployed": false
+}

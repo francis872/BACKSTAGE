@@ -44,7 +44,7 @@ jobs:
         run: |
           browser=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
           test -n "$browser"
-          SOI_TEST_BROWSER="$browser" node frontend/scripts/soi-browser-smoke.mjs --phase4
+          SOI_TEST_BROWSER="$browser" node frontend/scripts/core-browser-regression.mjs
       - name: Prepare and verify the actual Node and Python release sources
         run: |
           node scripts/prepare-soi-deployment.js --unlinked
@@ -70,6 +70,9 @@ jobs:
             docs/backstage-2.0/evidence/phase-4-packaging.json
             docs/evidence/soi-browser-smoke.json
             docs/evidence/soi-release-checks.json
+            docs/evidence/origin-browser.json
+            docs/evidence/account-security-browser.json
+            docs/stabilization/2026-10-27/evidence/comparison-regression.json
 
 # Validation deliberately has no deployment job. Production publication requires
 # a separate owner-approved release after staging/rollback review.

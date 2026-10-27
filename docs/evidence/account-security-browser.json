@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-10-25T16:33:34.527Z",
+  "checked_at": "2026-10-27T15:53:14.088Z",
   "mode": "isolated_ui_with_api_fixtures",
   "passed": [
     "login_recovery_link",

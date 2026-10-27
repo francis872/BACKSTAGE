@@ -20,12 +20,13 @@ function displayCollection(mode, coordinates) {
   return { type: 'FeatureCollection', features: features.flatMap((item) => item.type === 'FeatureCollection' ? item.features : item) };
 }
 
-function MapDrawingTools({ map }) {
+function MapDrawingTools({ map, exclusiveMode = false }) {
   const [mode, setMode] = useState('');
   const [coordinates, setCoordinates] = useState([]);
   const [measurement, setMeasurement] = useState(null);
   const [message, setMessage] = useState('');
   const geometry = useMemo(() => geometryFor(mode, coordinates), [mode, coordinates]);
+  useEffect(() => { if(exclusiveMode)setMode(''); },[exclusiveMode]);
 
   useEffect(() => {
     if (!map || !mode) return undefined;

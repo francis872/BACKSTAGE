@@ -10,8 +10,8 @@ function createComparisonService(infrastructure = require('../infrastructure/pla
  const writer = context => { scoped(context); identifier(context.userId); if (!['admin','analyst'].includes(context.role)) throw new ApiError(403,'Permiso denegado.'); };
  const text = (value, field) => { if (typeof value !== 'string' || !value.trim() || value.length > 200) reject(`${field} inválido.`); return value.trim(); };
  // Keep historical collection/IDs: this is a platform contract over existing snapshots.
- async function list(context) { return (await (await db()).collection('soi_comparisons').find(scoped(context)).sort({ comparison_id: -1 }).limit(100).toArray()).map(cleanDocument); }
- async function get(context, value) { const row=await (await db()).collection('soi_comparisons').findOne({...scoped(context),comparison_id:identifier(value)}); if(!row)throw new ApiError(404,'Comparación no disponible.'); return cleanDocument(row); }
+ async function list(context) { return (await (await db()).collection('soi_comparisons').find({...scoped(context),kind:{$ne:'territorial.study'}}).sort({ comparison_id: -1 }).limit(100).toArray()).map(cleanDocument); }
+ async function get(context, value) { const row=await (await db()).collection('soi_comparisons').findOne({...scoped(context),comparison_id:identifier(value),kind:{$ne:'territorial.study'}}); if(!row)throw new ApiError(404,'Comparación no disponible.'); return cleanDocument(row); }
   async function save(context,input) {
     inputObject(input);
     writer(context); const name = text(input.project_name,'project_name'); if (JSON.stringify(input).length > 500000) reject('Comparación demasiado grande.');

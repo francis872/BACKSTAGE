@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-10-25T16:20:51.233Z",
+  "checked_at": "2026-10-27T15:53:09.034Z",
   "mode": "isolated_browser_api_fixtures_webgl_explicitly_disabled",
   "checks": [
     "four_primary_destinations",

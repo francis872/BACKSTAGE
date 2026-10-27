@@ -17,6 +17,7 @@ const snapshots=[];
 const feedPosts=[];
 const originTest=process.argv.includes('--origin');
 const accountSecurityTest=process.argv.includes('--account-security');
+const comparisonRegression=process.argv.includes('--comparisons-regression');
 const {accountSecurityFixture}=await import('./account-security-scenarios.mjs');
 let securityFixture;
 let originGeocodeUnavailable=false;
@@ -165,7 +166,8 @@ try {
     await call('Input.dispatchKeyEvent',{type:'keyDown',key,code:key,windowsVirtualKeyCode:keyCode,modifiers,...(key==='Enter'?{text:'\r',unmodifiedText:'\r'}:{})});
     await call('Input.dispatchKeyEvent',{type:'keyUp',key,code:key,windowsVirtualKeyCode:keyCode,modifiers});
   };
-  if(originTest){const {runOriginScenarios}=await import('./origin-browser-scenarios.mjs');await runOriginScenarios({call,evaluate,until,pause,origin,errors,user,setGeocodeUnavailable:value=>{originGeocodeUnavailable=value;}});}
+  if(comparisonRegression){const {runComparisonRegression}=await import('./comparison-regression-scenarios.mjs');await runComparisonRegression({call,evaluate,until,pause,origin,errors,click,assets,snapshots});}
+  else if(originTest){const {runOriginScenarios}=await import('./origin-browser-scenarios.mjs');await runOriginScenarios({call,evaluate,until,pause,origin,errors,user,setGeocodeUnavailable:value=>{originGeocodeUnavailable=value;}});}
   else if(accountSecurityTest){const {runAccountSecurityScenarios}=await import('./account-security-scenarios.mjs');await runAccountSecurityScenarios({call,evaluate,until,pause,origin,errors,user,fixture:securityFixture,bootScript});}
   else{
   await call('Page.navigate', { url: `${origin}/dashboard?page=soi` });

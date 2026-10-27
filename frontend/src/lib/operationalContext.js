@@ -2,6 +2,9 @@ const STORAGE_KEY = 'backstage_operational_context';
 import { getSessionUser, getBrowserValue, setBrowserValue, removeBrowserValue, browserKeys } from './auth.js';
 import { coordinatesOf } from './territory.js';
 const scopedKey = user => `${STORAGE_KEY}:${user.user_id}:${user.organization_id}`;
+export function historySafeOperationalContext(context) {
+  return context?.territorialStudy ? {...context,territorialStudy:{...context.territorialStudy,declared_metrics:{}}} : context;
+}
 
 function compactLocation(value) {
   if (!value || typeof value !== 'object') return null;
@@ -45,7 +48,7 @@ export function getStoredOperationalContext() {
   try {
     const parsed = JSON.parse(raw);
     if(String(parsed.user_id)!==String(user.user_id)||String(parsed.organization_id)!==String(user.organization_id))return null;
-    if (!parsed?.analysis_run_id && !parsed?.comparison_id && !parsed?.territory && !parsed?.project && !parsed?.candidates?.length && !parsed?.property_layer_open) return null;
+    if (!parsed?.analysis_run_id && !parsed?.comparison_id && !parsed?.territory && !parsed?.project && !parsed?.candidates?.length && !parsed?.property_layer_open && !parsed?.territorialStudy?.selections?.length && !parsed?.territorial_study_id) return null;
     return {
       ...parsed,
       intent_type: parsed.intent_type || null,
@@ -79,6 +82,9 @@ export function setStoredOperationalContext(context) {
     selected_assets: Array.isArray(context.selected_assets)?context.selected_assets.slice(0,6):[],
     comparison_id: context.comparison_id || null,
     comparison_mode: context.comparison_mode || null,
+    territorial_study_id: context.territorial_study_id || null,
+    // Financial drafts stay in memory until encrypted save; do not retain them in browser storage.
+    territorialStudy: historySafeOperationalContext(context)?.territorialStudy || null,
     projectTerritory: compactLocation(context.projectTerritory || context.project?.metadata?.territory),
     mapView: ['2d','3d','globe'].includes(context.mapView) ? context.mapView : '2d',
     layers: context.layers && typeof context.layers === 'object' ? context.layers : {},

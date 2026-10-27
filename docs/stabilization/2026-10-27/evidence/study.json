@@ -1,0 +1,212 @@
+{
+  "checked_at": "2026-10-27T16:11:29.085Z",
+  "increment": "initial_map_integrated_territorial_comparison",
+  "base_commit": "775bb9b",
+  "branch": "work/backstage-2-stabilization-20261027",
+  "backend": {
+    "tests": 486,
+    "passed": 485,
+    "failed": 0,
+    "skipped": 1
+  },
+  "frontend": {
+    "tests": 51,
+    "passed": 51,
+    "failed": 0,
+    "skipped": 0
+  },
+  "build": {
+    "passed": true,
+    "large_bundle_warning": true
+  },
+  "browser": {
+    "native_API_Atlas_synthetic_checks": 16,
+    "isolated_UI_fixture_checks": 39,
+    "runtime_exceptions": 0,
+    "real_MapLibre": true,
+    "public_cartography": true,
+    "screenshots_agent_reviewed": [
+      "study-browser.png",
+      "study-areas.png",
+      "study-results.png"
+    ],
+    "visual_scope": "Desktop comparison map, numbered points, polygon, circle and financial cards visible; not general device or human acceptance"
+  },
+  "atlas": {
+    "owned_new_test_database": true,
+    "only_synthetic_accounts_and_records": true,
+    "encrypted_save": true,
+    "historical_reopen": true,
+    "foreign_organization_status": 404,
+    "http_content_omitted": true,
+    "final_audit_chain": {
+      "valid": true,
+      "complete": true,
+      "checked": 62
+    },
+    "preexisting_database_writes": 0,
+    "dropped_databases": 0
+  },
+  "real_public_query": {
+    "status": 200,
+    "alternatives": [
+      {
+        "status": "sample_available",
+        "count": 6,
+        "source": "OpenStreetMap · OpenMapTiles · OpenFreeMap",
+        "queried_at": "2026-10-27T16:05:50.730Z",
+        "coverage_complete": false
+      },
+      {
+        "status": "query_time_budget_exhausted",
+        "count": null,
+        "source": null,
+        "queried_at": null,
+        "coverage_complete": false
+      }
+    ]
+  },
+  "packaging": {
+    "passed": true,
+    "prepared_not_deployed": true,
+    "sources": [
+      {
+        "type": "api",
+        "source": "soi-api-1793117323783",
+        "files_verified": 304,
+        "passed": true
+      },
+      {
+        "type": "web",
+        "source": "soi-web-1793117328220",
+        "files_verified": 198,
+        "passed": true
+      }
+    ]
+  },
+  "historical_phase4": {
+    "passed": false,
+    "reason": "Harness targets former parallel navigation; retained as historical and replaced by current test:core-ui in CI"
+  },
+  "production_modified": false,
+  "code_published": false,
+  "deployed": false,
+  "real_users_enabled": false,
+  "pending": [
+    "Official GIS connectors and broader geographic library",
+    "Market comparables, valuation and sector-specific time-series diagnosis",
+    "Extended accessibility, device and production capacity acceptance",
+    "External Atlas administration, mail, independent monitoring, key custody, recovery and rollback evidence",
+    "Remote CI execution"
+  ],
+  "sources": [
+    {
+      "file": ".github/workflows/ci-vercel.yml",
+      "sha256": "f5864d18e218c1e074aa2a8d39d5f93ecc8a9957db4327766987909335ed81d0"
+    },
+    {
+      "file": "backend/domain/territorialStudy.test.js",
+      "sha256": "41d658a627168b49013962e8d2bc1a01257d612196835570dd265e8acfe182fb"
+    },
+    {
+      "file": "backend/domain/territorialStudyHttp.test.js",
+      "sha256": "89f804d4618eba51015663f540b3ac0020225aacef444285d01284695b76bbcf"
+    },
+    {
+      "file": "backend/middleware/auditLogger.js",
+      "sha256": "a2b7ed13d5c6eb4c43659867f3aec15752d352c90dae3c4b2456beff663bee16"
+    },
+    {
+      "file": "backend/routes/comparisons.routes.js",
+      "sha256": "10d6cc4a18cc6c0cfee495df1740d79839f0738dbb0a11786b4ccee66d875db3"
+    },
+    {
+      "file": "backend/routes/territorialStudy.routes.js",
+      "sha256": "5968664e3340b2f3ad7a29d4a8cf03ae13e3c3cc507ab3369a99007a4d043290"
+    },
+    {
+      "file": "backend/services/comparisons.service.js",
+      "sha256": "aa08a5a3f5f21e1020ac03c3d4c57ec717af664426941105f9be59d9fd7e2064"
+    },
+    {
+      "file": "backend/services/territorialStudy.service.js",
+      "sha256": "4ee14dfa3a3a9a52d20d016eac70e505f929d730293a6fade5a66c72e8ac854a"
+    },
+    {
+      "file": "frontend/package.json",
+      "sha256": "fd43c7000730a9f9d9b57f01bf6df7c5f3721f79fb024b50ce176a42186ee675"
+    },
+    {
+      "file": "frontend/scripts/comparison-regression-scenarios.mjs",
+      "sha256": "4d17344443e5bc807f6daf598268badcc3d93f34cde708fbc9e5b14930509901"
+    },
+    {
+      "file": "frontend/scripts/core-browser-regression.mjs",
+      "sha256": "11a032b81eced7a686811e504895a4e65322daee7946fba9bb9a2464ddfe2e63"
+    },
+    {
+      "file": "frontend/scripts/soi-browser-smoke.mjs",
+      "sha256": "3343e830a1bbc4746860769e6fe3ec00f7cd1b2cfd25778815475212fc504d6e"
+    },
+    {
+      "file": "frontend/scripts/study-browser-smoke.mjs",
+      "sha256": "608dd4b1771aa1c87c93b1ce9d95a400d6d1e80eaa4e6da91d143d205ea21982"
+    },
+    {
+      "file": "frontend/src/App.jsx",
+      "sha256": "258cbb33053dc0727436086f78b39021dc3339fb82e2a1bf2f51595ab3761d95"
+    },
+    {
+      "file": "frontend/src/components/ExplorerWorkspace.jsx",
+      "sha256": "3c65ed230b02479bb3079f693efdf22404397725e917009616ee9944869da479"
+    },
+    {
+      "file": "frontend/src/components/MapDrawingTools.jsx",
+      "sha256": "766a5b5ae351dfc8ab18b3d8f518a98133e0421a5ad514ceec1b8702c0cc47fc"
+    },
+    {
+      "file": "frontend/src/components/TerritorialComparator.css",
+      "sha256": "7a3e82c2e09679a27524f790cdb32424e975e9e9d1114212c6ebf9c67d5eecb3"
+    },
+    {
+      "file": "frontend/src/components/TerritorialComparator.jsx",
+      "sha256": "7e89ffdf18bd13d8ef31d38aa33a79ef41fdc4c1f41cd5ad05ef266327628487"
+    },
+    {
+      "file": "frontend/src/lib/operationalContext.js",
+      "sha256": "cc537b7a577d90a90f31563502d2d444c1c2a8c77e64a7058da17b0d320e52ce"
+    },
+    {
+      "file": "frontend/src/lib/territory.js",
+      "sha256": "bd9878459ad39f28c8faed197acb1ad7f58ac4ea93d54703d652e60a8a59bf71"
+    },
+    {
+      "file": "frontend/src/pages/AdvancedComparator.jsx",
+      "sha256": "aa056dec5b08a6a0ae934cdfb6f271dd62a0a6aa42dc4a8d63b2ad291cd79d10"
+    },
+    {
+      "file": "frontend/src/pages/NativeTerritorialExplorer.jsx",
+      "sha256": "83da4602a4aedb85d8acb013757a96e90b28047f2067bf0812b17ab326f4086e"
+    },
+    {
+      "file": "frontend/tests/territorialStudy.test.mjs",
+      "sha256": "a77741531072422967c0bae1644a04a411fd74232af8826b5b128b7ab64f4b3f"
+    },
+    {
+      "file": "scripts/verify-prepared-backstage.js",
+      "sha256": "6003f55804b8657be72e40caae475cd6101e0a873f3ad49431e9ccbb6cb65969"
+    },
+    {
+      "file": "scripts/verify-territorial-study-atlas.cjs",
+      "sha256": "aa700ac3d13033b698029280d1ea9d3b6a0e5e295e66f81b4f95f544f6988136"
+    },
+    {
+      "file": "shared/territorialStudy.mjs",
+      "sha256": "587caf3fb1ca5522fd1dd0c281144ab7fa48f67a47c0468c323ed1634e15fa1a"
+    },
+    {
+      "file": "shared/territorialStudyAnalysis.mjs",
+      "sha256": "9a34eaaca11947e631ec74d2283165bda5900c3e6cb5d27e30c203cd7829945e"
+    }
+  ]
+}

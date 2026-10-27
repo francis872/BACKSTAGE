@@ -14,8 +14,36 @@ Validación: **475 backend aprobadas, una live omitida; 47 frontend; compilació
 
 La CI remota, las credenciales mínimas de Atlas, entrega real de correo, custodia externa, backups productivos y aceptación de operación real permanecen pendientes. No se crearon credenciales ficticias ni se realizaron migraciones o cambios productivos en este incremento.
 
-## Siguiente incremento: comparador visual sobre el mapa
+## Incremento 2: comparador visual sobre el mapa
 
 Inventario previo: existen React, MapLibre, Explorador persistente con panel lateral, botón Comparar, dibujo/medición, inventario de activos, comparador multicriterio decimal, snapshots organizacionales y cifrado/auditoría Hebra. Los comparadores actuales funcionan en los alcances comprobados, pero la captura visual combinada de puntos/áreas y las especializaciones compactas no satisfacen todavía el nuevo mandato.
 
-Se ampliará el acceso Comparar conservando sus modos existentes. El estudio territorial reutilizará geometrías, servicios y núcleo multicriterio; los datos no disponibles permanecerán explícitos. Restaurantes, inmuebles y territorios serán perfiles del mismo núcleo, sin chatbot, proveedores de anuncios inventados ni puntuaciones de éxito comercial. La primera aceptación será local, sin fusión ni producción.
+Se amplió el acceso Comparar conservando sus dos modos anteriores. El usuario selecciona, reemplaza o elimina puntos y dibuja polígonos/círculos sin abandonar el mapa. El panel permanece abierto al cambiar entre 2D, 3D y globo. Siete categorías comparten contrato, servicios, geometrías y comparación decimal; no se presentan como siete motores sectoriales terminados.
+
+Se implementaron cálculos financieros con entradas explícitas, monedas compatibles, fuentes por campo y controles visuales de ponderación. Los datos ausentes no se convierten en ceros ni probabilidades de éxito. El entorno gastronómico opcional reconoce etiquetas de Overpass y del proveedor vectorial existente. La prueba pública real detectó la diferencia entre sus contratos y motivó su corrección; los conteos se identifican como muestras parciales.
+
+Guardar reutiliza `soi_comparisons`, cifrado Hebra, sesión/autorización vigente y auditoría transaccional. Las versiones son inmutables, se pueden reabrir, editar y recalcular expresamente. Las rutas y listas heredadas excluyen los sobres nuevos. Los importes sin guardar no se copian a localStorage ni al historial persistente del navegador. La auditoría HTTP también omite el contenido cuando la API está montada bajo `/api`.
+
+Validación: **485 pruebas backend aprobadas, una live omitida; 51 frontend; compilación correcta; 16 comprobaciones del flujo nativo en navegador y 39 de navegación/cuentas/comparadores con APIs de ensayo**. Atlas: base nueva exclusiva, cuentas/organizaciones sintéticas, registro y sesión nativos, cifrado, reapertura, rechazo de otra organización y cadena de auditoría comprobada. Las claves del ensayo son aleatorias y distintas de las productivas; no se eliminaron bases ni modificaron registros de bases preexistentes. [Evidencia consolidada](evidence/study.json), [Atlas](evidence/study-atlas.json), [postflight](evidence/study-postflight.json), [navegador](evidence/study-browser.json), [compatibilidad](evidence/comparison-regression.json).
+
+La ejecución histórica `--phase4` todavía buscaba navegación retirada. Se conserva como antecedente, sin contarse como prueba superada. El control actual `npm run test:core-ui --prefix frontend` ejecuta recorridos del Explorador unificado, cuentas y ambos comparadores; CI utiliza ese control. La preparación local de fuentes Node/Python y frontend comprobó sus manifiestos e incluye los nuevos contratos/componentes. Preparar fuentes no despliega.
+
+[Arquitectura, fórmulas, API, archivos y límites](../../BACKSTAGE_TERRITORIAL_COMPARISON.md). [Selecciones en el mapa](evidence/study-browser.png), [puntos y áreas](evidence/study-areas.png), [resultados con datos sintéticos](evidence/study-results.png). La revisión visual se limita al recorrido de escritorio documentado; no certifica todos los dispositivos o condiciones de red.
+
+### Matriz de preparación
+
+| Actividad | Estado | Evidencia o condición pendiente |
+|---|---|---|
+| Núcleo visual y financiero inicial, sin abandonar el Explorador | verificado | Pruebas unitarias, HTTP y recorrido nativo; informe del incremento |
+| Cifrado, historia, sesión y separación organizacional del estudio | verificado | Atlas de ensayo, rechazo 404 cruzado y auditoría válida en postflight |
+| Consulta pública gastronómica con límites explícitos | verificado | Solicitudes reales en postflight y pruebas de ambos contratos; muestra parcial |
+| Comparadores anteriores, cuentas y navegación actual | verificado | 39 controles de `test:core-ui`; las APIs de ese recorrido son fixtures declarados |
+| Compilación y manifiestos de fuentes preparadas | verificado | Build y `packaging-study.json`; sin vínculo ni despliegue Vercel |
+| Inteligencia sectorial completa, comparables de mercado y conectores oficiales GIS | pendiente | No están implementados por elegir una categoría; requieren los incrementos siguientes |
+| Aceptación ampliada de accesibilidad, dispositivos y capacidad operativa | pendiente | Este recorrido es local y acotado; hay avisos de tamaño de bundles |
+| CI remota | bloqueado | No se obtuvo ejecución remota nueva; la validación local no la sustituye |
+| Atlas productivo: separación administrada, mínimos privilegios, red, backup y restauración | bloqueado | Falta acceso administrativo de Atlas; la conexión de datos no concede esos permisos |
+| Resend, dominio/remitente, alertas independientes y custodia externa de claves | bloqueado | Faltan cuentas/configuración administrativa y evidencias externas |
+| Activación de usuarios/datos reales y reversión productiva comprobada | bloqueado | Controles operativos y aceptación sin cerrar; no hay autorización para publicar este incremento |
+
+Para permisos externos y operaciones que no pueden ejecutarse con una conexión de datos, se conserva la [matriz de cierre operativo](../../BACKSTAGE_OPERATIONS_CLOSURE.md). **NO_GO productivo vigente. No se publicó código ni se desplegó este incremento.**

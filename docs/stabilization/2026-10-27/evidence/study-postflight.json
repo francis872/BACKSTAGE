@@ -1,0 +1,38 @@
+{
+  "checked_at": "2026-10-27T16:05:50.746Z",
+  "synthetic_data_only": true,
+  "atlas_saved_studies": 18,
+  "newest_saved_financial_metrics_verified": true,
+  "declared_currency": "COP",
+  "financial_input_origins_preserved": true,
+  "coordinate_reference_system": "EPSG:4326",
+  "financial_data_in_ciphertext_only": true,
+  "audit_chain": {
+    "valid": true,
+    "complete": true,
+    "checked": 62
+  },
+  "real_public_context_attempt": {
+    "status": 200,
+    "alternatives": [
+      {
+        "status": "sample_available",
+        "count": 6,
+        "source": "OpenStreetMap · OpenMapTiles · OpenFreeMap",
+        "queried_at": "2026-10-27T16:05:50.730Z",
+        "coverage_complete": false
+      },
+      {
+        "status": "query_time_budget_exhausted",
+        "count": null,
+        "source": null,
+        "queried_at": null,
+        "coverage_complete": false
+      }
+    ]
+  },
+  "databases_dropped": 0,
+  "preexisting_database_writes": 0,
+  "production_modified": false,
+  "deployed": false
+}

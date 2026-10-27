@@ -18,9 +18,9 @@ export function mergeOperationalContext(previous, incoming, organizationId) {
   if (exploring) next.projectTerritory = old.projectTerritory || old.project?.metadata?.territory || old.territory || null;
   delete next.preserveProject;
   const restoringProject = incoming.project?.analysis_run_id === incoming.analysis_run_id && selected && selected === incoming.project?.metadata?.territory;
-  const pickers = ['soiPicker', 'assetPicker', 'projectPicker', 'candidatePicker'];
+  const pickers = ['soiPicker', 'assetPicker', 'projectPicker', 'candidatePicker', 'territorialTool'];
   const activePicker = pickers.find((key) => incoming[key]);
-  if (activePicker) pickers.filter((key) => key !== activePicker).forEach((key) => { next[key] = key === 'soiPicker' ? null : false; });
+  if (activePicker) pickers.filter((key) => key !== activePicker).forEach((key) => { next[key] = ['soiPicker','territorialTool'].includes(key) ? null : false; });
   if (changed && !exploring) {
     next.analysis_run_id = restoringProject || incoming.analysis_run_id !== old.analysis_run_id ? incoming.analysis_run_id ?? null : null;
     next.project_name = next.analysis_run_id || incoming.startComparison ? incoming.project_name ?? null : null;

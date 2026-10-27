@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-10-27T16:08:48.846Z",
+  "mode": "prepared_sources_only_no_deployment",
+  "checks": [
+    {
+      "type": "api",
+      "source": "soi-api-1793117323783",
+      "files_verified": 304,
+      "passed": true
+    },
+    {
+      "type": "web",
+      "source": "soi-web-1793117328220",
+      "files_verified": 198,
+      "passed": true
+    }
+  ]
+}

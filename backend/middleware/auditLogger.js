@@ -25,21 +25,21 @@ module.exports = function auditLogger(req, res, next) {
 
   const startTime = Date.now();
   res.on('finish', () => {
-    const requestPath = (req.originalUrl || req.path).split('?')[0];
+    const requestPath = (req.originalUrl || req.path).split('?')[0].replace(/^\/api(?=\/|$)/,'') || '/';
     const segments = requestPath.split('/').filter(Boolean);
     const resourceType = segments[0] || 'root';
     const resourceId = segments.length > 1 ? segments[1] : null;
-    const sanitaryScience=/^\/soi\/sanitary\/(optimization|predict|coverage|climate)(?:\/|$)/.test(req.originalUrl||'');
+    const sanitaryScience=/^\/soi\/sanitary\/(optimization|predict|coverage|climate)(?:\/|$)/.test(requestPath);
     const metadata = {
       duration_ms: Date.now() - startTime,
       ip: req.ip,
       user_agent: req.get('user-agent') || null,
-      body: /^\/(feed(?:\/|$)|auth(?:\/|$)|assets\/layers\/horizontal-property(?:\/|$)|computational(?:\/|$)|integrations(?:\/|$))/.test(req.originalUrl||'') ? {content:'omitted_for_privacy'} : sanitaryScience ? {analysis_payload:'omitted_for_retention_policy',operation:req.body?.operation||null} : req.originalUrl?.includes('/soi/bsie') ? { analysis_payload: 'omitted_for_retention_policy', operation: req.body?.operation } : (req.originalUrl?.includes('/soi/trips') || req.originalUrl?.includes('/soi/fleet') || req.originalUrl?.includes('/soi/bsie'))
+      body: /^\/(feed(?:\/|$)|auth(?:\/|$)|comparisons(?:\/|$)|assets\/layers\/horizontal-property(?:\/|$)|computational(?:\/|$)|integrations(?:\/|$))/.test(requestPath) ? {content:'omitted_for_privacy'} : sanitaryScience ? {analysis_payload:'omitted_for_retention_policy',operation:req.body?.operation||null} : requestPath.includes('/soi/bsie') ? { analysis_payload: 'omitted_for_retention_policy', operation: req.body?.operation } : (requestPath.includes('/soi/trips') || requestPath.includes('/soi/fleet') || requestPath.includes('/soi/bsie'))
         ? { gps_payload: 'omitted_for_retention_policy', point_count: Array.isArray(req.body?.points) ? req.body.points.length : undefined, state: req.body?.state }
-        : req.originalUrl?.includes('/soi/imports')
+        : requestPath.includes('/soi/imports')
           ? { import_payload: 'omitted', format: req.body?.format, preview_hash: req.body?.preview_hash }
           : sanitizeBody(req.body),
-      query: (req.originalUrl?.includes('/soi/trips') || req.originalUrl?.includes('/soi/fleet') || req.originalUrl?.includes('/soi/bsie')) ? null : sanitizeBody(req.query),
+      query: (requestPath.includes('/soi/trips') || requestPath.includes('/soi/fleet') || requestPath.includes('/soi/bsie')) ? null : sanitizeBody(req.query),
     };
     const auditTask=logAuditEvent({
       organization_id: req.organization?.organization_id || req.user?.organization_id || null,

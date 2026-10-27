@@ -1,4 +1,5 @@
 import SpatialAnalysisPanel from '../components/SpatialAnalysisPanel';
+import TerritorialComparator from '../components/TerritorialComparator';
 import { sourceLabel } from '../lib/sourceLabel.mjs';
 import { contextFromProject } from '../lib/projectContext.mjs';
 import Button from '../components/ui/Button';
@@ -414,5 +415,5 @@ function ConfigurableComparator({ operationalContext, onNavigate }) {
 export default function AdvancedComparator(props) {
   const [mode, setMode] = useState(props.operationalContext?.comparison_mode || 'existing');
   useEffect(() => { if (props.operationalContext?.comparison_mode) setMode(props.operationalContext.comparison_mode); }, [props.operationalContext?.comparison_mode]);
-  return <><div className="form-actions"><Button variant={mode === 'configurable' ? 'primary' : 'secondary'} aria-pressed={mode === 'configurable'} onClick={() => setMode('configurable')}>Criterios configurables</Button><Button variant={mode === 'existing' ? 'primary' : 'secondary'} aria-pressed={mode === 'existing'} onClick={() => setMode('existing')}>Análisis territorial</Button></div>{mode === 'existing' ? <LegacyAdvancedComparator {...props} /> : <ConfigurableComparator {...props} />}<SpatialAnalysisPanel key={props.operationalContext?.analysis_run_id||'organization'} projectId={props.operationalContext?.analysis_run_id}/></>;
+  return <><div className="form-actions"><Button variant={mode === 'visual' ? 'primary' : 'secondary'} aria-pressed={mode === 'visual'} onClick={() => props.onNavigate?.('portfolio-comparator',{...props.operationalContext,comparison_mode:'visual',territorialTool:null})}>Comparar en mapa</Button><Button variant={mode === 'configurable' ? 'primary' : 'secondary'} aria-pressed={mode === 'configurable'} onClick={() => props.onNavigate?.('portfolio-comparator',{...props.operationalContext,comparison_mode:'configurable',territorialTool:null})}>Criterios configurables</Button><Button variant={mode === 'existing' ? 'primary' : 'secondary'} aria-pressed={mode === 'existing'} onClick={() => props.onNavigate?.('portfolio-comparator',{...props.operationalContext,comparison_mode:'existing',territorialTool:null})}>Análisis territorial</Button></div>{mode === 'visual' ? <TerritorialComparator {...props}/> : mode === 'existing' ? <LegacyAdvancedComparator {...props} /> : <ConfigurableComparator {...props} />}<SpatialAnalysisPanel key={props.operationalContext?.analysis_run_id||'organization'} projectId={props.operationalContext?.analysis_run_id}/></>;
 }

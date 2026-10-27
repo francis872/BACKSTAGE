@@ -37,7 +37,7 @@ import ProbabilityEngine from './pages/ProbabilityEngine';
 
 import { apiRequest } from './lib/api';
 import { clearSession, establishSession, getSessionUser, getSessionToken, setSession, getBrowserValue } from './lib/auth';
-import { clearStoredOperationalContext, getStoredOperationalContext, setStoredOperationalContext } from './lib/operationalContext';
+import { clearStoredOperationalContext, getStoredOperationalContext, setStoredOperationalContext, historySafeOperationalContext } from './lib/operationalContext';
 
 const TerritorialExplorer = lazy(() => import('./pages/NativeTerritorialExplorer'));
 import AssetsWorkspace from './pages/AssetsWorkspace';
@@ -182,19 +182,24 @@ const BackstageApp = () => {
     const params=new URLSearchParams({page:targetPage});
     if(nextContext?.analysis_run_id)params.set('project',nextContext.analysis_run_id);
     if(nextContext?.comparison_id)params.set('comparison',nextContext.comparison_id);
-    navigate(`/dashboard?${params}`, {state:{workspace:{user_id:sessionUser?.user_id,organization_id:sessionUser?.organization_id,context:nextContext}}});
+    if(nextContext?.territorial_study_id&&nextContext?.comparison_mode==='visual')params.set('study',nextContext.territorial_study_id);
+    const volatileId=crypto.randomUUID();
+    historyContexts.current.set(volatileId,{user_id:sessionUser?.user_id,organization_id:sessionUser?.organization_id,context:nextContext});
+    while(historyContexts.current.size>160)historyContexts.current.delete(historyContexts.current.keys().next().value);
+    navigate(`/dashboard?${params}`, {replace:context?.replaceWorkspace===true,state:{workspace:{user_id:sessionUser?.user_id,organization_id:sessionUser?.organization_id,volatile_id:volatileId,context:historySafeOperationalContext(nextContext)}}});
   };
 
   useEffect(() => {
     if(!sessionUser)return;
-    const frame=location.state?.workspace||historyContexts.current.get(location.key);
+    const storedFrame=location.state?.workspace;
+    const frame=historyContexts.current.get(storedFrame?.volatile_id)||storedFrame||historyContexts.current.get(location.key);
     if(frame&&String(frame.user_id)===String(sessionUser.user_id)&&String(frame.organization_id)===String(sessionUser.organization_id)){
       setOperationalContext(frame.context);if(frame.context)setStoredOperationalContext(frame.context);else clearStoredOperationalContext();return;
     }
     const params=new URLSearchParams(location.search);
     const id=value=>/^[1-9][0-9]*$/.test(value||'')&&Number.isSafeInteger(Number(value))?Number(value):null;
-    const project=id(params.get('project')),comparison=id(params.get('comparison'));
-    if(project||comparison)setOperationalContext({organization_id:sessionUser.organization_id,analysis_run_id:project,comparison_id:comparison,comparison_mode:comparison?'configurable':'existing'});
+    const project=id(params.get('project')),comparison=id(params.get('comparison')),study=id(params.get('study'));
+    if(project||comparison||study)setOperationalContext({organization_id:sessionUser.organization_id,analysis_run_id:project,comparison_id:comparison,territorial_study_id:study,comparison_mode:study?'visual':comparison?'configurable':'existing'});
   }, [location.key,sessionUser?.user_id,sessionUser?.organization_id]);
 
   useEffect(() => {
