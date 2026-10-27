@@ -7,7 +7,7 @@ test('Preview environment includes both Mongo names, runtime target and explicit
  require('../infrastructure/runtimeConfiguration').assertRuntimeConfiguration({...v,VERCEL:'1',VERCEL_ENV:'preview'});
 });
 test('staging preparation rejects missing encryption, mismatched Mongo targets and production without returning private values',()=>{
- for(const override of [{HEBRA_ENCRYPTION_KEYS:''},{HEBRA_ACTIVE_KEY_ID:'missing'},{BACKSTAGE_RUNTIME_ENV:'production'},{MONGODB_DB:'another'},{BACKSTAGE_STAGING_TARGET_SHA256:''},{BACKSTAGE_PRODUCTION_TARGET_SHA256:env().BACKSTAGE_STAGING_TARGET_SHA256}])assert.throws(()=>contract.apiEnvironment({...env(),...override},secrets),e=>e.code==='STAGING_CONTRACT_INVALID'&&!e.message.includes(key)&&!e.message.includes(secrets.jwt));
+ for(const override of [{HEBRA_ENCRYPTION_KEYS:''},{HEBRA_ACTIVE_KEY_ID:'missing'},{BACKSTAGE_RUNTIME_ENV:'production'},{MONGODB_DB:'another'},{BACKSTAGE_STAGING_TARGET_SHA256:''},{BACKSTAGE_PRODUCTION_TARGET_SHA256:''},{BACKSTAGE_PRODUCTION_TARGET_SHA256:env().BACKSTAGE_STAGING_TARGET_SHA256}])assert.throws(()=>contract.apiEnvironment({...env(),...override},secrets),e=>e.code==='STAGING_CONTRACT_INVALID'&&!e.message.includes(key)&&!e.message.includes(secrets.jwt));
  assert.throws(()=>contract.apiEnvironment(env(),{...secrets,jwt:'short'}));assert.throws(()=>contract.apiEnvironment(env(),{...secrets,rpc:''}));
 });
 test('only the two dedicated protected Preview projects can be targeted; production and arbitrary names are rejected',()=>{
