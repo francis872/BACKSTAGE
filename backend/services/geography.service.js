@@ -40,7 +40,7 @@ function integer(value, fallback, min, max, field) {
 
 function precision(type) {
   if (['house', 'building', 'address'].includes(type)) return 'address';
-  if (['road', 'street', 'residential', 'motorway'].includes(type)) return 'street';
+  if (['road', 'street', 'residential', 'motorway', 'footway', 'pedestrian', 'path'].includes(type)) return 'street';
   if (['city', 'town', 'village', 'municipality', 'place', 'locality', 'neighborhood'].includes(type)) return 'locality';
   if (['state', 'country', 'administrative', 'region', 'district'].includes(type)) return 'administrative';
   return 'unknown';
@@ -110,8 +110,11 @@ function createGeographyService({
       const source = { name: 'User coordinates', dataMode: 'user_provided', attribution: null };
       return { results: [{ id: `coordinates:${point.join(',')}`, name: point.join(', '), displayName: `Longitud ${point[0]}, latitud ${point[1]}`, coordinates: point, geometry: { type: 'Point', coordinates: point }, source, precision: { level: 'user_coordinates', accuracyM: null }, validation: { coordinates: 'valid_wgs84', address: 'not_geocoded' } }], source, validation: { result: 'user_coordinates' } };
     }
-    quota(organizationId);
     const limit = integer(query.limit, 5, 1, 5, 'limit');
+    // Use the already authorized persistent geocoder for explicit addresses too.
+    // A search never silently selects its first match; the caller must confirm.
+    if(mapboxToken&&mapboxPermanent){const result=await autocomplete(organizationId,query);return{...result,validation:{result:result.results.length?'matches_found':'no_match',requires_selection:true}};}
+    quota(organizationId);
     let viewboxBias;
     if (query.viewbox != null) {
       viewboxBias = String(query.viewbox).split(',').map(Number);
@@ -119,7 +122,8 @@ function createGeographyService({
       if (viewboxBias.length !== 4 || !viewboxBias.every(Number.isFinite) || w < -180 || e > 180 || s < -90 || n > 90 || w >= e || s >= n) throw new ApiError(400, 'viewbox debe ser west,south,east,north WGS84 válido.');
     }
     const places = await resolver.geocodeTerritories(q, { limit, countryBias: query.countryBias, regionBias: query.regionBias, viewboxBias, bounded: query.bounded === 'true' });
-    return { results: places.map((p) => normalizedPlace(p)), source: OSM_SOURCE, validation: { result: places.length ? 'matches_found' : 'no_match' } };
+    const results=places.map((p) => normalizedPlace(p)),numbered=/#\s*\d|\b\d+[A-Za-z]?\s*-\s*\d+/.test(q),unresolved=numbered&&results.length>0&&!results.some(p=>p.precision.level==='address');
+    return { results, source: OSM_SOURCE, validation: { result: unresolved?'requires_clarification':places.length ? 'matches_found' : 'no_match',requires_selection:true,house_number_verified:false },...(unresolved?{clarification:{message:'Se encontraron calles o sectores, pero no se pudo verificar el número de la dirección ni un predio. Elige el barrio o tramo correcto, o añade una referencia.'}}:{}) };
   }
 
   async function autocomplete(organizationId, query = {}) {

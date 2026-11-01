@@ -11,6 +11,7 @@ import * as maplibregl from 'maplibre-gl';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { apiRequest } from '../lib/api';
+import { submitProject } from '../lib/projectCreation';
 import SpatialDataImporter from '../components/SpatialDataImporter';
 import SpatialDatasetAdmin from '../components/SpatialDatasetAdmin';
 import SpatialSearch from '../components/SpatialSearch';
@@ -20,6 +21,8 @@ import MapDrawingTools from '../components/MapDrawingTools';
 import RiskScenarioMap from '../components/RiskScenarioMap';
 import './NativeTerritorialExplorer.css';
 import CommunityKnowledgePanel from '../components/CommunityKnowledgePanel';
+import OfficialSelectionPanel from '../components/OfficialSelectionPanel';
+import {useOfficialMapLayers} from '../lib/useOfficialMapLayers';
 
 maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
@@ -342,7 +345,7 @@ function addBackstageLayers(map) {
   map.addLayer({id:'backstage-study-labels',type:'symbol',source:'backstage-study-selections',layout:{'text-field':['get','label'],'text-font':['Noto Sans Regular'],'text-size':13,'text-allow-overlap':true},paint:{'text-color':'#FFFFFF','text-halo-color':'#08090B','text-halo-width':2}});
 }
 
-function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialData, onNavigate, embedded = false, onCameraChange, economicOverlay, studySelectionEnabled=false, workspacePage='territorial-explorer' }) {
+function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialData, onNavigate, embedded = false, onCameraChange, economicOverlay, datasetOverlay, onSnapshot, studySelectionEnabled=false, workspacePage='territorial-explorer' }) {
   const studyEnabledRef=useRef(studySelectionEnabled);studyEnabledRef.current=studySelectionEnabled;
   const containerRef = useRef(null);
   const mapRef = useRef(null);
@@ -385,6 +388,8 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
   const [hoverName, setHoverName] = useState('');
   const propertyLayer = useLiveResource(`${PROPERTY_LAYER_PATH}/geojson`, 60000);
   const layerValues = operationalContext?.layers || EMPTY_LAYERS;
+  const officialLayers=useOfficialMapLayers(mapRef,mapReady,layerValues,geocodingViewbox,user.organization_id,datasetOverlay);
+  const officialGeometry=studySelectionEnabled?operationalContext?.territorialStudy?.selections?.at(-1)?.geometry:selected?.geometry||operationalContext?.territory?.geometry;
   useEffect(()=>{setMapView(operationalContext?.mapView||'2d');},[operationalContext?.mapView]);
   operationalContextRef.current = operationalContext;
   onNavigateRef.current = onNavigate;
@@ -444,20 +449,15 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
     if (!selected) return;
     setMessage('Creando borrador de proyecto…');
     try {
-      const response = await apiRequest('/analysis/projects', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const data = await submitProject({
           project_name: `Proyecto en ${selected.city || selected.name}`,
           city: selected.city || selected.name,
           objective: 'Proyecto iniciado desde el territorio seleccionado en Explorer.',
           territory: selected,
           analysis_context: { ...operationalContextRef.current, mapContext: mapContextRef.current || operationalContextRef.current?.mapContext || null },
           selected_assets: [],
-        }),
+          dataset_refs: operationalContextRef.current?.geo_snapshot_refs || [],
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'No se pudo crear el proyecto.');
       onNavigateRef.current?.('portfolio-projects', {
         ...operationalContextRef.current,
         project: data,
@@ -725,7 +725,14 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
         onNavigateRef.current?.('portfolio-assets', { territory, assetPicker: false, assetImport: false, assetDraft });
         return;
       }
-      if (!context?.candidatePicker) return;
+      if (!context?.candidatePicker) {
+        const interactive=['backstage-location-points','backstage-location-lines','backstage-location-polygons','backstage-ph-points','backstage-ph-lines','backstage-ph-polygons','backstage-comparison-candidate-points','backstage-live-places-points'].filter(id=>map.getLayer(id));
+        if(interactive.length&&map.queryRenderedFeatures(event.point,{layers:interactive}).length)return;
+        const p=[((event.lngLat.lng+540)%360)-180,event.lngLat.lat],geometry={type:'Point',coordinates:p};
+        setSelected({name:'Punto seleccionado en el mapa',type:'map_point',coordinates:p,geometry,source:'Selección del usuario; precisión no verificada'});
+        map.getSource('backstage-selected-territory')?.setData({type:'FeatureCollection',features:[{type:'Feature',geometry,properties:{name:'Punto seleccionado'}}]});
+        return;
+      }
       const coordinates = [event.lngLat.lng, event.lngLat.lat];
       const candidate = {
         id: `custom:${Math.round(coordinates[0]*1e6)}:${Math.round(coordinates[1]*1e6)}`,
@@ -785,7 +792,10 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
     });
     map.on('mouseenter', 'backstage-location-points', () => { map.getCanvas().style.cursor = 'pointer'; });
     map.on('mouseleave', 'backstage-location-points', () => { map.getCanvas().style.cursor = ''; });
+    const resizeObserver = new ResizeObserver(() => map.resize());
+    resizeObserver.observe(containerRef.current);
     return () => {
+      resizeObserver.disconnect();
       window.clearTimeout(moveTimer);
       terrainAbortRef.current?.abort();
       tileAbortRef.current?.abort();
@@ -924,10 +934,12 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
     {key:'places',label:'Lugares e infraestructura',available:!!publicPlaces.data,source:'OpenStreetMap / OpenFreeMap',reason:publicPlaces.error?'La consulta no está disponible':'Selecciona un lugar para consultar'},
     {key:'routes',label:'Rutas planificadas',available:true,source:'Ruta calculada o aportada',legend:'Planificación; no representa GPS en vivo'},
     {key:'imported',label:'Datos importados',available:true,source:'Fuentes registradas de la organización'},
+    ...officialLayers.layers,
+    {key:'geo_repository',label:'Fuentes guardadas',available:true,manageOnly:true,source:'GeoRepository privado de la organización',manageLabel:'Abrir fuentes guardadas'},
     ...['Satélite','Tráfico en vivo','Calidad del aire','Objetos orbitales'].map((label,i)=>({key:`unavailable-${i}`,label,available:false,reason:'Sin fuente autorizada conectada'})),
   ];
   return (
-    <section className={embedded?'explorer-map embedded':'explorer-map'} data-map-ready={mapReady} data-map-view={mapView}>
+    <section className={embedded?'explorer-map embedded':'explorer-map'} data-map-ready={mapReady} data-map-view={mapView} data-official-feature-count={officialLayers.featureCount} data-drawing-active={studySelectionEnabled&&Boolean(operationalContext?.territorialTool)}>
       {economicOverlay&&<div role="status" aria-label="Leyenda de saldos económicos"><strong>{economicOverlay.title}</strong><p>{economicOverlay.legend}</p><small>{economicOverlay.omitted_unlocated} entidades sin geometría propia omitidas; captura {new Date(economicOverlay.captured_at).toLocaleString()}.</small></div>}
       <div className="score-row">
         <div>
@@ -947,7 +959,9 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
         </div>
       </div>
       {mapView === '3d' && <div className="form-actions"><label>Resaltar alturas <input type="range" min="0.5" max="3" step="0.25" defaultValue="1" onChange={(event) => {const map=mapRef.current;if(map?.isStyleLoaded()&&map.getSource('soi-dem'))map.setTerrain({ source: 'soi-dem', exaggeration: Number(event.target.value) });}} /></label><p>Permite resaltar visualmente las diferencias de altura del terreno.</p></div>}
-      <MapLayerControl layers={layerList} values={layerValues} onChange={(key,value)=>onNavigate?.(workspacePage,{layers:{...layerValues,[key]:value},replaceWorkspace:true})} onManage={key=>{if(key==='horizontal_property')onNavigate?.('territorial-explorer',{property_layer_open:true});}} />
+      <MapLayerControl layers={layerList} values={layerValues} onChange={(key,value)=>{if(value&&key.startsWith('igac-')){const b=mapRef.current?.getBounds();if(b&&(b.getEast()-b.getWest()>.5||b.getNorth()-b.getSouth()>.5))mapRef.current.easeTo({center:coordinatesOf(selected)||coordinatesOf(operationalContext?.territory)||mapCenter,zoom:12,duration:400});}onNavigate?.(workspacePage,{layers:{...layerValues,[key]:value},replaceWorkspace:true});}} onManage={key=>{if(key==='horizontal_property')onNavigate?.('territorial-explorer',{property_layer_open:true});if(key==='geo_repository')onNavigate?.(workspacePage,{geo_repository_open:true,replaceWorkspace:true});}} />
+      {officialLayers.warnings.length>0&&<p className="auth-hint" role="status">{officialLayers.warnings.join(' ')} El mapa y las otras herramientas siguen disponibles.</p>}
+      {['Point','Polygon'].includes(officialGeometry?.type)&&<OfficialSelectionPanel geometry={officialGeometry} user={user} onSnapshot={onSnapshot} projectId={operationalContext?.analysis_run_id}/>}
       {terrainLoading && <p className="auth-hint" role="status">Cargando terreno para esta vista…</p>}
       {terrainError && <div className="message" role="alert"><p>No pudimos cargar el terreno de este lugar. {terrainError}</p><button type="button" className="secondary" disabled={terrainLoading} onClick={() => reloadTerrainRef.current?.()}>Volver a cargar el terreno</button></div>}
       {terrain?.dataMode === 'procedural' && (
@@ -1052,7 +1066,7 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
       </details>
 
       {terrain && (
-        <p className="auth-hint">{terrain.dataMode === 'procedural' ? 'Elevación procedimental, no DEM' : `Fuente: ${terrain.source?.name || terrain.provenance?.name || terrain.provenance?.source || 'sin especificar'}`} · {terrain.statistics.minElevation.toFixed(0)}–{terrain.statistics.maxElevation.toFixed(0)} m · relieve {terrain.statistics.relief.toFixed(0)} m · {terrain.parts?.length || 1} malla(s) de {terrain.resolution}×{terrain.resolution}</p>
+        <details className="terrain-source-details"><summary>Fuente del relieve</summary><p>{terrain.dataMode === 'procedural' ? 'Alturas simuladas; no son mediciones del terreno.' : `Fuente: ${terrain.source?.name || terrain.provenance?.name || terrain.provenance?.source || 'sin especificar'}`}</p><p>Alturas del modelo en la vista: {terrain.statistics.minElevation.toFixed(0)}–{terrain.statistics.maxElevation.toFixed(0)} m. No sustituyen un levantamiento topográfico.</p></details>
       )}
       <details><summary>Información cartográfica avanzada</summary><p className="auth-hint">Teselas XYZ nivel {dataZoom} · {visibleFeatureCount} objetos importados visibles. La fecha y precisión dependen de cada fuente. Globo conserva el territorio; no incluye telemetría orbital.</p></details>
       {message && <p className="message">{message}</p>}

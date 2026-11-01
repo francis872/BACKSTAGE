@@ -47,6 +47,7 @@ export default async function handler(req, res) {
       method: req.method,
       headers,
       redirect: 'error',
+      signal: AbortSignal.timeout(50000),
       body: requestBody,
     });
     const contentType = response.headers.get('content-type') || '';
@@ -60,6 +61,7 @@ export default async function handler(req, res) {
     return res.send(await response.text());
   } catch (error) {
     console.error(JSON.stringify({event:'proxy.request.failed',code:'BACKEND_UNAVAILABLE'}));
-    return res.status(502).json({ error: 'Backend no disponible.' });
+    const timeout = error.name === 'TimeoutError' || error.name === 'AbortError';
+    return res.status(timeout ? 504 : 502).json({ error: timeout ? 'La API de BACKSTAGE no respondió a tiempo. Si estabas guardando, comprueba el resultado antes de repetir la operación.' : 'No se pudo conectar con la API de BACKSTAGE. Intenta de nuevo en un momento.', code: timeout ? 'BACKEND_TIMEOUT' : 'BACKEND_UNAVAILABLE', outcome_unknown: !['GET', 'HEAD'].includes(req.method) });
   }
 }

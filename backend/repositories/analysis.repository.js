@@ -1,4 +1,7 @@
 const d=require('../infrastructure/atlasDocuments');
+const ApiError=require('../utils/ApiError');
+const {digest}=require('../services/hebraCipher.service');
+const projectIndexes=new WeakMap();
 const {haversineDistance,pointInPolygon}=require('../spatial/core');
 const filter=(run,org)=>({analysis_run_id:d.id(run),...(org!=null?d.org(org):{})});
 const patch=({analysisRunId,organizationId},metadata={},fields={},extra={})=>d.update('analysis_runs',filter(analysisRunId,organizationId),{...Object.fromEntries(Object.entries(metadata).map(([k,v])=>[`metadata.${k}`,v])),...fields},extra);
@@ -65,12 +68,26 @@ const listAnalysisRuns=({organizationId,limit=20})=>d.find('analysis_runs',d.org
 const saveProbabilityResult=input=>patch(input,{probability_result:input.probabilityResult||{},probability_completed_at:new Date(),probability_completed_by_user_id:input.userId||null});
 async function getProbabilityResult(input){const row=await d.one('analysis_runs',filter(input.analysisRunId,input.organizationId));return row?{analysis_run_id:row.analysis_run_id,probability_result:row.metadata?.probability_result||null,probability_completed_at:row.metadata?.probability_completed_at||null,probability_completed_by_user_id:row.metadata?.probability_completed_by_user_id||null}:null;}
 async function createOperationalProject(input,{database,session,nextId=d.nextId}={}){
+ const creationKey=input.idempotencyKey;
+ if(creationKey!=null&&!/^[A-Za-z0-9_-]{16,128}$/.test(creationKey))throw new ApiError(400,'La clave de creación del proyecto no es válida.');
+ const scope=creationKey?{organization_id:input.organizationId,requested_by_user_id:input.requestedByUserId||null,creation_key:creationKey}:null;
+ const inputHash=creationKey?digest({projectName:input.projectName,city:input.city||null,objective:input.objective||null,metadata:input.metadata||{}}):null;
+ const replay=existing=>{if(existing.creation_sha256!==inputHash)throw new ApiError(409,'Esta solicitud ya creó un proyecto con otros datos. Revisa el proyecto antes de volver a crear.');return d.cleanDocument(existing);};
+ if(!database){
+  if(creationKey){const db=await d.getMongoDatabase();if(!projectIndexes.has(db)){const index=db.collection('analysis_runs').createIndex({organization_id:1,requested_by_user_id:1,creation_key:1},{name:'project_creation_v1',unique:true,partialFilterExpression:{creation_key:{$type:'string'}}}).catch(error=>{projectIndexes.delete(db);throw error;});projectIndexes.set(db,index);}await projectIndexes.get(db);}
+  try{return await d.withMongoTransaction((db,tx)=>createOperationalProject(input,{database:db,session:tx}));}
+  catch(error){if(creationKey&&error.code===11000){const existing=await d.one('analysis_runs',scope);if(existing)return replay(existing);}throw error;}
+ }
+ if(scope){const existing=await database.collection('analysis_runs').findOne(scope,{session});if(existing)return replay(existing);}
+ const sourceRefs=[];for(const snapshotId of input.metadata?.geo_snapshot_refs||[]){if(typeof snapshotId!=='string'||!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(snapshotId))throw new ApiError(400,'Referencia geográfica no válida.');const source=await database.collection('geo_snapshots').findOne({organization_id:input.organizationId,snapshot_id:snapshotId},{session});if(!source)throw new ApiError(404,'Una fuente geográfica no está disponible en esta organización.');sourceRefs.push(source);}
  const row={...analysisRunRecord({...input,metadata:{analysis_type:'operational_project',workflow_created_at:new Date().toISOString(),...input.metadata}}),status:'pending'};
- if(!database)return d.withMongoTransaction((db,tx)=>createOperationalProject(input,{database:db,session:tx}));
- const now=new Date();const document={...row,analysis_run_id:await nextId('analysis_runs',session),created_at:now,updated_at:now};
+ const now=new Date();const document={...row,...(scope?{creation_key:creationKey,creation_sha256:inputHash}:{}),analysis_run_id:await nextId('analysis_runs',session),created_at:now,updated_at:now};
  await database.collection('analysis_runs').insertOne(document,{session});
+ for(const source of sourceRefs){const ref={organization_id:input.organizationId,snapshot_id:source.snapshot_id,dataset_id:source.dataset_id,revision:source.revision,content_sha256:source.content_sha256,target_kind:'project',target_id:document.analysis_run_id};await database.collection('geo_references').updateOne(ref,{$setOnInsert:{...ref,created_by:input.requestedByUserId||null,created_at:now}},{upsert:true,session});}
  if(input.requestedByUserId)await require('../services/platformAudit.service').appendPlatformAudit({nextId,cleanDocument:d.cleanDocument},database,session,{organizationId:input.organizationId,userId:input.requestedByUserId},'project.created','analysis_runs',document.analysis_run_id,{comparison_snapshot_id:document.metadata.comparison_snapshot_id||null});
- return d.cleanDocument(document);
+ const event={organization_id:input.organizationId,analysis_run_id:document.analysis_run_id,actor_user_id:input.requestedByUserId||null,operational_event_id:await nextId('operational_events',session),event_type:'project.created',severity:'info',title:'Proyecto operativo creado',message:document.project_name,target:'territorial-explorer',payload:{},dedupe_key:null,resolved_at:null,created_at:now,updated_at:now};
+ await database.collection('operational_events').insertOne(event,{session});
+ const result=d.cleanDocument(document);Object.defineProperty(result,'committedEvent',{value:event,enumerable:false});return result;
 }
 async function listProjectCandidates({analysisRunId,organizationId}){if(!await d.one('analysis_runs',filter(analysisRunId,organizationId)))return [];const rows=await d.find('analysis_run_candidates',filter(analysisRunId,organizationId),{selected_at:1});return Promise.all(rows.map(async row=>({...await d.one('locations',{...d.org(organizationId),location_id:row.location_id}),...row})));}
 async function addProjectCandidate({analysisRunId,locationId,organizationId,userId}){if(!await d.one('analysis_runs',filter(analysisRunId,organizationId))||!await d.one('locations',{...d.org(organizationId),location_id:d.id(locationId)}))return null;const q={...filter(analysisRunId,organizationId),location_id:d.id(locationId)};const c=await d.collection('analysis_run_candidates');const value={...q,analysis_run_candidate_id:await d.nextId('analysis_run_candidates'),selected_by_user_id:userId||null,selected_at:new Date()};return d.cleanDocument(await c.findOneAndUpdate(q,{$setOnInsert:value},{upsert:true,returnDocument:'after',includeResultMetadata:false}));}

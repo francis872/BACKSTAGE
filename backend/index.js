@@ -77,6 +77,8 @@ app.use('/locations', locationsRoutes);
 app.use('/assets', require('./routes/assets.routes'));
 app.use('/comparisons', require('./routes/comparisons.routes'));
 app.use('/geography', require('./routes/geography.routes'));
+app.use('/official', require('./routes/officialLayers.routes').createOfficialLayersRouter());
+app.use('/georepository', require('./routes/geoRepository.routes').createGeoRepositoryRouter());
 app.use('/insights', insightsRoutes);
 app.use('/real-estate', realEstateRoutes);
 app.use('/retail-zones', retailZonesRoutes);

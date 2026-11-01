@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-11-01T20:47:22.777Z",
+  "baseline": {
+    "backend_passed": 509,
+    "backend_skipped": 1,
+    "frontend_passed": 52
+  },
+  "final": {
+    "backend_total": 521,
+    "backend_passed": 520,
+    "backend_skipped": 1,
+    "backend_failed": 0,
+    "frontend_total": 57,
+    "frontend_passed": 57,
+    "frontend_failed": 0,
+    "build": "passed",
+    "browser_checks": 23,
+    "browser_persistence": "isolated_fixture",
+    "browser_external_sources": "actual_public_IGAC_geocoder_and_MapLibre",
+    "core_UI_fixtures": "passed"
+  },
+  "new_increment_Atlas_persistence": "pending",
+  "production_changes": 0,
+  "deployed": false,
+  "github_published": false,
+  "original_worktree_changed_paths": 505,
+  "screenshots": {
+    "review": "visually_reviewed",
+    "human_unassisted_acceptance": "pending"
+  }
+}

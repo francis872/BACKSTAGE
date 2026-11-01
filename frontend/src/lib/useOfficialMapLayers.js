@@ -1,0 +1,14 @@
+import {useEffect,useState} from 'react';
+import {apiRequest} from './api';
+import {useLiveResource} from './useLiveResource';
+const EMPTY={type:'FeatureCollection',features:[]};
+export function useOfficialMapLayers(mapRef,mapReady,values,viewport,organizationId,datasetOverlay){
+ const catalog=useLiveResource('/official/layers',3600000),[warnings,setWarnings]=useState([]),[featureCount,setFeatureCount]=useState(0);
+ const layers=catalog.data?.layers||[],ids=layers.filter(l=>values[l.id]===true).map(l=>l.id),enabled=ids.join(',');
+ useEffect(()=>{const map=mapRef.current;if(!mapReady||!map)return;if(!map.getSource('backstage-official')){map.addSource('backstage-official',{type:'geojson',data:EMPTY});map.addLayer({id:'backstage-official-fill',type:'fill',source:'backstage-official',filter:['==',['geometry-type'],'Polygon'],paint:{'fill-color':['get','layer_color'],'fill-opacity':.12}});map.addLayer({id:'backstage-official-line',type:'line',source:'backstage-official',filter:['in',['geometry-type'],['literal',['LineString','Polygon']]],paint:{'line-color':['get','layer_color'],'line-width':2}});map.addLayer({id:'backstage-official-point',type:'circle',source:'backstage-official',filter:['==',['geometry-type'],'Point'],paint:{'circle-color':['get','layer_color'],'circle-radius':5}});}
+  const c=new AbortController();setWarnings([]);const bounds=viewport||(()=>{const b=map.getBounds();return[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()];})();
+  async function load(){const results=await Promise.all(ids.map(async id=>{try{const r=await apiRequest(`/official/layers/${id}/features?bbox=${encodeURIComponent(bounds.join(','))}`,{signal:c.signal}),b=await r.json();if(!r.ok)throw Error(b.error||'La capa oficial no está disponible.');const layer=layers.find(l=>l.id===id);return{features:b.geojson.features.map(f=>({...f,properties:{...f.properties,layer_color:layer.color,official_layer:id}}))};}catch(e){return{features:[],warning:c.signal.aborted?null:e.message};}}));if(c.signal.aborted)return;const stored=datasetOverlay?.features||[],features=[...results.flatMap(r=>r.features),...stored.map(f=>({...f,properties:{...f.properties,layer_color:'#b4e0ba'}}))];map.getSource('backstage-official')?.setData({type:'FeatureCollection',features});setFeatureCount(features.length);setWarnings([...new Set(results.map(r=>r.warning).filter(Boolean))]);}
+  load();return()=>c.abort();
+ },[mapReady,enabled,JSON.stringify(viewport),organizationId,datasetOverlay]);
+ return{layers:layers.map(l=>({key:l.id,label:l.label,available:true,source:'IGAC · CC BY 4.0',region:'Cobertura real según la consulta; Colombia',updatedAt:l.reference_period||'Fecha no declarada',color:l.color,legend:l.label,defaultOn:false})),featureCount,warnings:catalog.error?[catalog.error,...warnings]:warnings};
+}

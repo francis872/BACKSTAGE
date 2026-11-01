@@ -1,0 +1,27 @@
+{
+  "status": "verified",
+  "checked_at": "2026-11-01T20:15:22.245Z",
+  "control_plane": {
+    "checked_at": "2026-11-01T20:15:24.000Z",
+    "project_id": "6ae0e2120349e62a8663053c",
+    "cluster_id": "6ae0e23c0349e62a8663ebe8",
+    "host": "cluster0.qkymb6v.mongodb.net",
+    "control_plane_verified": true,
+    "role_and_cluster_scope_verified": true,
+    "network_access_list_verified": true,
+    "network_entries": 3,
+    "permanent_worldwide_access": false
+  },
+  "actual_database_connected": true,
+  "least_privilege": true,
+  "network_admission": true,
+  "attempts": [
+    {
+      "status": 200,
+      "code": null
+    }
+  ],
+  "production_changes": 0,
+  "credentials_changed": false,
+  "permissions_expanded": false
+}

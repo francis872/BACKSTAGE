@@ -495,16 +495,19 @@ async function listAnalysisRuns(organizationId, limit) {
 
 
 
-async function createOperationalProject(payload, sessionUser, organizationContext) {
+async function createOperationalProject(payload, sessionUser, organizationContext, {idempotencyKey} = {}) {
   const organizationId = organizationContext?.organization_id || sessionUser?.organization_id;
   if (!organizationId) throw new ApiError(403, 'No hay organización activa.');
   const projectName = String(payload.project_name || '').trim();
-  if (!projectName) throw new ApiError(400, 'project_name es obligatorio.');
+  if (!projectName || projectName.length > 200) throw new ApiError(400, 'El nombre del proyecto debe tener entre 1 y 200 caracteres.');
   const territory = payload.territory && typeof payload.territory === 'object' ? payload.territory : null;
+  if(payload.dataset_refs!=null&&(!Array.isArray(payload.dataset_refs)||payload.dataset_refs.length>10))throw new ApiError(400,'El proyecto admite hasta diez referencias geográficas.');
+  if(territory?.geometry){if(JSON.stringify(territory.geometry).length>100000)throw new ApiError(413,'La geometría del proyecto es demasiado grande; no se descartó silenciosamente.');require('../domain/geographicCoverage').inspectGeoJSON({type:'FeatureCollection',features:[{type:'Feature',geometry:territory.geometry,properties:{}}]},{maxBytes:110000,maxFeatures:1});}
   const territoryGeometry = territory?.geometry && JSON.stringify(territory.geometry).length <= 100000
     ? territory.geometry
     : null;
   const project = await analysisRepository.createOperationalProject({
+    idempotencyKey,
     projectName,
     city: payload.city || territory?.city || territory?.municipality || null,
     objective: payload.objective || 'Evaluar y comparar ubicaciones candidatas.',
@@ -527,13 +530,12 @@ async function createOperationalProject(payload, sessionUser, organizationContex
       analysis_profile: payload.analysis_profile || { criteria: [] },
       analysis_context: payload.analysis_context || null,
       selected_assets: Array.isArray(payload.selected_assets) ? payload.selected_assets.slice(0, 100) : [],
+      geo_snapshot_refs: Array.isArray(payload.dataset_refs) ? [...new Set(payload.dataset_refs)].slice(0,10) : [],
     },
   });
-  await operationalEvents.emit({
-    organizationId, analysisRunId: project.analysis_run_id, actorUserId: sessionUser?.user_id,
-    eventType: 'project.created', severity: 'info', title: 'Proyecto operativo creado',
-    message: project.project_name, target: 'territorial-explorer',
-  });
+  // The durable event and audit have already committed with the project.
+  // A websocket notification failure cannot turn a committed write into an HTTP failure.
+  if(project.committedEvent){try{require('../realtime/operationalEvents').publishOperationalEvent(project.committedEvent);}catch{require('../infrastructure/safeLogger').logFailure('project.notification.unavailable',{code:'REALTIME_UNAVAILABLE'});}}
   return project;
 }
 

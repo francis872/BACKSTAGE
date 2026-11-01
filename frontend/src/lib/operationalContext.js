@@ -89,6 +89,8 @@ export function setStoredOperationalContext(context) {
     mapView: ['2d','3d','globe'].includes(context.mapView) ? context.mapView : '2d',
     layers: context.layers && typeof context.layers === 'object' ? context.layers : {},
     property_layer_open: context.property_layer_open === true,
+    geo_repository_open: context.geo_repository_open === true,
+    geo_snapshot_refs: Array.isArray(context.geo_snapshot_refs)?context.geo_snapshot_refs.filter(v=>typeof v==='string').slice(0,10):[],
     property_entity_id: Number.isSafeInteger(context.property_entity_id) && context.property_entity_id > 0 ? context.property_entity_id : null,
     intent_type: context.intent_type || context.intentType || null,
     returnPage: context.returnPage || null,

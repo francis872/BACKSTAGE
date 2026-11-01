@@ -1,0 +1,63 @@
+/* The cartographic canvas always spans the workspace; tools overlay it. */
+.origin-shell .explorer-workspace-frame{position:relative;height:calc(100dvh - 76px);min-height:360px;padding:0;overflow:hidden;isolation:isolate}
+.explorer-workspace-frame:fullscreen{height:100dvh;width:100vw;background:var(--canvas)}
+.explorer-workspace-frame .unified-explorer{position:absolute;inset:0;margin:0}
+.explorer-workspace-frame .explorer-stage,.explorer-workspace-frame .has-panel .explorer-stage{position:absolute;inset:0;display:block;min-width:0}
+.explorer-workspace-frame .explorer-canvas,.explorer-workspace-frame .embedded.explorer-map,.explorer-workspace-frame .territorial-map{position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0;border-radius:0}
+.explorer-workspace-frame .embedded .territorial-map>div[aria-label]{height:100%!important;min-height:0;max-height:none}
+.explorer-workspace-frame>.universal-search{position:absolute;z-index:24;top:12px;left:12px;width:min(480px,calc(100% - 24px));max-height:65dvh;margin:0;padding:12px;border-radius:8px;overflow:auto;box-shadow:0 4px 20px #0006}
+.explorer-workspace-frame .universal-search .territory-live-controls{margin-top:8px}
+.explorer-workspace-frame .universal-search .place-query-field label{font-size:13px;margin-bottom:4px}
+.explorer-workspace-frame .universal-search .territory-live-controls input{padding:10px;font-size:15px}
+.explorer-workspace-frame .explorer-toolbar{position:absolute;right:12px;top:12px;z-index:30;max-width:calc(100% - 516px);padding:6px;margin:0;background:#17191df5;border:1px solid var(--border);border-radius:8px;gap:5px}
+.explorer-workspace-frame .explorer-toolbar details{margin-left:0}
+.explorer-workspace-frame .explorer-project-context{position:absolute;left:12px;bottom:12px;z-index:16;max-width:calc(100% - 24px);margin:0;padding:7px 10px;background:#17191df5;border:1px solid var(--border);border-radius:8px}
+.explorer-workspace-frame .explorer-project-context>strong{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.explorer-workspace-frame .explorer-capability-panel{position:absolute;inset:78px 12px 12px auto;z-index:28;width:min(440px,calc(100% - 24px));height:auto;max-height:none;padding:14px;background:#17191df5;box-shadow:0 4px 24px #0008;overflow:auto}
+.explorer-workspace-frame .explorer-capability-panel>header{position:sticky;top:-14px;padding:8px 0;z-index:5;background:#17191d}
+.explorer-workspace-frame .embedded>.score-row{position:absolute;top:80px;right:12px;z-index:18;padding:6px;background:#17191df5;border:1px solid var(--border);border-radius:8px;max-width:calc(100% - 516px)}
+.explorer-workspace-frame .has-panel .embedded>.score-row{top:auto;bottom:12px;right:464px;max-width:calc(100% - 490px)}
+.explorer-workspace-frame .embedded>.score-row details[open]{max-width:280px;max-height:45dvh;overflow:auto}
+.explorer-workspace-frame .map-layer-control{position:absolute;left:12px;bottom:72px;z-index:20;width:min(320px,calc(100% - 24px));max-height:55dvh;overflow:auto;margin:0;background:#17191df5;box-shadow:0 4px 20px #0006}
+.explorer-workspace-frame .map-layer-control>fieldset{grid-template-columns:minmax(0,1fr)}
+.explorer-workspace-frame .advanced-map-search,.explorer-workspace-frame .advanced-territorial-tools{position:absolute;left:12px;bottom:122px;z-index:19;max-width:min(420px,calc(100% - 24px));max-height:60dvh;overflow:auto;padding:8px 12px;margin:0;background:#17191df5;border:1px solid var(--border);border-radius:8px}
+.explorer-workspace-frame .advanced-territorial-tools{bottom:172px}
+.explorer-workspace-frame .card.territorial-inspector{position:absolute;inset:auto auto 224px 12px;z-index:22;width:min(360px,calc(100% - 24px));max-height:42dvh;overflow:auto;margin:0;box-shadow:0 4px 20px #0006}
+.explorer-workspace-frame .embedded>p.auth-hint,.explorer-workspace-frame .embedded>div.message{position:absolute;z-index:23;left:12px;bottom:12px;max-width:min(550px,calc(100% - 24px));max-height:25dvh;overflow:auto;padding:10px;background:#17191df5;border:1px solid var(--border);border-radius:8px;margin:0}
+.explorer-workspace-frame .embedded>div.form-actions{position:absolute;z-index:19;top:140px;right:12px;max-width:300px;background:#17191df5;padding:8px}
+.explorer-workspace-frame .map-hover-label{top:180px}
+.official-selection-panel{position:absolute;z-index:32;left:12px;bottom:224px;width:min(360px,calc(100% - 24px));max-height:55dvh;overflow:auto;padding:9px 12px;background:#17191df5;border:1px solid var(--border);border-radius:8px;box-shadow:0 4px 20px #0006;font-size:13px}
+.official-selection-panel>summary{cursor:pointer;min-height:32px;display:flex;align-items:center;font-weight:600}
+.official-selection-panel p{font-size:13px;line-height:1.5}.official-selection-panel h3{font-size:15px}.official-result{padding:10px 0;border-top:1px solid var(--border)}.official-result dl{display:grid;gap:6px;margin:10px 0;padding:8px;border:1px solid var(--border)}.official-result dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.official-result dt{color:var(--text-secondary);font-size:12px}.official-result dd{margin:0;overflow-wrap:anywhere}.official-result details{font-size:12px}
+.geo-snapshot-list{list-style:none;padding:0;display:grid;gap:12px}.geo-snapshot-list li{padding:12px;border:1px solid var(--border);border-radius:8px}.geo-snapshot-list h3{margin:0;font-size:16px}
+.explorer-workspace-frame .card.territorial-inspector{bottom:276px;max-height:32dvh}
+.explorer-workspace-frame .explorer-map[data-drawing-active=true]>.territorial-inspector,.explorer-workspace-frame .explorer-map[data-drawing-active=true]>.official-selection-panel{display:none}
+.terrain-source-details{position:absolute;z-index:20;bottom:12px;left:12px;max-width:min(350px,calc(100% - 24px));padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:#17191df5;font-size:13px}.terrain-source-details summary{cursor:pointer}.terrain-source-details p{font-size:13px;line-height:1.5}
+.explorer-workspace-frame .explorer-map[data-drawing-active=true]>.terrain-source-details{display:none}
+.explorer-workspace-frame>.message{position:absolute;z-index:35;top:160px;left:12px;max-width:480px}
+@media(max-width:1100px){
+ .explorer-workspace-frame .explorer-toolbar{top:auto;bottom:12px;left:12px;right:auto;max-width:calc(100% - 24px);flex-wrap:wrap}
+ .explorer-workspace-frame .explorer-capability-panel{inset:12px 12px 76px auto;width:min(420px,calc(100% - 24px))}
+ .explorer-workspace-frame .embedded>.score-row,.explorer-workspace-frame .has-panel .embedded>.score-row{inset:160px 12px auto auto;max-width:calc(100% - 24px)}
+}
+@media(max-width:768px){
+ .origin-shell .explorer-workspace-frame{height:calc(100dvh - 72px);min-height:320px}
+ .explorer-workspace-frame>.universal-search{top:8px;left:8px;width:calc(100% - 16px);max-height:48dvh}
+ .explorer-workspace-frame .explorer-capability-panel{inset:auto 8px 74px 8px;width:auto;height:44dvh;max-height:44dvh;padding:12px;border-radius:12px}
+ .explorer-workspace-frame .explorer-toolbar{left:8px;right:8px;bottom:8px;max-width:none;flex-wrap:nowrap;overflow:visible}
+ .explorer-workspace-frame .explorer-toolbar button{flex:1 1 auto;min-width:0}
+ .explorer-workspace-frame .map-layer-control{left:8px;bottom:76px;max-width:270px;max-height:42dvh}
+ .explorer-workspace-frame .advanced-map-search{left:8px;bottom:126px}
+ .explorer-workspace-frame .advanced-territorial-tools{left:8px;bottom:176px}
+ .explorer-workspace-frame .card.territorial-inspector{left:8px;bottom:74px;width:calc(100% - 16px);max-height:40dvh;z-index:25}
+ .explorer-workspace-frame .explorer-project-context{display:none}
+ .explorer-workspace-frame .official-selection-panel{left:8px;bottom:126px;width:min(360px,calc(100% - 16px));max-height:52dvh}
+ .explorer-workspace-frame .embedded>.score-row,.explorer-workspace-frame .has-panel .embedded>.score-row{top:166px;right:8px;padding:4px;max-width:calc(100% - 16px)}
+ .explorer-workspace-frame .embedded>p.auth-hint,.explorer-workspace-frame .embedded>div.message{left:8px;bottom:230px;max-width:calc(100% - 16px)}
+ .explorer-workspace-frame .has-panel .territorial-inspector,
+ .explorer-workspace-frame .has-panel .official-selection-panel,
+ .explorer-workspace-frame .has-panel .map-layer-control,
+ .explorer-workspace-frame .has-panel .advanced-map-search,
+ .explorer-workspace-frame .has-panel .advanced-territorial-tools,
+ .explorer-workspace-frame .has-panel .terrain-source-details{display:none}
+}

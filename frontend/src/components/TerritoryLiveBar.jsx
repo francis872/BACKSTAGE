@@ -28,6 +28,7 @@ export default function TerritoryLiveBar({ operationalContext, onSelect, onOpenP
   const [internalIndex,setInternalIndex]=useState({assets:[],projects:[]});
   const [predictive,setPredictive]=useState(false);
   const [suggestions,setSuggestions]=useState([]);
+  const [suggestionError,setSuggestionError]=useState('');
   const watch = useRef(null);
   const active = useRef(null);
   const select = useRef(onSelect);
@@ -46,7 +47,8 @@ export default function TerritoryLiveBar({ operationalContext, onSelect, onOpenP
   },[operationalContext?.organization_id]);
   useEffect(()=>{
     if(!compact||!predictive||busy||results.length||query.trim().length<3){setSuggestions([]);return;}
-    const controller=new AbortController(),timer=setTimeout(()=>apiRequest(`/geography/autocomplete?q=${encodeURIComponent(query.trim())}`,{signal:controller.signal}).then(async r=>{const data=await r.json();if(r.ok&&!controller.signal.aborted)setSuggestions(Array.isArray(data.results)?data.results:[]);}).catch(()=>{}),600);
+    setSuggestionError('');
+    const controller=new AbortController(),timer=setTimeout(()=>apiRequest(`/geography/autocomplete?q=${encodeURIComponent(query.trim())}`,{signal:controller.signal}).then(async r=>{const data=await r.json();if(!r.ok)throw Error(data.error||'No se pudieron consultar las sugerencias.');if(!controller.signal.aborted)setSuggestions(Array.isArray(data.results)?data.results:[]);}).catch(e=>{if(!controller.signal.aborted){setSuggestions([]);setSuggestionError(e.message+' Puedes pulsar Buscar lugar.');}}),600);
     return()=>{clearTimeout(timer);controller.abort();};
   },[query,compact,predictive,busy,results.length]);
   const normalized=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -125,18 +127,20 @@ export default function TerritoryLiveBar({ operationalContext, onSelect, onOpenP
     searchAbort.current = controller;
     setBusy(true); setMessage(''); setResults([]);
     try {
-      const response = await apiRequest(`/spatial/geocode?${new URLSearchParams({ q: query.trim(), limit: '5' })}`, { signal: controller.signal });
-      const rows = await response.json();
-      if (!response.ok) throw new Error(response.status === 503 ? 'No pudimos consultar los lugares ahora. Vuelve a pulsar Buscar lugar en un momento.' : response.status === 429 ? 'La búsqueda ha recibido muchas consultas. Espera un momento y vuelve a intentarlo.' : rows.error || 'La búsqueda no está disponible.');
+      const response = await apiRequest(`/geography/geocode?${new URLSearchParams({ q: query.trim(), limit: '5' })}`, { signal: controller.signal });
+      const data = await response.json(), rows=Array.isArray(data)?data:data.results;
+      if (!response.ok) throw new Error(data.error || 'La búsqueda no está disponible.');
+      if(controller.signal.aborted)return;
       setResults(Array.isArray(rows) ? rows : []);
+      if(data.clarification?.message)setMessage(data.clarification.message);
       if (!rows.length) setMessage('No se encontraron lugares. Añade el país a la búsqueda.');
-    } catch (error) { if (error.name !== 'AbortError') setMessage(error.message); }
+    } catch (error) { if (!controller.signal.aborted) setMessage(`${error.message} Vuelve a pulsar Buscar lugar para reintentar; tu territorio no ha cambiado.`); }
     finally { if (!controller.signal.aborted) setBusy(false); }
   };
   const selectPlace = item => {
     stop(); searchAbort.current?.abort(); setBusy(false);
     onSelect(item); setQuery(''); setResults([]); setSuggestions([]);
-    setMessage(`${item.name || 'Lugar'} seleccionado. Ya puedes explorarlo o preparar un análisis.`);
+    setMessage(item.precision?.level==='street'?`${item.name || 'Calle'} seleccionada como tramo de vía. El número de dirección y el predio no están verificados.`:`${item.name || 'Lugar'} seleccionado. Ya puedes explorarlo o preparar un análisis.`);
   };
   const attribution = territory?.source_metadata?.attribution || (typeof territory?.source === 'object' ? territory.source?.attribution : null);
   return <section className={`territory-live-bar ${compact?'universal-search':''}`} aria-label="Buscar lugares y consultar su contexto">
@@ -144,11 +148,13 @@ export default function TerritoryLiveBar({ operationalContext, onSelect, onOpenP
       <small>{territory?.source === 'device' ? following ? 'Tu ubicación actual' : 'Última ubicación guardada del dispositivo' : 'Este lugar se usa en el mapa y en tus análisis.'}</small>
       {pair && <details className="location-details"><summary>Detalles de la ubicación</summary><small>{territoryType(territory.type)} · {pair[1].toFixed(4)}, {pair[0].toFixed(4)}{territory.capturedAt ? ` · ${formatTime(territory.capturedAt)}` : ''}{territory.accuracyM != null ? ` · precisión aproximada ${Math.round(territory.accuracyM)} m` : ''}</small></details>}</div>
       <button type="button" className="secondary" aria-pressed={following} onClick={locate}>{following ? 'Detener ubicación' : compact ? 'Mi ubicación' : 'Usar mi ubicación'}</button></div>
-    <div className="territory-live-controls"><form onSubmit={search}><div className="place-query-field"><label htmlFor="live-place-query">¿Qué lugar quieres explorar?</label><input type="search" id="live-place-query" placeholder="Por ejemplo: Medellín, Colombia" value={query} minLength={2} maxLength={120} required onChange={(event) => setQuery(event.target.value)} /></div><button disabled={busy}>{busy ? 'Buscando…' : 'Buscar lugar'}</button></form>
+    <div className="territory-live-controls"><form onSubmit={search}><div className="place-query-field"><label htmlFor="live-place-query">¿Qué lugar quieres explorar?</label><input type="search" id="live-place-query" placeholder="Dirección, municipio y departamento" value={query} minLength={2} maxLength={120} required onChange={(event) => {searchAbort.current?.abort();setBusy(false);setResults([]);setSuggestions([]);setMessage('');setQuery(event.target.value);}} /></div><button disabled={busy}>{busy ? 'Buscando…' : 'Buscar lugar'}</button></form>
       {pair && (compact?<details className="search-weather-context"><summary>Clima del lugar</summary><WeatherSummary weather={weather.data} loading={weather.loading} error={weather.error}/></details>:<WeatherSummary weather={weather.data} loading={weather.loading} error={weather.error} />)}</div>
     {(internalMatches.length>0||suggestions.length>0)&&<ul className="live-place-results" aria-label="Sugerencias de búsqueda">{internalMatches.map((item,index)=><li key={`${item.kind}:${index}`}><button type="button" className="secondary" onClick={()=>{stop();setQuery('');if(item.kind==='project')onOpenProject?.(item.project);else{const pair=coordinatesOf(item.asset);if(pair)onSelect({...item.asset,id:item.asset.asset_id,coordinates:pair,source:item.asset.source||'Registro de tu organización'});else setMessage('Este activo no tiene ubicación. Abre Activos para completarla.');}}}><strong>{item.name}</strong><small>{item.kind==='project'?'Proyecto de tu organización':'Activo de tu organización'}</small></button></li>)}{suggestions.map(item=><li key={item.id}><button type="button" className="secondary" onClick={()=>selectPlace(item)}><strong>{item.displayName||item.name}</strong><small>{territoryType(item.type)} · {sourceLabel(item.source)} · Confirma el lugar</small></button></li>)}</ul>}
     {results.length > 0 && <div><p>Elige el lugar que buscas:</p><ul className="live-place-results">{results.map((item) => <li key={item.id}><button type="button" className="secondary" onClick={() => selectPlace(item)}><strong>{item.name}</strong><small>{item.displayName || [item.region, item.country].filter(Boolean).join(', ')} · {territoryType(item.type)}</small></button></li>)}</ul></div>}
     {suggestions.length>0&&<small className="search-source-attribution">{[...new Set(suggestions.map(item=>item.source?.attribution).filter(value=>typeof value==='string'))].join(' · ')}</small>}
+    {suggestionError&&<p role="status">{suggestionError}</p>}
+    {!predictive&&query.trim().length>=3&&<p className="auth-hint">Las sugerencias automáticas requieren un proveedor habilitado. Puedes consultar la dirección completa con Buscar lugar.</p>}
     {typeof attribution==='string'&&<details className="search-source-details"><summary>Fuente de la ubicación</summary><small>{sourceLabel(territory.source)} · {attribution}</small></details>}
     {message && <p className="auth-hint" role="status">{message}</p>}
   </section>;

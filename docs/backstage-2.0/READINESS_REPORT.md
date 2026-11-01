@@ -1,3 +1,9 @@
+# Incremento local del Explorador · 1 de noviembre de 2026
+
+520 pruebas backend y 57 frontend aprobadas; una ruta externa optativa omitida; compilación correcta. El navegador pasó 23 comprobaciones con MapLibre, IGAC y geocodificación reales, usando almacenamiento aislado para registros sintéticos. Se mantienen MongoDB, Identity y Hebra. La conexión del Preview anterior con Atlas fue comprobada, pero falta validar en Atlas la persistencia y los nuevos índices de este incremento. **Sin nuevo despliegue, publicación GitHub ni cambios en producción. NO_GO productivo vigente.** [Informe, matriz y evidencias](../stabilization/2026-11-01/REPORT.md).
+
+---
+
 # Preparación de publicación: estado comprobado
 
 ## Redespliegue protegido solicitado · 27 de octubre de 2026

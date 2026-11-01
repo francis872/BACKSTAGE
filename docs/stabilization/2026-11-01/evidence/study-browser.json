@@ -1,0 +1,107 @@
+{
+  "checked_at": "2026-11-01T20:40:15.393Z",
+  "mode": "compiled_UI_native_HTTP_isolated_storage_actual_IGAC_and_MapLibre",
+  "persistence": "isolated_fixture",
+  "checks": [
+    "actual_maplibre_webgl_canvas",
+    "map_occupies_entire_available_workspace",
+    "real_Quibdo_search_requires_explicit_result_selection",
+    "actual_IGAC_layer_and_Quibdo_attributes_available_with_source",
+    "official_original_saved_as_private_verified_GeoRepository_version",
+    "selected_geography_and_version_reference_create_a_project",
+    "compare_opens_context_panel_without_replacing_map",
+    "contextual_comparator_overlays_without_shrinking_map",
+    "two_points_selected_by_actual_map_clicks",
+    "individual_replacement_preserves_other_selections",
+    "individual_removal_and_addition",
+    "polygon_and_geodesic_circle_mixed_with_points",
+    "partial_geometry_results_without_fabricated_financial_rank",
+    "native_api_encrypted_save",
+    "reload_reopens_organization_saved_historical_result",
+    "2d_3d_globe_keep_comparison_context",
+    "edited_historical_study_recalculates_current_geometry",
+    "financial_drafts_absent_from_persisted_browser_history",
+    "declared_financial_inputs_reach_native_calculation_without_being_zero_filled",
+    "weight_controls_remain_editable_until_explicit_recalculation",
+    "financial_study_saved_and_reopened_from_isolated_ciphertext",
+    "study_http_responses_and_runtime_without_errors",
+    "mobile_390px_full_map_context_panel_and_reachable_close"
+  ],
+  "runtime_errors": [],
+  "api_responses": [
+    {
+      "path": "/api/comparisons/studies",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies",
+      "status": 201
+    },
+    {
+      "path": "/api/comparisons/studies",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies/116",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies",
+      "status": 201
+    },
+    {
+      "path": "/api/comparisons/studies",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies",
+      "status": 200
+    },
+    {
+      "path": "/api/comparisons/studies/126",
+      "status": 200
+    }
+  ],
+  "public_cartography_responses": {
+    "tiles.openfreemap.org:200": 37,
+    "s3.amazonaws.com:200": 99
+  },
+  "screenshot_status": "captured_requires_visual_review",
+  "production_modified": false,
+  "deployed": false,
+  "API_response_interception": false,
+  "mobile_layout": {
+    "mapWidth": 390,
+    "frameWidth": 390,
+    "mapHeight": 772,
+    "frameHeight": 772,
+    "frameTop": 72,
+    "frameBottom": 844,
+    "viewportHeight": 844,
+    "overflow": false,
+    "panelLeft": 8,
+    "panelRight": 382,
+    "viewportWidth": 390,
+    "closeHeight": 44.390625
+  }
+}

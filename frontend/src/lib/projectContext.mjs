@@ -15,6 +15,7 @@ export function contextFromProject(project, organizationId) {
     territory: metadata.territory || null,
     projectTerritory: metadata.territory || null,
     selected_assets: selected,
+    geo_snapshot_refs: metadata.geo_snapshot_refs || [],
     asset_id: asset?.asset_id || null,
     location_id: asset?.origin === 'platform' ? asset.source_record_id : null,
     comparison_id: metadata.comparison_snapshot_id || null,

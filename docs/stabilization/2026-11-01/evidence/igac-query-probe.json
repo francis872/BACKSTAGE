@@ -1,0 +1,237 @@
+{
+  "checked_at": "2026-11-01T19:33:37.428Z",
+  "results": [
+    {
+      "key": "municipalities",
+      "url": "https://mapas2.igac.gov.co/server/rest/services/limites/limites/MapServer/1/query?f=geojson&where=1%3D1&geometry=-76.68%2C5.67%2C-76.62%2C5.73&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MpCodigo%2CMpNombre%2CDepto%2CMpAltitud%2CMpNorma&resultRecordCount=30&returnGeometry=true&geometryPrecision=5&maxAllowableOffset=0.0001",
+      "status": 200,
+      "bytes": 93086,
+      "sha256": "a18a6820f2c39c11f8227d20bc05648fbf3ac7a2bf465648b09186b98c748bd5",
+      "features": 2,
+      "error": null,
+      "geometry_type": "esriGeometryPolygon",
+      "fields": [
+        {
+          "name": "OBJECTID",
+          "alias": "OBJECTID"
+        },
+        {
+          "name": "SHAPE",
+          "alias": "SHAPE"
+        },
+        {
+          "name": "MpCodigo",
+          "alias": "Código DANE"
+        },
+        {
+          "name": "MpNombre",
+          "alias": "Municipio"
+        },
+        {
+          "name": "Depto",
+          "alias": "Departamento"
+        },
+        {
+          "name": "MpCategor",
+          "alias": "Categoria"
+        },
+        {
+          "name": "MpNorma",
+          "alias": "Normatividad"
+        },
+        {
+          "name": "MpArea",
+          "alias": "Área (km2)"
+        },
+        {
+          "name": "MpAltitud",
+          "alias": "Altitud (m)"
+        }
+      ],
+      "sample": [
+        {
+          "MpCodigo": "27600",
+          "MpNombre": "Rio Quito",
+          "Depto": "Chocó",
+          "MpAltitud": 35,
+          "MpNorma": "Ordenanza No. 004 de 1999"
+        }
+      ]
+    },
+    {
+      "key": "roads",
+      "url": "https://mapas2.igac.gov.co/server/rest/services/carto/carto100000colombia2019/MapServer/15/query?f=geojson&where=1%3D1&geometry=-76.68%2C5.67%2C-76.62%2C5.73&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&resultRecordCount=30&returnGeometry=true&geometryPrecision=5&maxAllowableOffset=0.0001",
+      "status": 200,
+      "bytes": 16728,
+      "sha256": "064632d7e84f97750ee91effa93111e20ace78d75073ee8d5254666b4ba9e54d",
+      "features": 3,
+      "error": null,
+      "geometry_type": "esriGeometryPolyline",
+      "fields": [
+        {
+          "name": "OBJECTID",
+          "alias": "OBJECTID"
+        },
+        {
+          "name": "Proyecto",
+          "alias": "Proyecto"
+        },
+        {
+          "name": "Fecha",
+          "alias": "Fecha"
+        },
+        {
+          "name": "GLOBALID",
+          "alias": "GLOBALID"
+        },
+        {
+          "name": "SHAPE",
+          "alias": "Shape"
+        },
+        {
+          "name": "SHAPE_Length",
+          "alias": "SHAPE_Length"
+        },
+        {
+          "name": "TIPO_VIA",
+          "alias": "Tipo_Via"
+        },
+        {
+          "name": "ESTADO_SUPERFICIE",
+          "alias": "TEDS"
+        },
+        {
+          "name": "NUMERO_CARRILES",
+          "alias": "TNUV"
+        },
+        {
+          "name": "ACCESIBILIDAD",
+          "alias": "TACC"
+        },
+        {
+          "name": "NOMBRE_GEOGRAFICO",
+          "alias": "NMG"
+        },
+        {
+          "name": "SYMBOL",
+          "alias": "Symbol"
+        },
+        {
+          "name": "RULEID",
+          "alias": "RuleID"
+        },
+        {
+          "name": "OVERRIDE",
+          "alias": "Override"
+        },
+        {
+          "name": "PK_CUE",
+          "alias": "PK_CUE"
+        },
+        {
+          "name": "EJE_VIAL",
+          "alias": "EJE_VIAL"
+        }
+      ],
+      "sample": [
+        {
+          "OBJECTID": 83188,
+          "PROYECTO": "OSRAMOS_165",
+          "FECHA": null,
+          "GLOBALID": "{1AFDB2A1-1E60-41DC-8B18-B557DE306A77}",
+          "SHAPE_Length": 65469.43763851962,
+          "TIPO_VIA": 1,
+          "ESTADO_SUPERFICIE": "3301",
+          "NUMERO_CARRILES": "3501",
+          "ACCESIBILIDAD": "3600",
+          "NOMBRE_GEOGRAFICO": null,
+          "SYMBOL": "2",
+          "RULEID": 1,
+          "OVERRIDE": null,
+          "PK_CUE": 2047581,
+          "EJE_VIAL": null
+        }
+      ]
+    },
+    {
+      "key": "hydrography",
+      "url": "https://mapas2.igac.gov.co/server/rest/services/carto/carto100000colombia2019/MapServer/25/query?f=geojson&where=1%3D1&geometry=-76.68%2C5.67%2C-76.62%2C5.73&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&resultRecordCount=30&returnGeometry=true&geometryPrecision=5&maxAllowableOffset=0.0001",
+      "status": 200,
+      "bytes": 2986,
+      "sha256": "a21e87c9b56972543eaffa533cdedab0aecd344fa62835aa3f165d1751395141",
+      "features": 1,
+      "error": null,
+      "geometry_type": "esriGeometryPolyline",
+      "fields": [
+        {
+          "name": "OBJECTID",
+          "alias": "OBJECTID"
+        },
+        {
+          "name": "NOMBRE_GEOGRAFICO",
+          "alias": "NMG"
+        },
+        {
+          "name": "ESTADO_DRENAJE",
+          "alias": "TEDD"
+        },
+        {
+          "name": "PROYECTO",
+          "alias": "PROYECTO"
+        },
+        {
+          "name": "SYMBOL",
+          "alias": "Symbol"
+        },
+        {
+          "name": "FECHA",
+          "alias": "FECHA"
+        },
+        {
+          "name": "DISPERSION",
+          "alias": "DISPERSION"
+        },
+        {
+          "name": "RULEID",
+          "alias": "RuleID"
+        },
+        {
+          "name": "OVERRIDE",
+          "alias": "Override"
+        },
+        {
+          "name": "PK_CUE",
+          "alias": "PK_CUE"
+        },
+        {
+          "name": "GLOBALID",
+          "alias": "GLOBALID"
+        },
+        {
+          "name": "SHAPE",
+          "alias": "SHAPE"
+        },
+        {
+          "name": "SHAPE_Length",
+          "alias": "SHAPE_Length"
+        }
+      ],
+      "sample": [
+        {
+          "OBJECTID": 337387,
+          "NOMBRE_GEOGRAFICO": null,
+          "ESTADO_DRENAJE": 5101,
+          "PROYECTO": null,
+          "SYMBOL": "2",
+          "FECHA": null,
+          "DISPERSION": "0",
+          "RULEID": 1,
+          "OVERRIDE": null,
+          "PK_CUE": 1867769,
+          "GLOBALID": "{CC2A37E0-DA0D-4EAF-AA7C-62506DF6FCF4}",
+          "SHAPE_Length": 15538.94140369351
+        }
+      ]
+    }
+  ]
+}

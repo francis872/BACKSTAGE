@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {newStudy,studyMapClick,normalizeStudy} from '../../shared/territorialStudy.mjs';
+test('circle selection retains original center, metric radius and derived geometry; mismatched radius is rejected',()=>{const a=studyMapClick(newStudy(),{mode:'circle',points:[]},[-76.66,5.69],'circle:a'),b=studyMapClick(a.study,a.tool,[-76.659,5.69],'circle:a'),s=normalizeStudy(b.study).selections[0];assert.deepEqual(s.circle.center,[-76.66,5.69]);assert(s.circle.radius_m>110&&s.circle.radius_m<112);assert.equal(s.geometry.coordinates[0].length,65);assert.throws(()=>normalizeStudy({...b.study,selections:[{...s,circle:{...s.circle,radius_m:1000}}]}),/radio/);});

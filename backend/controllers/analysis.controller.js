@@ -4,7 +4,7 @@ const analysisOrchestrator = require('../services/analysisOrchestrator.service')
 
 
 const createOperationalProject = asyncHandler(async (req, res) => {
-  const result = await analysisService.createOperationalProject(req.body || {}, req.user || null, req.organization || null);
+  const result = await analysisService.createOperationalProject(req.body || {}, req.user || null, req.organization || null, {idempotencyKey:req.get('Idempotency-Key') || undefined});
   res.status(201).json(result);
 });
 

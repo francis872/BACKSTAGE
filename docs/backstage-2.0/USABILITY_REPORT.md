@@ -1,3 +1,11 @@
+# Explorador como espacio principal · 1 de noviembre de 2026
+
+El mapa conserva todo el contenedor con paneles contextuales, tanto en escritorio como en móvil a 390 px. La prueba real de navegador cubre búsqueda de Quibdó, atributos del IGAC, proyecto, comparación, edición, guardado cifrado y reapertura en almacenamiento aislado. Se retiran paneles que interceptaban el dibujo o cubrían el comparador móvil. Una coincidencia de calle no se presenta como un predio verificado. La aceptación humana sin ayuda y la validación del nuevo guardado en Atlas siguen pendientes. **Cambios locales; la versión publicada permanece intacta.** [Capturas, pruebas y limitaciones](../stabilization/2026-11-01/REPORT.md).
+
+Los apartados siguientes conservan la historia y el alcance de sus fechas originales.
+
+---
+
 > Esta interfaz también quedó [publicada en el dominio original](https://backstage-web-seven.vercel.app) el 24/10/2026. Nueve comprobaciones anónimas adicionales en Chrome real aprobaron acceso y registro en móvil/escritorio; [evidencia](evidence/production-browser.json). El recorrido humano sin ayuda sigue pendiente. [Publicación y límites operativos](PRODUCTION_RELEASE.md).
 
 # BACKSTAGE: interfaz que explica cómo empezar

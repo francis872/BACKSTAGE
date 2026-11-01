@@ -3,6 +3,7 @@ import { getSessionUser } from '../lib/auth';
 import { useLiveResource, useLiveRefresh } from '../lib/useLiveResource';
 import { useEffect, useState } from 'react';
 import { apiRequest } from '../lib/api';
+import { submitProject } from '../lib/projectCreation';
 
 const emptyForm = {
   name: '',
@@ -199,27 +200,14 @@ function RetailZones({ operationalContext, onNavigate, canManageProjects = false
     try {
       const profileCriteria = projectProfiles[projectType] || [];
       let analysisContext = { data_status: 'insufficient_data', missing_inputs: profileCriteria };
-      const territoryLabel = projectTerritory.displayName || projectTerritory.name || projectTerritory.city;
-      try {
-        const point = projectTerritory.coordinates || [projectTerritory.lng, projectTerritory.lat];
-        if (point.every((value) => value != null && Number.isFinite(Number(value)))) {
-          const liveResponse = await apiRequest('/spatial/live-context?' + new URLSearchParams({ lat: point[1], lng: point[0], radiusM: '1200' }));
-          if (liveResponse.ok) {
-            const live = await liveResponse.json();
-            analysisContext = { ...analysisContext, territory: projectTerritory, weather: live.weather, cartography: live.cartography && { ...live.cartography, geojson: undefined }, consulted_at: live.fetchedAt };
-          }
-        }
-      } catch { /* A project draft can be saved with explicitly missing evidence. */ }
+      // Public weather/cartography load separately; they must not delay a durable project draft.
       const criteria = profileCriteria.map((key) => ({
         key,
         sourceMode: 'AUTO',
         required: false,
         weight: profileCriteria.length ? 1 / profileCriteria.length : 0,
       }));
-      const response = await apiRequest('/analysis/projects', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const project = await submitProject({
           project_name: projectName.trim(),
           project_type: projectType,
           objective: projectObjective.trim(),
@@ -227,10 +215,8 @@ function RetailZones({ operationalContext, onNavigate, canManageProjects = false
           territory: projectTerritory,
           analysis_profile: { project_type: projectType, criteria },
           analysis_context: analysisContext,
-        }),
+          dataset_refs: operationalContext?.geo_snapshot_refs || [],
       });
-      const project = await response.json();
-      if (!response.ok) throw new Error(project.error || 'No se pudo crear el proyecto.');
       onNavigate?.('portfolio-projects', {
         ...operationalContext,
         project,
@@ -242,8 +228,11 @@ function RetailZones({ operationalContext, onNavigate, canManageProjects = false
       setProjectMessage(analysisContext.data_status === 'insufficient_data'
         ? 'Proyecto creado. Hay datos incompletos; no se inventaron métricas.'
         : 'Proyecto creado con el perfil de análisis seleccionado.');
-      const updated = await apiRequest('/analysis?limit=50').then((res) => res.json());
-      setProjects(Array.isArray(updated) ? updated : []);
+      try {
+        const response = await apiRequest('/analysis?limit=50');
+        if (!response.ok) throw Error('Refresh unavailable');
+        const updated = await response.json();setProjects(Array.isArray(updated) ? updated : []);
+      } catch { setProjectMessage('Proyecto guardado. La lista no pudo actualizarse; puedes volver a consultarla sin crear otro proyecto.'); }
     } catch (error) {
       setProjectMessage(error.message || 'No se pudo crear el proyecto.');
     } finally {

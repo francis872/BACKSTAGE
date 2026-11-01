@@ -18,6 +18,7 @@ import Account from './pages/Account';
 import AccountRecovery from './pages/AccountRecovery';
 import Feed from './pages/Feed';
 import './styles/origin.css';
+import './styles/explorerSurface.css';
 const ErrorBoundary = CapabilityBoundary;
 
 // Legacy Pages

@@ -1,0 +1,118 @@
+{
+  "checked_at": "2026-11-01T20:08:13.284Z",
+  "mode": "two_explicit_public_searches_not_autocomplete",
+  "results": [
+    {
+      "query": "Quibdó, Chocó, Colombia",
+      "status": 200,
+      "results": [
+        {
+          "name": "Quibdó",
+          "display_name": "Quibdó, Atrato, Chocó, RAP Pacífico, Colombia",
+          "lat": "5.6912838",
+          "lon": "-76.6531337",
+          "type": "administrative",
+          "address": {
+            "city": "Quibdó",
+            "state_district": "Atrato",
+            "state": "Chocó",
+            "ISO3166-2-lvl4": "CO-CHO",
+            "region": "RAP Pacífico",
+            "country": "Colombia",
+            "country_code": "co"
+          },
+          "boundingbox": [
+            "5.6192719",
+            "6.3459170",
+            "-77.1427282",
+            "-76.1601892"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "Calle 46A #60-38, Bello, Antioquia, Colombia",
+      "status": 200,
+      "results": [
+        {
+          "name": "Calle 46A",
+          "display_name": "Calle 46A, Manchester, Bello, Valle de Aburrá, Antioquia, RAP del Agua y la Montaña, 051053, Colombia",
+          "lat": "6.3334424",
+          "lon": "-75.5547650",
+          "type": "residential",
+          "address": {
+            "road": "Calle 46A",
+            "neighbourhood": "Manchester",
+            "city": "Bello",
+            "county": "Bello",
+            "state_district": "Valle de Aburrá",
+            "state": "Antioquia",
+            "ISO3166-2-lvl4": "CO-ANT",
+            "region": "RAP del Agua y la Montaña",
+            "postcode": "051053",
+            "country": "Colombia",
+            "country_code": "co"
+          },
+          "boundingbox": [
+            "6.3333912",
+            "6.3334935",
+            "-75.5550376",
+            "-75.5544924"
+          ]
+        },
+        {
+          "name": "Calle 46A",
+          "display_name": "Calle 46A, Espíritu Santo, Bello, Valle de Aburrá, Antioquia, RAP del Agua y la Montaña, 051053, Colombia",
+          "lat": "6.3313552",
+          "lon": "-75.5628047",
+          "type": "residential",
+          "address": {
+            "road": "Calle 46A",
+            "neighbourhood": "Espíritu Santo",
+            "city": "Bello",
+            "county": "Bello",
+            "state_district": "Valle de Aburrá",
+            "state": "Antioquia",
+            "ISO3166-2-lvl4": "CO-ANT",
+            "region": "RAP del Agua y la Montaña",
+            "postcode": "051053",
+            "country": "Colombia",
+            "country_code": "co"
+          },
+          "boundingbox": [
+            "6.3313546",
+            "6.3313557",
+            "-75.5632705",
+            "-75.5623389"
+          ]
+        },
+        {
+          "name": "Calle 46A",
+          "display_name": "Calle 46A, Salento, Bello, Valle de Aburrá, Antioquia, RAP del Agua y la Montaña, 051053, Colombia",
+          "lat": "6.3315458",
+          "lon": "-75.5676984",
+          "type": "footway",
+          "address": {
+            "road": "Calle 46A",
+            "neighbourhood": "Salento",
+            "city": "Bello",
+            "county": "Bello",
+            "state_district": "Valle de Aburrá",
+            "state": "Antioquia",
+            "ISO3166-2-lvl4": "CO-ANT",
+            "region": "RAP del Agua y la Montaña",
+            "postcode": "051053",
+            "country": "Colombia",
+            "country_code": "co"
+          },
+          "boundingbox": [
+            "6.3315399",
+            "6.3315516",
+            "-75.5680405",
+            "-75.5673564"
+          ]
+        }
+      ]
+    }
+  ]
+}

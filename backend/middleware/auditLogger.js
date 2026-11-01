@@ -34,7 +34,7 @@ module.exports = function auditLogger(req, res, next) {
       duration_ms: Date.now() - startTime,
       ip: req.ip,
       user_agent: req.get('user-agent') || null,
-      body: /^\/(feed(?:\/|$)|auth(?:\/|$)|comparisons(?:\/|$)|assets\/layers\/horizontal-property(?:\/|$)|computational(?:\/|$)|integrations(?:\/|$))/.test(requestPath) ? {content:'omitted_for_privacy'} : sanitaryScience ? {analysis_payload:'omitted_for_retention_policy',operation:req.body?.operation||null} : requestPath.includes('/soi/bsie') ? { analysis_payload: 'omitted_for_retention_policy', operation: req.body?.operation } : (requestPath.includes('/soi/trips') || requestPath.includes('/soi/fleet') || requestPath.includes('/soi/bsie'))
+      body: /^\/(feed(?:\/|$)|auth(?:\/|$)|comparisons(?:\/|$)|georepository(?:\/|$)|official(?:\/|$)|assets\/layers\/horizontal-property(?:\/|$)|computational(?:\/|$)|integrations(?:\/|$))/.test(requestPath) ? {content:'omitted_for_privacy'} : sanitaryScience ? {analysis_payload:'omitted_for_retention_policy',operation:req.body?.operation||null} : requestPath.includes('/soi/bsie') ? { analysis_payload: 'omitted_for_retention_policy', operation: req.body?.operation } : (requestPath.includes('/soi/trips') || requestPath.includes('/soi/fleet') || requestPath.includes('/soi/bsie'))
         ? { gps_payload: 'omitted_for_retention_policy', point_count: Array.isArray(req.body?.points) ? req.body.points.length : undefined, state: req.body?.state }
         : requestPath.includes('/soi/imports')
           ? { import_payload: 'omitted', format: req.body?.format, preview_hash: req.body?.preview_hash }

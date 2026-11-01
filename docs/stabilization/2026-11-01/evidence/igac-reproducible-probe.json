@@ -1,0 +1,183 @@
+{
+  "checked_at": "2026-11-01T20:38:42.901Z",
+  "mode": "actual_public_IGAC_HTTP",
+  "selection": {
+    "type": "Point",
+    "coordinates": [
+      -76.661,
+      5.694
+    ]
+  },
+  "status": "verified",
+  "layers": [
+    {
+      "id": "igac-municipalities",
+      "status": "downloaded_and_validated",
+      "bytes": 73865,
+      "sha256": "82073794ee0b8d47c3caae1edb468c6179610f84f21f6ec76a733b0f7941d009",
+      "features": 1,
+      "attributes": [
+        {
+          "MpCodigo": "27001",
+          "MpNombre": "Quibdó",
+          "Depto": "Chocó",
+          "MpAltitud": 32,
+          "MpNorma": null
+        }
+      ],
+      "source": {
+        "id": "igac-municipalities",
+        "name": "Municipios · IGAC",
+        "provider": "Instituto Geográfico Agustín Codazzi (IGAC)",
+        "url": "https://mapas2.igac.gov.co/server/rest/services/limites/limites/MapServer/1",
+        "license": "CC-BY-4.0",
+        "license_evidence": "https://sigi.igac.gov.co/colombia-mapas/preguntas-frecuentes-faq/index.html",
+        "attribution": "© IGAC · datos abiertos, CC BY 4.0",
+        "source_crs": "EPSG:9377",
+        "response_crs": "OGC:CRS84",
+        "provider_version": null,
+        "metadata_sha256": "5d2fac037f531bea9ab4cd73e97860191d516bcc3777059b38982966f4a11537",
+        "reference_period": null,
+        "updated_at": null,
+        "scale": null,
+        "transformations": [
+          "Reproyección por el servicio oficial: outSR=4326",
+          "Generalización de visualización: maxAllowableOffset=0.0001 grados; geometryPrecision=5"
+        ],
+        "limitations": [
+          "Consulta parcial limitada a 100 elementos; no es una descarga nacional.",
+          "La fecha de consulta no acredita la fecha de actualización de los datos.",
+          "No acredita titularidad predial, precisión catastral ni riesgos."
+        ]
+      },
+      "coverage": {
+        "crs": "OGC:CRS84",
+        "bbox": [
+          -77.14011,
+          5.62096,
+          -76.16019,
+          6.34667
+        ],
+        "vertices": 3725,
+        "features": 1,
+        "status": "geometry_verified",
+        "administrative_assignment": "not_inferred_from_provider_or_active_map"
+      },
+      "query_url": "https://mapas2.igac.gov.co/server/rest/services/limites/limites/MapServer/1/query?f=geojson&where=1%3D1&geometry=%7B%22x%22%3A-76.661%2C%22y%22%3A5.694%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MpCodigo%2CMpNombre%2CDepto%2CMpAltitud%2CMpNorma&resultRecordCount=100&returnGeometry=true&geometryPrecision=5&maxAllowableOffset=0.0001",
+      "truncated": false,
+      "fetched_at": "2026-11-01T20:38:44.103Z"
+    },
+    {
+      "id": "igac-roads",
+      "status": "downloaded_and_validated",
+      "bytes": 13091,
+      "sha256": "596a7bb19efb8d6f0a485875f5a40c22e6e7b1a8e5038afc7181c5f47005608b",
+      "features": 2,
+      "attributes": [
+        {
+          "NOMBRE_GEOGRAFICO": null,
+          "TIPO_VIA": 1,
+          "ESTADO_SUPERFICIE": "3301",
+          "NUMERO_CARRILES": "3501",
+          "ACCESIBILIDAD": "3600",
+          "FECHA": null
+        },
+        {
+          "NOMBRE_GEOGRAFICO": null,
+          "TIPO_VIA": 1,
+          "ESTADO_SUPERFICIE": "3301",
+          "NUMERO_CARRILES": "3501",
+          "ACCESIBILIDAD": "3600",
+          "FECHA": null
+        }
+      ],
+      "source": {
+        "id": "igac-roads",
+        "name": "Vías · IGAC (2019)",
+        "provider": "Instituto Geográfico Agustín Codazzi (IGAC)",
+        "url": "https://mapas2.igac.gov.co/server/rest/services/carto/carto100000colombia2019/MapServer/15",
+        "license": "CC-BY-4.0",
+        "license_evidence": "https://sigi.igac.gov.co/colombia-mapas/preguntas-frecuentes-faq/index.html",
+        "attribution": "© IGAC · datos abiertos, CC BY 4.0",
+        "source_crs": "EPSG:9377",
+        "response_crs": "OGC:CRS84",
+        "provider_version": null,
+        "metadata_sha256": "aac07dcb8c843f12ec69ec25bccd6e06987d95a625b5c5251c4962e0919a71ed",
+        "reference_period": "2019",
+        "updated_at": null,
+        "scale": 100000,
+        "transformations": [
+          "Reproyección por el servicio oficial: outSR=4326",
+          "Generalización de visualización: maxAllowableOffset=0.0001 grados; geometryPrecision=5"
+        ],
+        "limitations": [
+          "Consulta parcial limitada a 100 elementos; no es una descarga nacional.",
+          "La fecha de consulta no acredita la fecha de actualización de los datos.",
+          "No acredita titularidad predial, precisión catastral ni riesgos."
+        ]
+      },
+      "coverage": {
+        "crs": "OGC:CRS84",
+        "bbox": [
+          -76.66163,
+          5.69304,
+          -76.26499,
+          5.75625
+        ],
+        "vertices": 639,
+        "features": 2,
+        "status": "geometry_verified",
+        "administrative_assignment": "not_inferred_from_provider_or_active_map"
+      },
+      "query_url": "https://mapas2.igac.gov.co/server/rest/services/carto/carto100000colombia2019/MapServer/15/query?f=geojson&where=1%3D1&geometry=-76.66351239625043%2C5.6915%2C-76.65848760374958%2C5.6965&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=NOMBRE_GEOGRAFICO%2CTIPO_VIA%2CESTADO_SUPERFICIE%2CNUMERO_CARRILES%2CACCESIBILIDAD%2CFECHA&resultRecordCount=100&returnGeometry=true&geometryPrecision=5&maxAllowableOffset=0.0001",
+      "truncated": false,
+      "fetched_at": "2026-11-01T20:38:44.276Z"
+    },
+    {
+      "id": "igac-hydrography",
+      "status": "downloaded_and_validated",
+      "bytes": 42,
+      "sha256": "ed778c73ea51338d6576fb5992b189f2b94d9f3d5e199f46c1af520d6b0b3e6c",
+      "features": 0,
+      "attributes": [],
+      "source": {
+        "id": "igac-hydrography",
+        "name": "Hidrografía · IGAC (2019)",
+        "provider": "Instituto Geográfico Agustín Codazzi (IGAC)",
+        "url": "https://mapas2.igac.gov.co/server/rest/services/carto/carto100000colombia2019/MapServer/25",
+        "license": "CC-BY-4.0",
+        "license_evidence": "https://sigi.igac.gov.co/colombia-mapas/preguntas-frecuentes-faq/index.html",
+        "attribution": "© IGAC · datos abiertos, CC BY 4.0",
+        "source_crs": "EPSG:9377",
+        "response_crs": "OGC:CRS84",
+        "provider_version": null,
+        "metadata_sha256": "2adb8973db1a4b3975b5aaa54968e626a8e0a2869832b596d6ef06b7c6517e3b",
+        "reference_period": "2019",
+        "updated_at": null,
+        "scale": 100000,
+        "transformations": [
+          "Reproyección por el servicio oficial: outSR=4326",
+          "Generalización de visualización: maxAllowableOffset=0.0001 grados; geometryPrecision=5"
+        ],
+        "limitations": [
+          "Consulta parcial limitada a 100 elementos; no es una descarga nacional.",
+          "La fecha de consulta no acredita la fecha de actualización de los datos.",
+          "No acredita titularidad predial, precisión catastral ni riesgos."
+        ]
+      },
+      "coverage": {
+        "crs": "OGC:CRS84",
+        "bbox": null,
+        "vertices": 0,
+        "features": 0,
+        "status": "unknown",
+        "administrative_assignment": "not_inferred_from_provider_or_active_map"
+      },
+      "query_url": "https://mapas2.igac.gov.co/server/rest/services/carto/carto100000colombia2019/MapServer/25/query?f=geojson&where=1%3D1&geometry=-76.66351239625043%2C5.6915%2C-76.65848760374958%2C5.6965&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=NOMBRE_GEOGRAFICO%2CESTADO_DRENAJE%2CFECHA&resultRecordCount=100&returnGeometry=true&geometryPrecision=5&maxAllowableOffset=0.0001",
+      "truncated": false,
+      "fetched_at": "2026-11-01T20:38:44.570Z"
+    }
+  ],
+  "database_used": false,
+  "production_modified": false
+}
