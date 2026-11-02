@@ -1,3 +1,5 @@
+> Cierre posterior: este informe conserva la fase local del 1 de noviembre. El despliegue y la aceptación real en Atlas/Vercel se documentan en el [informe del 2 de noviembre](../2026-11-02/REPORT.md).
+
 # Explorador Territorial y GeoRepository: incremento del 1 de noviembre de 2026
 
 Implementación incremental sobre `f47d837`, en la rama local `stabilization/explorer-georepository-20261101`. Se reutilizan el Explorador, MapLibre, MongoDB, Backstage Identity, la autorización organizacional, Hebra y los motores existentes. El checkout original no se reconstruyó ni se mezcló con este trabajo. No se publicó en GitHub, no se desplegó esta versión y no se modificaron producción, alias ni permisos externos.

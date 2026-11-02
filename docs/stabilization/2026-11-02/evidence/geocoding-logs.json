@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-01T22:38:33.711Z",
+  "deployment_id": "dpl_G9LT67FngUh463xxKtrnsNKVcpXF",
+  "exit_code": 0,
+  "filter": "geocode",
+  "sanitized_events": [
+    {
+      "event": "http.completed",
+      "method": "GET",
+      "route": "/geography/geocode",
+      "status": 503,
+      "duration_ms": 315.31
+    }
+  ],
+  "raw_provider_logs_saved": false
+}

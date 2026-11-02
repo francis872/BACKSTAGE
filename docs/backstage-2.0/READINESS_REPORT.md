@@ -1,3 +1,13 @@
+# Preview de `1f84b78` aceptado · 2 de noviembre de 2026
+
+El incremento está desplegado exclusivamente en los dos proyectos de staging autorizados. Pasaron 23 comprobaciones de navegador real con Quibdó, IGAC, proyecto, comparación y guardado/recuperación en Atlas; hoy se verificaron de nuevo permisos mínimos y aislamiento entre dos organizaciones en las URLs finales. Se retiraron las siete identidades sintéticas y los cinco diagnósticos de la tarea. La disponibilidad se volvió a comprobar el 2 de noviembre.
+
+**Web protegida:** https://backstage-staging-lvl95b9b0-franciscogloopez-8505s-projects.vercel.app · **API protegida:** https://backstage-staging-o8dpwgy6d-franciscogloopez-8505s-projects.vercel.app. El código sigue siendo exactamente `1f84b78`; solo se ajustó en Preview el selector del geocodificador para usar la búsqueda explícita gratuita existente. Mapbox devuelve 401 y sus sugerencias quedan pendientes de una credencial válida.
+
+**Producción, los cuatro alias y GitHub permanecen sin cambios. NO_GO productivo vigente.** [Matriz, evidencias, limitaciones y permisos externos](../stabilization/2026-11-02/REPORT.md). Los apartados siguientes conservan sus estados y fechas históricas.
+
+---
+
 # Incremento local del Explorador · 1 de noviembre de 2026
 
 520 pruebas backend y 57 frontend aprobadas; una ruta externa optativa omitida; compilación correcta. El navegador pasó 23 comprobaciones con MapLibre, IGAC y geocodificación reales, usando almacenamiento aislado para registros sintéticos. Se mantienen MongoDB, Identity y Hebra. La conexión del Preview anterior con Atlas fue comprobada, pero falta validar en Atlas la persistencia y los nuevos índices de este incremento. **Sin nuevo despliegue, publicación GitHub ni cambios en producción. NO_GO productivo vigente.** [Informe, matriz y evidencias](../stabilization/2026-11-01/REPORT.md).

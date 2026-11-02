@@ -1,0 +1,1257 @@
+{
+  "created_at": "2026-11-01T22:44:14.243Z",
+  "files": [
+    {
+      "path": "backend/.gitignore",
+      "sha256": "5342d590b785dfca844cf341379d0556a23225f09dbdcbc9fa5879544897a1bb"
+    },
+    {
+      "path": "backend/.pgmigraterc",
+      "sha256": "6b8a7c5ab4c08ae046e5d06732faf8f9754a2de04d58c14ae86b6effc51601fe"
+    },
+    {
+      "path": "backend/.vercelignore",
+      "sha256": "388302f4f01bd21e1b9a42f6d59abe98a3b5b5b45b34ec765d7a0b6a65499045"
+    },
+    {
+      "path": "backend/api/index.js",
+      "sha256": "b4abb3fe02d948a1e21d86b785bf4488a46797521b8d8cf8f557b42cd42be1f9"
+    },
+    {
+      "path": "backend/auth.js",
+      "sha256": "ec0ef11ea45e9a77f149a985352171e3fbc8c5f0d67aaf12926b80b4ca599ff8"
+    },
+    {
+      "path": "backend/cleancom/data/catalog.json",
+      "sha256": "c22abc2087e7f7bdeb17f451f6379c0770ea5209af53e3a462a9648cb6f30336"
+    },
+    {
+      "path": "backend/cleancom/repository.js",
+      "sha256": "f12f7aa8bf0a2e1fa6d85d095a83cbd5dd239ef6379ec5b291419e281aa5eaef"
+    },
+    {
+      "path": "backend/cleancom/service.js",
+      "sha256": "f5e908bf95ca431dcdc382ffe3ab609a7a483f70cee9e0780afc6e933012f4f1"
+    },
+    {
+      "path": "backend/computational/openapi.js",
+      "sha256": "1b69327192bc1d75ea4bba911afede0be396900b186a1e574517db7e1491927a"
+    },
+    {
+      "path": "backend/controllers/analysis.controller.js",
+      "sha256": "f7c2de0436c3ab44a688950aa2e21ee4aef79c2c03f632b919660ba2a539fa96"
+    },
+    {
+      "path": "backend/controllers/analytics.controller.js",
+      "sha256": "4d4bfdff1708a912eca021f376046ec3af6a5d797515ef68b604e17a6c75a16e"
+    },
+    {
+      "path": "backend/controllers/auditLogs.controller.js",
+      "sha256": "75abde9eca02caffe08fd144380d47ad78094fbabaf0903d544927fe9af5fc80"
+    },
+    {
+      "path": "backend/controllers/auth.controller.js",
+      "sha256": "4056a26817cdfa17289a8bc51b49bda1406614b9cb78f71ede3413828f84f5bd"
+    },
+    {
+      "path": "backend/controllers/automationControl.controller.js",
+      "sha256": "a5bf7b6a3ef8731d3e1d2575ca6fef865bb523068671f0577abf64a62f7baee9"
+    },
+    {
+      "path": "backend/controllers/cleanCom.controller.js",
+      "sha256": "89b72c95fdf077335b6ff6d828ddc6ed5e62eb52a32b342a1ea42932ac2e1724"
+    },
+    {
+      "path": "backend/controllers/computational.controller.js",
+      "sha256": "5ffa906ba6a4ff3ea20fa33d2be657b98671a0c5ee326df85c9a40364b06ddef"
+    },
+    {
+      "path": "backend/controllers/insights.controller.js",
+      "sha256": "5f05cd0f9e0397caf4f8919659bd01c941fb0f0cd2d625283e59494ada46e9ab"
+    },
+    {
+      "path": "backend/controllers/integrations.controller.js",
+      "sha256": "1925b25ca82974fb5315e26710c5bded0cd43470fbb5f362e9e26b24d5a2ebe7"
+    },
+    {
+      "path": "backend/controllers/layers.controller.js",
+      "sha256": "53c02a378fbfa027b8e06938531faf6d1d6fe8e745f522d15d4299899f0719a5"
+    },
+    {
+      "path": "backend/controllers/locations.controller.js",
+      "sha256": "03861e933fdf5bf93f3c5966b09e79fe0a292b2b2d13a1049902950459490d5c"
+    },
+    {
+      "path": "backend/controllers/operationalEvents.controller.js",
+      "sha256": "2f26a456082d3904a6575b48fbc0b11649c3d91a6ed27231ee92d1d7963d78e8"
+    },
+    {
+      "path": "backend/controllers/operations.controller.js",
+      "sha256": "802eaba65e5740b0a48825cb7756b1b382ff65532867d74584d98660ac067508"
+    },
+    {
+      "path": "backend/controllers/realEstate.controller.js",
+      "sha256": "0bbdc2fffbc6b1471897a8e78890b5dc519f91b7c6048c94810ea52471c174b7"
+    },
+    {
+      "path": "backend/controllers/recommendations.controller.js",
+      "sha256": "e3557fbc3cba8b76d70f81f476a196f832c64b4a3318a2d853a1a0cf918ee299"
+    },
+    {
+      "path": "backend/controllers/retailZones.controller.js",
+      "sha256": "e8417c91c4bff6052f183330969b2b49e0c00fdd0ebccd3d16363036c0170811"
+    },
+    {
+      "path": "backend/controllers/riskAssessments.controller.js",
+      "sha256": "bfe72d9afdea59c5b3af3f487a575f26dab4c62700e7d0141b41068bafb032c7"
+    },
+    {
+      "path": "backend/controllers/riskComponents.controller.js",
+      "sha256": "0d7d4306865970a8eb714523382ecc773604c35233caa7eeb5d46fe5d890add4"
+    },
+    {
+      "path": "backend/controllers/scoring.controller.js",
+      "sha256": "ea9bfc5ad2d3d43e1b7cb018f004b54d8890c87bc8f9d6a158d6b163d174d14a"
+    },
+    {
+      "path": "backend/controllers/spatialIngestion.controller.js",
+      "sha256": "626b5c24eca02d6ad0703b26e56861a1e1a96778991c5fd99a7eaff42f584b74"
+    },
+    {
+      "path": "backend/controllers/terrain.controller.js",
+      "sha256": "c60c65c1ec5ae2d48eac26e845f4aa1217152e5e058d3211b8f63ebe39f37f9d"
+    },
+    {
+      "path": "backend/controllers/territorial.controller.js",
+      "sha256": "5e33457af1d835a521fb1d7c3487ca5f6abf4b8de7219066c9caa993116d06a7"
+    },
+    {
+      "path": "backend/controllers/territoryLive.controller.js",
+      "sha256": "1667abce208d1b0f8f02f1439e14fa82916923a7b9c737e668e03025a255941f"
+    },
+    {
+      "path": "backend/controllers/users.controller.js",
+      "sha256": "f28a830db27f3545157bbe20fc1ffba0663489b231b842584b7b83e274baee21"
+    },
+    {
+      "path": "backend/domain/adaptiveDefense.js",
+      "sha256": "6079beee160a6dcc3ec03daed4318c827df618f70368184ef2d3c49f004f7dbc"
+    },
+    {
+      "path": "backend/domain/analytics/financial.js",
+      "sha256": "2291492fe93f9c2e9ea2ca87064218a5c8a7f30087f2637d5e4e8319045c71f8"
+    },
+    {
+      "path": "backend/domain/analytics/multicriteria.js",
+      "sha256": "8653283786d0b36f8415cf9c3d200a281cbfa78a976d81e5fe487c293569ab58"
+    },
+    {
+      "path": "backend/domain/analytics/normalization.js",
+      "sha256": "3b1372454ec00118a1f1faab8d17788be552a1de3bd8399b1de730e45f69e19f"
+    },
+    {
+      "path": "backend/domain/analytics/risk.js",
+      "sha256": "0d94465f028b9ed28cc1f9f8534cb9bfd81ecbca947e54b0035d7a825289f722"
+    },
+    {
+      "path": "backend/domain/computationalContract.js",
+      "sha256": "62654a02682ebbd3fd3a67cab6ec177623c1449723343bf8bc24290f891cf84f"
+    },
+    {
+      "path": "backend/domain/deploymentTarget.js",
+      "sha256": "e5c433c28fcc6cb9754eeb6668f13535ee875cffad6cfcd84c324dba07cbf330"
+    },
+    {
+      "path": "backend/domain/geographicCoverage.js",
+      "sha256": "dbfa61aa43177b4b071d9bdecb95ec70b594ddcee862eadbc6aa174908d8cdbb"
+    },
+    {
+      "path": "backend/domain/geometry.js",
+      "sha256": "d456ed0d265136a4e153fc993e55430a8d806712a9913c29eb8993c144699f53"
+    },
+    {
+      "path": "backend/domain/geoRepository.contract.js",
+      "sha256": "b9604720cfb9ef1a8217d136004eba41a24aeed6d84d51cec1afce2ceede20bb"
+    },
+    {
+      "path": "backend/domain/horizontalProperty.js",
+      "sha256": "830ac8de4c2376f6a8b6f8fc352d76b63256311e6828559901eecd639859be4e"
+    },
+    {
+      "path": "backend/domain/identityCredentials.js",
+      "sha256": "9a8adae004d2ba451b9165f1c4a04782fd387d90551bec18c6617ba11514e873"
+    },
+    {
+      "path": "backend/domain/monitorState.js",
+      "sha256": "956b7b9319d924934697e83300af79a5278674e2a28653232c7631956fa8c4bb"
+    },
+    {
+      "path": "backend/domain/opportunities.js",
+      "sha256": "15cf639c36c609985330a404488dfddfa428be38822bc523616876eccbb74041"
+    },
+    {
+      "path": "backend/domain/perception.js",
+      "sha256": "44d03dbc6eb261114a187aee6a49e29805eaa1bf7488613e8e382e66aeeaf3eb"
+    },
+    {
+      "path": "backend/domain/propertyOperations.js",
+      "sha256": "1f23dc3a5b7504d7f3056d1195d42bcaf131fd8b0d3df363b0aa5919c0d07f2a"
+    },
+    {
+      "path": "backend/domain/propertySpatialAnalysis.js",
+      "sha256": "1d7f849d8dc44df4f97b635d0be91d685b2a7909201ecea7f33f417260ca35bb"
+    },
+    {
+      "path": "backend/domain/provenance.js",
+      "sha256": "54df13cd86e3f99704254d0257863affb97dae33075121096284d70f88e05024"
+    },
+    {
+      "path": "backend/domain/riskAssessment.js",
+      "sha256": "66f874af8d76ac203d60683509fdeddde4e5a77f8a492eae9d1c45a1027bb841"
+    },
+    {
+      "path": "backend/domain/riskComponent.js",
+      "sha256": "80f0c19d3b5bbd1d9c80a1d85743e2193bf7f5f03f6c0617f63ad733b6422fb9"
+    },
+    {
+      "path": "backend/domain/stagingAtlasTarget.js",
+      "sha256": "81a7d525073aeb925f1ea6ec6b25c941de8257eb62774f8304db040ed02e0c07"
+    },
+    {
+      "path": "backend/domain/totp.js",
+      "sha256": "cc3a3d0bc9a3d0369d5724ed584723f5c472d5c00e7e2b7ea63ecaba1d228027"
+    },
+    {
+      "path": "backend/domain/workspaceContext.js",
+      "sha256": "41bd4fbd42e8e88d74cda3c5e5866ce7501cede26d8c15f8c45b8dfb75c822f3"
+    },
+    {
+      "path": "backend/earthart.js",
+      "sha256": "90dbb217b6de96d2843541013c09a08f7d6dca93fff093bca0666b85de4a1593"
+    },
+    {
+      "path": "backend/index.js",
+      "sha256": "e49ea0bac0fc204908945be4231e017900961cd96c859f659ac1e73cbf4e7963"
+    },
+    {
+      "path": "backend/infrastructure/analytics/algorithmRegistry.js",
+      "sha256": "58a874869b76b5e4d5d70270648a363fd393050f88b56555185974d041544938"
+    },
+    {
+      "path": "backend/infrastructure/analytics/computationalRegistry.js",
+      "sha256": "7b8f49c59c06cf87bd6ceced5d475d705a59412906c8cbbb4d25837fdfe153d9"
+    },
+    {
+      "path": "backend/infrastructure/atlasDocuments.js",
+      "sha256": "90c02fe8dfbbbe8592006c6cc7594b3853707d190be03ee9f630e088abe6743f"
+    },
+    {
+      "path": "backend/infrastructure/atlasNetworkAdmission.js",
+      "sha256": "5cefc7fc3c0fb72a26652b46fb5503652676e55bccf257ff7cb5cc25962387cc"
+    },
+    {
+      "path": "backend/infrastructure/communityOpenApi.js",
+      "sha256": "350f2c85834d2a7808b26cf1701a71bc98908533c1332e5ca09f239a0fd22e11"
+    },
+    {
+      "path": "backend/infrastructure/coreOpenApi.js",
+      "sha256": "f1f7ebb97796d204cc01fc9157eb24fb7b4a8d81ddac1109b87f8d0f0860c049"
+    },
+    {
+      "path": "backend/infrastructure/economicOpenApi.js",
+      "sha256": "96a106fcb9898a523a3f4dff69c62c571b9b94eed595e8290909a39e204ea49e"
+    },
+    {
+      "path": "backend/infrastructure/mongoDns.js",
+      "sha256": "fd4b426ff069d7aa98239b29fc6fbbf7e6a0f0433bc951b3179800365c126fed"
+    },
+    {
+      "path": "backend/infrastructure/mongoIndexRegistry.js",
+      "sha256": "a43727da5319bb99f9fe44ffa29f0d16b7a1531312214b7ccb09bed21b6c745f"
+    },
+    {
+      "path": "backend/infrastructure/normativeOpenApi.js",
+      "sha256": "cc702a34130ce993d708e3154b3f223091dc9c12a0905634c03a888886df3372"
+    },
+    {
+      "path": "backend/infrastructure/platformMongo.js",
+      "sha256": "dbdabb3ec97aae6c46736f7be19bb5cf5e73697813648468ed8f92a12b69a8d9"
+    },
+    {
+      "path": "backend/infrastructure/propertySpatialOpenApi.js",
+      "sha256": "2fb2c7ad7c3c7937965d67362e2c2c68f06a6daaa9f9584a82b3a102e45a8af5"
+    },
+    {
+      "path": "backend/infrastructure/runtimeConfiguration.js",
+      "sha256": "f6b2626d4308c33659fe15cffc00c0d9a41fffad7bf39d6ba499c0e9d9ca6ad7"
+    },
+    {
+      "path": "backend/infrastructure/safeLogger.js",
+      "sha256": "a7284d7ae7983c6cf9f7946d6368ffaa39e88f89c0dcfea6b9628a0991d9808a"
+    },
+    {
+      "path": "backend/infrastructure/soiMongo.js",
+      "sha256": "2b6a3c0b73121de3ffaffcf8578dc397adc43bff9144fa8ca6901eb4c98fae62"
+    },
+    {
+      "path": "backend/infrastructure/unifiedOperationsOpenApi.js",
+      "sha256": "f24677b6458805b43fe3aeff3ad238bb86e86ee2946c4385eb128eedb64121bf"
+    },
+    {
+      "path": "backend/ingestion.js",
+      "sha256": "62aff0e3637a602648648b48f05d42d8be39fa9ee809bd8a2b1f62e3cb109bec"
+    },
+    {
+      "path": "backend/middleware/atlasRateLimiter.js",
+      "sha256": "c278111a1dd674d236b31ce66c862bc2db231d15c34ec498ab8fd321e69e9352"
+    },
+    {
+      "path": "backend/middleware/auditLogger.js",
+      "sha256": "d70f7a07cf60d55f7d16e932159b9899f6e6b5ab22c73af48f5e0661f9192aac"
+    },
+    {
+      "path": "backend/middleware/errorHandler.js",
+      "sha256": "f29ff3d5fbf8f7dee2f7dd69bdf99908a8a585bafbef8661527c9fa801029db8"
+    },
+    {
+      "path": "backend/middleware/frontendStatic.js",
+      "sha256": "97f36cf8e7d53b954f36bbc46d9c288f5b8c4b30e1a507bb24312d39bb3c1ba5"
+    },
+    {
+      "path": "backend/middleware/organizationContext.js",
+      "sha256": "c582bd7ea8e692c03a37fcad784c4716397cb3c11ec28a5fab018d564c18430b"
+    },
+    {
+      "path": "backend/middleware/platformSecurity.js",
+      "sha256": "c444b93fc41608ce5785447e7ca4d321fd553e77e7038d924fe31df151a2db00"
+    },
+    {
+      "path": "backend/middleware/rbac.js",
+      "sha256": "99b5a0cad00d8264413b764f2497ec26ad6710670bcd986ece14a54726120b64"
+    },
+    {
+      "path": "backend/middleware/requestTelemetry.js",
+      "sha256": "04c104a8c87f3915b30790160c4fd26a2f3939b564f5dfe72f4d83dcdfaa53d7"
+    },
+    {
+      "path": "backend/middleware/soiOrganizationContext.js",
+      "sha256": "a07d8b6743126b5179444ff4cede2543d5337bc62af8129abaa09f97138346ca"
+    },
+    {
+      "path": "backend/package-lock.json",
+      "sha256": "a01b64fd327041033dc42f05052eb2532332059cd0fa97e95ebd3ee7f4252865"
+    },
+    {
+      "path": "backend/package.json",
+      "sha256": "61569ae520b712657ee3dc65767861bcf2a6b8f111c1a98632892999637fb402"
+    },
+    {
+      "path": "backend/README.md",
+      "sha256": "a9330eaad3bea056a659dbc30f953c4239970ee64ba0e3c62488ca7c785639b6"
+    },
+    {
+      "path": "backend/realtime/operationalEvents.js",
+      "sha256": "809ae51b371a4904767e03c4bdee574beb96b2204ce3d95c47a7efe0a5c90338"
+    },
+    {
+      "path": "backend/realtime/securityEvents.js",
+      "sha256": "01e82023c3f8811c8627cc3258aec18e18deab8dfe5e250d18651d6a91909cda"
+    },
+    {
+      "path": "backend/realtime/wsServer.js",
+      "sha256": "0758dc85b6c540beaea9f3bd9163fb959ee8c1bf1cca35b447c18112132ab4f6"
+    },
+    {
+      "path": "backend/repositories/analysis.repository.js",
+      "sha256": "94c02a1511814f15702759fff4be5a7b3784fd98c6538fd8fdc4eefedad38373"
+    },
+    {
+      "path": "backend/repositories/analyticsJobs.repository.js",
+      "sha256": "55038ddd2704638d1fd666deb153b5512fb8256de2b2356a8b4c349b8678b56f"
+    },
+    {
+      "path": "backend/repositories/assetSources.repository.js",
+      "sha256": "fc9eb86f354ab7b1af2037296b8f2b9f241c6efa3d61ae74e3406324995e1764"
+    },
+    {
+      "path": "backend/repositories/commandExecutions.repository.js",
+      "sha256": "13e640d59e8fedfc8376b34dc361dd17209a109eea0a99b59deed58e14920b29"
+    },
+    {
+      "path": "backend/repositories/computationalWorkflows.repository.js",
+      "sha256": "fc7c40d61a842aea6c9ba0373ce5b4e6f2d3e497fa883f9cc58abb148904800a"
+    },
+    {
+      "path": "backend/repositories/integrations.repository.js",
+      "sha256": "1731e7987b0ce55f498f86d2a191ca0bd27cf4fbbacf767c4ac89706dbdc2a9c"
+    },
+    {
+      "path": "backend/repositories/layers.repository.js",
+      "sha256": "4240256f895d22616eca928dafad86683094d6448a533ef54a904da2e39a3d88"
+    },
+    {
+      "path": "backend/repositories/operationalEvents.repository.js",
+      "sha256": "340a27f5d00d07106a3693d175d1f2fbf5132927020f10cdb6fc1c72dbfb0426"
+    },
+    {
+      "path": "backend/routes/accountSecurity.routes.js",
+      "sha256": "2b15b46698a8d9219bd20e13096dacad9584ee7acdd0f29fef7737b6d28a584b"
+    },
+    {
+      "path": "backend/routes/analysis.routes.js",
+      "sha256": "2f03f64b3a2ce995aab3fd03a63f1f3219d5858c968910416d8288d3586a3c85"
+    },
+    {
+      "path": "backend/routes/analytics.routes.js",
+      "sha256": "fbe395e3e8b0aa165194e53faf418bc26f37bb77b3998ef12805bdfe7f73bfcb"
+    },
+    {
+      "path": "backend/routes/assets.routes.js",
+      "sha256": "609bf7114130bc2be44432026b0e35b05b7484f349094a27ec27e11b13284330"
+    },
+    {
+      "path": "backend/routes/auditLogs.routes.js",
+      "sha256": "87c82932f95ef95b65ce6b7e2d3e79e0b7e76b03beba006f41aef171db493dfe"
+    },
+    {
+      "path": "backend/routes/auth.routes.js",
+      "sha256": "6cb479fceffe76c541dec34fb6fcc02750ef9b69972f0f1a9dbab8bff46c3b82"
+    },
+    {
+      "path": "backend/routes/bsie.routes.js",
+      "sha256": "be3ac54ab675d3d6992b83d93349e0c922298cebbfd3e95377da9913b48c74fe"
+    },
+    {
+      "path": "backend/routes/cleanCom.routes.js",
+      "sha256": "d6311212618b563c5157c87a7c9b3f16092ba35163af62c6d15ffac01e541436"
+    },
+    {
+      "path": "backend/routes/communityKnowledge.routes.js",
+      "sha256": "0e7a2793d91402cc8da06acca7d785457fb8ef1a98399bc7eb0151d2b1cd71ae"
+    },
+    {
+      "path": "backend/routes/comparisons.routes.js",
+      "sha256": "10d6cc4a18cc6c0cfee495df1740d79839f0738dbb0a11786b4ccee66d875db3"
+    },
+    {
+      "path": "backend/routes/computational.routes.js",
+      "sha256": "e89007d2b4ca899919097af6fb9a17d26bc7655692a57a89b67619fa8e54d7c4"
+    },
+    {
+      "path": "backend/routes/economicIntelligence.routes.js",
+      "sha256": "8580c30afc19f9551f6449345e97a0ef548a7e6d8be17278299592abf6aa8a1b"
+    },
+    {
+      "path": "backend/routes/feed.routes.js",
+      "sha256": "02d9c33bdb808a3efc9b87369d67a96b99cdb8ef33789ab582200cc55df2ca4c"
+    },
+    {
+      "path": "backend/routes/geography.routes.js",
+      "sha256": "e7636021c127d9099046643de4a6650cdf9a9b862b8a1b3f402ae133294247e7"
+    },
+    {
+      "path": "backend/routes/geoRepository.routes.js",
+      "sha256": "3dc8f7c77d664b8f337ac42f47e0eb2d2106a90c31d8811e6dc285710c5abfa7"
+    },
+    {
+      "path": "backend/routes/identityMfa.routes.js",
+      "sha256": "5cc8b473430d24a6029a7cc3bdff6ceb75d566665880db78fccb442c30cb9f4a"
+    },
+    {
+      "path": "backend/routes/insights.routes.js",
+      "sha256": "6107b505b405db2032e4ab150daec1b1c3904dacf04de8dd0211e0a835a3cf64"
+    },
+    {
+      "path": "backend/routes/integrations.routes.js",
+      "sha256": "c157c9646b49ee778203649d9efa4bdfd8c429d825f0c5a133c3d8c598414370"
+    },
+    {
+      "path": "backend/routes/layers.routes.js",
+      "sha256": "c428312a90df60aede6375bcb90182454a1a026445a7a21143a2f2fc58d3f852"
+    },
+    {
+      "path": "backend/routes/locations.routes.js",
+      "sha256": "949db7bb668330210697bc9d2a92c4418918ffe8d47c92d5b25cd39250a47a28"
+    },
+    {
+      "path": "backend/routes/normativeIntelligence.routes.js",
+      "sha256": "6f2b19dda95100e7ce5220e9f4291f17050d30d77c86838474cbf27bf275d6bc"
+    },
+    {
+      "path": "backend/routes/officialLayers.routes.js",
+      "sha256": "72f3d0303ab4ffcee02b06c414b7d4f451bb54f47de8ea557200f130fcc7f273"
+    },
+    {
+      "path": "backend/routes/operationalEvents.routes.js",
+      "sha256": "ab9d1a943671fd6ed8d88da803cc8b0eb2a20fb4581a9b8fae3589ac88ff837a"
+    },
+    {
+      "path": "backend/routes/operations.routes.js",
+      "sha256": "4c682c8782d48e41f9e5dde8a906adac5276421cf63ac00cb17cc3d8caa5645c"
+    },
+    {
+      "path": "backend/routes/propertyOperations.routes.js",
+      "sha256": "713b179169928ff1aaebba055db7d0aa3f6fd8e7f5800d51a610fb647a9399c7"
+    },
+    {
+      "path": "backend/routes/propertySpatialAnalysis.routes.js",
+      "sha256": "2758c983234ab6b05354dbbed26a273da5d911ca1049c2608b2fd75bd0a8b33d"
+    },
+    {
+      "path": "backend/routes/realEstate.routes.js",
+      "sha256": "9790e787cd96e67e24b87736478d8d790333d79f5003db71a52c12cec746cf3b"
+    },
+    {
+      "path": "backend/routes/recommendations.routes.js",
+      "sha256": "0a3b1d4c2ef7d2b6a9e010735ede8d85ebb82e8c04cb95fe2850b8482a105f73"
+    },
+    {
+      "path": "backend/routes/retailZones.routes.js",
+      "sha256": "1ba11521f7d7ca45c83aa1cb02b8b198eb585e1cb9120b459af1bc1cde400a70"
+    },
+    {
+      "path": "backend/routes/riskAssessments.routes.js",
+      "sha256": "a15739f1e3a4895b705ceebb1d5c7011d5062382810cbbfbb9fa0cf4ec1ed3c7"
+    },
+    {
+      "path": "backend/routes/riskComponents.routes.js",
+      "sha256": "fffb34a79c216f5d56dc4785204eecdb0721f75bb85417e8a4f530dae7d6c0e3"
+    },
+    {
+      "path": "backend/routes/scoring.routes.js",
+      "sha256": "1850d8ab75d837f5c46d8b8cfc41cac347c10592519074d9d8dd009e0531e236"
+    },
+    {
+      "path": "backend/routes/soi.routes.js",
+      "sha256": "440af6684b0a919828d090e05131664278baa811e9e31daf62110a56a5c3655c"
+    },
+    {
+      "path": "backend/routes/soiFleet.routes.js",
+      "sha256": "6d95504dfbfee6bfd29f0fd40a04ee78182ca0f670cf1408438bdd0e4f64a40a"
+    },
+    {
+      "path": "backend/routes/soiGeo.routes.js",
+      "sha256": "ca26149c0c0f3e5b44db6802eb7d448b182c2c73447064694771c2d76b79dc27"
+    },
+    {
+      "path": "backend/routes/soiSanitary.routes.js",
+      "sha256": "891dce5d33cc58da2691e5a5c1a073f832b6ca20bfe6d1b741d7a404dcb3b954"
+    },
+    {
+      "path": "backend/routes/soiTrips.routes.js",
+      "sha256": "f5e7b55c826325422822b53a400f50d146641b1e2fb53438ca3b1c5d28fa5bc5"
+    },
+    {
+      "path": "backend/routes/spatialIngestion.routes.js",
+      "sha256": "afcbdd075c487f0b7c5057f61a346de3d83fb91304ce96edb26c86f062c687a6"
+    },
+    {
+      "path": "backend/routes/terrain.routes.js",
+      "sha256": "72cc9af4f12b4bb139c84064d2b762f386ff0a3f7ba1955a64d4608603cc612a"
+    },
+    {
+      "path": "backend/routes/territorial.routes.js",
+      "sha256": "babd7530f3328a819025559b426cb8bfea9c8c5948e2fec89f5ca92bf2eccd99"
+    },
+    {
+      "path": "backend/routes/territorialStudy.routes.js",
+      "sha256": "212fc90569d36c21431e2ee2a910bfa70d53c8909863ab043314038cc0bff791"
+    },
+    {
+      "path": "backend/routes/users.routes.js",
+      "sha256": "6ff48c20537147ac6293330e44fa5e671a293fa2c99ab0783f8f9bd129bfcc99"
+    },
+    {
+      "path": "backend/scoring.js",
+      "sha256": "c48c5de428dad34eced288a76ef6e97af23526c0324f1b4b1fc45822010a5063"
+    },
+    {
+      "path": "backend/scripts/atlas-backup.js",
+      "sha256": "f852fe61130aa15b069c90bef88324808ee7bd8eb0af08f49996f8592dcb29b1"
+    },
+    {
+      "path": "backend/scripts/automation-staging-worker.js",
+      "sha256": "cae60a0b9ee532b0d96b46396bb8b56a0e6f632ec52edee5ba329a776a52c08e"
+    },
+    {
+      "path": "backend/scripts/backup-automation-atlas.js",
+      "sha256": "e137942ce505958afa611bf0dd292f702e39bfd60a46a45edbd514f3cf403f4c"
+    },
+    {
+      "path": "backend/scripts/bind-cleancom-cases.js",
+      "sha256": "93eb93f6c7568b9f920331485a7040e5899c8a709eb88c3bd3a224d3aaa2b209"
+    },
+    {
+      "path": "backend/scripts/bsie-worker.js",
+      "sha256": "dd2080151f3f4c638993a776e4a622608f1190928ee5c04f0588e3d6877f7b39"
+    },
+    {
+      "path": "backend/scripts/check-live-sources.js",
+      "sha256": "6039136bd99b3f4846854dc46e8859ada9579a716dd08b115fa295a6bca3f386"
+    },
+    {
+      "path": "backend/scripts/computational-worker.js",
+      "sha256": "01a9e816b43a8a8ac851ec3b49173e680d34c143d4200c4f78a362b07f8146d4"
+    },
+    {
+      "path": "backend/scripts/diagnose-soi-mongo.js",
+      "sha256": "a34a2ae31bd8a32a06a173870ade25cd58734ba18f408e31561eb7b4fe4d97f2"
+    },
+    {
+      "path": "backend/scripts/hosted-monitor.js",
+      "sha256": "d863ae173828f2f2f5dcb9f6aa9209b26b8676344d0ad4e35efa058a14fc4a69"
+    },
+    {
+      "path": "backend/scripts/initialize-computational.js",
+      "sha256": "2932b75c6c730217887b8c0e385cd9918b22338a475ca3d522391309e0f8b40f"
+    },
+    {
+      "path": "backend/scripts/initialize-soi-mongo.js",
+      "sha256": "f885fe0d67693c4747401cd47caec57c5cc5cb25c03e33db0dc4c4cddbf485ff"
+    },
+    {
+      "path": "backend/scripts/inspect-platform-core-validation.js",
+      "sha256": "9b6fcba6a48cccd01d2be567aca1b8809b483cd29e1505c9cb405b5b9c7e6108"
+    },
+    {
+      "path": "backend/scripts/inspect-soi-mongo.js",
+      "sha256": "9130e9a01a41c1936a3b1e7fbfaf4f6fed40a7ddca29204e8170f1dd90181b8e"
+    },
+    {
+      "path": "backend/scripts/inspect-staging.js",
+      "sha256": "7e02f1a27127620ddf28d4070bd40242eb7677f63b8401c04d00774bcac2035d"
+    },
+    {
+      "path": "backend/scripts/release-preflight.js",
+      "sha256": "2610506100df5fe0428b34362f808f8c39068402ed24f6b7f618ef86a721bf80"
+    },
+    {
+      "path": "backend/scripts/run-regression.js",
+      "sha256": "bc3f949d89c0160a91ba3f696526f7271f2e5c0c9dc2972f73527135d05b9e3f"
+    },
+    {
+      "path": "backend/scripts/soi-gps-retention.js",
+      "sha256": "81e1278d8eaf7167f70d4c55b2c4251be9c99b4a96c9f2ca9737fe8571dba7df"
+    },
+    {
+      "path": "backend/scripts/verify-account-security-staging.js",
+      "sha256": "02480ec419f70e9b51a65f5b2f3f1a5429f76dfd0f88a89807debbc5e23ef827"
+    },
+    {
+      "path": "backend/scripts/verify-computational-atlas.js",
+      "sha256": "b270b4b303059f90504a8b46b422c8f21cb7279115591d4cc86d88785c07778e"
+    },
+    {
+      "path": "backend/scripts/verify-origin-staging.js",
+      "sha256": "febf04f0f867410b16aa9bf4b4faf33ba59ad92bb536936c563d284d773ad734"
+    },
+    {
+      "path": "backend/scripts/verify-platform-core-atlas.js",
+      "sha256": "7092e5c3efe60df176167647a5f601b9c1242bea3169c31be77d3ee0b2ebf1ba"
+    },
+    {
+      "path": "backend/scripts/verify-production-ops-postflight.js",
+      "sha256": "a5e505fee6ec7659d5db6cb091cdd8ab29c85e0a663105ff126eae82159daf9a"
+    },
+    {
+      "path": "backend/scripts/verify-readiness-load.js",
+      "sha256": "892ecbe19c8a03adc11265c90a8128964394089efb5e22826b1900699b2fd209"
+    },
+    {
+      "path": "backend/scripts/verify-satellite-catalog.js",
+      "sha256": "b7c6008f851fb45b42a538213409d3eae1a60f64389f7ca12b90a96fb45da389"
+    },
+    {
+      "path": "backend/scripts/verify-soi-atlas-only.js",
+      "sha256": "99b5c8aefb61ad1e439d470afabac32b4e4812b614103d6798e6933e826522eb"
+    },
+    {
+      "path": "backend/scripts/verify-soi-dem.js",
+      "sha256": "4df93b0a306275d7fc43786c784fe843ba50e8a4c6c0539ed4962a47b5dade63"
+    },
+    {
+      "path": "backend/scripts/verify-soi-miami-la.js",
+      "sha256": "f574c544c496cd47ee76361354931ac72c21cc4682f5f21d2233aaae5f2c0c3e"
+    },
+    {
+      "path": "backend/scripts/verify-soi-mongo-live.js",
+      "sha256": "182c73f3db94daa8b631d65e6c0d0b2d1be5ebb7c684feafaf5dabd014b053e9"
+    },
+    {
+      "path": "backend/scripts/verify-soi-sanitary-live.js",
+      "sha256": "d8b3b6dd10dbbc1c0606a9953c189aca07a8f18861e03461ac921f7de4bd36f1"
+    },
+    {
+      "path": "backend/scripts/verify-staging.js",
+      "sha256": "2791e3ed34ede0d216a3f1783a2e3a69bea2534ed48f41d4b763da28ea23023c"
+    },
+    {
+      "path": "backend/services/accountSecurity.service.js",
+      "sha256": "7e089ad78b5d095651aa65d4eacd78af27d7d7c0f5b9ecca1decca679f9dcb2b"
+    },
+    {
+      "path": "backend/services/algorithmRuntime.service.js",
+      "sha256": "0b7bb5223879caa58dd098bea96d5d1ab889ab0c3dd0bee2474698332fb8ecb1"
+    },
+    {
+      "path": "backend/services/analysis.service.js",
+      "sha256": "35d79ef213aef5f4e5c7b35074d58759d672a3d9453df2dc29b441a293a56c2a"
+    },
+    {
+      "path": "backend/services/analysisOrchestrator.service.js",
+      "sha256": "2e8b0b4542478ff023dfc7cbf02f24c12c393bd5ba79fdad96862a5bc2d8b8da"
+    },
+    {
+      "path": "backend/services/analytics.service.js",
+      "sha256": "b92e93b3315878b674b81dc29a801291856be97c3a3b74b2126d1ad67e18ac79"
+    },
+    {
+      "path": "backend/services/analyticsEvidence.service.js",
+      "sha256": "f300684c523114e84498acd2bf62dec95f59364235a3a5aad68320003b743de9"
+    },
+    {
+      "path": "backend/services/assets.service.js",
+      "sha256": "32d7b78571cfad1e0df0e2cadbf86a489ad790c86a041425b4ff6dd47403c297"
+    },
+    {
+      "path": "backend/services/auditLogs.service.js",
+      "sha256": "b4f4c3cda511adc4d1ecb791d44648012a91afc5613d3f611693e7d62995d375"
+    },
+    {
+      "path": "backend/services/authMail.service.js",
+      "sha256": "9b03ceda844fa7861a4c6e22af3047ff21b812639a30448fb3e533811795d507"
+    },
+    {
+      "path": "backend/services/automationSchedule.service.js",
+      "sha256": "54a9e5af97eb9839e85f63360808fe4c98e6b3e5a6c5cbf0f4546528d61ea0a7"
+    },
+    {
+      "path": "backend/services/autoRecovery.service.js",
+      "sha256": "5ac33ebfd167b9b50317ff858af7204b18c4692d6cedb602daf571118ae76c62"
+    },
+    {
+      "path": "backend/services/bsie.service.js",
+      "sha256": "9abec566fcb39ce1be7d4e8868eb1a8403616017724ba8f685e22e50609b8e02"
+    },
+    {
+      "path": "backend/services/businessRules.service.js",
+      "sha256": "23a9aafac4e4fcb777e9d7172d6cacafbe509025ffd955994df17cac41edbf7e"
+    },
+    {
+      "path": "backend/services/collaboration.service.js",
+      "sha256": "55eded7c5bf5d80a7f8cf23e80a51afcc0b1cd313f3168097ad74d4761e010b9"
+    },
+    {
+      "path": "backend/services/commandExecution.service.js",
+      "sha256": "1ffbb00c85f4e69eaa2014c9d70d77c4d5617aae6fb8676a3f4548a356559fa9"
+    },
+    {
+      "path": "backend/services/communityKnowledge.service.js",
+      "sha256": "c257e763ca7d37049885ccd2cd6b7d6ffe6bce0e7ef6ab13fdc5faa4e0c1585d"
+    },
+    {
+      "path": "backend/services/comparisons.service.js",
+      "sha256": "aa08a5a3f5f21e1020ac03c3d4c57ec717af664426941105f9be59d9fd7e2064"
+    },
+    {
+      "path": "backend/services/computationalOrchestrator.service.js",
+      "sha256": "11be1d473adada17b459c7fd1b6cbd7e22cc3c72f83775c1c61c9a1af07e8ede"
+    },
+    {
+      "path": "backend/services/computationalOutbox.service.js",
+      "sha256": "f0982e9acfbb834f77d7e69e853479b26efdc65540592306aa30deddddb186b3"
+    },
+    {
+      "path": "backend/services/dataResolver.service.js",
+      "sha256": "da0e462131af507fbb9cf912095a22ae48acfccff19f959cdfde91589ed9dc9f"
+    },
+    {
+      "path": "backend/services/economicIntelligence.service.js",
+      "sha256": "d1c5f2d84c2a7b1762105a7a2067dcbbb2a4b574e9088c99a2fbb76a161f4f45"
+    },
+    {
+      "path": "backend/services/economicSnapshot.js",
+      "sha256": "dc2bfef9c532378e4d52af1a09c52115658a9216726d6635e0c6809551340d90"
+    },
+    {
+      "path": "backend/services/geography.service.js",
+      "sha256": "47ca361590021364421ca2de28176f9b5e370ce96cb44022a07760030e6a7bce"
+    },
+    {
+      "path": "backend/services/geoRepository.service.js",
+      "sha256": "20d6856e54e0757a63e7f0af7967c295ec66f26c8bd0427e1e2b4fcd89f5a40f"
+    },
+    {
+      "path": "backend/services/hebraCipher.service.js",
+      "sha256": "c6378820297167477b4d38e7340b092e6568e750d14a42cb8c95eb964cf0ade1"
+    },
+    {
+      "path": "backend/services/hebraPackedDocument.service.js",
+      "sha256": "c5ece7732b1de9032f3a9bae304b55d98cf4be2e6cee995c4738f35a328f6c7a"
+    },
+    {
+      "path": "backend/services/horizontalProperty.service.js",
+      "sha256": "6fae711427dbac68f85ed309a856806ff80aa13ecd6ce51e505ddfd1f48cc0d1"
+    },
+    {
+      "path": "backend/services/hostedMonitor.service.js",
+      "sha256": "fa90c82c681d3508e7b4e7e6774f5b83e033e3d1ea70ba198648e7a26a239ae6"
+    },
+    {
+      "path": "backend/services/identityMfa.service.js",
+      "sha256": "14d8380eba2af071d5cd78f130b42f0f2f666336aab34dbfb77af5f575a2e4c0"
+    },
+    {
+      "path": "backend/services/insights.service.js",
+      "sha256": "9e8d7b26594aa9bd546219591f6caaa31589b4a85065816e28e4ae2b5bec540a"
+    },
+    {
+      "path": "backend/services/integrations.service.js",
+      "sha256": "a585d5eb52e438edf2cb36751abf91652238583649599e8e0e6a398f44d62fc1"
+    },
+    {
+      "path": "backend/services/intelligenceContract.service.js",
+      "sha256": "01320af37a7b6ef0df84eefe39f1fd8d0959a9752b038143f2c0ae9772be152e"
+    },
+    {
+      "path": "backend/services/layers.service.js",
+      "sha256": "af56c1822349860fe903108ade6469206eb9e24c33412cfa7a32f39fc3bd0060"
+    },
+    {
+      "path": "backend/services/locations.service.js",
+      "sha256": "42216e64a42959ab5ae320014e5d2229ac520762a5f7c4366f809632b7c10c82"
+    },
+    {
+      "path": "backend/services/mongoAudit.service.js",
+      "sha256": "99aebd78fa62d003a962af3a84042c83f2a36f6814afdbca00eed4c00633a51a"
+    },
+    {
+      "path": "backend/services/mongoIdentity.service.js",
+      "sha256": "794e63bfd7e802dd8aaaa94f6223c95fa864e5bc52dc8e58bd7fa0d90fd43c3b"
+    },
+    {
+      "path": "backend/services/nativeDocumentFormat.js",
+      "sha256": "16de5549feb7889092926910c649208b1a95c211f1b77d82019f0dd3bfb2672f"
+    },
+    {
+      "path": "backend/services/normativeIntelligence.service.js",
+      "sha256": "f8230f4026f760dd687c438ad23e4d44c2d66d0bc6d36338c2ecc8020b698399"
+    },
+    {
+      "path": "backend/services/officialLayers.service.js",
+      "sha256": "31c1b2945a2cad213772f762fc97230679626ee2a0df7bd98276b9251850dd54"
+    },
+    {
+      "path": "backend/services/operationalEvents.service.js",
+      "sha256": "181bc8d9b1700cad9bd9f797ef06fa13f8ce8160ce897fd04a56c18752e77983"
+    },
+    {
+      "path": "backend/services/operationalMetrics.service.js",
+      "sha256": "f1af8c08c2291158e26c68c0de3246f7be40d39fd62d233f91ec8b280cc14c0e"
+    },
+    {
+      "path": "backend/services/operationalSupervisor.service.js",
+      "sha256": "f0921164198de4b3075105c84bfdc6826ceaeecc3516700fb545866926996978"
+    },
+    {
+      "path": "backend/services/optimizationEvidence.service.js",
+      "sha256": "1d4c43e24ed776064c22a95273b282e7c09d5ff85b1c21fb4ab128bbf6207e42"
+    },
+    {
+      "path": "backend/services/organization.service.js",
+      "sha256": "a2af3d0e9d03e5140888116844016178ddb8b78a4ae49ac888139c68b5758a45"
+    },
+    {
+      "path": "backend/services/platformAudit.service.js",
+      "sha256": "e0d4e207bb6726657415aaf458184a6ae1460f9a091c5232c53b865b0d4abc43"
+    },
+    {
+      "path": "backend/services/propertyOperations.service.js",
+      "sha256": "944aa9abc49a1f6ad2bbbe0579ebfa06a8219e36e8fa2fb3348e98689ce67cdc"
+    },
+    {
+      "path": "backend/services/propertySpatialAnalysis.service.js",
+      "sha256": "a8406b70717e7088fc29a89df0cdcd3a6f8bc194a660c512c2bda1d2384207ea"
+    },
+    {
+      "path": "backend/services/propertySpatialDataset.js",
+      "sha256": "6a3448f8bdbf99b524118b3faa5e9afbd71a0dbaf48a76734508c4e509fcbbc8"
+    },
+    {
+      "path": "backend/services/publicMapEvidence.service.js",
+      "sha256": "2373771e62cd79afed306e7f9b9726493f2794b0a8ccc9b619db5abe7f19b65b"
+    },
+    {
+      "path": "backend/services/realEstate.service.js",
+      "sha256": "73abb3488cb5c4222527c4570299c744b53df0e3cb466529ca5947c73182c0ce"
+    },
+    {
+      "path": "backend/services/recommendations.service.js",
+      "sha256": "9071f96edc1f5828e19d0cd18f3b3ef2f4d16cfc19fcc672eb18cc8c1befa7ed"
+    },
+    {
+      "path": "backend/services/resourceAuthorization.service.js",
+      "sha256": "304f484867158d55fb280ff81ff8291c9de5074dc4f583b2b65b0b08f2e797cb"
+    },
+    {
+      "path": "backend/services/retailZones.service.js",
+      "sha256": "ad005057cba0d20327514172641990b37bfa91a6a3d9e896d4ba0be17dd5cf7a"
+    },
+    {
+      "path": "backend/services/riskAssessments.service.js",
+      "sha256": "997e8c2c03190a10436e67228c7b3ddc1ef381abfceb52dddcadcece619cf15c"
+    },
+    {
+      "path": "backend/services/riskComponents.service.js",
+      "sha256": "fd982400198831f4a3e13313308aa18a905ae685b3aefb6693b4daa588f0fcb1"
+    },
+    {
+      "path": "backend/services/satelliteCatalog.service.js",
+      "sha256": "e8c34c954ab8d1aaf6df97c6c46d64bb5d1d7267443d5558a3f8ad43afe5cfc0"
+    },
+    {
+      "path": "backend/services/scientificRpc.service.js",
+      "sha256": "f23cf57b5d9f5e5c89439425a8e55a5ac448df9b0c7894edd50471482e8b2127"
+    },
+    {
+      "path": "backend/services/scoring.service.js",
+      "sha256": "4baabcbc1d7f72a9155d4163d233a3c4ffc9ef5eba08d9af5c3c429abcdcdcb7"
+    },
+    {
+      "path": "backend/services/soi.service.js",
+      "sha256": "0f0cbecae416f3981deae3a657859b3e2b6cd200f29e7d42c31279a9e22893bc"
+    },
+    {
+      "path": "backend/services/soiFleet.service.js",
+      "sha256": "d2a75517592fbeda80773cffb2739101a838f2ef40e8483f32922c6077e205e7"
+    },
+    {
+      "path": "backend/services/soiGeo.service.js",
+      "sha256": "06149b1f849a4ee94cdeb43de31e78c69498179085d11e4796b664bf2ddfae1f"
+    },
+    {
+      "path": "backend/services/soiMongo.service.js",
+      "sha256": "671a6f44023284f6c8c1809d6dc61dba854cbf2bc9191d75f677b9761f0fa0e9"
+    },
+    {
+      "path": "backend/services/soiMongoAudit.service.js",
+      "sha256": "d58f5d78e69e375ead5ef9633e29dc06c8fb385cb31c5fceeace990c8b7551d4"
+    },
+    {
+      "path": "backend/services/soiSanitary.service.js",
+      "sha256": "4a25d1355e70b9b18998ef03339a21bccb75407bee6f68ec6312d549a5ef04d6"
+    },
+    {
+      "path": "backend/services/soiSanitaryAnalytics.service.js",
+      "sha256": "227e32ca9ae28cd89df62984bb741b14bea507b97ead934812c60c994e0e1d13"
+    },
+    {
+      "path": "backend/services/soiSanitaryIntegrations.service.js",
+      "sha256": "e24000b266ac7c1230875e1f4b18116cc904acce250f4aacff7a9fdd02b19513"
+    },
+    {
+      "path": "backend/services/soiTrips.service.js",
+      "sha256": "b41e69a909358691f561afea158470a4752ca875db21dfacf895f7f8001ed1f8"
+    },
+    {
+      "path": "backend/services/soiValidation.js",
+      "sha256": "5881f09b41306d824b5ac3d836ebd18b94eae178672cfd5e3743f26e2e2b1f7f"
+    },
+    {
+      "path": "backend/services/spatialEvidence.service.js",
+      "sha256": "b5cae5e214b4e31f99bf5d48b00195b1afb3a93e4d0c7369951da5bfbcf04d38"
+    },
+    {
+      "path": "backend/services/spatialIngestion.service.js",
+      "sha256": "f0cedac340e07c38037111b81a20b3e6d2ec9c189709f28daf1d4acbe255807a"
+    },
+    {
+      "path": "backend/services/terrain.service.js",
+      "sha256": "7d55fe471dc2eb6f4fd9586a2a60793591547fc0893d8dcd195883eb2a84e23f"
+    },
+    {
+      "path": "backend/services/territorial.service.js",
+      "sha256": "63219e05f61b48ebc57e8513cfb470bc0d8b58ca3cf0593ea534c793867b984c"
+    },
+    {
+      "path": "backend/services/territorialStudy.service.js",
+      "sha256": "b047c78049126643c417916b16ff502b4e6748da3a6319f9d765216c806f95d2"
+    },
+    {
+      "path": "backend/services/territoryIntent.service.js",
+      "sha256": "b19d2e1b45796dbcfe39f97f599ab376016cb10341d8a0d624588fb98fad8884"
+    },
+    {
+      "path": "backend/services/territoryLive.service.js",
+      "sha256": "fa921fc9e3f3265c8e05c48fe9861b7ee37901de6214590417730b3eeaa40508"
+    },
+    {
+      "path": "backend/services/territoryResolver.service.js",
+      "sha256": "3e7e16acf17fa1b07b0a29cd2a4657553b9dffddf26ef2ae00e83f2c18de1961"
+    },
+    {
+      "path": "backend/services/tripValidation.js",
+      "sha256": "533e4f1df4d4c225044948c91548740fa5d2d19512e3befdd8e267d3ad2410b9"
+    },
+    {
+      "path": "backend/services/users.service.js",
+      "sha256": "34755799332c148bf8f5a4cb890270841c4bc463252a6f6b20cc419deea0e1b0"
+    },
+    {
+      "path": "backend/services/workerHeartbeat.service.js",
+      "sha256": "7e75ebe0bbee52da288bec24b9129f00fbcd0accfbd74e68e91420be7505a5c4"
+    },
+    {
+      "path": "backend/soi/openapi.js",
+      "sha256": "003c06ec69b67c3fdc7ab3f58e802192fe3acb64c2f10eb235749fad72beafd4"
+    },
+    {
+      "path": "backend/soi/sanitary.contract.js",
+      "sha256": "199f3aaa79ef5aefc5be06c94f2d0ad59bac6a4c8aa06f1d8884ad7d318905dd"
+    },
+    {
+      "path": "backend/spatial/contours.js",
+      "sha256": "4e08cf71e05292d2804bebb2f16f2e3a6b83e7ca34b92ac23674e2099cdac143"
+    },
+    {
+      "path": "backend/spatial/core.js",
+      "sha256": "6ed6ba50f66c6d62dc2e64f762274fe4b5087fe10fbede0dcd36641c864ee459"
+    },
+    {
+      "path": "backend/spatial/geometryTools.js",
+      "sha256": "50cf3db1d1587b100c7912ec5fad83c949caf23dc1ddbade667f5ca38a533404"
+    },
+    {
+      "path": "backend/spatial/hydrology.js",
+      "sha256": "bc96fadb3ca24b9e1f4a8c3de4d6f40a51bf2248e2f4a90d83c93257f7f01fad"
+    },
+    {
+      "path": "backend/spatial/ingestion.js",
+      "sha256": "711e51d33744488603b98d9895c65a4610662b700901dc88b35411a596bd52a3"
+    },
+    {
+      "path": "backend/spatial/remoteSources.js",
+      "sha256": "54971ae2210fa4525faab2b5742c9e0cd81ac0f1a40f6acb0c28b9645a40a6bc"
+    },
+    {
+      "path": "backend/spatial/riskModels.js",
+      "sha256": "3c390c2df35a5a25fc52f1109b7e51e42de90c994858a3f59925658174b5734e"
+    },
+    {
+      "path": "backend/spatial/riskScenarios.js",
+      "sha256": "f4603899818845f2fa68f4ce635be710bfe57df80a44f6c790b8d7213e385719"
+    },
+    {
+      "path": "backend/spatial/routing.js",
+      "sha256": "f108f42b80898ec41a57dc7c175576ed7281e14e697c5c45e61d041575dee441"
+    },
+    {
+      "path": "backend/spatial/simplify.js",
+      "sha256": "1867ef6308ee754bd2e1cbe1a48b5f9478ca589b70f478c8b0dcb63792349716"
+    },
+    {
+      "path": "backend/spatial/store.js",
+      "sha256": "37625c7a6ba0a017ee4040e1db593f20e83ec659ce971501ff07a8bb6fad2fce"
+    },
+    {
+      "path": "backend/spatial/terrain.js",
+      "sha256": "0f1df7d99dac5ab52b347cc32c20682bee3985b64d95127e02f54246311c1d18"
+    },
+    {
+      "path": "backend/spatial/tileCache.js",
+      "sha256": "fbd79bfcefd9f798827a9a0972ed661fa3c477c408c03023f32c4ca530f12c31"
+    },
+    {
+      "path": "backend/spatial/tiles.js",
+      "sha256": "e236a979365f159de213840f3cbbe328f32bbf10aa7c5eae38faa7c34b3c7b38"
+    },
+    {
+      "path": "backend/spatial/worldModel.js",
+      "sha256": "763a9ea8e73979bef4a2ba6c553d6ab4ac2cdaacd3c1ec1e71ac86001f070875"
+    },
+    {
+      "path": "backend/utils/ApiError.js",
+      "sha256": "63787684e9108b6030b0e3486637c8461fd2ef1bd6c3ba229fb6748c03935d16"
+    },
+    {
+      "path": "backend/utils/asyncHandler.js",
+      "sha256": "19acf38f3eef9b9bfd9a6ff521fd524f3b3877d1374dc67f29e5a7275935730a"
+    },
+    {
+      "path": "backend/utils/inputValidation.js",
+      "sha256": "c09266bd15fe8c0063e0a3a89bbc8e37eb62faf54f52a2ef5f2e079b35fc42b3"
+    },
+    {
+      "path": "backend/vercel.json",
+      "sha256": "ca8b1756fd1def7dfd136aa1100f3561128683cdfa3c2256f1ae45b63262e34e"
+    },
+    {
+      "path": "backend/workers/algorithmRuntime.js",
+      "sha256": "d9dff8df902fc99020b60fe0e4ec5d55f99355d9f755a32af5187a4b20f2a04b"
+    },
+    {
+      "path": "backend/workers/computationalLoop.js",
+      "sha256": "4fe8e6b56029a9a97c5289bea274d0b46394ac6ca024e3117da24c8b061a455c"
+    },
+    {
+      "path": "shared/businessRules.v1.json",
+      "sha256": "c15dcc565086c385ca53a13ed6f512d19299987db4b6ea63167035644f249135"
+    },
+    {
+      "path": "shared/commercialPolicy.draft.v1.json",
+      "sha256": "c05293bd589acbb77403cb08154301cd1ef2e486fb8d0c4adcd50d9ef7440c67"
+    },
+    {
+      "path": "shared/communityKnowledge.v1.mjs",
+      "sha256": "b44a53c584ab16581432dd9b57451b76fea3215e9666e2a10f29055ceb37f5a7"
+    },
+    {
+      "path": "shared/comparison.mjs",
+      "sha256": "c14ea34fbd0bfd0988030f9edf7a77fa69106cf98359becb03af09c071220c85"
+    },
+    {
+      "path": "shared/comparison.v1.mjs",
+      "sha256": "ab29abdeee6be7c402186e113be7af3047bdfe3f96c0c2af436722990ef5f2a5"
+    },
+    {
+      "path": "shared/comparison.v2.mjs",
+      "sha256": "ba35c22147bf17199cd2d79b4994498d6d8ebc1e38dc6332272ddcddbf4286e4"
+    },
+    {
+      "path": "shared/decimal.mjs",
+      "sha256": "391cf002d8c301662ada54cf378c9eb171778bac460f8f79f310bb4152e23ac1"
+    },
+    {
+      "path": "shared/economicMoney.mjs",
+      "sha256": "6b4d39fa6b933a22613300b97102f7a7002ec8ea08743e141b422ce5d46c33e3"
+    },
+    {
+      "path": "shared/economicPlanning.mjs",
+      "sha256": "6422ee7bd12da9a570ab7ecbc09b53b00344c3503da4059e1bc7cbeb8bbe388c"
+    },
+    {
+      "path": "shared/economics.v1.mjs",
+      "sha256": "2b0b0c6d24f551bda65e8e3e9442e7cc51e137a20d24600821ac319ec66a5f36"
+    },
+    {
+      "path": "shared/financial.v2.mjs",
+      "sha256": "04870b8c2feb98c5bd4d57e62ba14869e1c027f899347cb423a5f0aa8c2cabb1"
+    },
+    {
+      "path": "shared/modules.json",
+      "sha256": "27b8499dd7ec5d226711d02e253e13b65530a2efa56b162a7ee16965a5a60276"
+    },
+    {
+      "path": "shared/normative.v1.mjs",
+      "sha256": "6aad05332ce35785cf07eb8afbb0622537fcf95b90c3c0c8c94a5d185b287eeb"
+    },
+    {
+      "path": "shared/normativeCatalog.v1.mjs",
+      "sha256": "e76d0c9d81ac0e924d2030cec76e15c033bfacbbe127f9a93aeb3767887417d0"
+    },
+    {
+      "path": "shared/normativeDates.mjs",
+      "sha256": "6c8b9006e202f7d616afdc4044dc18023428268cfea1dfd453d0d17d63966b20"
+    },
+    {
+      "path": "shared/soiComparison.mjs",
+      "sha256": "a03041d5fc4dbf894a98692afd15a53dcca90e2729ccfc18d1aa13e3bc770e4e"
+    },
+    {
+      "path": "shared/spatialRules.v1.json",
+      "sha256": "5640ab7997cc224ec92b0979629893cd71933280c653a2c7f44cfd8b6d60e306"
+    },
+    {
+      "path": "shared/territorialStudy.mjs",
+      "sha256": "e3a7f5258a54250be8b840cbed939a66068fdb364f05b8571558f98ab4d98817"
+    },
+    {
+      "path": "shared/territorialStudyAnalysis.mjs",
+      "sha256": "9a34eaaca11947e631ec74d2283165bda5900c3e6cb5d27e30c203cd7829945e"
+    },
+    {
+      "path": "bsie/benchmark.py",
+      "sha256": "5c366b2e41b4c39300d19eaeb67c6fdd8c479e6571c49c4bcf95bf77160693ed"
+    },
+    {
+      "path": "bsie/engine.py",
+      "sha256": "ecf239af7af2489193d858e25a6a9e4088b9c55bacefb3a4e8621bd4f285cafb"
+    },
+    {
+      "path": "bsie/requirements-test.txt",
+      "sha256": "9ae0ed81f2acd1f91ee4973c4332809d7e3a266c9e224c617791d89f4c63511d"
+    },
+    {
+      "path": "bsie/requirements.txt",
+      "sha256": "ea9c44d3a4a5df35cc43ea7a1b2824c1bc686105a488f4ff3f911af2f4f2195c"
+    },
+    {
+      "path": "bsie/temporal.py",
+      "sha256": "705a79fd15a6c9a9b551b8cb1e2d89edab56216af1fef86c8f9fe1c2684785b1"
+    },
+    {
+      "path": "bsie/test_advanced.py",
+      "sha256": "832a98191c887d1dc4515214854c8a691921d00804f5415b5942d07228985693"
+    },
+    {
+      "path": "bsie/test_engine.py",
+      "sha256": "46007e9e1cbee60ed43d4efb1b7c7171d517e5923ae06b41c4ef8181bc38833f"
+    },
+    {
+      "path": "bsie/test_temporal.py",
+      "sha256": "50d28046a7d070646f78cce44b34f385f547939977d38373707870419b9b7815"
+    },
+    {
+      "path": "sanitary/benchmark.py",
+      "sha256": "61eb61489eba4d5eba2d150d409c49e649eae0e5ff717d6e290a24eb3a7b716d"
+    },
+    {
+      "path": "sanitary/engine.py",
+      "sha256": "6fe0fb42c7dbad591606acb46e312d0dbb090067e574b0d36219acb4bf3b8546"
+    },
+    {
+      "path": "sanitary/predictive.py",
+      "sha256": "25f3d76465c29266bc4732997b7492d800764f7f3be12a1f8006784e2ad04748"
+    },
+    {
+      "path": "sanitary/requirements.txt",
+      "sha256": "cb313032c331d802fa36d8b35f7f7a578f9a4cfb92aa9b14b5110ad986f7e0f4"
+    },
+    {
+      "path": "sanitary/routing.py",
+      "sha256": "35d68becd01db45e7ae6adbcf7fcc4d3985b4bfce90daeb6b1c73ba89dabc714"
+    },
+    {
+      "path": "sanitary/test_engine.py",
+      "sha256": "cec971a9030540414b2c63ddd7b679ef2d66386f3f4a53f9dcb09599ab74f257"
+    },
+    {
+      "path": "api/science.py",
+      "sha256": "f65c380bd38473f701bc1379b9c3b0ebdf414c6159d25f77723b966a2d8a748c"
+    },
+    {
+      "path": "vercel.json",
+      "sha256": "66727c77812333b18824df06966d1ddce840712048888dd00c0bbd61c3df9778"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "a01b64fd327041033dc42f05052eb2532332059cd0fa97e95ebd3ee7f4252865"
+    },
+    {
+      "path": "package.json",
+      "sha256": "cfc4f4588906d71397570f042795ad3bae6e41c1993c4343df31cde0d55e7655"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "0def250c38cebcd12a206dc0851e49418fb326a6ff7bd6b5a53431e6fe02ae92"
+    },
+    {
+      "path": ".python-version",
+      "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+    },
+    {
+      "path": ".vercelignore",
+      "sha256": "9bcb21ebcc0a767857c78ee52923e98ca28852ea268d767880b10eba78a0aaa4"
+    }
+  ]
+}

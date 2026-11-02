@@ -1,0 +1,450 @@
+{
+  "started_at": "2026-11-01T22:46:55.316Z",
+  "source_commit": "1f84b78d195b64942777f484a1cb1f92ba04a88b",
+  "run_tag": "85c1bd1f4996b43c",
+  "status": "passed",
+  "checks": [
+    "both_authorized_release_deployments_READY_and_provider_protected",
+    "both_release_manifests_match_exact_1f84b78_runtime_without_diagnostic_code",
+    "new_frontend_proxy_reaches_Atlas_and_private_routes_reject_anonymous_access",
+    "temporary_diagnostic_requires_native_session_and_is_separate_from_release",
+    "final_native_synthetic_identity_created_without_changing_registration_limits",
+    "new_geographic_collections_and_indexes_verified_additively_in_Atlas",
+    "assets_portfolio_projects_and_saved_studies_connect_through_Vercel",
+    "full_Quibdo_IGAC_project_comparison_encrypted_save_reopen_and_mobile_flow_passed_in_remote_browser",
+    "actual_Atlas_ciphertext_original_hashes_version_bindings_references_quotas_and_audit_verified",
+    "two_organization_security_evidence_preserved_from_identical_1f84b78_authorization_runtime",
+    "real_Atlas_study_retries_recover_same_version_and_conflicting_input_is_rejected",
+    "current_project_reopens_and_foreign_organization_context_is_denied",
+    "concurrent_real_Atlas_project_retries_return_one_project_and_changed_input_conflicts",
+    "all_final_versions_and_audit_reverified_before_cleanup"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "duration_ms": 18457,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/comparisons/studies",
+      "status": 401,
+      "duration_ms": 579,
+      "code": "SESSION_REQUIRED",
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/owned-check",
+      "status": 401,
+      "duration_ms": 493,
+      "code": "NATIVE_SESSION_REQUIRED",
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "duration_ms": 1028,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/owned-check",
+      "status": 200,
+      "duration_ms": 17699,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets",
+      "status": 200,
+      "duration_ms": 572,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/real-estate/portfolio",
+      "status": 200,
+      "duration_ms": 384,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis",
+      "status": 200,
+      "duration_ms": 200,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/comparisons/studies",
+      "status": 200,
+      "duration_ms": 224,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/geography/geocode",
+      "status": 200,
+      "duration_ms": 531,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/geography/surface",
+      "status": 200,
+      "duration_ms": 513,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/owned-check",
+      "status": 200,
+      "duration_ms": 862,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/comparisons/studies",
+      "status": 200,
+      "duration_ms": 217,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/comparisons/studies/17",
+      "status": 200,
+      "duration_ms": 404,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/comparisons/studies",
+      "status": 201,
+      "duration_ms": 322,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/comparisons/studies",
+      "status": 201,
+      "duration_ms": 187,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/comparisons/studies",
+      "status": 409,
+      "duration_ms": 262,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis",
+      "status": 200,
+      "duration_ms": 181,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis/2",
+      "status": 200,
+      "duration_ms": 199,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis/2",
+      "status": 403,
+      "duration_ms": 248,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/analysis/projects",
+      "status": 201,
+      "duration_ms": 266,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/analysis/projects",
+      "status": 201,
+      "duration_ms": 383,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/analysis/projects",
+      "status": 409,
+      "duration_ms": 175,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/owned-check",
+      "status": 200,
+      "duration_ms": 673,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/owned-check",
+      "status": 200,
+      "duration_ms": 1324,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/owned-check",
+      "status": 200,
+      "duration_ms": 999,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/comparisons/studies",
+      "status": 401,
+      "duration_ms": 416,
+      "code": null,
+      "phase": null
+    }
+  ],
+  "deployments": {
+    "api": {
+      "id": "dpl_4mqxrPZZ6f6XdSmoommPx6JMmQkc",
+      "url": "https://backstage-staging-o8dpwgy6d-franciscogloopez-8505s-projects.vercel.app",
+      "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+      "target": "preview",
+      "readyState": "READY",
+      "protected_all": true,
+      "guest_status": 302,
+      "manifest_sha256": "1e6656118f104d3dffc932b3b214bb4051dc9024061f40041ee1186e71559015",
+      "source_files": 313
+    },
+    "web": {
+      "id": "dpl_A5EqXg42X4uqUHXyGB73wpwvKLKr",
+      "url": "https://backstage-staging-lvl95b9b0-franciscogloopez-8505s-projects.vercel.app",
+      "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+      "target": "preview",
+      "readyState": "READY",
+      "protected_all": true,
+      "guest_status": 302,
+      "manifest_sha256": "15134986e99b41d151894659b383fd5aae1415711f8f6a1c961348b9e6ba8082",
+      "source_files": 204
+    }
+  },
+  "cleanup": [
+    {
+      "organization_id": 8,
+      "status": "passed",
+      "deleted": {
+        "geo_snapshots": 1,
+        "geo_quotas": 1,
+        "soi_comparisons": 3,
+        "identity_memberships": 1,
+        "soi_audit_events": 34,
+        "geo_chunks": 2,
+        "identity_organizations": 1,
+        "analysis_runs": 2,
+        "geo_repositories": 1,
+        "geo_references": 5,
+        "operational_events": 2
+      },
+      "synthetic_identity_removed": true,
+      "remaining_owned_rows": 0,
+      "released_original_bytes": 73865,
+      "released_versions": 1,
+      "global_quota_adjusted": true,
+      "unrelated_data_preserved": true,
+      "dropped_collections": 0,
+      "counters_and_schema_preserved": true,
+      "post_cleanup_verification": {
+        "remaining_owned_rows": 0,
+        "identity_absent": true,
+        "organization_absent": true,
+        "audit_head_absent": true,
+        "organization_quota_absent": true
+      },
+      "revoked_session_status": 401
+    }
+  ],
+  "diagnostic_retirement": {
+    "status": "passed",
+    "removed": true,
+    "http_status": 404
+  },
+  "production_changes": 0,
+  "alias_changes": 0,
+  "GitHub_changes": 0,
+  "credentials_rotated": false,
+  "real_user_data_used": false,
+  "secrets_saved": false,
+  "diagnostic": {
+    "id": "dpl_464K2BogtaFTwBPrRuMda9UZFcYS",
+    "url": "backstage-staging-yyas71v8c-franciscogloopez-8505s-projects.vercel.app",
+    "kind": "temporary_protected_native_authenticated_synthetic_only_not_release",
+    "expires_after_hours": 2
+  },
+  "synthetic_identities": [
+    {
+      "user_id": 8,
+      "organization_id": 8
+    }
+  ],
+  "schema": {
+    "additive_geographic_schema_verified": true,
+    "collections": [
+      "geo_repositories",
+      "geo_snapshots",
+      "geo_chunks",
+      "geo_references",
+      "geo_quotas"
+    ],
+    "dropped_collections": 0
+  },
+  "geocoding_probe": {
+    "status": 200,
+    "error": null,
+    "results": [
+      {
+        "name": "Quibdó",
+        "displayName": "Quibdó, Atrato, Chocó, RAP Pacífico, Colombia",
+        "source": "OpenStreetMap Nominatim"
+      }
+    ],
+    "validation": {
+      "result": "matches_found",
+      "requires_selection": true,
+      "house_number_verified": false
+    }
+  },
+  "browser_checks": [
+    "actual_maplibre_webgl_canvas",
+    "map_occupies_entire_available_workspace",
+    "real_Quibdo_search_requires_explicit_result_selection",
+    "actual_IGAC_layer_and_Quibdo_attributes_available_with_source",
+    "official_original_saved_as_private_verified_GeoRepository_version",
+    "selected_geography_and_version_reference_create_a_project",
+    "compare_opens_context_panel_without_replacing_map",
+    "contextual_comparator_overlays_without_shrinking_map",
+    "two_points_selected_by_actual_map_clicks",
+    "individual_replacement_preserves_other_selections",
+    "individual_removal_and_addition",
+    "polygon_and_geodesic_circle_mixed_with_points",
+    "partial_geometry_results_without_fabricated_financial_rank",
+    "native_api_encrypted_save",
+    "reload_reopens_organization_saved_historical_result",
+    "2d_3d_globe_keep_comparison_context",
+    "edited_historical_study_recalculates_current_geometry",
+    "financial_drafts_absent_from_persisted_browser_history",
+    "declared_financial_inputs_reach_native_calculation_without_being_zero_filled",
+    "weight_controls_remain_editable_until_explicit_recalculation",
+    "financial_study_saved_and_reopened_from_Atlas_ciphertext",
+    "study_http_responses_and_runtime_without_errors",
+    "mobile_390px_full_map_context_panel_and_reachable_close"
+  ],
+  "acceptance_limitations": [],
+  "terrain_probe": {
+    "status": 200,
+    "error": null,
+    "provenance": {
+      "name": "Open-Meteo / Copernicus DEM GLO-90",
+      "license": "CC BY 4.0",
+      "attribution": "Copernicus / Open-Meteo",
+      "dataMode": "modelled",
+      "resolutionM": 90,
+      "data_type": "EXTERNAL_API",
+      "validated": false,
+      "fetchedAt": "2026-11-01T22:49:43.828Z",
+      "hydrologyValidated": false,
+      "analysis": "coarse_dem_samples",
+      "curvature": "approximate_square_cell"
+    },
+    "statistics": {
+      "minElevation": 33,
+      "maxElevation": 53,
+      "meanElevation": 39.25,
+      "relief": 20,
+      "rows": 2,
+      "columns": 2,
+      "cellSizeM": 2223.9016046707093,
+      "cellSizeXM": 2212.9441953278424,
+      "cellSizeYM": 2223.9016046707093
+    }
+  },
+  "actual_Atlas_storage": {
+    "encrypted_originals_verified": 1,
+    "encrypted_studies_verified": 3,
+    "projects": 2,
+    "references": 5,
+    "original_hashes_verified": true,
+    "metadata_and_version_binding_verified": true,
+    "private_plaintext_absent": true,
+    "quota_consistent": true,
+    "audit_chain": {
+      "valid": true,
+      "complete": true,
+      "checked": 34
+    }
+  },
+  "prior_two_organization_isolation": {
+    "source_commit": "1f84b78d195b64942777f484a1cb1f92ba04a88b",
+    "deployments": {
+      "api": {
+        "id": "dpl_G9LT67FngUh463xxKtrnsNKVcpXF",
+        "url": "https://backstage-staging-nj4ppfj8c-franciscogloopez-8505s-projects.vercel.app",
+        "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+        "target": "preview",
+        "readyState": "READY",
+        "protected_all": true,
+        "guest_status": 302,
+        "manifest_sha256": "aee605007f9ce57821501ff850a289630e8d47879efe2c4c327534c7789649e0",
+        "source_files": 313
+      },
+      "web": {
+        "id": "dpl_UBW2Kz1weV2SJpyHf8p4Xnq2UE5B",
+        "url": "https://backstage-staging-28p0d8mjs-franciscogloopez-8505s-projects.vercel.app",
+        "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+        "target": "preview",
+        "readyState": "READY",
+        "protected_all": true,
+        "guest_status": 302,
+        "manifest_sha256": "feddfecc9bb14995753561749caf4f3828c00b6d1874efa86365ea35a917fcf0",
+        "source_files": 204
+      }
+    },
+    "proof_file": "attempt-2-sanitized.json",
+    "reexecuted_for_final_URLs": false,
+    "reason": "The only runtime setting changed is the geocoder switch. The 1f84b78 authorization and tenant-isolation sources are identical; avoid exceeding the production-equivalent registration rate limit."
+  },
+  "alias_and_production_targets_unchanged": true,
+  "completed_at": "2026-11-01T22:50:11.862Z"
+}

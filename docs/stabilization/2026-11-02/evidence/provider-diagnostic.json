@@ -1,0 +1,40 @@
+{
+  "status": 200,
+  "data": {
+    "checked_at": "2026-11-01T22:41:49.656Z",
+    "secrets_returned": false,
+    "mapbox": {
+      "configured": true,
+      "permanent_configured": true,
+      "responses": [
+        {
+          "permanent": true,
+          "http_status": 401,
+          "feature_count": null,
+          "error_kind": "token_or_authorization_rejected"
+        },
+        {
+          "permanent": false,
+          "http_status": 401,
+          "feature_count": null,
+          "error_kind": "token_or_authorization_rejected"
+        }
+      ]
+    },
+    "nominatim_provider_http_status": 200,
+    "nominatim": {
+      "status": "available",
+      "results": [
+        {
+          "name": "Quibdó",
+          "displayName": "Quibdó, Atrato, Chocó, RAP Pacífico, Colombia",
+          "coordinates": [
+            -76.6531337,
+            5.6912838
+          ],
+          "source": "OpenStreetMap Nominatim"
+        }
+      ]
+    }
+  }
+}

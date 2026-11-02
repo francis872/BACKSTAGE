@@ -1,0 +1,94 @@
+{
+  "checked_at": "2026-11-02T22:14:32.237Z",
+  "source_commit": "1f84b78d195b64942777f484a1cb1f92ba04a88b",
+  "acceptance_completed_at": "2026-11-01T22:50:11.862Z",
+  "status": "passed",
+  "projects": {
+    "api": {
+      "deployment_id": "dpl_4mqxrPZZ6f6XdSmoommPx6JMmQkc",
+      "url": "https://backstage-staging-o8dpwgy6d-franciscogloopez-8505s-projects.vercel.app",
+      "readyState": "READY",
+      "protected_all": true,
+      "guest_status": 302,
+      "health_attempts": [
+        {
+          "status": 200,
+          "code": null,
+          "duration_ms": 20475
+        }
+      ],
+      "native_anonymous_status": 401,
+      "release_diagnostic_route_status": 404,
+      "production_target_unchanged": true
+    },
+    "web": {
+      "deployment_id": "dpl_A5EqXg42X4uqUHXyGB73wpwvKLKr",
+      "url": "https://backstage-staging-lvl95b9b0-franciscogloopez-8505s-projects.vercel.app",
+      "readyState": "READY",
+      "protected_all": true,
+      "guest_status": 302,
+      "health_attempts": [
+        {
+          "status": 200,
+          "code": null,
+          "duration_ms": 1202
+        }
+      ],
+      "native_anonymous_status": 401,
+      "release_diagnostic_route_status": 404,
+      "production_target_unchanged": true,
+      "static_assets_200": true
+    }
+  },
+  "retired_diagnostics": [
+    {
+      "deployment_id": "dpl_E8uLtLRfegxreFBFtDVUvZ14MCno",
+      "http_status": 404
+    },
+    {
+      "deployment_id": "dpl_6EmCfRLJno5MvdTL7rYc6Eiuncm1",
+      "http_status": 404
+    },
+    {
+      "deployment_id": "dpl_464K2BogtaFTwBPrRuMda9UZFcYS",
+      "http_status": 404
+    },
+    {
+      "deployment_id": "dpl_7SJsSG2qnXjhri5bjBkXLtS4YnXq",
+      "http_status": 404
+    }
+  ],
+  "aliases": [
+    {
+      "alias": "backstage-staging-api.vercel.app",
+      "deployment_id": "dpl_3UCZHLatCJz2cnQ3EsA6gv9VNmnv",
+      "unchanged": true
+    },
+    {
+      "alias": "backstage-staging-web.vercel.app",
+      "deployment_id": "dpl_6c168X4e52wSU4DdvmKCmSkjFt6K",
+      "unchanged": true
+    },
+    {
+      "alias": "backstage-api.vercel.app",
+      "deployment_id": "dpl_FfGqHQQk5CEXGjcsje9yqaUSC1VE",
+      "unchanged": true
+    },
+    {
+      "alias": "backstage-web-seven.vercel.app",
+      "deployment_id": "dpl_BCE7C3mvdoR4ftrRAahTiE78XHpo",
+      "unchanged": true
+    }
+  ],
+  "new_native_accounts": 0,
+  "new_application_records": 0,
+  "production_changes": 0,
+  "alias_changes": 0,
+  "raw_provider_logs_saved": false,
+  "Atlas_control_plane": {
+    "status": "not_reverified",
+    "code": "STAGING_ATLAS_CONTROL_PLANE_UNVERIFIED",
+    "prior_check_at": "2026-11-01T22:21:50.834Z"
+  },
+  "completed_at": "2026-11-02T22:15:22.874Z"
+}

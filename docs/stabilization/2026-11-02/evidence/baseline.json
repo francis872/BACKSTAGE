@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-11-01T22:23:11.193Z",
+  "source_commit": "1f84b78d195b64942777f484a1cb1f92ba04a88b",
+  "projects": {
+    "api": {
+      "id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+      "name": "backstage-staging-api",
+      "production_target_id": "dpl_7krqxsyTUpmJeWT7AvKYyBKrLM8K",
+      "ssoProtection": {
+        "deploymentType": "all"
+      }
+    },
+    "web": {
+      "id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+      "name": "backstage-staging-web",
+      "production_target_id": "dpl_84mL7n9tzpACuuaY94U9cLopoHRa",
+      "ssoProtection": {
+        "deploymentType": "all"
+      }
+    }
+  },
+  "aliases": [
+    {
+      "alias": "backstage-staging-api.vercel.app",
+      "deployment_id": "dpl_3UCZHLatCJz2cnQ3EsA6gv9VNmnv"
+    },
+    {
+      "alias": "backstage-staging-web.vercel.app",
+      "deployment_id": "dpl_6c168X4e52wSU4DdvmKCmSkjFt6K"
+    },
+    {
+      "alias": "backstage-api.vercel.app",
+      "deployment_id": "dpl_FfGqHQQk5CEXGjcsje9yqaUSC1VE"
+    },
+    {
+      "alias": "backstage-web-seven.vercel.app",
+      "deployment_id": "dpl_BCE7C3mvdoR4ftrRAahTiE78XHpo"
+    }
+  ]
+}

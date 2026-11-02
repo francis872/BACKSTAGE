@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-11-01T22:43:40.462Z",
+  "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+  "environment": "preview",
+  "changed_key": "MAPBOX_GEOCODING_PERMANENT",
+  "previous_nonsecret_value": true,
+  "new_nonsecret_value": false,
+  "reason": "Configured Mapbox credential returns HTTP 401; existing explicit Nominatim lookup verified HTTP 200. No autocomplete is sent to public Nominatim.",
+  "token_changed": false,
+  "credentials_rotated": false,
+  "production_environment_modified": false,
+  "source_commit": "1f84b78",
+  "new_provider_account": false,
+  "new_paid_service": false
+}

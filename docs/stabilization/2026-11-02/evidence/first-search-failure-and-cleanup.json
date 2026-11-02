@@ -1,0 +1,266 @@
+{
+  "started_at": "2026-11-01T22:30:52.293Z",
+  "source_commit": "1f84b78d195b64942777f484a1cb1f92ba04a88b",
+  "run_tag": "5dc8ed1d928c6c02",
+  "status": "failed",
+  "checks": [
+    "both_authorized_release_deployments_READY_and_provider_protected",
+    "both_release_manifests_match_exact_1f84b78_runtime_without_diagnostic_code",
+    "new_frontend_proxy_reaches_Atlas_and_private_routes_reject_anonymous_access",
+    "temporary_diagnostic_requires_native_session_and_is_separate_from_release",
+    "two_actual_native_identities_created_in_separate_synthetic_Atlas_organizations",
+    "new_geographic_collections_and_indexes_verified_additively_in_Atlas",
+    "assets_portfolio_projects_and_saved_studies_connect_through_Vercel"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "duration_ms": 19000,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/comparisons/studies",
+      "status": 401,
+      "duration_ms": 480,
+      "code": "SESSION_REQUIRED",
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/owned-check",
+      "status": 401,
+      "duration_ms": 501,
+      "code": "NATIVE_SESSION_REQUIRED",
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "duration_ms": 1077,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "duration_ms": 851,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/owned-check",
+      "status": 200,
+      "duration_ms": 16842,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets",
+      "status": 200,
+      "duration_ms": 578,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/real-estate/portfolio",
+      "status": 200,
+      "duration_ms": 372,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis",
+      "status": 200,
+      "duration_ms": 202,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/comparisons/studies",
+      "status": 200,
+      "duration_ms": 202,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/owned-check",
+      "status": 200,
+      "duration_ms": 1972,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/owned-check",
+      "status": 200,
+      "duration_ms": 1090,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/comparisons/studies",
+      "status": 401,
+      "duration_ms": 517,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/owned-check",
+      "status": 200,
+      "duration_ms": 1406,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/owned-check",
+      "status": 200,
+      "duration_ms": 983,
+      "code": null,
+      "phase": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/comparisons/studies",
+      "status": 401,
+      "duration_ms": 163,
+      "code": null,
+      "phase": null
+    }
+  ],
+  "deployments": {
+    "api": {
+      "id": "dpl_G9LT67FngUh463xxKtrnsNKVcpXF",
+      "url": "https://backstage-staging-nj4ppfj8c-franciscogloopez-8505s-projects.vercel.app",
+      "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+      "target": "preview",
+      "readyState": "READY",
+      "protected_all": true,
+      "guest_status": 302,
+      "manifest_sha256": "aee605007f9ce57821501ff850a289630e8d47879efe2c4c327534c7789649e0",
+      "source_files": 313
+    },
+    "web": {
+      "id": "dpl_UBW2Kz1weV2SJpyHf8p4Xnq2UE5B",
+      "url": "https://backstage-staging-28p0d8mjs-franciscogloopez-8505s-projects.vercel.app",
+      "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+      "target": "preview",
+      "readyState": "READY",
+      "protected_all": true,
+      "guest_status": 302,
+      "manifest_sha256": "feddfecc9bb14995753561749caf4f3828c00b6d1874efa86365ea35a917fcf0",
+      "source_files": 204
+    }
+  },
+  "cleanup": [
+    {
+      "organization_id": 4,
+      "status": "passed",
+      "deleted": {
+        "identity_memberships": 1,
+        "identity_organizations": 1
+      },
+      "synthetic_identity_removed": true,
+      "remaining_owned_rows": 0,
+      "released_original_bytes": 0,
+      "released_versions": 0,
+      "global_quota_adjusted": true,
+      "unrelated_data_preserved": true,
+      "dropped_collections": 0,
+      "counters_and_schema_preserved": true,
+      "post_cleanup_verification": {
+        "remaining_owned_rows": 0,
+        "identity_absent": true,
+        "organization_absent": true,
+        "audit_head_absent": true,
+        "organization_quota_absent": true
+      },
+      "revoked_session_status": 401
+    },
+    {
+      "organization_id": 5,
+      "status": "passed",
+      "deleted": {
+        "identity_memberships": 1,
+        "identity_organizations": 1
+      },
+      "synthetic_identity_removed": true,
+      "remaining_owned_rows": 0,
+      "released_original_bytes": 0,
+      "released_versions": 0,
+      "global_quota_adjusted": true,
+      "unrelated_data_preserved": true,
+      "dropped_collections": 0,
+      "counters_and_schema_preserved": true,
+      "post_cleanup_verification": {
+        "remaining_owned_rows": 0,
+        "identity_absent": true,
+        "organization_absent": true,
+        "audit_head_absent": true,
+        "organization_quota_absent": true
+      },
+      "revoked_session_status": 401
+    }
+  ],
+  "diagnostic_retirement": {
+    "status": "passed",
+    "removed": true,
+    "http_status": 404
+  },
+  "production_changes": 0,
+  "alias_changes": 0,
+  "GitHub_changes": 0,
+  "credentials_rotated": false,
+  "real_user_data_used": false,
+  "secrets_saved": false,
+  "diagnostic": {
+    "id": "dpl_E8uLtLRfegxreFBFtDVUvZ14MCno",
+    "url": "backstage-staging-nodz62azi-franciscogloopez-8505s-projects.vercel.app",
+    "kind": "temporary_protected_native_authenticated_synthetic_only_not_release",
+    "expires_after_hours": 2
+  },
+  "synthetic_identities": [
+    {
+      "user_id": 4,
+      "organization_id": 4
+    },
+    {
+      "user_id": 5,
+      "organization_id": 5
+    }
+  ],
+  "schema": {
+    "additive_geographic_schema_verified": true,
+    "collections": [
+      "geo_repositories",
+      "geo_snapshots",
+      "geo_chunks",
+      "geo_references",
+      "geo_quotas"
+    ],
+    "dropped_collections": 0
+  },
+  "error": {
+    "code": "ERR_ASSERTION",
+    "name": "AssertionError",
+    "cause_code": null,
+    "actual": 1,
+    "expected": 0
+  },
+  "alias_and_production_targets_unchanged": true,
+  "completed_at": "2026-11-01T22:33:04.678Z"
+}

@@ -1,3 +1,11 @@
+# Aceptación del Explorador en Preview · 2 de noviembre de 2026
+
+El recorrido real de navegador pasó 23 comprobaciones sobre la web desplegada: buscar Quibdó por nombre, consultar atributos IGAC, crear proyecto, comparar, guardar cifrado y recuperar desde Atlas, conservando el mapa en escritorio y móvil. Las capturas fueron revisadas visualmente. La búsqueda explícita usa Nominatim con atribución y límite compartido de una consulta por segundo; las sugerencias Mapbox requieren corregir la credencial rechazada. La aceptación humana sin ayuda sigue pendiente. **Producción no fue modificada.** [Capturas, pruebas y limitaciones de staging](../stabilization/2026-11-02/REPORT.md).
+
+Los apartados siguientes son históricos.
+
+---
+
 # Explorador como espacio principal · 1 de noviembre de 2026
 
 El mapa conserva todo el contenedor con paneles contextuales, tanto en escritorio como en móvil a 390 px. La prueba real de navegador cubre búsqueda de Quibdó, atributos del IGAC, proyecto, comparación, edición, guardado cifrado y reapertura en almacenamiento aislado. Se retiran paneles que interceptaban el dibujo o cubrían el comparador móvil. Una coincidencia de calle no se presenta como un predio verificado. La aceptación humana sin ayuda y la validación del nuevo guardado en Atlas siguen pendientes. **Cambios locales; la versión publicada permanece intacta.** [Capturas, pruebas y limitaciones](../stabilization/2026-11-01/REPORT.md).

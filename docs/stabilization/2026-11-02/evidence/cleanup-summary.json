@@ -1,0 +1,214 @@
+{
+  "documented_on": "2026-11-02",
+  "timezone": "America/Bogota",
+  "synthetic_organizations_and_users_removed": 7,
+  "owned_remaining_rows": 0,
+  "cleanups": [
+    {
+      "phase": "attempt-1-sanitized.json",
+      "organization_id": 4,
+      "status": "passed",
+      "identity_removed": true,
+      "remaining_owned_rows": 0,
+      "released_original_bytes": 0,
+      "released_versions": 0,
+      "quota_adjusted": true,
+      "revoked_session_status": 401,
+      "deleted": {
+        "identity_memberships": 1,
+        "identity_organizations": 1
+      },
+      "post_cleanup_verification": {
+        "remaining_owned_rows": 0,
+        "identity_absent": true,
+        "organization_absent": true,
+        "audit_head_absent": true,
+        "organization_quota_absent": true
+      }
+    },
+    {
+      "phase": "attempt-1-sanitized.json",
+      "organization_id": 5,
+      "status": "passed",
+      "identity_removed": true,
+      "remaining_owned_rows": 0,
+      "released_original_bytes": 0,
+      "released_versions": 0,
+      "quota_adjusted": true,
+      "revoked_session_status": 401,
+      "deleted": {
+        "identity_memberships": 1,
+        "identity_organizations": 1
+      },
+      "post_cleanup_verification": {
+        "remaining_owned_rows": 0,
+        "identity_absent": true,
+        "organization_absent": true,
+        "audit_head_absent": true,
+        "organization_quota_absent": true
+      }
+    },
+    {
+      "phase": "attempt-2-sanitized.json",
+      "organization_id": 6,
+      "status": "passed",
+      "identity_removed": true,
+      "remaining_owned_rows": 0,
+      "released_original_bytes": 73865,
+      "released_versions": 1,
+      "quota_adjusted": true,
+      "revoked_session_status": 401,
+      "deleted": {
+        "geo_snapshots": 1,
+        "geo_quotas": 1,
+        "soi_comparisons": 3,
+        "identity_memberships": 1,
+        "soi_audit_events": 31,
+        "geo_chunks": 2,
+        "identity_organizations": 1,
+        "analysis_runs": 1,
+        "geo_repositories": 1,
+        "geo_references": 4,
+        "operational_events": 1
+      },
+      "post_cleanup_verification": {
+        "remaining_owned_rows": 0,
+        "identity_absent": true,
+        "organization_absent": true,
+        "audit_head_absent": true,
+        "organization_quota_absent": true
+      }
+    },
+    {
+      "phase": "attempt-2-sanitized.json",
+      "organization_id": 7,
+      "status": "passed",
+      "identity_removed": true,
+      "remaining_owned_rows": 0,
+      "released_original_bytes": 0,
+      "released_versions": 0,
+      "quota_adjusted": true,
+      "revoked_session_status": 401,
+      "deleted": {
+        "identity_memberships": 1,
+        "identity_organizations": 1
+      },
+      "post_cleanup_verification": {
+        "remaining_owned_rows": 0,
+        "identity_absent": true,
+        "organization_absent": true,
+        "audit_head_absent": true,
+        "organization_quota_absent": true
+      }
+    },
+    {
+      "phase": "acceptance-sanitized.json",
+      "organization_id": 8,
+      "status": "passed",
+      "identity_removed": true,
+      "remaining_owned_rows": 0,
+      "released_original_bytes": 73865,
+      "released_versions": 1,
+      "quota_adjusted": true,
+      "revoked_session_status": 401,
+      "deleted": {
+        "geo_snapshots": 1,
+        "geo_quotas": 1,
+        "soi_comparisons": 3,
+        "identity_memberships": 1,
+        "soi_audit_events": 34,
+        "geo_chunks": 2,
+        "identity_organizations": 1,
+        "analysis_runs": 2,
+        "geo_repositories": 1,
+        "geo_references": 5,
+        "operational_events": 2
+      },
+      "post_cleanup_verification": {
+        "remaining_owned_rows": 0,
+        "identity_absent": true,
+        "organization_absent": true,
+        "audit_head_absent": true,
+        "organization_quota_absent": true
+      }
+    },
+    {
+      "phase": "followup-20261102-sanitized.json",
+      "organization_id": 9,
+      "status": "passed",
+      "identity_removed": true,
+      "remaining_owned_rows": 0,
+      "released_original_bytes": 73865,
+      "released_versions": 1,
+      "quota_adjusted": true,
+      "revoked_session_status": 401,
+      "deleted": {
+        "geo_snapshots": 1,
+        "geo_quotas": 1,
+        "soi_comparisons": 2,
+        "identity_memberships": 1,
+        "soi_audit_events": 12,
+        "geo_chunks": 2,
+        "identity_organizations": 1,
+        "analysis_runs": 1,
+        "geo_repositories": 1,
+        "geo_references": 3,
+        "operational_events": 1
+      },
+      "post_cleanup_verification": {
+        "remaining_owned_rows": 0,
+        "identity_absent": true,
+        "organization_absent": true,
+        "audit_head_absent": true,
+        "organization_quota_absent": true
+      }
+    },
+    {
+      "phase": "followup-20261102-sanitized.json",
+      "organization_id": 10,
+      "status": "passed",
+      "identity_removed": true,
+      "remaining_owned_rows": 0,
+      "released_original_bytes": 0,
+      "released_versions": 0,
+      "quota_adjusted": true,
+      "revoked_session_status": 401,
+      "deleted": {
+        "identity_memberships": 1,
+        "identity_organizations": 1
+      },
+      "post_cleanup_verification": {
+        "remaining_owned_rows": 0,
+        "identity_absent": true,
+        "organization_absent": true,
+        "audit_head_absent": true,
+        "organization_quota_absent": true
+      }
+    }
+  ],
+  "retired_diagnostics": [
+    {
+      "deployment_id": "dpl_E8uLtLRfegxreFBFtDVUvZ14MCno",
+      "http_status": 404
+    },
+    {
+      "deployment_id": "dpl_6EmCfRLJno5MvdTL7rYc6Eiuncm1",
+      "http_status": 404
+    },
+    {
+      "deployment_id": "dpl_464K2BogtaFTwBPrRuMda9UZFcYS",
+      "http_status": 404
+    },
+    {
+      "deployment_id": "dpl_7SJsSG2qnXjhri5bjBkXLtS4YnXq",
+      "http_status": 404
+    },
+    {
+      "deployment_id": "dpl_DTKyfqN1YGsG5kJJe6jtF989XJWt",
+      "http_status": 404
+    }
+  ],
+  "counters_schema_and_unrelated_data_preserved": true,
+  "global_technical_rate_limits_and_public_provider_leases_retained": true,
+  "secrets_saved": false
+}
