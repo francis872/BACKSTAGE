@@ -1,0 +1,66 @@
+{
+  "checked_at": "2026-11-03T18:03:24.720Z",
+  "mode": "clean_page_per_viewport_real_WebGL_and_public_cartography_isolated_application_API",
+  "snapshots": [
+    {
+      "file": "explorer-panel-320x568.png",
+      "css_width": 320,
+      "css_height": 568,
+      "device_pixel_ratio": 1,
+      "bytes": 86154
+    },
+    {
+      "file": "explorer-panel-390x700.png",
+      "css_width": 390,
+      "css_height": 700,
+      "device_pixel_ratio": 1,
+      "bytes": 143596
+    },
+    {
+      "file": "explorer-panel-320.png",
+      "css_width": 320,
+      "css_height": 1000,
+      "device_pixel_ratio": 1,
+      "bytes": 182010
+    },
+    {
+      "file": "explorer-panel-390.png",
+      "css_width": 390,
+      "css_height": 1000,
+      "device_pixel_ratio": 1,
+      "bytes": 220360
+    },
+    {
+      "file": "explorer-panel-768.png",
+      "css_width": 768,
+      "css_height": 1000,
+      "device_pixel_ratio": 1,
+      "bytes": 393598
+    },
+    {
+      "file": "explorer-panel-1440.png",
+      "css_width": 1440,
+      "css_height": 1000,
+      "device_pixel_ratio": 1,
+      "bytes": 903059
+    },
+    {
+      "file": "explorer-panel-1920.png",
+      "css_width": 1920,
+      "css_height": 1000,
+      "device_pixel_ratio": 0.75,
+      "bytes": 806882
+    },
+    {
+      "file": "explorer-map-recovered.png",
+      "css_width": 1920,
+      "css_height": 1000,
+      "device_pixel_ratio": 0.75,
+      "bytes": 925353
+    }
+  ],
+  "runtime_errors": [],
+  "application_context": "Declared Quibdo fixture; no Atlas records",
+  "wide_capture_note": "1920 CSS px rasterized at pixel ratio 0.75; other viewports use ratio 1",
+  "production_modified": false
+}

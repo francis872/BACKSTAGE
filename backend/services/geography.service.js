@@ -2,6 +2,7 @@ const ApiError = require('../utils/ApiError');
 const territoryResolver = require('./territoryResolver.service');
 const { analyzeTerrain } = require('../spatial/terrain');
 const { generateContours } = require('../spatial/contours');
+const { geocoderFailure, publicGeocoderFailure } = require('../utils/geocoderFailure');
 
 const OSM_SOURCE = { name: 'OpenStreetMap Nominatim', license: 'ODbL-1.0', attribution: '© OpenStreetMap contributors', dataMode: 'derived' };
 const DEM_SOURCE = { name: 'Open-Meteo / Copernicus DEM GLO-90', license: 'CC BY 4.0', attribution: 'Copernicus / Open-Meteo', dataMode: 'modelled', resolutionM: 90 };
@@ -95,9 +96,17 @@ function createGeographyService({
   async function request(url, provider) {
     try {
       const response = await fetchImpl(url, { headers: { Accept: 'application/json', 'User-Agent': 'BACKSTAGE-SOI/3.1.0' }, signal: AbortSignal.timeout(timeoutMs) });
-      if (!response.ok) throw new Error('upstream_http');
+      if (!response.ok) {
+        if (provider === 'Mapbox') throw geocoderFailure(({ 401: 'GEOCODER_TOKEN_REJECTED', 403: 'GEOCODER_ACCESS_DENIED', 429: 'GEOCODER_RATE_LIMITED' })[response.status]);
+        throw new Error('upstream_http');
+      }
       return await response.json();
-    } catch {
+    } catch (error) {
+      if (provider === 'Mapbox') {
+        if (publicGeocoderFailure(error)) throw error;
+        const timeout = ['TimeoutError', 'AbortError'].includes(error?.name) || ['ETIMEDOUT', 'UND_ERR_CONNECT_TIMEOUT'].includes(error?.cause?.code);
+        throw geocoderFailure(timeout ? 'GEOCODER_TIMEOUT' : 'GEOCODER_UNAVAILABLE');
+      }
       throw new ApiError(503, `${provider} no está disponible; no se generaron resultados de reemplazo.`);
     }
   }

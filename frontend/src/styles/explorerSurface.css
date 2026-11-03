@@ -6,7 +6,7 @@
 .explorer-workspace-frame .explorer-canvas,.explorer-workspace-frame .embedded.explorer-map,.explorer-workspace-frame .territorial-map{position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0;border-radius:0;padding:0}
 .explorer-workspace-frame .embedded .territorial-map>div[aria-label]{height:100%!important;min-height:0;max-height:none}
 .explorer-workspace-frame .explorer-toolbar{position:absolute;z-index:80;left:12px;top:12px;right:auto;display:flex;flex-wrap:nowrap;gap:6px;max-width:calc(100% - 218px);margin:0;padding:6px;background:#17191df5;border:1px solid var(--border);border-radius:8px}
-.explorer-workspace-frame .explorer-toolbar button{font-size:13px;min-height:44px;padding:8px 10px;white-space:normal;overflow-wrap:anywhere}
+.explorer-workspace-frame .explorer-toolbar button{font-size:13px;min-height:44px;padding:8px 10px;white-space:normal;overflow-wrap:anywhere;transition:background-color .2s,color .2s,border-color .2s}
 .explorer-workspace-frame .device-location-control{min-width:0}
 .explorer-workspace-frame .explorer-tool-menu{position:absolute;z-index:100;top:76px;left:12px;width:min(310px,calc(100% - 24px));max-height:calc(100% - 150px);padding:12px;overflow:auto;background:var(--surface-base);border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 30px #0008;overscroll-behavior:contain}
 .explorer-tool-menu[hidden]{display:none!important}
@@ -47,7 +47,7 @@
 .explorer-workspace-status p{font-size:13px;margin:0 0 8px}
 .explorer-workspace-frame .maplibregl-ctrl-top-right{top:78px;right:12px}
 .explorer-workspace-frame .has-active-panel .maplibregl-ctrl-top-right{right:calc(var(--explorer-panel-width) + 24px)}
-.explorer-workspace-frame .maplibregl-ctrl-bottom-right{bottom:64px}
+.explorer-workspace-frame .maplibregl-ctrl-bottom-right{bottom:12px}
 .explorer-workspace-frame .maplibregl-ctrl-attrib{max-width:320px;max-height:160px;overflow:auto;font-size:11px;line-height:1.4}
 .explorer-workspace-frame .maplibregl-ctrl-attrib.maplibregl-compact{min-width:44px;min-height:44px}
 .explorer-workspace-frame .maplibregl-ctrl-attrib-button{width:44px;height:44px;min-height:44px;background-position:center;background-repeat:no-repeat;background-size:22px 22px}
@@ -77,18 +77,20 @@
 @media(max-width:768px){
  .origin-shell .navigation-fold{display:none}
  .origin-shell .explorer-workspace-frame{height:calc(100dvh - 72px);min-height:320px}
- .explorer-workspace-frame .explorer-toolbar{left:8px;right:8px;top:8px;max-width:none;gap:4px;padding:5px;justify-content:space-between}
+ .explorer-workspace-frame .explorer-toolbar{left:8px;right:8px;top:8px;max-width:none;gap:4px;padding:5px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
  .explorer-workspace-frame .explorer-toolbar>button,.explorer-workspace-frame .device-location-control{flex:1 1 0;min-width:0}
  .explorer-workspace-frame .explorer-toolbar button{font-size:12px;width:100%;min-width:0;padding:8px 5px;white-space:normal;line-height:1.3}
  .explorer-workspace-frame .embedded>.score-row{top:calc(var(--explorer-tools-bottom,64px) + 10px);left:8px;right:auto;max-width:190px}
  .explorer-workspace-frame .explorer-context-panel{inset:auto 8px 64px 8px;width:auto;height:min(48dvh,500px);max-height:calc(100% - 150px);border-radius:12px}
  .explorer-context-panel>header{padding:8px;gap:5px}.explorer-context-panel>header h2{font-size:14px}.explorer-context-panel>header button{font-size:11px;padding:6px}.explorer-panel-body{padding:12px}
  .explorer-workspace-frame .explorer-tool-menu{left:8px;right:8px;top:calc(var(--explorer-tools-bottom,64px) + 10px);width:auto;max-height:calc(100% - 150px)}
- .explorer-panel-tray{left:8px;right:8px;bottom:8px;max-width:none}
+ .explorer-panel-tray{left:8px;right:64px;bottom:8px;max-width:none}
  #explorer-minimized-tools{max-width:calc(100vw - 16px);width:min(300px,calc(100vw - 16px));max-height:45dvh}
  .explorer-workspace-frame .explorer-project-context{display:none}
- .explorer-workspace-frame .maplibregl-ctrl-top-right,.explorer-workspace-frame .has-active-panel .maplibregl-ctrl-top-right{top:calc(var(--explorer-tools-bottom,64px) + 78px);right:8px}
- .explorer-workspace-frame .has-active-panel .maplibregl-ctrl-bottom-right{bottom:calc(min(48dvh,500px) + 78px)}
+ .explorer-workspace-frame .maplibregl-ctrl-top-right,.explorer-workspace-frame .has-active-panel .maplibregl-ctrl-top-right{top:calc(var(--explorer-tools-bottom,64px) + 10px);right:8px}
+ .explorer-workspace-frame .maplibregl-ctrl-top-right .maplibregl-ctrl-group{display:flex;margin:0}
+ .explorer-workspace-frame .maplibregl-ctrl-top-right .maplibregl-ctrl-group button+button{border-top:0;border-left:1px solid #ddd}
+ .explorer-workspace-frame .has-active-panel .maplibregl-ctrl-bottom-right{bottom:8px}
  .explorer-workspace-frame .has-active-panel .maplibregl-ctrl-bottom-left{bottom:calc(min(48dvh,500px) + 78px)}
  .explorer-workspace-status{left:8px;bottom:auto;top:140px;max-width:calc(100% - 60px)}
 }

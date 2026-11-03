@@ -1,0 +1,54 @@
+
+> backstage-intelligence-frontend@3.1.0 test:explorer-ui
+> node scripts/soi-browser-smoke.mjs --explorer-phase2
+
+Explorer Phase2: real_MapLibre_WebGL_and_exact_four_primary_destinations
+Explorer Phase2: sidebar_collapse_and_restore_resize_actual_map_canvas
+Explorer Phase2: autocomplete_selection_keeps_typed_address_and_never_requests_device_location
+Explorer Phase2: geolocation_is_independent_and_minimized_search_has_no_invisible_overlay
+Explorer Phase2: project_draft_survives_minimize_and_switch_and_close_requires_unsaved_confirmation
+Explorer Phase2: project_creation_and_assets_entry_preserve_existing_API_contract
+Explorer Phase2: comparator_criterion_and_route_tool_survive_switching_without_remount_loss
+Explorer Phase2: 2D_3D_globe_and_existing_relief_slope_contours_keep_the_same_map
+Explorer Phase2: layer_catalog_and_official_fixture_features_remain_operational
+Explorer Phase2: project_marker_remains_clickable_but_never_steals_geometry_editor_clicks
+Explorer Phase2: actual_map_clicks_create_measure_and_close_points_lines_polygons_and_circles
+Explorer Phase2: vertex_repositioning_updates_a_valid_geometry_without_replacing_the_map
+Explorer Phase2: hidden_geometry_tool_does_not_capture_map_clicks
+Explorer Phase2: weather_is_contextual_with_source_dates_and_non_blocking_provider_failure
+Explorer Phase2: GIO_entry_reuses_existing_scoped_repository_without_a_new_pipeline
+Explorer Phase2: GIO_import_draft_requires_confirmation_and_survives_minimize_and_switch
+node.exe : node:internal/modules/run_main:107
+En línea: 1 Carácter: 1
++ & "C:\nvm4w\nodejs/node.exe" "C:\nvm4w\nodejs/node_modules/npm/bin/np ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:107:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Context panel must leave essential map controls accessible 320x1000 {"css_width":320,"c
+ss_height":1000,"device_pixel_ratio":1,"panel":{"left":8,"right":312,"top":456,"bottom":936},"controls":[{"selector":".
+explorer-toolbar","left":8,"right":312,"top":80,"bottom":356.296875},{"selector":"[aria-label=\"Vista del mapa\"]","lef
+t":13,"right":172.125,"top":371,"bottom":415},{"selector":".maplibregl-ctrl-group","left":258,"right":302,"top":444,"bo
+ttom":576}],"panel_overlaps_controls":true,"toolbar_diagnostic":[{"text":"Herramientas","width":22,"height":219.515625,
+"font":"600 16px / 22.4px Arial","fontSize":"16px","flex":"0 1 0px","grid":"none","position":"static","padding":"8px
+10px","computedWidth":"22px"},{"text":"Buscar lugar","width":22,"height":264.296875,"font":"600 16px / 22.4px
+Arial","fontSize":"16px","flex":"0 1 0px","grid":"none","position":"static","padding":"8px
+10px","computedWidth":"22px"},{"text":"Mi ubicación","width":240,"height":44,"font":"16px Inter, Geist, system-ui,
+-apple-system, \"Segoe UI\", Roboto, sans-serif","fontSize":"16px","flex":"1 1
+0px","grid":"none","position":"relative","padding":"0px","computedWidth":"240px"}]}
+    at runExplorerPhase2Scenarios (file:///C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/
+github-publication/repository/frontend/scripts/explorer-phase2-scenarios.mjs:144:5)
+    at async file:///C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/rep
+ository/frontend/scripts/soi-browser-smoke.mjs:197:113 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.13.0

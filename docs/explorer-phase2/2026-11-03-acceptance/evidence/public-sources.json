@@ -1,0 +1,109 @@
+{
+  "checked_at": "2026-11-03T18:02:50.200Z",
+  "mode": "explicit_public_read_only_no_application_auth_or_atlas",
+  "requested_point": [
+    -76.658,
+    5.691
+  ],
+  "checks": [
+    {
+      "name": "official_IGAC_Quibdo",
+      "status": "VALIDADO",
+      "duration_ms": 413,
+      "features": 1,
+      "attributes": [
+        {
+          "MpCodigo": "27001",
+          "MpNombre": "Quibdó",
+          "Depto": "Chocó",
+          "MpAltitud": 32,
+          "MpNorma": null
+        }
+      ],
+      "source": {
+        "id": "igac-municipalities",
+        "name": "Municipios · IGAC",
+        "provider": "Instituto Geográfico Agustín Codazzi (IGAC)",
+        "url": "https://mapas2.igac.gov.co/server/rest/services/limites/limites/MapServer/1",
+        "license": "CC-BY-4.0",
+        "license_evidence": "https://sigi.igac.gov.co/colombia-mapas/preguntas-frecuentes-faq/index.html",
+        "attribution": "© IGAC · datos abiertos, CC BY 4.0",
+        "source_crs": "EPSG:9377",
+        "response_crs": "OGC:CRS84",
+        "provider_version": null,
+        "metadata_sha256": "5d2fac037f531bea9ab4cd73e97860191d516bcc3777059b38982966f4a11537",
+        "reference_period": null,
+        "updated_at": null,
+        "scale": null,
+        "transformations": [
+          "Reproyección por el servicio oficial: outSR=4326",
+          "Generalización de visualización: maxAllowableOffset=0.0001 grados; geometryPrecision=5"
+        ],
+        "limitations": [
+          "Consulta parcial limitada a 100 elementos; no es una descarga nacional.",
+          "La fecha de consulta no acredita la fecha de actualización de los datos.",
+          "No acredita titularidad predial, precisión catastral ni riesgos."
+        ]
+      },
+      "response_sha256": "82073794ee0b8d47c3caae1edb468c6179610f84f21f6ec76a733b0f7941d009",
+      "fetched_at": "2026-11-03T18:02:50.614Z"
+    },
+    {
+      "name": "explicit_public_Nominatim_read",
+      "status": "VALIDADO",
+      "duration_ms": 684,
+      "display_name": "Quibdó, Atrato, Chocó, RAP Pacífico, Colombia",
+      "coordinates": [
+        -76.6531337,
+        5.6912838
+      ],
+      "source": "OpenStreetMap Nominatim",
+      "attribution": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "scope": "one explicit direct provider read; does not certify backend Atlas lease, autocomplete, address number or property"
+    },
+    {
+      "name": "weather_OpenMeteo",
+      "status": "VALIDADO",
+      "duration_ms": 765,
+      "coordinates": [
+        -76.658,
+        5.691
+      ],
+      "grid_coordinates": [
+        -76.68329,
+        5.7293496
+      ],
+      "current": {
+        "time": "2026-11-03T18:00",
+        "interval": 900,
+        "temperature_2m": 25.9,
+        "relative_humidity_2m": 96,
+        "apparent_temperature": 32.5,
+        "precipitation": 1.5,
+        "weather_code": 95,
+        "wind_speed_10m": 1.8
+      },
+      "units": {
+        "time": "iso8601",
+        "interval": "seconds",
+        "temperature_2m": "°C",
+        "relative_humidity_2m": "%",
+        "apparent_temperature": "°C",
+        "precipitation": "mm",
+        "weather_code": "wmo code",
+        "wind_speed_10m": "km/h"
+      },
+      "source": {
+        "name": "Open-Meteo",
+        "url": "https://open-meteo.com/",
+        "license": "CC BY 4.0",
+        "dataMode": "modelled"
+      },
+      "valid_at": "2026-11-03T18:00Z",
+      "fetched_at": "2026-11-03T18:02:51.040Z"
+    }
+  ],
+  "atlas_verified": false,
+  "mapbox_autocomplete_verified": false,
+  "production_modified": false
+}

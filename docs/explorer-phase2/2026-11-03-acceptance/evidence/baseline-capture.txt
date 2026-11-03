@@ -1,0 +1,1 @@
+Baseline WebGL captured; visual inspection required

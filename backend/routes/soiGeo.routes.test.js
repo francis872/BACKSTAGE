@@ -70,3 +70,31 @@ test('[HTTP/isolated] geographic router enforces fresh tenant permissions and op
     assert.doesNotMatch(JSON.stringify(await failed.json()), /mongodb|private|ENV|raw|metadata/);
   }
 });
+
+test('[HTTP/isolated] geocoder diagnostics use a fixed public catalog and preserve opaque unrelated failures', async (t) => {
+  const { geocoderFailure } = require('../utils/geocoderFailure');
+  let failure;
+  const app = express();
+  app.use('/geo', createGeoRouter({ autocomplete: async () => { throw failure; } }, { organizationService: { getUserMemberships: async () => [{ organization_id: 7, role: 'viewer' }], resolveMembership } }));
+  app.use((error, req, res, next) => res.status(599).json({ raw: error.message }));
+  const server = app.listen(0, '127.0.0.1');
+  t.after(() => server.close());
+  await new Promise(resolve => server.once('listening', resolve));
+  const base = `http://127.0.0.1:${server.address().port}/geo/autocomplete?q=Quib`;
+  const headers = { Authorization: `Bearer ${createToken({ user_id: 12, organization_id: 7, role: 'viewer' })}` };
+  for (const code of ['GEOCODER_TOKEN_REJECTED', 'GEOCODER_ACCESS_DENIED', 'GEOCODER_RATE_LIMITED', 'GEOCODER_TIMEOUT', 'GEOCODER_UNAVAILABLE']) {
+    failure = geocoderFailure(code);
+    // Even if another layer overwrites the internal message, the route can only
+    // publish constant catalog text, never the raw exception or provider body.
+    failure.message = 'Private fixture data https://provider.invalid/?access_token=fixture-private-token';
+    const response = await fetch(base, { headers }), body = await response.json();
+    assert.equal(response.status, 503);
+    assert.equal(body.code, code);
+    assert.match(body.error, /proveedor de búsqueda/);
+    assert.doesNotMatch(JSON.stringify(body), /Private|fixture|https?:|access_token|raw/);
+  }
+  failure = Object.assign(new Error('Private fixture infrastructure'), { code: 'UNRECOGNIZED_PROVIDER_CODE' });
+  const unknown = await fetch(base, { headers });
+  assert.equal(unknown.status, 500);
+  assert.deepEqual(await unknown.json(), { error: 'No fue posible completar la solicitud geográfica.' });
+});

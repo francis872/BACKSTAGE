@@ -1,0 +1,1987 @@
+{
+  "checked_at": "2026-11-03T17:59:43.701Z",
+  "mode": "real_MapLibre_WebGL_public_cartography_with_declared_isolated_application_API_and_DEM_fixtures",
+  "checks": [
+    "real_MapLibre_WebGL_and_exact_four_primary_destinations",
+    "sidebar_collapse_and_restore_resize_actual_map_canvas",
+    "autocomplete_selection_keeps_typed_address_and_never_requests_device_location",
+    "geolocation_is_independent_and_minimized_search_has_no_invisible_overlay",
+    "project_draft_survives_minimize_and_switch_and_close_requires_unsaved_confirmation",
+    "project_creation_and_assets_entry_preserve_existing_API_contract",
+    "comparator_criterion_and_route_tool_survive_switching_without_remount_loss",
+    "2D_3D_globe_and_existing_relief_slope_contours_keep_the_same_map",
+    "layer_catalog_and_official_fixture_features_remain_operational",
+    "project_marker_remains_clickable_but_never_steals_geometry_editor_clicks",
+    "actual_map_clicks_create_measure_and_close_points_lines_polygons_and_circles",
+    "vertex_repositioning_updates_a_valid_geometry_without_replacing_the_map",
+    "hidden_geometry_tool_does_not_capture_map_clicks",
+    "weather_is_contextual_with_source_dates_and_non_blocking_provider_failure",
+    "GIO_entry_reuses_existing_scoped_repository_without_a_new_pipeline",
+    "GIO_import_draft_requires_confirmation_and_survives_minimize_and_switch",
+    "context_panels_fit_mobile_tablet_laptop_and_wide_desktop_without_horizontal_scroll",
+    "minimized_panels_restore_map_space_and_compact_tray_can_reopen_tools",
+    "keyboard_pan_and_zoom_remain_available_after_minimizing_tools"
+  ],
+  "visual_evidence": "explorer-phase2-visual.json",
+  "viewports": [
+    {
+      "css_width": 320,
+      "css_height": 1000,
+      "device_pixel_ratio": 1,
+      "panel": {
+        "left": 8,
+        "right": 312,
+        "top": 456,
+        "bottom": 936
+      },
+      "controls": [
+        {
+          "selector": ".explorer-toolbar",
+          "left": 8,
+          "right": 312,
+          "top": 80,
+          "bottom": 154.78125
+        },
+        {
+          "selector": "[aria-label=\"Vista del mapa\"]",
+          "left": 13,
+          "right": 172.125,
+          "top": 170,
+          "bottom": 214
+        },
+        {
+          "selector": ".maplibregl-ctrl-group",
+          "left": 180,
+          "right": 312,
+          "top": 165,
+          "bottom": 209
+        }
+      ],
+      "panel_overlaps_controls": false
+    },
+    {
+      "css_width": 390,
+      "css_height": 1000,
+      "device_pixel_ratio": 1,
+      "panel": {
+        "left": 8,
+        "right": 382,
+        "top": 456,
+        "bottom": 936
+      },
+      "controls": [
+        {
+          "selector": ".explorer-toolbar",
+          "left": 8,
+          "right": 382,
+          "top": 80,
+          "bottom": 136
+        },
+        {
+          "selector": "[aria-label=\"Vista del mapa\"]",
+          "left": 13,
+          "right": 172.125,
+          "top": 151,
+          "bottom": 195
+        },
+        {
+          "selector": ".maplibregl-ctrl-group",
+          "left": 250,
+          "right": 382,
+          "top": 146,
+          "bottom": 190
+        }
+      ],
+      "panel_overlaps_controls": false
+    },
+    {
+      "css_width": 768,
+      "css_height": 1000,
+      "device_pixel_ratio": 1,
+      "panel": {
+        "left": 8,
+        "right": 760,
+        "top": 456,
+        "bottom": 936
+      },
+      "controls": [
+        {
+          "selector": ".explorer-toolbar",
+          "left": 8,
+          "right": 760,
+          "top": 80,
+          "bottom": 136
+        },
+        {
+          "selector": "[aria-label=\"Vista del mapa\"]",
+          "left": 13,
+          "right": 172.125,
+          "top": 151,
+          "bottom": 195
+        },
+        {
+          "selector": ".maplibregl-ctrl-group",
+          "left": 628,
+          "right": 760,
+          "top": 146,
+          "bottom": 190
+        }
+      ],
+      "panel_overlaps_controls": false
+    },
+    {
+      "css_width": 1440,
+      "css_height": 1000,
+      "device_pixel_ratio": 1,
+      "panel": {
+        "left": 988,
+        "right": 1428,
+        "top": 154,
+        "bottom": 928
+      },
+      "controls": [
+        {
+          "selector": ".explorer-toolbar",
+          "left": 188,
+          "right": 577,
+          "top": 88,
+          "bottom": 146
+        },
+        {
+          "selector": "[aria-label=\"Vista del mapa\"]",
+          "left": 1263.875,
+          "right": 1423,
+          "top": 93,
+          "bottom": 137
+        },
+        {
+          "selector": ".maplibregl-ctrl-group",
+          "left": 922,
+          "right": 966,
+          "top": 164,
+          "bottom": 296
+        }
+      ],
+      "panel_overlaps_controls": false
+    },
+    {
+      "css_width": 1920,
+      "css_height": 1000,
+      "device_pixel_ratio": 0.75,
+      "panel": {
+        "left": 1468,
+        "right": 1908,
+        "top": 154,
+        "bottom": 928
+      },
+      "controls": [
+        {
+          "selector": ".explorer-toolbar",
+          "left": 188,
+          "right": 577,
+          "top": 88,
+          "bottom": 146
+        },
+        {
+          "selector": "[aria-label=\"Vista del mapa\"]",
+          "left": 1743.875,
+          "right": 1903,
+          "top": 93,
+          "bottom": 137
+        },
+        {
+          "selector": ".maplibregl-ctrl-group",
+          "left": 1402,
+          "right": 1446,
+          "top": 164,
+          "bottom": 296
+        }
+      ],
+      "panel_overlaps_controls": false
+    },
+    {
+      "css_width": 320,
+      "css_height": 568,
+      "device_pixel_ratio": 1,
+      "panel": {
+        "left": 8,
+        "right": 312,
+        "top": 231.375,
+        "bottom": 504
+      },
+      "controls": [
+        {
+          "selector": ".explorer-toolbar",
+          "left": 8,
+          "right": 312,
+          "top": 80,
+          "bottom": 154.78125
+        },
+        {
+          "selector": "[aria-label=\"Vista del mapa\"]",
+          "left": 13,
+          "right": 172.125,
+          "top": 170,
+          "bottom": 214
+        },
+        {
+          "selector": ".maplibregl-ctrl-group",
+          "left": 180,
+          "right": 312,
+          "top": 165,
+          "bottom": 209
+        }
+      ],
+      "panel_overlaps_controls": false
+    },
+    {
+      "css_width": 390,
+      "css_height": 700,
+      "device_pixel_ratio": 1,
+      "panel": {
+        "left": 8,
+        "right": 382,
+        "top": 300,
+        "bottom": 636
+      },
+      "controls": [
+        {
+          "selector": ".explorer-toolbar",
+          "left": 8,
+          "right": 382,
+          "top": 80,
+          "bottom": 136
+        },
+        {
+          "selector": "[aria-label=\"Vista del mapa\"]",
+          "left": 13,
+          "right": 172.125,
+          "top": 151,
+          "bottom": 195
+        },
+        {
+          "selector": ".maplibregl-ctrl-group",
+          "left": 250,
+          "right": 382,
+          "top": 146,
+          "bottom": 190
+        }
+      ],
+      "panel_overlaps_controls": false
+    }
+  ],
+  "api_requests": [
+    {
+      "endpoint": "/auth/me",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/recommendation/example",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets/layers/horizontal-property/geojson",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/official/layers",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/geography/surface",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/geography/capabilities",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/geography/autocomplete",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/live-context",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/geography/surface",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/geography/capabilities",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/retail-zones",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/geography/surface",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/123",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/124",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/retail-zones",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis/projects",
+      "method": "POST"
+    },
+    {
+      "endpoint": "/assets/layers/horizontal-property/geojson",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/official/layers",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/live-context",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/retail-zones",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis/1",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/123",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/124",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis/1/candidates",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analytics/jobs",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis/1/candidates",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/comparisons",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis/1/candidates",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis/1/candidates",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/soi/trips/policy",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/soi/trips",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/soi/geo/route-plans",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/official/layers/igac-municipalities/features",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/auth/me",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets/layers/horizontal-property/geojson",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/official/layers",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/live-context",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/retail-zones",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/123",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/124",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/sources",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/status",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/jobs",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/geography/surface",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/official/layers/igac-municipalities/features",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/measure",
+      "method": "POST"
+    },
+    {
+      "endpoint": "/assets/layers/horizontal-property/geojson",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/official/layers",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/live-context",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/retail-zones",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/123",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/124",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/measure",
+      "method": "POST"
+    },
+    {
+      "endpoint": "/assets/layers/horizontal-property/geojson",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/official/layers",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/live-context",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/retail-zones",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/123",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/124",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/measure",
+      "method": "POST"
+    },
+    {
+      "endpoint": "/assets/layers/horizontal-property/geojson",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/official/layers",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/live-context",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/retail-zones",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/123",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/124",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/auth/me",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/measure",
+      "method": "POST"
+    },
+    {
+      "endpoint": "/assets/layers/horizontal-property/geojson",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/official/layers",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/live-context",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/retail-zones",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/auth/me",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/123",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/124",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/measure",
+      "method": "POST"
+    },
+    {
+      "endpoint": "/assets/layers/horizontal-property/geojson",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/official/layers",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/live-context",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/retail-zones",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/123",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/124",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/weather",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/weather",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/georepository/snapshots",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/georepository/snapshots",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/auth/me",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets/layers/horizontal-property/geojson",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/retail-zones",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/123",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/124",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/geography/surface",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/official/layers/igac-municipalities/features",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/123",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/124",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/geography/surface",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/official/layers/igac-municipalities/features",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/retail-zones",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/auth/me",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/geography/surface",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/official/layers/igac-municipalities/features",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/auth/me",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets/layers/horizontal-property/geojson",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/retail-zones",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/123",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/geography/surface",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/official/layers/igac-municipalities/features",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/geography/surface",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/official/layers/igac-municipalities/features",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/spatial/tiles/8/73/123",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/geography/surface",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/official/layers/igac-municipalities/features",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/assets",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/analysis",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/retail-zones",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/auth/me",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/geography/surface",
+      "method": "GET"
+    },
+    {
+      "endpoint": "/official/layers/igac-municipalities/features",
+      "method": "GET"
+    }
+  ],
+  "measurements": [
+    {
+      "type": "Point",
+      "vertices": 1
+    },
+    {
+      "type": "LineString",
+      "vertices": 2
+    },
+    {
+      "type": "Polygon",
+      "vertices": 4
+    },
+    {
+      "type": "Polygon",
+      "vertices": 65
+    },
+    {
+      "type": "Polygon",
+      "vertices": 65
+    }
+  ],
+  "runtime_errors": [],
+  "public_cartography_responses": [
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    }
+  ],
+  "real_provider_acceptance_certified": false,
+  "atlas_persistence_certified": false,
+  "production_modified": false
+}

@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-11-03T17:44:23.868Z",
+  "source_commit": "96a2659",
+  "scope": "backstage-staging-api Preview only",
+  "read_only": true,
+  "production_modified": false,
+  "provider_settings_modified": false,
+  "secrets_saved": false,
+  "temporary_results_saved": false,
+  "requests": [],
+  "protected_preview_verified": true,
+  "preview_configuration": {
+    "token_present": true,
+    "permanent_storage_enabled": false,
+    "photon_provider_configured": false,
+    "nonpreview_secrets_read": false
+  },
+  "variable_access": {
+    "key": "MAPBOX_ACCESS_TOKEN",
+    "type": "sensitive",
+    "visibility": "secret",
+    "decrypted": false,
+    "value_returned": false
+  },
+  "status": "blocked_diagnostic_access",
+  "blocking_code": "DECRYPTED_VARIABLE_UNVERIFIED"
+}

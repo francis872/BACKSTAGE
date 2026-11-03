@@ -44,3 +44,25 @@ test('Mapbox validates requests and keeps existing explicit geocoder independent
   assert.deepEqual((await service.geocode(1, { q: 'Quibdó' })).results, []);
   assert.deepEqual((await service.autocomplete(1, { q: 'No match' })).results, []);
 });
+
+test('[unit/isolated] Mapbox distinguishes authorization, quota and transport failures without exposing upstream details', async () => {
+  const cases = [
+    [async () => ({ ok: false, status: 401, json: () => { throw Error('body must not be read'); } }), 'GEOCODER_TOKEN_REJECTED', /credencial/],
+    [async () => ({ ok: false, status: 403 }), 'GEOCODER_ACCESS_DENIED', /restricciones de acceso/],
+    [async () => ({ ok: false, status: 429 }), 'GEOCODER_RATE_LIMITED', /limitando/],
+    [async () => { throw Object.assign(new Error('private fixture token https://provider.invalid/secret'), { name: 'TimeoutError' }); }, 'GEOCODER_TIMEOUT', /tardó demasiado/],
+    [async () => { throw Object.assign(new Error('private fixture token'), { cause: { code: 'ETIMEDOUT' } }); }, 'GEOCODER_TIMEOUT', /tardó demasiado/],
+    [async url => { throw new Error(String(url)); }, 'GEOCODER_UNAVAILABLE', /conectar/],
+    [async () => ({ ok: false, status: 500 }), 'GEOCODER_UNAVAILABLE', /conectar/],
+  ];
+  for (const [fetchImpl, code, message] of cases) {
+    const service = createGeographyService({ mapboxToken: 'fixture-private-token', mapboxPermanent: true, photonUrl: '', fetchImpl });
+    await assert.rejects(service.autocomplete(1, { q: 'Quib' }), error => {
+      assert.equal(error.statusCode, 503);
+      assert.equal(error.code, code);
+      assert.match(error.message, message);
+      assert.doesNotMatch(error.message, /fixture|https?:|access_token|private|secret/);
+      return true;
+    });
+  }
+});

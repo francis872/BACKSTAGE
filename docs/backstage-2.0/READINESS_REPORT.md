@@ -1,3 +1,9 @@
+# Cierre de Fase 2: aprobación integral bloqueada · 3 de noviembre de 2026
+
+Revisión del commit `96a2659` y correcciones locales acotadas: prioridad del editor frente a marcadores de proyectos, aviso de borrador GIO, controles móviles y diagnóstico geográfico seguro. La conexión Atlas de Preview permanece sensible y no se puede recuperar para la prueba local; el perfil administrativo de Atlas expiró. No se certifican persistencia, aislamiento ni cifrado del nuevo incremento. Mapbox conserva la alternativa de búsqueda explícita, dependiente del lease Atlas. **Fase 2: BLOQUEADA para aprobación integral. Producción: NO APTA. Sin despliegue, publicación ni Fase 3.** [Matriz de aceptación, ejecuciones nuevas, evidencias y acciones exactas](../explorer-phase2/2026-11-03-acceptance/REPORT.md).
+
+---
+
 # Fase 2 del Explorador: revisión local · 3 de noviembre de 2026
 
 Gestor contextual, navegación plegable, borradores conservados, búsqueda/dispositivo/clima independientes y controles cartográficos reorganizados. Pasaron 531 pruebas backend, 70 frontend y 62 comprobaciones de navegador (45 de regresión y 17 específicas), con las limitaciones de fixtures y fuentes públicas declaradas. Se verificaron lecturas reales IGAC, Open-Meteo y Nominatim. Autocompletado Mapbox y persistencia Atlas de esta rama siguen pendientes de comprobación autorizada. **NO APTO PARA PRODUCCIÓN. Sin despliegue ni publicación GitHub; Fase 3 no iniciada.** [Informe, clasificación, evidencias y preparación GIO](../explorer-phase2/2026-11-02/REPORT.md).

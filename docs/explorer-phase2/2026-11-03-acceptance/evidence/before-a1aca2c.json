@@ -1,0 +1,153 @@
+{
+  "checked_at": "2026-11-03T17:54:39.225Z",
+  "source_commit": "a1aca2c",
+  "width": 1440,
+  "height": 1000,
+  "real_WebGL": true,
+  "bytes": 943432,
+  "public_responses": [
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    }
+  ],
+  "runtime_errors": [],
+  "application_API": "isolated fixtures; no Atlas",
+  "historical_screenshot_discarded": "Prior 2026-11-02 before/map-webgl PNG is white and is not accepted evidence"
+}

@@ -1,0 +1,96 @@
+{
+  "checked_at": "2026-11-03T22:30:22.936Z",
+  "reference_commit": "96a2659",
+  "branch": "explorer/phase2-20261102",
+  "backend": {
+    "passed": 533,
+    "failed": 0,
+    "skipped": 1,
+    "execution": "new_full_suite_test_concurrency_1_existing_Python_packages",
+    "exit_code": 0
+  },
+  "frontend": {
+    "passed": 70,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "build": {
+    "passed": true,
+    "exit_code": 0
+  },
+  "browser": {
+    "core": 45,
+    "explorer": 19,
+    "total": 64,
+    "runtime_errors": 0,
+    "regressions": [
+      {
+        "file": "origin-browser.json",
+        "checks": 21,
+        "runtime_errors": 0
+      },
+      {
+        "file": "account-security-browser.json",
+        "checks": 13,
+        "runtime_errors": 0
+      },
+      {
+        "file": "identity-continuity-browser.json",
+        "checks": 6,
+        "runtime_errors": 0
+      },
+      {
+        "file": "comparison-regression.json",
+        "checks": 5,
+        "runtime_errors": 0
+      }
+    ],
+    "application_API": "isolated_declared_fixtures",
+    "rendering": "real_WebGL_and_public_map_tiles",
+    "short_mobile_sizes": [
+      "320x568",
+      "390x700"
+    ]
+  },
+  "visual": {
+    "snapshots": 8,
+    "manually_inspected": [
+      "before-a1aca2c-real-map.png",
+      "explorer-panel-320x568.png",
+      "explorer-panel-1440.png"
+    ],
+    "source_attribution_hit_testing": true,
+    "old_blank_baseline_discarded": true
+  },
+  "public_sources": [
+    {
+      "name": "official_IGAC_Quibdo",
+      "status": "VALIDADO"
+    },
+    {
+      "name": "explicit_public_Nominatim_read",
+      "status": "VALIDADO"
+    },
+    {
+      "name": "weather_OpenMeteo",
+      "status": "VALIDADO"
+    }
+  ],
+  "atlas": {
+    "status": "BLOQUEADO",
+    "writes": 0,
+    "reason": "sensitive_Preview_connection_not_readable_and_Atlas_CLI_session_expired"
+  },
+  "mapbox": {
+    "status": "BLOQUEADO",
+    "new_provider_request": false,
+    "credentials_or_configuration_changed": false
+  },
+  "decision_phase2": "BLOQUEADA",
+  "decision_production": "NO_APTA",
+  "human_acceptance": false,
+  "deployment": false,
+  "GitHub_publication": false,
+  "phase3_started": false,
+  "historical_artifacts_preserved": true
+}

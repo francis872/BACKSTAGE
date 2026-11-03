@@ -1,3 +1,9 @@
+# Cierre visual y funcional de Fase 2 · 3 de noviembre de 2026
+
+La revisión añade protección del dibujo al seleccionar puntos de proyectos, aviso antes de cerrar un borrador GIO y comprobaciones de móviles con poca altura. Se corrigen controles que podían taparse al cambiar de tamaño y se mantiene accesible la atribución de fuentes. La captura previa vacía fue descartada y regenerada desde `a1aca2c`. La aceptación humana no se ha realizado; el bloqueo de Atlas impide aprobar integralmente la fase. [Defectos, pruebas y comparación visual](../explorer-phase2/2026-11-03-acceptance/REPORT.md).
+
+---
+
 # Explorador contextual: revisión de Fase 2 · 3 de noviembre de 2026
 
 Una herramienta principal visible y recuperación compacta de minimizadas; cuatro destinos, barra plegable y mapa completo. Se conservan borradores y criterios al cambiar herramientas, con aviso antes de cerrar una edición. Búsqueda, ubicación del dispositivo y meteorología se abren de forma independiente. Las pruebas comprueban cinco anchuras y el estado del mapa; las capturas y sus datos de prueba están identificados. La aceptación humana y la ubicación física del dispositivo siguen pendientes. **Cambios locales, sin despliegue y sin iniciar Fase 3.** [Antes/después, pruebas y límites](../explorer-phase2/2026-11-02/REPORT.md).

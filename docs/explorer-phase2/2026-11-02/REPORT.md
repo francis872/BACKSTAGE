@@ -1,5 +1,7 @@
 # Fase 2 — revisión del Explorador Territorial
 
+**Nota de revisión del 3 de noviembre:** este informe conserva los resultados del commit `96a2659`. La revisión de cierre encontró una captura previa vacía y defectos adicionales de interacción y distribución móvil. La captura vacía no se acepta como evidencia visual. El [informe de aceptación posterior](../2026-11-03-acceptance/REPORT.md) documenta las correcciones, ejecuciones nuevas y bloqueos externos; prevalece para las decisiones de cierre.
+
 Informe del **3 de noviembre de 2026**, trabajo iniciado el 2 de noviembre. Base `a1aca2c`; rama independiente `explorer/phase2-20261102`. **Implementación local para revisión; aceptación integral pendiente. NO APTO PARA PRODUCCIÓN.** No se inició Fase 3 ni se desplegó, publicó en GitHub, fusionó o modificó infraestructura.
 
 ## Diagnóstico y cambios
@@ -46,7 +48,7 @@ Las pruebas de aplicación son aisladas y están identificadas como tales. El re
 
 ## Evidencia visual antes/después
 
-- [Antes: mapa WebGL desde `a1aca2c`](evidence/before/map-webgl/explorer-real-webgl-fixture-api.png), con la [descripción de sus datos y peticiones](evidence/before/map-webgl/explorer-real-webgl.json).
+- La captura histórica `evidence/before/map-webgl/explorer-real-webgl-fixture-api.png` resultó vacía y queda descartada como prueba visual. Se conserva para trazabilidad. [Nueva captura del código `a1aca2c`, regenerada y revisada](../2026-11-03-acceptance/evidence/before-a1aca2c-real-map.png), con su [procedencia](../2026-11-03-acceptance/evidence/before-a1aca2c.json).
 - [Después: mapa recuperado, escritorio amplio](evidence/after/explorer-map-recovered.png).
 - [Después: panel móvil a 320 px](evidence/after/explorer-panel-320.png), [390 px](evidence/after/explorer-panel-390.png), [tableta 768 px](evidence/after/explorer-panel-768.png), [portátil 1440 px](evidence/after/explorer-panel-1440.png) y [escritorio 1920 px](evidence/after/explorer-panel-1920.png).
 

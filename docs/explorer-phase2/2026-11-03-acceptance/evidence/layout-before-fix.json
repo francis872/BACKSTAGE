@@ -1,0 +1,78 @@
+{
+  "checked_at": "2026-11-03T17:54:01.715Z",
+  "viewports": [
+    {
+      "css_width": 320,
+      "css_height": 1000,
+      "device_pixel_ratio": 1,
+      "panel": {
+        "left": 8,
+        "right": 312,
+        "top": 456,
+        "bottom": 936
+      },
+      "controls": [
+        {
+          "selector": ".explorer-toolbar",
+          "left": 8,
+          "right": 312,
+          "top": 80,
+          "bottom": 356.296875
+        },
+        {
+          "selector": "[aria-label=\"Vista del mapa\"]",
+          "left": 13,
+          "right": 172.125,
+          "top": 371,
+          "bottom": 415
+        },
+        {
+          "selector": ".maplibregl-ctrl-group",
+          "left": 258,
+          "right": 302,
+          "top": 444,
+          "bottom": 576
+        }
+      ],
+      "panel_overlaps_controls": true,
+      "toolbar_diagnostic": [
+        {
+          "text": "Herramientas",
+          "width": 22,
+          "height": 219.515625,
+          "font": "600 16px / 22.4px Arial",
+          "fontSize": "16px",
+          "flex": "0 1 0px",
+          "grid": "none",
+          "position": "static",
+          "padding": "8px 10px",
+          "computedWidth": "22px"
+        },
+        {
+          "text": "Buscar lugar",
+          "width": 22,
+          "height": 264.296875,
+          "font": "600 16px / 22.4px Arial",
+          "fontSize": "16px",
+          "flex": "0 1 0px",
+          "grid": "none",
+          "position": "static",
+          "padding": "8px 10px",
+          "computedWidth": "22px"
+        },
+        {
+          "text": "Mi ubicación",
+          "width": 240,
+          "height": 44,
+          "font": "16px Inter, Geist, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "fontSize": "16px",
+          "flex": "1 1 0px",
+          "grid": "none",
+          "position": "relative",
+          "padding": "0px",
+          "computedWidth": "240px"
+        }
+      ]
+    }
+  ]
+}

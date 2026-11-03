@@ -5,6 +5,7 @@ const { authorizeRoles, ROLES } = require('../middleware/rbac');
 const asyncHandler = require('../utils/asyncHandler');
 const service = require('../services/geography.service');
 const ApiError = require('../utils/ApiError');
+const { publicGeocoderFailure } = require('../utils/geocoderFailure');
 
 function createGeoRouter(geoService = service, { organizationService } = {}) {
 const router = express.Router();
@@ -22,6 +23,8 @@ for (const [path, method] of [['/routes', 'route'], ['/profile', 'profile']]) {
 router.use((error, req, res, next) => {
   if (res.headersSent) return next(error);
   if (error.code === 11000) return res.status(409).json({ error: 'La ruta ya existe en esta organización.' });
+  const geocoder = publicGeocoderFailure(error);
+  if (geocoder) return res.status(503).json(geocoder);
   if (error instanceof ApiError && [400, 401, 403, 404, 409, 413, 422, 429, 502, 503].includes(error.statusCode)) return res.status(error.statusCode).json({ error: error.message });
   // Unknown infrastructure errors must never reach the development error handler,
   // which can expose connection strings or environment details.

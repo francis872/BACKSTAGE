@@ -1,0 +1,218 @@
+{
+  "reference_commit": "96a26595a26b948025e0464178751e4a5a4c6941",
+  "branch": "explorer/phase2-20261102",
+  "files": [
+    {
+      "path": "backend/domain/originMapbox.test.js",
+      "sha256": "4a556900bbd5b640c1cc9fe98b0f34a628bbb45c704064617e804a2d7434839e"
+    },
+    {
+      "path": "backend/routes/geography.routes.js",
+      "sha256": "c2cabc489a469848f5f3da4d489c49dcb01d2b3fb090bc460a94ade504c74a23"
+    },
+    {
+      "path": "backend/routes/soiGeo.routes.test.js",
+      "sha256": "793fccebf66c1d738f3218aaebf282bbc7fdee9250154998a0e2375a14dab4cc"
+    },
+    {
+      "path": "backend/services/geography.service.js",
+      "sha256": "48ed1cac5b347467c1209a7924f9ed0c9f8d00452643b997df80f23101140597"
+    },
+    {
+      "path": "backend/utils/geocoderFailure.js",
+      "sha256": "48842802936e36e38290e11ab1273fc7a14b47caf23a7756c12302849cffcd92"
+    },
+    {
+      "path": "docs/backstage-2.0/READINESS_REPORT.md",
+      "sha256": "a87ebf7f5b0975d5d27f7f2c7097e766da06a6e3a4c229d4d58004eef2a4163d"
+    },
+    {
+      "path": "docs/backstage-2.0/USABILITY_REPORT.md",
+      "sha256": "60cc192a5b0607883943ad5ae6176a62ad9eef47332675d74f76d9089d86e040"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-02/REPORT.md",
+      "sha256": "272f2d58c9019ea9e9a5db915ded243d41f50799954e02779dcf2b0aadc3792b"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/ATLAS_AUDIT.md",
+      "sha256": "915b232dc671d3a0fa16cc85f55264527963cfe603bd5efa2a9ad78b101097ac"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/MAPBOX_AUDIT.md",
+      "sha256": "76c771deb1d55d39b752711e6bdd705c63900d1cd3290e35926616a66dfbfeca"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/REPORT.md",
+      "sha256": "b5771f0fdc0f84b823e927385e75e8dfa87ffedd4ee031ea88b04523380d1320"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/UX_REVIEW.md",
+      "sha256": "c7be877511e19af34682515ad2ad6a86b53aa24ef7761e31d01993ed59f6804a"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/SUMMARY.json",
+      "sha256": "07bf0403fe7abae5c57b59275c9f58688fc0d9eb2c0a9ba99557724214027536"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/atlas-preflight.json",
+      "sha256": "beb4e179806a9f1a953120b62cec03972a848ef3a18ccbdd163124b01f00334b"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/backend-concurrent-attempt.txt",
+      "sha256": "1cd7c0fb3f64d3d599e77f04cac95ea0173dfbab619b235164503b25fb7748d9"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/backend-sequential.txt",
+      "sha256": "04ac85a8ff96f7e932f0b8df6c8f62cb8a52896b901db3e64cc6fc73bd35eff0"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/baseline-capture.txt",
+      "sha256": "706e06ba2384e5dc08fc7d2a49b92c0bb5f51d0c7e487d744d848d05a28c8fd8"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/baseline-sources.json",
+      "sha256": "c2d1e7c25c38830d8fa06604da39e28822cb4b09d947bc1813692abb2e38092d"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/before-a1aca2c-real-map.png",
+      "sha256": "08aadba4e7db5c41bd73a0626a16c17475cc0d6dae8cd8dee5d7b89286c4c06d"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/before-a1aca2c.json",
+      "sha256": "2c65a3da16820e2a7016b9b48ad73884cf887c36d9805daea8089b19a5b19357"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/build-final.txt",
+      "sha256": "552cd7117f0902e3b0a083673380339695819dcc3df0c076515bb7f0cf05b7a5"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/core-final.txt",
+      "sha256": "042a1036164d2ff38bd05af5249f0a33426a1a328527910db0671194a49f45b5"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/explorer-before-fix.txt",
+      "sha256": "29a334c55f7f9fcb128bc673e461a417a9d7a2a249cd2c772fd20e7ba7eb9c74"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/explorer-final.txt",
+      "sha256": "0fea42c9afc46926fba409d4fcac3fcc50eb01c595fed595347393b2208c72c0"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/explorer-layout-latest.json",
+      "sha256": "c92e9f191eec94b9c29e684d89c1fdc8bae3c1ebbc821365a7826cc19ae3d133"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/explorer-map-recovered.png",
+      "sha256": "3f16b95735be1abdd30e6131190a9d9efdffe8a3d446336d6b843fa5c618e962"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/explorer-panel-1440.png",
+      "sha256": "e40e9720548b2afd61c70806e9d606c22f091096d3e9887f23459fd6bc7d5878"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/explorer-panel-1920.png",
+      "sha256": "9c261bc2be1053782f372a441165615b416b37a5d823c6b03aad60bdb1cca294"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/explorer-panel-320.png",
+      "sha256": "8ec497d924ea6e8fc85ce655d20eaf0b4b140b9710e3785b9a2b41e0f9178c07"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/explorer-panel-320x568.png",
+      "sha256": "964b1aeba5798c868e13c8bc70c8e5348f9baf69458cefc1403268250cbc02c0"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/explorer-panel-390.png",
+      "sha256": "82bacf2f77ab630522b169f9c8ecab9488f6a364ff642c0133c8908fc04f4a84"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/explorer-panel-390x700.png",
+      "sha256": "bbe66a9bd9b18f884e7c272d099cd7d83d23fbaaea43ae90f91f9eada2664c51"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/explorer-panel-768.png",
+      "sha256": "a38652af6039cab37f984c1b937d04cc98f6f94507350273e8565635ae0eb8b7"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/explorer-phase2-browser.json",
+      "sha256": "631de3c991f67a16141f83c62bb38d8aa4a1b2b9bf41a48752e727d01267a0bb"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/explorer-phase2-visual.json",
+      "sha256": "5b0fa7874eb626b16a0f63fc1377df8753748025ffc927134988009f56a8638c"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/frontend-final.txt",
+      "sha256": "1122395ea8ffd48ccca1ef0b0ba1e5c98311340205026ce2a59024693b94a208"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/layout-before-fix.json",
+      "sha256": "3a674b39dd85d33c57c167f20e96fbe770739775de7f5e0223c6b4dbaf43eac5"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/mapbox-readonly.json",
+      "sha256": "04b661359b7f04408ed1868743cfc38f67acd7b7d8498dae71d98eabc65d48ea"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/public-sources.json",
+      "sha256": "abdb8532e1c058232b12e09a30664a5dd0e2fbc2ddee1fe5f73132788c350f14"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/public-sources.txt",
+      "sha256": "6ba3697881343d48d28d33111a61336b55e17cf7ea5a84d861739176b7197db5"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/regression/account-security-browser.json",
+      "sha256": "d1dbb07a966778028c545391147b42ddd223ffc60a0bc01973efe854e4b396dd"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/regression/comparison-regression.json",
+      "sha256": "65bb153177df684060fd5ffd1c25adb64de030ff7bb3de43eaaa2d4aed79f138"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/regression/identity-continuity-browser.json",
+      "sha256": "674f092570b50ac2d7adafc9e9b7b0c063c5181d0ca482e2f6c3f248ba733b96"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/regression/invitation-rejected.png",
+      "sha256": "0606e21be248bf348f9434291b349bdd76f845069bd71e3f3298fe028ba30d15"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/regression/origin-browser.json",
+      "sha256": "a95741375d4ba897816590365d6e6e784dfd3db06ef261c2c8bb2a0daa0d3eb4"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/regression/personal-account-mobile.png",
+      "sha256": "1b7ad7d72f903d64cc3fb1be0ac4f2a5653979aa9e4674cb35a72f8dd8f846aa"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/regression/personal-technical-permission.png",
+      "sha256": "da7a0d94120806d852040a4dbab206cc922e16f4c3a066ac0504310e313654c6"
+    },
+    {
+      "path": "docs/explorer-phase2/2026-11-03-acceptance/evidence/visual-final.txt",
+      "sha256": "0b21b341529ff6793e0e6e0f26937f4aeae0e2413f236332883b1ccfdea032a9"
+    },
+    {
+      "path": "frontend/scripts/explorer-phase2-captures.mjs",
+      "sha256": "de567f39866cc5295ce942e1549035c8c9a5caac80f58b4ba8f4fcde83abffb0"
+    },
+    {
+      "path": "frontend/scripts/explorer-phase2-scenarios.mjs",
+      "sha256": "4124295e30271e4d87b25c9e0bca9d40edbf91ad15c564fed2f250b063ca8177"
+    },
+    {
+      "path": "frontend/src/components/ExplorerWorkspace.jsx",
+      "sha256": "c589c9d6c05e9a55dcb161d39016d869a73bcaa7bc3c6eb383db55bbcbd60596"
+    },
+    {
+      "path": "frontend/src/pages/NativeTerritorialExplorer.jsx",
+      "sha256": "1ef34929050e4480a601004fc2314dd9da88cbbab33e6cd274916421518e5be6"
+    },
+    {
+      "path": "frontend/src/styles/explorerSurface.css",
+      "sha256": "39d54ee5f8c66f29a3f512b00ff0a7cec4ff569b98ce570f7272275dbc77d89b"
+    }
+  ]
+}

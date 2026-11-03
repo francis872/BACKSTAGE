@@ -1,0 +1,902 @@
+{
+  "commit": "a1aca2c9885a67f7cd1e779fe76601d04c3abf6c",
+  "source_files": [
+    {
+      "path": "frontend/.env.example",
+      "sha256": "e93b08db651db362d2cbebce574d750f49f59cf31a7eca8f3d6b1c32adc1c5c1"
+    },
+    {
+      "path": "frontend/.gitignore",
+      "sha256": "5342d590b785dfca844cf341379d0556a23225f09dbdcbc9fa5879544897a1bb"
+    },
+    {
+      "path": "frontend/.vercelignore",
+      "sha256": "8ef941cff9074fd405fff0fa3953e3b5764a530e46fa06e9f1ae345b54cbfd81"
+    },
+    {
+      "path": "frontend/api/index.js",
+      "sha256": "2d52194d4d07b699f39bc6ec1a81fa7a84839724fdd9eae2cb9012c9c41734a0"
+    },
+    {
+      "path": "frontend/index.html",
+      "sha256": "83efc1a8e4e65ab2f458bde356e82aa4c4c1e2e3b66f5dad662d80cf3a75b873"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sha256": "cb223c78d97c5518802f5867281eb9093d383cb6338d5d6cecb00b8632758613"
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "fd43c7000730a9f9d9b57f01bf6df7c5f3721f79fb024b50ce176a42186ee675"
+    },
+    {
+      "path": "frontend/public/probability/output/commercial_rent_cop_m2/academic_summary.csv",
+      "sha256": "5f490cf12edb0315c40ba14113e223a96edbd735a69507d2de8b7b541ff733f4"
+    },
+    {
+      "path": "frontend/public/probability/output/commercial_rent_cop_m2/all_distributions_pdf.png",
+      "sha256": "166e24f470fd5df398300fa155236eaccfb3d13f25b9f49ddb156e75c71da19d"
+    },
+    {
+      "path": "frontend/public/probability/output/commercial_rent_cop_m2/analysis_summary.json",
+      "sha256": "77da324c44fbdb0803dc4f9315d77d19975e6cf279b3a3110cc9393d7c21e5b2"
+    },
+    {
+      "path": "frontend/public/probability/output/commercial_rent_cop_m2/best_pdf_vs_hist.png",
+      "sha256": "819cc91e49cedb51f28895ba8866f8dab731593e10e1b5f00a25f563210bda65"
+    },
+    {
+      "path": "frontend/public/probability/output/commercial_rent_cop_m2/bhattacharyya_ranking.png",
+      "sha256": "76e9040060817f1804db40799b5ed13cb4aa8e8ccd7a0eaf53361230840815ce"
+    },
+    {
+      "path": "frontend/public/probability/output/commercial_rent_cop_m2/bhattacharyya_threshold.png",
+      "sha256": "8e7f9b0f80b7b66a9b1fcaefef72c7edaa6a75e0129905fcd4d5728e3b9ce924"
+    },
+    {
+      "path": "frontend/public/probability/output/commercial_rent_cop_m2/cdf_survival.png",
+      "sha256": "9146c7fc6f9e2a0955ceff26a020d831f2b95b04a52b5edb4ea5b319967e6256"
+    },
+    {
+      "path": "frontend/public/probability/output/commercial_rent_cop_m2/ecdf_vs_best_cdf.png",
+      "sha256": "290a7f378d3ff7e4969ca5146f7805b33ea979d584810f4cd9792fa945e29f63"
+    },
+    {
+      "path": "frontend/public/probability/output/commercial_rent_cop_m2/histogram_unit.png",
+      "sha256": "ed6a8b38582e5887cee25a7615c1a22271fd20028c1e6641950d0922ce9646e2"
+    },
+    {
+      "path": "frontend/public/probability/output/commercial_rent_cop_m2/ks_ranking.png",
+      "sha256": "14091c837478e206167ee1d3e4515313e140118fd753ca558158292423691a49"
+    },
+    {
+      "path": "frontend/public/probability/output/commercial_rent_cop_m2/ks_threshold.png",
+      "sha256": "3ff15153a46c049c693c17540e49336ef797572f448f14b0a4e98bc406f99bed"
+    },
+    {
+      "path": "frontend/public/probability/output/commercial_rent_cop_m2/metrics_table.png",
+      "sha256": "147db78eac6ac8c1fa9c07b53c721aec60ac888bc0baf422cc443a4460bc8d32"
+    },
+    {
+      "path": "frontend/public/probability/output/commercial_rent_cop_m2/results.csv",
+      "sha256": "8899450de54f6232f810247a3827c30dcc01bd569d83684fa3b0d257cf220fbc"
+    },
+    {
+      "path": "frontend/public/probability/output/commercial_rent_cop_m2/top_pdfs_overlay.png",
+      "sha256": "2948d748a41ceed74dd7a86b32461d279154f504a996a19ea56aebda398b4be4"
+    },
+    {
+      "path": "frontend/public/probability/output/pedestrian_flow_day/academic_summary.csv",
+      "sha256": "49cd6a4c96b962854ce4c932f3bf3a4b3f860773129819b78f9e0f1ccd3be500"
+    },
+    {
+      "path": "frontend/public/probability/output/pedestrian_flow_day/all_distributions_pdf.png",
+      "sha256": "2a8f4735169c9b3387520d75aabc717767914d7454e1565db50c444a6211ba7d"
+    },
+    {
+      "path": "frontend/public/probability/output/pedestrian_flow_day/analysis_summary.json",
+      "sha256": "3c9d718d28a0b8e95c02251231b76b8bd64107c865a2f6dd90b971b2a189daa5"
+    },
+    {
+      "path": "frontend/public/probability/output/pedestrian_flow_day/best_pdf_vs_hist.png",
+      "sha256": "b5a1a90feb244e7687eca0d37e69bc4a98fec3705e98618737b23e2a44dfa621"
+    },
+    {
+      "path": "frontend/public/probability/output/pedestrian_flow_day/bhattacharyya_ranking.png",
+      "sha256": "ac0e71fff53e9c637df1beb6956f07b743f6cccf87b09741a539f2bb21dfe330"
+    },
+    {
+      "path": "frontend/public/probability/output/pedestrian_flow_day/bhattacharyya_threshold.png",
+      "sha256": "71391f2a0d4020ca22e5929f80c26d1337ec99217e4d22d24ddcc6b7674b9294"
+    },
+    {
+      "path": "frontend/public/probability/output/pedestrian_flow_day/cdf_survival.png",
+      "sha256": "224657493635db6730e762408809cb6b11a72f5ddf40a8c67e0d158da3a5be72"
+    },
+    {
+      "path": "frontend/public/probability/output/pedestrian_flow_day/ecdf_vs_best_cdf.png",
+      "sha256": "e87899df8d66d46c05ff773d4c06a39e89f2b01d8339479f94674a9d3924bdfd"
+    },
+    {
+      "path": "frontend/public/probability/output/pedestrian_flow_day/histogram_unit.png",
+      "sha256": "0614f002beac57361342edb19729a9a07b8e8c7971b2b5a22bf56be308bb4d39"
+    },
+    {
+      "path": "frontend/public/probability/output/pedestrian_flow_day/ks_ranking.png",
+      "sha256": "7a9671d1a8cc41f36672d70dc2ebaa183cd247a388a63cb7d2a8ad8da114aa1c"
+    },
+    {
+      "path": "frontend/public/probability/output/pedestrian_flow_day/ks_threshold.png",
+      "sha256": "b68e21c152f70f8bda6319ec4e37d7d7517ca33046900c0f1fc345f04c8f56e5"
+    },
+    {
+      "path": "frontend/public/probability/output/pedestrian_flow_day/metrics_table.png",
+      "sha256": "add3498c9005c2dd949cc8b698b981ac6059270e3faee81b3bfb084a1bf5ecfd"
+    },
+    {
+      "path": "frontend/public/probability/output/pedestrian_flow_day/results.csv",
+      "sha256": "4e1c10a22f069ff0ec0dbf651eecb7a0ca5c2137216790bed054e523e87afe96"
+    },
+    {
+      "path": "frontend/public/probability/output/pedestrian_flow_day/top_pdfs_overlay.png",
+      "sha256": "08109bfbf9de649ef5dd123802d0068839aac6cdb6e1dcf979c68f17e566d802"
+    },
+    {
+      "path": "frontend/public/robots.txt",
+      "sha256": "b6f2018ae4812aead35e46ed6fb6d57678c22621a72e0825b3802d3296d59852"
+    },
+    {
+      "path": "frontend/public/sitemap.xml",
+      "sha256": "a5f13674ebb42af8521efe234534060c27a14d4e39c451abd06498a586d81ece"
+    },
+    {
+      "path": "frontend/scripts/account-security-scenarios.mjs",
+      "sha256": "0d81ac4d15b10b5872f465ba9db4f0fddddbd5415c34edc20d3547b01e73cd15"
+    },
+    {
+      "path": "frontend/scripts/audit-explorer-browser.mjs",
+      "sha256": "59a8cb0d1c71637d75ca649bd0fd57dfe195a90dbd0c83762929c387ae7cc776"
+    },
+    {
+      "path": "frontend/scripts/audit-map-bbox.mjs",
+      "sha256": "024cf7ada6d2daf29da86a242b7e44d6ac1164d38d995c2c61a6c45866b704fa"
+    },
+    {
+      "path": "frontend/scripts/community-browser-scenarios.mjs",
+      "sha256": "f2c976036e882b0d8e979b532a841b3c82226bbbb7705f767228eca7119653d3"
+    },
+    {
+      "path": "frontend/scripts/comparison-regression-scenarios.mjs",
+      "sha256": "4d17344443e5bc807f6daf598268badcc3d93f34cde708fbc9e5b14930509901"
+    },
+    {
+      "path": "frontend/scripts/core-browser-regression.mjs",
+      "sha256": "59af83a82d9ed1d218077566b2f1bc7c2d10230db4e7a58f6e5b012badd2b45c"
+    },
+    {
+      "path": "frontend/scripts/deploy.mjs",
+      "sha256": "2f2f0372dd921a6703dfde3eeaa4f9b281337e5129803d1ef8f621d66e050605"
+    },
+    {
+      "path": "frontend/scripts/horizontal-property-browser.mjs",
+      "sha256": "9f8acf8694d113ee3f8e0de7adfdc11d4e8699e100e66801bc7084b19ec48dc8"
+    },
+    {
+      "path": "frontend/scripts/identity-continuity-scenarios.mjs",
+      "sha256": "2abbd9649b8858f8052f2cabe8e8fdc84bc2e083d5334aa09d602a7b5ffb359d"
+    },
+    {
+      "path": "frontend/scripts/normative-browser-scenarios.mjs",
+      "sha256": "eacefe91b985d264ebff5763765e823e91cd3228437f4c8c02fb1309b9ebdd9f"
+    },
+    {
+      "path": "frontend/scripts/origin-browser-scenarios.mjs",
+      "sha256": "7d8b49e19fb8bbbda98db20126d344020b6f3cf939bf7d9fed5c4abec7315908"
+    },
+    {
+      "path": "frontend/scripts/soi-browser-smoke.mjs",
+      "sha256": "bf98bab3fc39c03ee46d80d1a9b1bb06104ea4cf80a208aaa7aa893f87e5ade5"
+    },
+    {
+      "path": "frontend/scripts/study-browser-smoke.mjs",
+      "sha256": "54ef6c8b64c3ecdc7fec6f2f82961fd03af1b0ab7e02d54423da166ffe1c8e31"
+    },
+    {
+      "path": "frontend/src/App.css",
+      "sha256": "859e8730651fea8209ff051a81de4edb7a8094f35386095f147c974660bc2d06"
+    },
+    {
+      "path": "frontend/src/App.jsx",
+      "sha256": "8368c5b8d5c4a978f591eb75ab3de4dca466e575bf4e24c8832615d1b3a35bc3"
+    },
+    {
+      "path": "frontend/src/components/AccessFrame.jsx",
+      "sha256": "2516c0bd2c1f87fb88d77d791818a62dc153c2849c578d443c83baced5b24f38"
+    },
+    {
+      "path": "frontend/src/components/AccountSecurityPanel.jsx",
+      "sha256": "e6ed3d9c1f0c179d0d11c5dd62a6395c1a937a8ec14073276de7e0d223d28ecd"
+    },
+    {
+      "path": "frontend/src/components/AnalysisCommandBar.css",
+      "sha256": "f589a3544d1cf05727377b8d03b08cfb05396ceb498ba9188f897f186289f0a4"
+    },
+    {
+      "path": "frontend/src/components/AnalysisCommandBar.jsx",
+      "sha256": "5f24e5ae5688b7bc2cc90dbfdf5523ccf1299b405c0ca5e48bcaf90239638529"
+    },
+    {
+      "path": "frontend/src/components/AnalyticsEvidence.jsx",
+      "sha256": "769c4ce273a9db29457537acc8447d9ca859568fb50b353a18150b54811c8cfd"
+    },
+    {
+      "path": "frontend/src/components/BsiePanel.jsx",
+      "sha256": "ac653c5fb44be596ef37ae896a251d9b5588f15370d06cba8804dc1b33811c58"
+    },
+    {
+      "path": "frontend/src/components/BusinessRulesPanel.jsx",
+      "sha256": "e086ef3611a32c7287ed469bedc9a9a4fcd68a27628e871fee47c31c770e768e"
+    },
+    {
+      "path": "frontend/src/components/CapabilityBoundary.jsx",
+      "sha256": "a541c05651408fa21f215607514e91c3a67332fd56f4ca3900cb5c6ce0357d75"
+    },
+    {
+      "path": "frontend/src/components/CleanComMap.jsx",
+      "sha256": "c107f532e56deac8132c6fba8113800f677edcae3f33b4a77a2429e4fd11b741"
+    },
+    {
+      "path": "frontend/src/components/CommunityKnowledgePanel.css",
+      "sha256": "926835d0514d760e382dbda94c3e7701d26653ec4c948b76ac6d8bb2e37724db"
+    },
+    {
+      "path": "frontend/src/components/CommunityKnowledgePanel.jsx",
+      "sha256": "216f1c1bb43ada36b94ee227bbb5fcaf1c980a750c9dada1d749fb673bfbe39a"
+    },
+    {
+      "path": "frontend/src/components/EconomicIntelligencePanel.jsx",
+      "sha256": "fae827465e9a5f343a8290e8d6a2b6fc2c1386a31868d015807546c2101e9977"
+    },
+    {
+      "path": "frontend/src/components/ExplorerWorkspace.jsx",
+      "sha256": "3d06e81e4816452c1c074c5c039ad4406e964dee179c56404eb7b949021d43bd"
+    },
+    {
+      "path": "frontend/src/components/GeoRepositoryPanel.jsx",
+      "sha256": "42b48553b199804595bd8703d5547858aa9d3c6af96f5c790e374de39ee815b6"
+    },
+    {
+      "path": "frontend/src/components/HorizontalPropertyLayer.jsx",
+      "sha256": "28cdc85adedff409bc7d7af509a36b613892c0936fa52e65b053ed16793de9c8"
+    },
+    {
+      "path": "frontend/src/components/IdentityMfaPanel.jsx",
+      "sha256": "2d6da107ce75de148869dc4f4ba03e050fc8306b8393c25fd6613129996c387d"
+    },
+    {
+      "path": "frontend/src/components/InvitationJoin.jsx",
+      "sha256": "cee8f20934f645612fed3806bf909116e283722dc8a8d9f4dd143c98a796202d"
+    },
+    {
+      "path": "frontend/src/components/LiveTerritoryOverview.jsx",
+      "sha256": "425888e153264308c0af5fb20bb921a3adc28e0487c1410c0d82550ecf8acb5e"
+    },
+    {
+      "path": "frontend/src/components/MapDrawingTools.jsx",
+      "sha256": "766a5b5ae351dfc8ab18b3d8f518a98133e0421a5ad514ceec1b8702c0cc47fc"
+    },
+    {
+      "path": "frontend/src/components/MapLayerControl.jsx",
+      "sha256": "3fbec121ab2c6d70706e07032530b340406401c421d40a74440eb3af92b97005"
+    },
+    {
+      "path": "frontend/src/components/MeasurementTimeline.jsx",
+      "sha256": "50e04617be8f3e643585dd6295fe0c2a4584a65e471801cb15bc9d201067f280"
+    },
+    {
+      "path": "frontend/src/components/MonteCarloPanel.jsx",
+      "sha256": "ae7432378207c8042e531f0dfd8f4db13875c625b76e0ff0f787524c25d62be2"
+    },
+    {
+      "path": "frontend/src/components/NormativeIntelligencePanel.css",
+      "sha256": "a896a8625b989aa34040642e5a650228d7c64d45b0d12670de4055f00b98df25"
+    },
+    {
+      "path": "frontend/src/components/NormativeIntelligencePanel.jsx",
+      "sha256": "70dbe27543ea17baef0f6b5cc9bb1974d55f7a8a71ef76634df6ad86b225d8ce"
+    },
+    {
+      "path": "frontend/src/components/OfficialSelectionPanel.jsx",
+      "sha256": "ea4ff6e65361884c8fb03273499fbfdbb87b86deb49b85cbf1629face1b03f51"
+    },
+    {
+      "path": "frontend/src/components/OptimizationEvidence.jsx",
+      "sha256": "395de3757dfa78b4ba8ab969d26559e72ac78236a3e1e74630f1b5f246f27f76"
+    },
+    {
+      "path": "frontend/src/components/OrbitalEntry.jsx",
+      "sha256": "5d6198915bcb1f45911c98cbadf658be9ead68fe8d4e7410d3af6e80da9358d2"
+    },
+    {
+      "path": "frontend/src/components/OrbitalGlobe.jsx",
+      "sha256": "614e859ff8bdf49f962207d74da748a21db982fa7abc5e1affd20ebb135ceff6"
+    },
+    {
+      "path": "frontend/src/components/PropertyOperationsPanel.jsx",
+      "sha256": "4633e8002ba1674c9e7144cd34e1e35392ff6e5b2d9016ab43f8ddef99435c24"
+    },
+    {
+      "path": "frontend/src/components/PropertySpatialAnalysisPanel.jsx",
+      "sha256": "9121f7e698342a30688aff958e2d238be78cea206a4b997cf396f42216e20b2d"
+    },
+    {
+      "path": "frontend/src/components/QuickStart.jsx",
+      "sha256": "75821ab576b54dcf6de615b43643683fa2eb6d0015e6f5ca4922adbc03c2e9e3"
+    },
+    {
+      "path": "frontend/src/components/RiskScenarioMap.jsx",
+      "sha256": "9de987c16d79d41e64c9a275584b89ad70226f2de14565e46b38d9c577913860"
+    },
+    {
+      "path": "frontend/src/components/SanitaryAnalysisForms.jsx",
+      "sha256": "855ca65dbda4d7e7b3e5ed2e500467c92cc7a85749b511a1896decd20c5ab3b2"
+    },
+    {
+      "path": "frontend/src/components/SanitaryWorkspace.css",
+      "sha256": "7a07833b7ea804455f0a6ed2304849796fa33e03fd054db9f7d9c7fa1b6b8a56"
+    },
+    {
+      "path": "frontend/src/components/SanitaryWorkspace.jsx",
+      "sha256": "698018c0ef7791c66be7b15806be7d6de2812c81e334c0e712ac4de84fa13bfd"
+    },
+    {
+      "path": "frontend/src/components/SoiFleet.jsx",
+      "sha256": "0fce02910fbe2b56076ece8c3d64f499b7550c1e27709fecd1a8a1feab8286a7"
+    },
+    {
+      "path": "frontend/src/components/SpatialAnalysisPanel.jsx",
+      "sha256": "85fff041fd34c51fc684eac021d95bfb22d78f12b7df7e65bef17402267eac2e"
+    },
+    {
+      "path": "frontend/src/components/SpatialDataImporter.jsx",
+      "sha256": "bd7282c178dd97e10991d4db5b0e2f54920e37f8c5687e554f84cea26bc1fbfc"
+    },
+    {
+      "path": "frontend/src/components/SpatialDatasetAdmin.jsx",
+      "sha256": "0b819487cada9309efa818fa3ac365e4e511f523d0e3f2a2a4f337baf4bf3b38"
+    },
+    {
+      "path": "frontend/src/components/SpatialSearch.jsx",
+      "sha256": "de243d73dc766e337f0d5b375d6d2f605dcdaac997164b63772b3355a86c4ebc"
+    },
+    {
+      "path": "frontend/src/components/TerrainHydrologyAnalyzer.jsx",
+      "sha256": "ab4eb664c3b6cdcae1fe5dfd29eef058c27562a5b526ea5e9d735b1bb1f6236d"
+    },
+    {
+      "path": "frontend/src/components/TerritorialComparator.css",
+      "sha256": "7a3e82c2e09679a27524f790cdb32424e975e9e9d1114212c6ebf9c67d5eecb3"
+    },
+    {
+      "path": "frontend/src/components/TerritorialComparator.jsx",
+      "sha256": "8aaa99c17eb6d5a3137b98c8d7bb156ec624289bbec4d079e96b94cbb45f1aa5"
+    },
+    {
+      "path": "frontend/src/components/TerritorialRiskAnalyzer.jsx",
+      "sha256": "441a92663e8d0f48a9f03aeaeb27c59527d16052714420ce4b0922f5c88462f0"
+    },
+    {
+      "path": "frontend/src/components/TerritoryLive.css",
+      "sha256": "4459e5aa65dd45eb2a3521f99f63e305b1b2a29df3400baf3c1ae86f8626d7e3"
+    },
+    {
+      "path": "frontend/src/components/TerritoryLiveBar.jsx",
+      "sha256": "d2143d73d8eba71ca880051c183e574706f0717ca94e7f50d8d8505b8fcd82a9"
+    },
+    {
+      "path": "frontend/src/components/WorkspaceGuide.jsx",
+      "sha256": "f6db81e63442f06ef59e1f53174c1b0437fd6878447b67e080e74e5bb09632a4"
+    },
+    {
+      "path": "frontend/src/components/ui/Alert.css",
+      "sha256": "77df6f883e69d810b83d8d0daf1c4b7d01ada0ce09e14b8a9028c475276522e9"
+    },
+    {
+      "path": "frontend/src/components/ui/Alert.jsx",
+      "sha256": "2bf00170a69dbc28063af70a96020d1515fa764a2c1cf9a4bc1fa1581f1fcdf1"
+    },
+    {
+      "path": "frontend/src/components/ui/Badge.css",
+      "sha256": "4bdbe3bea3e57567e7e032301caeb19d7c39ed974daa30c38a4340f666233ad8"
+    },
+    {
+      "path": "frontend/src/components/ui/Badge.jsx",
+      "sha256": "f956f7905c81c43371dda18aa64cfd4b7a285c834cacfdbf423d5cc8a29d1c5b"
+    },
+    {
+      "path": "frontend/src/components/ui/Button.css",
+      "sha256": "976f4109ca2f5120ca7a3246447d3b91a916d0c274c9b94ddf2cb604f4533045"
+    },
+    {
+      "path": "frontend/src/components/ui/Button.jsx",
+      "sha256": "c9a761762b4e03607ba1221addef984f994df5cccfcac3ce611240c7ab8c82fb"
+    },
+    {
+      "path": "frontend/src/components/ui/Card.css",
+      "sha256": "a18300b8064ef74a6f2b31c23d7aa3ee9ebdf4d3caf1a72f8a44797b06bb40dc"
+    },
+    {
+      "path": "frontend/src/components/ui/Card.jsx",
+      "sha256": "a5ce9d0445c24449e9dbdc11ad18c87535539e81261715792dd6dff570945f96"
+    },
+    {
+      "path": "frontend/src/components/ui/DataTable.css",
+      "sha256": "237ed0b88ace521b49d988766b2a145dbe074c39669a18cbff70b9d94f345bcc"
+    },
+    {
+      "path": "frontend/src/components/ui/DataTable.jsx",
+      "sha256": "1d1ace1f67bbb5c823c4618e12616e33e32d01b259fe5544edd62f015ee2ca9a"
+    },
+    {
+      "path": "frontend/src/components/ui/EmptyState.jsx",
+      "sha256": "e900f64fb29dbadecc86fdc0a1cc37d18e5b8c5c924bf8fef73c991206b8eb84"
+    },
+    {
+      "path": "frontend/src/components/ui/Input.css",
+      "sha256": "cb7e0dbd3bb076a9e9b3cbb0e023c3f4442cf2f87b742ace094d1f1091f358bb"
+    },
+    {
+      "path": "frontend/src/components/ui/Input.jsx",
+      "sha256": "ac07d9fedf95d6755cce2f6773026046acd8ca3054dc2d8405915a72cc204206"
+    },
+    {
+      "path": "frontend/src/components/ui/LoadingState.jsx",
+      "sha256": "f438c704be9245b4e3b3505d6e627d425c70016f931e921674fffd4ce50a7e0f"
+    },
+    {
+      "path": "frontend/src/components/ui/Modal.css",
+      "sha256": "6c773d7b444ee27f20b40e0b615a5406b272de5f5671ee1388e609461234d12a"
+    },
+    {
+      "path": "frontend/src/components/ui/Modal.jsx",
+      "sha256": "4426429194a5556df65e422e861312bdf93c4106eccc2ab8d54784dd7436db5c"
+    },
+    {
+      "path": "frontend/src/components/ui/Select.css",
+      "sha256": "ab0f47a1c1495fe03594de6ea05280b5b9b7ad67ce12dd281be85c93875fa351"
+    },
+    {
+      "path": "frontend/src/components/ui/Select.jsx",
+      "sha256": "d4f43884a88885cfd2c9c883014b2fdeb0a839824d18316741289ace584b9035"
+    },
+    {
+      "path": "frontend/src/components/ui/States.css",
+      "sha256": "9b21780ec34cf4eda4c4ac2f76b139221be2e916335c039b0be5641f290a806a"
+    },
+    {
+      "path": "frontend/src/components/ui/index.js",
+      "sha256": "1bf5c92c5212f884b92627e4d31f97b31743f37805647564531d7f72f0dd2eaa"
+    },
+    {
+      "path": "frontend/src/index.css",
+      "sha256": "f89c5471b682b9016eb5727acb8214c2159296249a7b30403ce043415f99d2db"
+    },
+    {
+      "path": "frontend/src/lib/api.js",
+      "sha256": "f73e7eb08e2abe6cd1e837ed243c934079b55cd51e0bb0e2c000e211e966b51f"
+    },
+    {
+      "path": "frontend/src/lib/assetGeometry.mjs",
+      "sha256": "c6683897f2fca405b78eca4df697b43e0b8d26709ccf167bcec908e95192b5ad"
+    },
+    {
+      "path": "frontend/src/lib/auth.js",
+      "sha256": "9259911196919c57772f3dce17dc07e2c2afd2fcde574892213ed047f67cfda9"
+    },
+    {
+      "path": "frontend/src/lib/comparisonCandidates.mjs",
+      "sha256": "f0c74ad898dcea0fc8b84e3b1f29c45de3298e7b0f8277b7016c56129afceb63"
+    },
+    {
+      "path": "frontend/src/lib/demViewport.mjs",
+      "sha256": "74c9e4032efbeced1bf8376078a1435a225866ae75f2ea27ee46eda6eec8f66d"
+    },
+    {
+      "path": "frontend/src/lib/economicOverlay.mjs",
+      "sha256": "e0f46264d7e99010ead0fe4663e24104132dfc9d23ae429ebec1f211f51b014f"
+    },
+    {
+      "path": "frontend/src/lib/horizontalProperty.mjs",
+      "sha256": "bc76dbb82ef07d442d0016c77539f33e3ceedacdcf51e61810962fae509d41fe"
+    },
+    {
+      "path": "frontend/src/lib/invitationIntent.mjs",
+      "sha256": "a127fd5c94fedd0b3bd55b6a0ade8b32e82ee2eebf3f68ccd293445ef24e5a0f"
+    },
+    {
+      "path": "frontend/src/lib/monetaryUnits.mjs",
+      "sha256": "ee0f78ca8f11e4720e3f66892faad3b26a00fb0442fe6463d2f84c2cca450125"
+    },
+    {
+      "path": "frontend/src/lib/navigationRegistry.mjs",
+      "sha256": "aaa32c777d7b6e69f39aa14b53df66159b4abe0a82779c837a0ed09102f338ff"
+    },
+    {
+      "path": "frontend/src/lib/normativeFacts.mjs",
+      "sha256": "9e7d0e59ae48f1d499eaa81c37ede8acf277f379ad9c81e1e26ae87d042a4dcd"
+    },
+    {
+      "path": "frontend/src/lib/operationalContext.js",
+      "sha256": "c55ab646ac37fe3159ee0b659253c15f9a849192509c23f5493579eb2a47eb1f"
+    },
+    {
+      "path": "frontend/src/lib/operationalRealtime.js",
+      "sha256": "22ce06d64395f5b511fe7e9bc62f73ef253329259313691a56c4fb073c605ff9"
+    },
+    {
+      "path": "frontend/src/lib/projectContext.mjs",
+      "sha256": "edc0051bdf98594f563b27caaae16cafae01b2b085e1c65690e3feb224bbdc25"
+    },
+    {
+      "path": "frontend/src/lib/projectCreation.js",
+      "sha256": "ddd11935d925b72565c71dae87ab9cdb2fb83bc66b46917e7fe0f536fc69be6c"
+    },
+    {
+      "path": "frontend/src/lib/requestTransport.mjs",
+      "sha256": "6bfdc7f65bb62e97fc6fca4f42b145753e310fbe88d7527dc8026efad71156d2"
+    },
+    {
+      "path": "frontend/src/lib/soi.js",
+      "sha256": "3cefe933dd237a2da21932362111bfd7bbc1f083ef05e9b9f836074258492f9a"
+    },
+    {
+      "path": "frontend/src/lib/soiNavigation.mjs",
+      "sha256": "44a84400048b210eb0847daa2446d984d4470f25b06863f989163f336d788a65"
+    },
+    {
+      "path": "frontend/src/lib/sourceLabel.mjs",
+      "sha256": "29624e068fde92bb2a871106a962a79afc9fec5db3aa51c62a4364eed9bcbdee"
+    },
+    {
+      "path": "frontend/src/lib/territory.js",
+      "sha256": "bd9878459ad39f28c8faed197acb1ad7f58ac4ea93d54703d652e60a8a59bf71"
+    },
+    {
+      "path": "frontend/src/lib/useLiveResource.js",
+      "sha256": "c0eb4b2c845698769b632d0f7b3c5e7309a5dfe1541e71750c4473ef1db55938"
+    },
+    {
+      "path": "frontend/src/lib/useMobileNavigation.js",
+      "sha256": "e55348a5745c1c7bec437a1a43a8daee2903f3f3e37a6e229bde011b3f6cfcfb"
+    },
+    {
+      "path": "frontend/src/lib/useOfficialMapLayers.js",
+      "sha256": "843ab7fa3193053bfd41c1e46e927a3512a2f5e0cd67e104d4338b2b1f329bd3"
+    },
+    {
+      "path": "frontend/src/lib/workspaceGuidance.mjs",
+      "sha256": "d5f6707f00ba4517a588379d76f4672f22d30e2a6cb0999b104369ce7a3ffa69"
+    },
+    {
+      "path": "frontend/src/main.jsx",
+      "sha256": "5041514bdbde60003abef288684e2c615164309ef57c52ce948d5be0632c1ec7"
+    },
+    {
+      "path": "frontend/src/modules/moduleRegistry.jsx",
+      "sha256": "1273d94677315f6e0797a6ef494872864391b50f3f167bfe6c4643edba6b68d7"
+    },
+    {
+      "path": "frontend/src/pages/Account.jsx",
+      "sha256": "97b6639ebb6fd799a8b2eefac62ecbe1458413d020ec5768894e11c4c20f4bfc"
+    },
+    {
+      "path": "frontend/src/pages/AccountRecovery.jsx",
+      "sha256": "6631bcf420623b28147bbe35240d2d6ac6d63d019cf54ec957af80e178511ef1"
+    },
+    {
+      "path": "frontend/src/pages/AdvancedComparator.jsx",
+      "sha256": "aa056dec5b08a6a0ae934cdfb6f271dd62a0a6aa42dc4a8d63b2ad291cd79d10"
+    },
+    {
+      "path": "frontend/src/pages/AssetsWorkspace.jsx",
+      "sha256": "8d9e98aea7a253bcb8c546a1b195a7616f240181ad11ab2b1ee02ac59702d73c"
+    },
+    {
+      "path": "frontend/src/pages/AuditLogsAdmin.css",
+      "sha256": "8e595691cb2754ad5def151fc139cabc5c8d0644415a89ae8f30382b3a8ac7f1"
+    },
+    {
+      "path": "frontend/src/pages/AuditLogsAdmin.jsx",
+      "sha256": "0879b480802a738f2920c4d05690c3bc3deba58e70c79b8bb59a3022630ab2c3"
+    },
+    {
+      "path": "frontend/src/pages/CleanCom.css",
+      "sha256": "9899470dff9ff47c28baa874f4f9302557a118919544a1464e8972402e497d3c"
+    },
+    {
+      "path": "frontend/src/pages/CleanCom.jsx",
+      "sha256": "558bf5feb0759bcd8b6c2bfcf5101a15e9ae637d0967c982f2cd7c02c058c946"
+    },
+    {
+      "path": "frontend/src/pages/EarthArt.jsx",
+      "sha256": "40de4991ce000aa61562dfa82f45a0903370183b41d22cf1ab3c2fc485a5492e"
+    },
+    {
+      "path": "frontend/src/pages/Feed.jsx",
+      "sha256": "ab6688d646fbff4a0730ea07960ad6d1fdf285428c5bdbe534d120b7f8695535"
+    },
+    {
+      "path": "frontend/src/pages/GeoInsights.jsx",
+      "sha256": "339e724afe4e82119444761ed84eac386c22bbedfff348f58f3edcaa18260409"
+    },
+    {
+      "path": "frontend/src/pages/LayerCatalogAdmin.jsx",
+      "sha256": "6f1b463ff08250a8062e2a2f9d71439a8425e030ce2c097106a19642c105b569"
+    },
+    {
+      "path": "frontend/src/pages/LegacyAdvancedComparator.jsx",
+      "sha256": "8077a0df71f89818d5d8c2bd02054eca8f04b2ec3629f3f7537bc77cfcc94940"
+    },
+    {
+      "path": "frontend/src/pages/MissionControl.css",
+      "sha256": "6c30e36c5563c6227f9a6e567c8a610b9eafd28b996a63df30144419a1933f9d"
+    },
+    {
+      "path": "frontend/src/pages/MissionControl.jsx",
+      "sha256": "babc210539fbed1f7529419569095689972e67850cd088e4629317edad2b71bd"
+    },
+    {
+      "path": "frontend/src/pages/NativeTerritorialExplorer.css",
+      "sha256": "2a670446c2b23305f237ca0914685029c74d1fce47e67b7c2638a7039b4de346"
+    },
+    {
+      "path": "frontend/src/pages/NativeTerritorialExplorer.jsx",
+      "sha256": "8e4b80374d1dc59294249caede26662e8a5cd81cfe031894358f0f4982805b12"
+    },
+    {
+      "path": "frontend/src/pages/PlatformArchitecture.jsx",
+      "sha256": "4f7704a74fdaca0b73488d65f5b9a62f02849e20864563a0816de82861084c8a"
+    },
+    {
+      "path": "frontend/src/pages/ProbabilityEngine.jsx",
+      "sha256": "64107bda97976c6e29be5a51890452cb81a44e3c4c364a1bd2af13731fc59d88"
+    },
+    {
+      "path": "frontend/src/pages/RealEstatePortfolio.jsx",
+      "sha256": "aee107029c6a8a85bff1a0a1c4f70ce17a6d0fe9c320335878c60d3319871c52"
+    },
+    {
+      "path": "frontend/src/pages/Recommendations.jsx",
+      "sha256": "ddadd2ab9f3857d66c360f5e46a0dc8f55a2b94df8b51b1193471f474157d59f"
+    },
+    {
+      "path": "frontend/src/pages/Reports.jsx",
+      "sha256": "b79293440d71f645335f627ce790f399d105bc935dd628a2d002f70a6442e444"
+    },
+    {
+      "path": "frontend/src/pages/RetailZones.jsx",
+      "sha256": "8d0baf8127980f91c8845bdd7bf7309e5e3fff1b4ca73a4ca904a1088d355fa5"
+    },
+    {
+      "path": "frontend/src/pages/RiskAssessments.jsx",
+      "sha256": "5c4892d6607eb5144dedb5520c8e3270eb0230c1a51d6d3a18ec0643fdca165c"
+    },
+    {
+      "path": "frontend/src/pages/RiskComponents.jsx",
+      "sha256": "f4532497c48feb7c65cd6eac31d9fa938fb2bfeb429c21c95e9bc9e70e07eb76"
+    },
+    {
+      "path": "frontend/src/pages/SoiRoutes.jsx",
+      "sha256": "e7c3a227aabcae9bd4b759ca93460079e33c6979c1fe4ef00270fbccf00b400a"
+    },
+    {
+      "path": "frontend/src/pages/SoiWorkspace.css",
+      "sha256": "ecc1231504d745577f322642954c068d4850466f71dfbe91d8a83acc05863b35"
+    },
+    {
+      "path": "frontend/src/pages/SoiWorkspace.jsx",
+      "sha256": "d805554599187468c2813690dce53839d4bfe0bbfdafbd5631e483a1f1beab16"
+    },
+    {
+      "path": "frontend/src/pages/UsersAdmin.jsx",
+      "sha256": "6bc4458a33b14df8f3dfea0a2f7ec49809baf1d8764af0785b3ceb6ec9d85b4c"
+    },
+    {
+      "path": "frontend/src/styles/auth.css",
+      "sha256": "209f6b65a3b056ea203071043002f1ec05b69c438f973665b28b43bfd00903ec"
+    },
+    {
+      "path": "frontend/src/styles/dashboard.css",
+      "sha256": "a6b0b60df0309b7431fa153b41cc6a13c366d6e61f6fdbc9ee716b5dd1568935"
+    },
+    {
+      "path": "frontend/src/styles/explorerSurface.css",
+      "sha256": "474ec524d85617200b36f241a04efe9fb71387671123977b258af637f9efa120"
+    },
+    {
+      "path": "frontend/src/styles/immersive.css",
+      "sha256": "834accfa1575979e76fa577a9a324715d1da5f109949bde3dab11c724784a439"
+    },
+    {
+      "path": "frontend/src/styles/origin.css",
+      "sha256": "7b022c3d19bc2b47651c4a955bf08255134e5a7e05d145ba4b1c5bf7e0b7be0e"
+    },
+    {
+      "path": "frontend/src/styles/theme.css",
+      "sha256": "67c167c7b85686166be59bbb7c635a4d019113f11efe1a6c7b77e6261241497e"
+    },
+    {
+      "path": "frontend/src/styles/usability.css",
+      "sha256": "9a1107ab7b7fe638eeb56a825b721d089d1df1eba145ac58a372daf043afca43"
+    },
+    {
+      "path": "frontend/tests/assetGeometry.test.mjs",
+      "sha256": "611f8f766da39f91c38c5c01292007aecc389dc5546a559ec8e4638dd205ebd8"
+    },
+    {
+      "path": "frontend/tests/circleEvidence.test.mjs",
+      "sha256": "e136528d48b42a4b43e1eb2da70d8c7f0f5a5176330c4a93ea137339eee7d7e4"
+    },
+    {
+      "path": "frontend/tests/communityRendering.test.mjs",
+      "sha256": "b4bfe555a1d94461e05186bd6d0ce9133f7d8f7550013350756bc7ded78ca6cb"
+    },
+    {
+      "path": "frontend/tests/demViewport.test.mjs",
+      "sha256": "5bb7248be3f104fa42aed9630d9ee20e35eb3e158b5c08a6b5d75c9dfb18e466"
+    },
+    {
+      "path": "frontend/tests/designContrast.test.mjs",
+      "sha256": "d542f1e1d979d7c908ffd16b94876627c7fb0500e517b51a388496d751edd913"
+    },
+    {
+      "path": "frontend/tests/economics.test.mjs",
+      "sha256": "e6c3c87337ee686640d043c43c70d83a422431b1cd9fce178384f6ed5b24425a"
+    },
+    {
+      "path": "frontend/tests/horizontalProperty.test.mjs",
+      "sha256": "a50f4e209e307d29279ea3478b3525af6ea0c40d6bd34b5487d43172640371da"
+    },
+    {
+      "path": "frontend/tests/invitationIntent.test.mjs",
+      "sha256": "bab687a8b90c049f937ec21b3828f7bbaa342f15ea991da4b7894b8f8737768a"
+    },
+    {
+      "path": "frontend/tests/monetaryUnits.test.mjs",
+      "sha256": "aef88d06b78c24679980f05fe9d1fd1f2afbcce2acb5a5f17af225279bd5f4d3"
+    },
+    {
+      "path": "frontend/tests/normative.test.mjs",
+      "sha256": "c09db6bc8455420af8a6ffc63488326a2a801a5270cd8d556daed1f560417782"
+    },
+    {
+      "path": "frontend/tests/originRendering.test.mjs",
+      "sha256": "e9e68765680b6d80241334ffb683c5be0ed48b3366b95fb57dabde1ae56e00e2"
+    },
+    {
+      "path": "frontend/tests/originStability.test.mjs",
+      "sha256": "3e8f712fdd35dbb330dd1e3a8572e4f529aa97baaa04b154a7d60bd0d693b3a1"
+    },
+    {
+      "path": "frontend/tests/platformNavigation.test.mjs",
+      "sha256": "faf02974753d7d95a2dc1441fa8bdcc6eb5dc637252d12207ea8fe38b4c81b21"
+    },
+    {
+      "path": "frontend/tests/previewIntegration.test.mjs",
+      "sha256": "c0d3e1a229366d6d351ce63c35d98608f0c249445ca785f925c57a24971b8afb"
+    },
+    {
+      "path": "frontend/tests/projectCreation.test.mjs",
+      "sha256": "da0a03f10f83dea18e9dead726414cc3ed2ff63723450853419ea1ec6227b9f1"
+    },
+    {
+      "path": "frontend/tests/requestTransport.test.mjs",
+      "sha256": "07e04fdd3659452b191fa7de4c8689922c926d13adabe05e16e76f102972ba57"
+    },
+    {
+      "path": "frontend/tests/session.test.mjs",
+      "sha256": "f39fdb13099a179e3ccd91ead09392c4a4c919971962d6a46f2bc3829729f6ed"
+    },
+    {
+      "path": "frontend/tests/soiNavigation.test.mjs",
+      "sha256": "3b578924477945b799a7fea392a925d58a7b044e25bda63d6ab4de7c5a87fb3f"
+    },
+    {
+      "path": "frontend/tests/territorialStudy.test.mjs",
+      "sha256": "a77741531072422967c0bae1644a04a411fd74232af8826b5b128b7ab64f4b3f"
+    },
+    {
+      "path": "frontend/tests/territory.test.mjs",
+      "sha256": "fbe6ecbcd98ca5869b1c0fc439a4e5f986c5e66debc68085d377757395aa831b"
+    },
+    {
+      "path": "frontend/tests/workspaceContext.test.mjs",
+      "sha256": "59e700b3e87d7f5119168fd8515a5c0db5f0eef0cd07203fe4288492dea1d75a"
+    },
+    {
+      "path": "frontend/vercel.json",
+      "sha256": "dc412ff53b0699eec9cbe730b4ee5b5d9e200abad52197da13b7b0303b210ab8"
+    },
+    {
+      "path": "frontend/vite.config.js",
+      "sha256": "926c5226fd6b8e41eb9e2626a6270f3c4378c1c7f966c64f54c6ca79d4be1fa2"
+    },
+    {
+      "path": "shared/businessRules.v1.json",
+      "sha256": "c15dcc565086c385ca53a13ed6f512d19299987db4b6ea63167035644f249135"
+    },
+    {
+      "path": "shared/commercialPolicy.draft.v1.json",
+      "sha256": "c05293bd589acbb77403cb08154301cd1ef2e486fb8d0c4adcd50d9ef7440c67"
+    },
+    {
+      "path": "shared/communityKnowledge.v1.mjs",
+      "sha256": "b44a53c584ab16581432dd9b57451b76fea3215e9666e2a10f29055ceb37f5a7"
+    },
+    {
+      "path": "shared/comparison.mjs",
+      "sha256": "c14ea34fbd0bfd0988030f9edf7a77fa69106cf98359becb03af09c071220c85"
+    },
+    {
+      "path": "shared/comparison.v1.mjs",
+      "sha256": "ab29abdeee6be7c402186e113be7af3047bdfe3f96c0c2af436722990ef5f2a5"
+    },
+    {
+      "path": "shared/comparison.v2.mjs",
+      "sha256": "ba35c22147bf17199cd2d79b4994498d6d8ebc1e38dc6332272ddcddbf4286e4"
+    },
+    {
+      "path": "shared/decimal.mjs",
+      "sha256": "391cf002d8c301662ada54cf378c9eb171778bac460f8f79f310bb4152e23ac1"
+    },
+    {
+      "path": "shared/economicMoney.mjs",
+      "sha256": "6b4d39fa6b933a22613300b97102f7a7002ec8ea08743e141b422ce5d46c33e3"
+    },
+    {
+      "path": "shared/economicPlanning.mjs",
+      "sha256": "6422ee7bd12da9a570ab7ecbc09b53b00344c3503da4059e1bc7cbeb8bbe388c"
+    },
+    {
+      "path": "shared/economics.v1.mjs",
+      "sha256": "2b0b0c6d24f551bda65e8e3e9442e7cc51e137a20d24600821ac319ec66a5f36"
+    },
+    {
+      "path": "shared/financial.v2.mjs",
+      "sha256": "04870b8c2feb98c5bd4d57e62ba14869e1c027f899347cb423a5f0aa8c2cabb1"
+    },
+    {
+      "path": "shared/modules.json",
+      "sha256": "27b8499dd7ec5d226711d02e253e13b65530a2efa56b162a7ee16965a5a60276"
+    },
+    {
+      "path": "shared/normative.v1.mjs",
+      "sha256": "6aad05332ce35785cf07eb8afbb0622537fcf95b90c3c0c8c94a5d185b287eeb"
+    },
+    {
+      "path": "shared/normativeCatalog.v1.mjs",
+      "sha256": "e76d0c9d81ac0e924d2030cec76e15c033bfacbbe127f9a93aeb3767887417d0"
+    },
+    {
+      "path": "shared/normativeDates.mjs",
+      "sha256": "6c8b9006e202f7d616afdc4044dc18023428268cfea1dfd453d0d17d63966b20"
+    },
+    {
+      "path": "shared/soiComparison.mjs",
+      "sha256": "a03041d5fc4dbf894a98692afd15a53dcca90e2729ccfc18d1aa13e3bc770e4e"
+    },
+    {
+      "path": "shared/spatialRules.v1.json",
+      "sha256": "5640ab7997cc224ec92b0979629893cd71933280c653a2c7f44cfd8b6d60e306"
+    },
+    {
+      "path": "shared/territorialStudy.mjs",
+      "sha256": "e3a7f5258a54250be8b840cbed939a66068fdb364f05b8571558f98ab4d98817"
+    },
+    {
+      "path": "shared/territorialStudyAnalysis.mjs",
+      "sha256": "9a34eaaca11947e631ec74d2283165bda5900c3e6cb5d27e30c203cd7829945e"
+    }
+  ],
+  "dependency_reuse": "existing frontend node_modules; no install; package-lock unchanged"
+}

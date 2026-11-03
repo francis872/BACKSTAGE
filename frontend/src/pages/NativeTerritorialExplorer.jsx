@@ -939,7 +939,7 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
     const map = mapRef.current;
     const hover = event => { const f=map.queryRenderedFeatures(event.point).find(f=>f.properties?.name||f.properties?.['name:es']); setHoverName(f?.properties?.name || f?.properties?.['name:es'] || ''); };
     const leave = () => setHoverName('');
-    const openProject = event => { if(studyEnabledRef.current&&operationalContextRef.current?.territorialTool)return;const id=Number(event.features?.[0]?.properties?.project_id);const project=projects.find(p=>Number(p.analysis_run_id)===id); if(project)onNavigateRef.current?.('portfolio-projects',{analysis_run_id:id,project,project_name:project.project_name,territory:project.metadata?.territory||null}); };
+    const openProject = event => { if(drawingActiveRef.current || studyEnabledRef.current&&operationalContextRef.current?.territorialTool || ['candidatePicker','assetPicker','projectPicker','soiPicker'].some(key=>pickerActive(operationalContextRef.current,key)))return;const id=Number(event.features?.[0]?.properties?.project_id);const project=projects.find(p=>Number(p.analysis_run_id)===id); if(project)onNavigateRef.current?.('portfolio-projects',{analysis_run_id:id,project,project_name:project.project_name,territory:project.metadata?.territory||null}); };
     map.on('mousemove',hover);map.getCanvas().addEventListener('mouseleave',leave);map.on('click','backstage-project-points',openProject);
     return()=>{map.off('mousemove',hover);map.getCanvas().removeEventListener('mouseleave',leave);map.off('click','backstage-project-points',openProject);};
   }, [mapReady,projects]);

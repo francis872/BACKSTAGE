@@ -1,0 +1,1 @@
+{"checks":[{"name":"official_IGAC_Quibdo","status":"VALIDADO"},{"name":"explicit_public_Nominatim_read","status":"VALIDADO"},{"name":"weather_OpenMeteo","status":"VALIDADO"}],"report":"docs\\explorer-phase2\\2026-11-02\\evidence\\after\\public-sources.json","atlas_verified":false}
