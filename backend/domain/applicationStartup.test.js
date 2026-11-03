@@ -56,5 +56,18 @@ test('Vercel enruta /api/auth/register al backend JSON, no al fallback SPA', asy
   });
   assert.equal(response.status, 400);
   assert.match(response.headers.get('content-type'), /application\/json/);
-  assert.match((await response.json()).error, /organization_name/);
+  const body=await response.json();assert.equal(body.code,'INVALID_REQUEST');assert.match(body.error,/organización o invitación/);
+});
+
+test('unknown API routes return correlated JSON 404 instead of the SPA and recommendation remains reachable',async context=>{
+  const handler=require('../api'),server=require('node:http').createServer(handler).listen(0,'127.0.0.1');
+  await new Promise(resolve=>server.once('listening',resolve));context.after(()=>{server.closeAllConnections();server.close();});
+  const base=`http://127.0.0.1:${server.address().port}`;
+  for(const route of ['/api/no-such-route','/api/login','/api/index?__vercel_path=dashboard']){
+    const response=await fetch(base+route,{headers:{'X-Request-Id':'core-routing-regression'}});
+    assert.equal(response.status,404);assert.match(response.headers.get('content-type'),/application\/json/);
+    const body=await response.json();assert.equal(body.code,'NOT_FOUND');assert.equal(body.request_id,'core-routing-regression');
+    assert(!JSON.stringify(body).includes('<html'));
+  }
+  const recommendation=await fetch(base+'/api/recommendation/example');assert.equal(recommendation.status,200);assert.match(recommendation.headers.get('content-type'),/application\/json/);
 });

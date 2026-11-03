@@ -17,6 +17,8 @@ const snapshots=[];
 const feedPosts=[];
 const originTest=process.argv.includes('--origin');
 const accountSecurityTest=process.argv.includes('--account-security');
+const identityContinuityTest=process.argv.includes('--identity-continuity');
+const identityRequests=[];
 const comparisonRegression=process.argv.includes('--comparisons-regression');
 const {accountSecurityFixture}=await import('./account-security-scenarios.mjs');
 let securityFixture;
@@ -25,7 +27,7 @@ const usability=process.argv.includes('--usability');
 const spatial=process.argv.includes('--spatial');
 const engines=process.argv.includes('--engines')||spatial;
 const phase5=process.argv.includes('--phase5')||engines;
-const phase4=accountSecurityTest||originTest||usability||phase5||process.argv.includes('--phase4');
+const phase4=identityContinuityTest||accountSecurityTest||originTest||usability||phase5||process.argv.includes('--phase4');
 const phase3=phase4||process.argv.includes('--phase3');
 const members=[{user_id:9991,organization_id:9992,name:'Fixture owner',email:'fixture@example.invalid',role:'admin'},{user_id:9993,organization_id:9992,name:'Fixture member',email:'member@example.invalid',role:'analyst'}];
 const invitations=[];
@@ -82,9 +84,13 @@ try {
       if (url.pathname.startsWith('/api/')) {
         let body = {}, status = 200;
         const endpoint = url.pathname.replace('/api', '');
+        if(identityContinuityTest)identityRequests.push({endpoint,method:request.method});
         const securityReply=accountSecurityTest?securityFixture.reply(endpoint,request.method,request.postData):null;
         if(securityReply){body=securityReply.body;status=securityReply.status;}
-        else if(originTest&&endpoint==='/auth/me'&&request.method==='PATCH'){Object.assign(user,JSON.parse(request.postData));body=user;}
+        else if((originTest||identityContinuityTest)&&endpoint==='/auth/me'&&request.method==='PATCH'){Object.assign(user,JSON.parse(request.postData));body=user;}
+        else if(identityContinuityTest&&endpoint==='/auth/login')body={token:'identity-continuity-fixture',user};
+        else if(identityContinuityTest&&endpoint==='/auth/invitations/reject')body={status:'declined'};
+        else if(identityContinuityTest&&endpoint==='/operations/health')body={status:'healthy',components:{mongodb:{status:'connected',latency_ms:1},supervisor:{status:'idle',cycles:0,errors:0},auto_recovery:{status:'idle',success_rate_pct:null}}};
         else if(originTest&&endpoint==='/analysis/projects'&&request.method==='POST'){const input=JSON.parse(request.postData);const project={analysis_run_id:projects.length+1,organization_id:user.organization_id,project_name:input.project_name,city:input.city,status:'pending',metadata:{analysis_type:'operational_project',territory:input.territory,analysis_context:input.analysis_context}};projects.push(project);body=project;status=201;}
         else if(originTest&&endpoint==='/geography/geocode'){if(originGeocodeUnavailable){body={error:'Error interno del servidor.'};status=503;}else body={results:[{id:'declared-fixture',name:'Geographic fixture',displayName:'Declared geographic fixture, not real Quibdó',coordinates:[0,0],country:'Fixture',source:{name:'Declared test provider',license:'Fixture only'}}]};}
         else if(originTest&&endpoint==='/feed'&&request.method==='POST'){const input=JSON.parse(request.postData);const row={...input,operational_event_id:feedPosts.length+1,created_at:new Date().toISOString(),author_name:user.name,comments:[]};feedPosts.unshift(row);body=row;status=201;}
@@ -98,6 +104,7 @@ try {
         else if(endpoint.startsWith('/users/invitations/')&&request.method==='DELETE'){const row=invitations.find(row=>row.invitation_id===endpoint.split('/').at(-1));row.status='revoked';body={status:'revoked'};}
         else if(/^\/users\/\d+$/.test(endpoint)&&request.method==='PUT'){const row=members.find(row=>row.user_id===Number(endpoint.split('/').at(-1)));Object.assign(row,JSON.parse(request.postData));body=row;}
         else if(/^\/users\/\d+$/.test(endpoint)&&request.method==='DELETE'){const index=members.findIndex(row=>row.user_id===Number(endpoint.split('/').at(-1)));members.splice(index,1);body={message:'revoked'};}
+        else if(endpoint==='/auth/invitations/inspect')body={organization_name:'Inviting fixture organization',role:'analyst',expires_at:'2099-11-01T00:00:00Z',delivery:{method:'manual_link',state:'ready_to_share'}};
         else if(endpoint==='/auth/invitations/accept'){Object.assign(user,{organization_id:7777,organization_name:'Inviting fixture organization',role:'analyst',memberships:[...user.memberships,{organization_id:7777,organization_name:'Inviting fixture organization',role:'analyst'}]});body={token:'accepted-fixture',user};}
         else if(endpoint==='/audit-logs/chain-status')body={enabled:true,complete:true,valid:true,checked:1,hashed_rows:1};
         else if(endpoint==='/audit-logs')body=[{audit_log_id:1,organization_id:9992,user_id:9991,action:'member.updated',resource_type:'identity_memberships',resource_id:'9993',created_at:'2026-10-22T12:00:00Z',event_hash:'fixture-hash'}];
@@ -144,6 +151,7 @@ try {
     }
   });
   const user = { user_id: 9991, organization_id: 9992, role: 'admin', name: 'Isolated UI fixture', email: 'fixture@example.invalid', organization_name: 'Isolated fixture', memberships: [{ organization_id: 9992, role: 'admin', organization_name: 'Isolated fixture' }] };
+  if(identityContinuityTest)Object.assign(user,{organization_id:null,organization_name:null,role:null,memberships:[],technical_permissions:[]});
   securityFixture=accountSecurityFixture(user);
   await call('Runtime.enable'); await call('Page.enable');
   await call('Fetch.enable', { patterns: [{ urlPattern: '*' }] });
@@ -166,7 +174,8 @@ try {
     await call('Input.dispatchKeyEvent',{type:'keyDown',key,code:key,windowsVirtualKeyCode:keyCode,modifiers,...(key==='Enter'?{text:'\r',unmodifiedText:'\r'}:{})});
     await call('Input.dispatchKeyEvent',{type:'keyUp',key,code:key,windowsVirtualKeyCode:keyCode,modifiers});
   };
-  if(comparisonRegression){const {runComparisonRegression}=await import('./comparison-regression-scenarios.mjs');await runComparisonRegression({call,evaluate,until,pause,origin,errors,click,assets,snapshots});}
+  if(identityContinuityTest){const{runIdentityContinuityScenarios}=await import('./identity-continuity-scenarios.mjs');await runIdentityContinuityScenarios({call,evaluate,until,pause,origin,errors,click,user,requests:identityRequests});}
+  else if(comparisonRegression){const {runComparisonRegression}=await import('./comparison-regression-scenarios.mjs');await runComparisonRegression({call,evaluate,until,pause,origin,errors,click,assets,snapshots});}
   else if(originTest){const {runOriginScenarios}=await import('./origin-browser-scenarios.mjs');await runOriginScenarios({call,evaluate,until,pause,origin,errors,user,setGeocodeUnavailable:value=>{originGeocodeUnavailable=value;}});}
   else if(accountSecurityTest){const {runAccountSecurityScenarios}=await import('./account-security-scenarios.mjs');await runAccountSecurityScenarios({call,evaluate,until,pause,origin,errors,user,fixture:securityFixture,bootScript});}
   else{

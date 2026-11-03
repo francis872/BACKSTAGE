@@ -52,13 +52,13 @@ const actionName = (action) => {
 
 function MissionControl({ onNavigate, operationalContext, diagnosticsOnly = false }) {
   const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
-  const isAdmin = getSessionUser()?.role === 'admin';
+  const canDiagnose = getSessionUser()?.technical_permissions?.includes('platform.diagnostics.read') === true;
   const loadingRef = useRef(false);
   const [summary, setSummary] = useState(null);
   const [runs, setRuns] = useState([]);
   const [operationalProjects, setOperationalProjects] = useState([]);
   const [auditRows, setAuditRows] = useState([]);
-  const [chainStatus, setChainStatus] = useState(null);
+
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [message, setMessage] = useState('');
@@ -67,8 +67,8 @@ function MissionControl({ onNavigate, operationalContext, diagnosticsOnly = fals
   const [realtimeStatus] = useState('polling');
   const [commandingProject, setCommandingProject] = useState(null);
   const [technicalHealth, setTechnicalHealth] = useState(null);
-  const [operationalMetrics, setOperationalMetrics] = useState(null);
-  const [commandExecutions, setCommandExecutions] = useState([]);
+
+
 
   const load = useCallback(async (manual = false) => {
     if (loadingRef.current) return;
@@ -77,16 +77,16 @@ function MissionControl({ onNavigate, operationalContext, diagnosticsOnly = fals
     setMessage('');
 
     try {
-      const [summaryResult, runsResult, operationsResult, auditResult, chainResult, eventsResult, healthResult, metricsResult, executionsResult] = await Promise.allSettled([
-        apiRequest('/insights/summary'),
-        apiRequest('/analysis?limit=8'),
-        apiRequest('/analysis/operations?limit=8'),
-        Promise.resolve({ ok: false }),
-        isAdmin && diagnosticsOpen ? apiRequest('/audit-logs/chain-status') : Promise.resolve({ ok: false }),
-        apiRequest('/operational-events?limit=20'),
-        isAdmin && diagnosticsOpen ? apiRequest('/operations/health') : Promise.resolve({ ok: false }),
-        isAdmin && diagnosticsOpen ? apiRequest('/operations/metrics') : Promise.resolve({ ok: false }),
-        isAdmin && diagnosticsOpen ? apiRequest('/operations/executions?limit=12') : Promise.resolve({ ok: false }),
+      if (diagnosticsOnly) {
+        if (!canDiagnose || !diagnosticsOpen) return;
+        const response = await apiRequest('/operations/health');
+        if (!response.ok) throw new Error(response.status === 403 ? 'Tu cuenta no tiene autorización técnica vigente.' : 'No se pudo consultar el diagnóstico técnico.');
+        setTechnicalHealth(await response.json());
+        return;
+      }
+      const [summaryResult, runsResult, operationsResult, eventsResult] = await Promise.allSettled([
+        apiRequest('/insights/summary'), apiRequest('/analysis?limit=8'),
+        apiRequest('/analysis/operations?limit=8'), apiRequest('/operational-events?limit=20'),
       ]);
 
       if (summaryResult.status !== 'fulfilled' || !summaryResult.value.ok) {
@@ -110,30 +110,6 @@ function MissionControl({ onNavigate, operationalContext, diagnosticsOnly = fals
         setOperationalProjects([]);
       }
 
-      if (auditResult.status === 'fulfilled' && auditResult.value.ok) {
-        const auditData = await auditResult.value.json();
-        setAuditRows(Array.isArray(auditData.audit_logs) ? auditData.audit_logs : []);
-      } else {
-        setAuditRows([]);
-      }
-
-      if (chainResult.status === 'fulfilled' && chainResult.value.ok) {
-        setChainStatus(await chainResult.value.json());
-      } else {
-        setChainStatus(null);
-      }
-
-      if (healthResult.status === 'fulfilled' && healthResult.value.ok) setTechnicalHealth(await healthResult.value.json());
-      else setTechnicalHealth(null);
-
-      if (metricsResult.status === 'fulfilled' && metricsResult.value.ok) setOperationalMetrics(await metricsResult.value.json());
-      else setOperationalMetrics(null);
-
-      if (executionsResult.status === 'fulfilled' && executionsResult.value.ok) {
-        const executionData = await executionsResult.value.json();
-        setCommandExecutions(Array.isArray(executionData) ? executionData : []);
-      } else setCommandExecutions([]);
-
       if (eventsResult.status === 'fulfilled' && eventsResult.value.ok) {
         const eventData = await eventsResult.value.json();
         const events = Array.isArray(eventData) ? eventData : [];
@@ -143,13 +119,14 @@ function MissionControl({ onNavigate, operationalContext, diagnosticsOnly = fals
         setOperationalEvents([]);
       }
     } catch (error) {
+      if (diagnosticsOnly) setTechnicalHealth(null);
       setMessage(error.message || 'No fue posible cargar el Centro de Operaciones.');
     } finally {
       loadingRef.current = false;
       setLoading(false);
       setRefreshing(false);
     }
-  }, [diagnosticsOpen, isAdmin]);
+  }, [diagnosticsOpen, canDiagnose, diagnosticsOnly]);
 
   useEffect(() => {
     load();
@@ -250,7 +227,7 @@ function MissionControl({ onNavigate, operationalContext, diagnosticsOnly = fals
       });
 
     return result;
-  }, [summary, chainStatus, operationalEvents]);
+  }, [summary, operationalEvents]);
 
   const kpis = [
     ['Análisis totales', summary?.analyses_total ?? 0, (summary?.analyses_24h ?? 0) + ' en las últimas 24 h', FiActivity],
@@ -259,103 +236,22 @@ function MissionControl({ onNavigate, operationalContext, diagnosticsOnly = fals
     ['Recomendaciones', summary?.recommendations ?? 0, 'Decisiones almacenadas', FiTarget],
   ];
 
-  const chainLabel = !chainStatus
-    ? 'No disponible'
-    : !chainStatus.chain_enabled
-      ? 'Deshabilitada'
-      : chainStatus.valid
-        ? 'Íntegra'
-        : 'Inconsistente';
-
-  const diagnostics = (isAdmin && <details className="platform-diagnostics" onToggle={(event) => setDiagnosticsOpen(event.currentTarget.open)}>
-        <summary>Diagnóstico interno de plataforma</summary>
-        {diagnosticsOpen && <div>
-      <section className="operations-overview">
-        <div className="section-head">
-          <div>
-            <p className="section-kicker">SALUD OPERATIVA</p>
-            <h2>Estado de la plataforma</h2>
-          </div>
-          <small>Último análisis: {dateTime(summary?.last_analysis_at)}</small>
-        </div>
-        <div className="health-grid">
-          <article>
-            <FiCheckCircle />
-            <span>Ejecuciones completadas</span>
-            <strong>{summary?.analyses_completed ?? 0} / {summary?.analyses_total ?? 0}</strong>
-            <small>{summary?.completion_rate == null ? 'Sin ejecuciones' : summary.completion_rate + '% completado'}</small>
-          </article>
-          <article>
-            <FiLayers />
-            <span>Capas disponibles</span>
-            <strong>{summary?.layers_active ?? 0} / {summary?.layers_total ?? 0}</strong>
-            <small>{summary?.layer_readiness_rate == null ? 'Sin catálogo' : summary.layer_readiness_rate + '% activas'}</small>
-          </article>
-          <article>
-            <FiActivity />
-            <span>Actividad 24 h</span>
-            <strong>{summary?.activity_24h ?? 0}</strong>
-            <small>acciones registradas</small>
-          </article>
-          <article>
-            <FiShield />
-            <span>Integridad de auditoría</span>
-            <strong className="health-text-value">{chainLabel}</strong>
-            <small>{chainStatus?.hashed_rows ?? 0} registros verificados</small>
-          </article>
-        </div>
-      </section>
-
-      {technicalHealth && (
-        <section className="operations-overview technical-health">
-          <div className="section-head">
-            <div>
-              <p className="section-kicker">SYSTEM HEALTH</p>
-              <h2>Salud técnica y recuperación</h2>
-            </div>
-            <strong className={'health-text-value ' + technicalHealth.status}>{technicalHealth.status}</strong>
-          </div>
-          <div className="health-grid">
-            <article><FiActivity /><span>MongoDB Atlas</span><strong>{technicalHealth.components?.mongodb?.status || 'unknown'}</strong><small>{technicalHealth.components?.mongodb?.latency_ms ?? '—'} ms</small></article>
-            <article><FiRefreshCw /><span>Supervisor</span><strong>{technicalHealth.components?.supervisor?.status || 'unknown'}</strong><small>{technicalHealth.components?.supervisor?.cycles ?? 0} ciclos · {technicalHealth.components?.supervisor?.errors ?? 0} errores</small></article>
-            <article><FiShield /><span>Auto-Recovery</span><strong>{technicalHealth.components?.auto_recovery?.status || 'unknown'}</strong><small>{technicalHealth.components?.auto_recovery?.success_rate_pct ?? '—'}% éxito · {technicalHealth.components?.auto_recovery?.locks ?? 0} locks</small></article>
-            <article><FiBarChart2 /><span>Operación</span><strong>{operationalMetrics?.average_project_health ?? '—'}%</strong><small>{operationalMetrics?.sla_breaches ?? 0} SLA · {operationalMetrics?.stale_projects ?? 0} stale · {operationalMetrics?.critical_projects ?? 0} críticos</small></article>
-          </div>
-        </section>
-      )}
-
-      <section className="panel">
-        <div className="section-head">
-          <div>
-            <p className="section-kicker">COMMAND AUDIT</p>
-            <h2>Historial de comandos</h2>
-          </div>
-          <small>Acciones manuales y automáticas con correlación completa.</small>
-        </div>
-        {commandExecutions.length ? (
-          <div className="table-wrap">
-            <table>
-              <thead><tr><th>Comando</th><th>Origen</th><th>Proyecto</th><th>Estado</th><th>Duración</th><th>Correlación</th><th>Inicio</th></tr></thead>
-              <tbody>
-                {commandExecutions.map((execution) => (
-                  <tr key={execution.command_execution_id}>
-                    <td><strong>{actionName(execution.command)}</strong><small>{execution.stage || '—'}</small></td>
-                    <td>{execution.source}</td>
-                    <td>#{execution.analysis_run_id || '—'}</td>
-                    <td><span className={'run-status ' + execution.status}>{execution.status}</span>{execution.error_message && <small>{execution.error_message}</small>}</td>
-                    <td>{execution.duration_ms == null ? 'En curso' : execution.duration_ms + ' ms'}</td>
-                    <td><code>{String(execution.correlation_id).slice(0, 8)}</code></td>
-                    <td>{dateTime(execution.started_at)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : <p className="state">Aún no hay comandos auditados.</p>}
-      </section>
-        </div>}
-      </details>);
-  if (diagnosticsOnly) return <section><h3>Diagnóstico interno</h3><p>Información técnica disponible para administradores de la organización.</p>{diagnostics}{message && <p role="status">{message}</p>}</section>;
+  if (diagnosticsOnly) return <section className="form-section">
+    <h3>Administración técnica</h3>
+    <p>Requiere una autorización de plataforma independiente del rol de organización.</p>
+    {!canDiagnose ? <p role="status">Tu cuenta no tiene este permiso.</p> : <details className="platform-diagnostics" onToggle={event=>setDiagnosticsOpen(event.currentTarget.open)}>
+      <summary>Diagnóstico interno de plataforma</summary>
+      {diagnosticsOpen && <div>
+        {(loading || refreshing) && <p role="status">Consultando estado técnico…</p>}
+        {technicalHealth && <><p>Estado: <strong>{technicalHealth.status}</strong></p><div className="health-grid">
+          <article><FiActivity/><span>MongoDB Atlas</span><strong>{technicalHealth.components?.mongodb?.status ?? 'No informado'}</strong><small>{technicalHealth.components?.mongodb?.latency_ms ?? '—'} ms</small></article>
+          <article><FiRefreshCw/><span>Supervisor</span><strong>{technicalHealth.components?.supervisor?.status ?? 'No informado'}</strong><small>{technicalHealth.components?.supervisor?.cycles ?? '—'} ciclos · {technicalHealth.components?.supervisor?.errors ?? '—'} errores</small></article>
+          <article><FiShield/><span>Recuperación</span><strong>{technicalHealth.components?.auto_recovery?.status ?? 'No informado'}</strong><small>{technicalHealth.components?.auto_recovery?.success_rate_pct ?? '—'}% de éxito</small></article>
+        </div></>}
+        {message && <p role="status">{message}</p>}
+      </div>}
+    </details>}
+  </section>;
 
   return (
     <section className="mission-control">

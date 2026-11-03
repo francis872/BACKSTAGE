@@ -1,0 +1,31 @@
+✔ removing the last membership preserves personal login and permits a consented new invitation without organizational access (62.9213ms)
+✔ personal profile remains editable without a workspace, supports partial input and never assigns technical privileges (14.5079ms)
+✔ an identity with no memberships still requires MFA and can manage its own factor in personal context (37.3073ms)
+✔ technical diagnostics authorization reads current native grants, independently of organization roles or forged JWT fields (379.0045ms)
+✔ an invitation can be inspected only by its recipient and rejected without granting a membership (14.5596ms)
+✔ invited registration persists the global identity and existing workspace atomically, without another organization (22.2586ms)
+✔ expired and revoked invitations fail closed for registration and acceptance (13.2447ms)
+✔ HTTP invitation inspection, rejection and own permission contracts require the current native session (659.1075ms)
+✔ Core identity contract composes without losing prior engines and exposes personal and technical authorization explicitly (7.6378ms)
+✔ native TOTP matches all SHA1 RFC6238 vectors and prevents replay of an accepted time step (5.4595ms)
+✔ MFA enrollment requires password and proof, encrypts secrets, renews the native session and revokes older sessions (1227.8257ms)
+✔ password login cannot issue a session without MFA; challenges expire and OTP/recovery consumption is atomic (2706.0225ms)
+✔ repeated MFA failures stay persisted and block the challenge; disabling requires both password and an unused factor (1914.7503ms)
+✔ invitation binds recipient, server role and organization; stores only a hash and requires one explicit acceptance (75.7237ms)
+✔ expired, revoked, foreign-tenant and no-longer-authorized invitations cannot grant membership (19.2674ms)
+✔ audit failure rolls back invitation creation, acceptance, role change and revocation (14.2061ms)
+✔ audit request sanitization recursively removes credentials without mutating input (3.1743ms)
+✔ HTTP and native WebSocket use persisted invitation, downgrade and revocation with stale tokens (1502.6131ms)
+✔ disabled administrator does not satisfy the last-active-administrator invariant (38.602ms)
+✔ asset, analysis and project facts share their mutation transaction and audit failures roll back state (230.0258ms)
+✔ membership revocation also invalidates older pending invitations for the same recipient (18.4192ms)
+✔ capability revocation is read from persisted organization configuration, independent of role claims (13.9801ms)
+✔ HTTP audit derives original resource paths, strips URL queries and sanitizes nested retained credentials (77.0153ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6303.8238

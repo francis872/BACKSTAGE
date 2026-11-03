@@ -1,3 +1,9 @@
+# Cuenta e invitaciones de Core API ? 2 de noviembre de 2026
+
+La navegaci?n conserva Explorador Territorial, Feed, Cuenta y Organizaci?n. Se retiraron los accesos duplicados de la cabecera y el diagn?stico t?cnico de la administraci?n organizacional. Una cuenta sin membres?as mantiene su perfil e invitaciones y no monta herramientas organizacionales. El rechazo de invitaci?n deja un resultado visible; su token permanece solo en memoria. Pasaron seis comprobaciones espec?ficas en Chrome local y los recorridos anteriores de Explorador, comparador y seguridad de cuenta. Son pruebas con API interceptada declarada; la aceptaci?n humana y validaci?n remota del c?digo nuevo siguen pendientes. **Sin despliegue ni cambios de producci?n.** [Capturas y alcance](../core-api/2026-11-02/REPORT.md).
+
+---
+
 # Aceptación del Explorador en Preview · 2 de noviembre de 2026
 
 El recorrido real de navegador pasó 23 comprobaciones sobre la web desplegada: buscar Quibdó por nombre, consultar atributos IGAC, crear proyecto, comparar, guardar cifrado y recuperar desde Atlas, conservando el mapa en escritorio y móvil. Las capturas fueron revisadas visualmente. La búsqueda explícita usa Nominatim con atribución y límite compartido de una consulta por segundo; las sugerencias Mapbox requieren corregir la credencial rechazada. La aceptación humana sin ayuda sigue pendiente. **Producción no fue modificada.** [Capturas, pruebas y limitaciones de staging](../stabilization/2026-11-02/REPORT.md).

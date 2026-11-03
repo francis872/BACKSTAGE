@@ -5,9 +5,9 @@ const { requireOrganizationContext } = require('../middleware/organizationContex
 const { authorizeRoles, ROLES } = require('../middleware/rbac');
 
 const router = express.Router();
-router.use(authenticate, requireOrganizationContext);
-
-router.get('/health', authorizeRoles(ROLES.ADMIN, ROLES.ANALYST, ROLES.VIEWER), controller.health);
+router.use(authenticate);
+router.get('/health', require('../middleware/technicalPermission').requireTechnicalPermission(), controller.health);
+router.use(requireOrganizationContext);
 router.get('/metrics', authorizeRoles(ROLES.ADMIN, ROLES.ANALYST, ROLES.VIEWER), controller.operationalMetrics);
 router.get('/openapi',authorizeRoles(ROLES.ADMIN,ROLES.ANALYST,ROLES.VIEWER),(req,res)=>res.json(require('../infrastructure/coreOpenApi')));
 router.get('/executions', authorizeRoles(ROLES.ADMIN, ROLES.ANALYST, ROLES.VIEWER), controller.executions);

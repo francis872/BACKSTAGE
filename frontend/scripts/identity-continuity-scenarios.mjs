@@ -1,0 +1,37 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+export async function runIdentityContinuityScenarios({call,evaluate,until,pause,origin,errors,click,user,requests}){
+  const checks=[],screenshots=[],pass=name=>{checks.push(name);console.log('Identity UI: '+name);};
+  const capture=async name=>{const directory=new URL('../../docs/evidence/identity-continuity-ui/',import.meta.url);await fs.mkdir(directory,{recursive:true});const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true});await fs.writeFile(new URL(name+'.png',directory),Buffer.from(shot.data,'base64'));screenshots.push(name+'.png');};
+  const fill=async(selector,value)=>evaluate(`(()=>{const input=document.querySelector(${JSON.stringify(selector)});if(!input)throw Error('Missing input '+${JSON.stringify(selector)});Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,${JSON.stringify(value)});input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+  await call('Page.navigate',{url:origin+'/dashboard'});
+  await until("document.body.innerText.includes('Tu cuenta personal sigue activa')");
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('.side-menu button')].map(b=>({label:b.textContent,disabled:b.disabled}))"),[{label:'Explorador Territorial',disabled:true},{label:'Feed',disabled:true},{label:'Cuenta',disabled:false},{label:'Organización',disabled:false}]);
+  assert(!await evaluate("!!document.querySelector('.explorer-canvas')"));
+  assert(!requests.some(row=>/^\/(analysis|assets|feed|geography|spatial)(\/|$)/.test(row.endpoint)));
+  pass('personal_account_has_no_workspace_requests_or_resource_navigation');
+  await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await pause(150);assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'));await capture('personal-account-mobile');
+  await call('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+  await click('Cuenta');await until("!!document.querySelector('#account-name')");
+  await fill('#account-name','Personal identity fixture');await evaluate("document.querySelector('.account-workspace form').requestSubmit()");
+  await until("document.body.innerText.includes('Tu perfil quedó guardado')");
+  assert.equal(user.name,'Personal identity fixture');pass('personal_profile_is_editable_without_memberships');
+  assert(!await evaluate("document.body.innerText.includes('Administración técnica')"));
+  user.technical_permissions=['platform.diagnostics.read'];await evaluate("window.dispatchEvent(new Event('focus'))");
+  await until("document.body.innerText.includes('Administración técnica')");
+  await evaluate("document.querySelector('.platform-diagnostics').open=true");await until("document.querySelector('.platform-diagnostics').innerText.includes('connected')");
+  assert(requests.some(row=>row.endpoint==='/operations/health'));await capture('personal-technical-permission');pass('persisted_technical_capability_has_personal_diagnostics_without_organization');
+  user.technical_permissions=[];await evaluate("window.dispatchEvent(new Event('focus'))");await until("!document.body.innerText.includes('Administración técnica')");pass('technical_revocation_removes_tools');
+  const invitation='b'.repeat(43);
+  await call('Page.navigate',{url:origin+'/dashboard?page=organization-settings#invitation='+invitation});
+  await until("document.body.innerText.includes('Organización: Inviting fixture organization')");
+  assert.equal(await evaluate('location.hash'),'');
+  assert(!await evaluate(`JSON.stringify(localStorage).includes(${JSON.stringify(invitation)}) || JSON.stringify(sessionStorage).includes(${JSON.stringify(invitation)})`));
+  await click('Rechazar invitación');await until("document.body.innerText.includes('Invitación rechazada')");assert.equal(user.memberships.length,0);await capture('invitation-rejected');pass('recipient_inspection_and_rejection_do_not_grant_membership_or_persist_token');
+  await call('Page.navigate',{url:origin+'/dashboard?page=organization-settings#invitation='+invitation});
+  await until("document.body.innerText.includes('Organización: Inviting fixture organization')");
+  await click('Aceptar invitación');await until("document.querySelector('.origin-topbar').innerText.includes('Inviting fixture organization')");
+  assert.equal(user.memberships.length,1);assert.equal(user.role,'analyst');assert.equal(await evaluate('location.hash'),'');pass('explicit_acceptance_activates_invited_workspace');
+  assert.equal(errors.length,0);
+  await fs.writeFile(new URL('../../docs/evidence/identity-continuity-browser.json',import.meta.url),JSON.stringify({checked_at:new Date().toISOString(),mode:'isolated_browser_api_fixtures',checks,screenshots,runtime_errors:errors,atlas_persistence_certified:false},null,2));
+}

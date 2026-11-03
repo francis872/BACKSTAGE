@@ -38,7 +38,7 @@ test('tokens expire, have one purpose, and a failed mail delivery cannot leave a
  const job=await failed.requestReset({email:s.credentials.email});await job.dispatch();await assert.rejects(failed.resetPassword({token:failedToken,password:'fixture-new-password'}),{statusCode:410});
 });
 test('revoking one session preserves another; closing all invalidates tracked and legacy tokens',async()=>{
- const s=await setup(),other=await s.identity.login(s.credentials),otherContext=context(other.token),sessions=await s.security.sessions(s.context);
+ const s=await setup(),other=await s.identity.login({email:s.credentials.email,password:s.credentials.password}),otherContext=context(other.token),sessions=await s.security.sessions(s.context);
  assert.equal(sessions.data.length,2);const current=sessions.data.find(row=>row.current);assert(current);
  const result=await s.security.revoke(otherContext,{id:current.id});assert.equal(result.current_session_closed,false);await assert.rejects(s.security.validateSession(s.context),{statusCode:401});await s.security.validateSession(otherContext);
  const legacy={user_id:s.account.user.user_id,session_version:0,session_id:null};await s.security.validateSession(legacy);
@@ -56,6 +56,6 @@ test('audit failure rolls back a password mutation and unknown input cannot modi
  await assert.rejects(broken.changePassword(s.context,{current_password:s.credentials.password,password:'fixture-new-password'}),/fixture failed audit/);assert.deepEqual(s.f.data().identity_users,before);await s.security.validateSession(s.context);
 });
 test('session list is bounded and never returns bearer identifiers, hashes or another account sessions',async()=>{
- const s=await setup();for(let i=0;i<21;i++)await s.identity.login(s.credentials);const fresh=await s.identity.login(s.credentials),sessions=await s.security.sessions(context(fresh.token));assert.equal(sessions.data.length,20);assert(!JSON.stringify(sessions).includes(context(fresh.token).session_id));assert(!JSON.stringify(sessions).includes('password_hash'));
+ const s=await setup();for(let i=0;i<21;i++)await s.identity.login({email:s.credentials.email,password:s.credentials.password});const fresh=await s.identity.login({email:s.credentials.email,password:s.credentials.password}),sessions=await s.security.sessions(context(fresh.token));assert.equal(sessions.data.length,20);assert(!JSON.stringify(sessions).includes(context(fresh.token).session_id));assert(!JSON.stringify(sessions).includes('password_hash'));
  const other=await s.identity.register({...s.credentials,email:'other@example.invalid'});await assert.rejects(s.security.revoke(context(other.token),{id:sessions.data[0].id}),{statusCode:404});
 });

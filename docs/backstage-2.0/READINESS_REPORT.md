@@ -1,3 +1,9 @@
+# Core API: identidad y permisos ? 2 de noviembre de 2026
+
+Incremento local: cuenta personal conservada al retirar membres?as, invitaciones con inspecci?n/rechazo y registro en organizaci?n invitante, permisos t?cnicos separados y contratos actualizados. Pasaron 530 pruebas backend y 59 frontend; una ruta externa optativa fue omitida. Cuatro recorridos de navegador con fixtures suman 45 comprobaciones. La nueva rama no est? desplegada ni validada todav?a en Atlas; el Preview anterior conserva su c?digo. **NO APTO PARA PRODUCCI?N.** [Informe, matriz, evidencias y pendientes](../core-api/2026-11-02/REPORT.md).
+
+---
+
 # Preview de `1f84b78` aceptado · 2 de noviembre de 2026
 
 El incremento está desplegado exclusivamente en los dos proyectos de staging autorizados. Pasaron 23 comprobaciones de navegador real con Quibdó, IGAC, proyecto, comparación y guardado/recuperación en Atlas; hoy se verificaron de nuevo permisos mínimos y aislamiento entre dos organizaciones en las URLs finales. Se retiraron las siete identidades sintéticas y los cinco diagnósticos de la tarea. La disponibilidad se volvió a comprobar el 2 de noviembre.

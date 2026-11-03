@@ -136,7 +136,7 @@ function UsersAdmin() {
         </form>
         {invitationLink && <Input label="Enlace de invitación" value={invitationLink} readOnly onFocus={event=>event.target.select()} />}
       </section>}
-      {invitations.length>0 && <details className="form-section"><summary>Invitaciones de la organización</summary><ul>{invitations.map(row=><li key={row.invitation_id}>{row.email} · {roleLabels[row.role]} · {({pending:'Pendiente',accepted:'Aceptada',revoked:'Revocada',expired:'Vencida'})[row.status]} {row.status==='pending' && <Button variant="secondary" size="sm" disabled={busy} onClick={()=>revokeInvitation(row.invitation_id)}>Revocar invitación</Button>}</li>)}</ul></details>}
+      {invitations.length>0 && <details className="form-section"><summary>Invitaciones de la organización</summary><ul>{invitations.map(row=><li key={row.invitation_id}>{row.email} · {roleLabels[row.role]} · {({pending:'Pendiente',accepted:'Aceptada',revoked:'Revocada',expired:'Vencida',declined:'Rechazada'})[row.status]} {row.status==='pending' && <Button variant="secondary" size="sm" disabled={busy} onClick={()=>revokeInvitation(row.invitation_id)}>Revocar invitación</Button>}</li>)}</ul></details>}
       {editingId ? <div className="form-section">
         <h3>Editar miembro</h3>
         <form className="entity-form" onSubmit={submit}>

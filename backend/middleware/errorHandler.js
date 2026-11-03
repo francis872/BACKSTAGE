@@ -11,5 +11,6 @@ module.exports = function errorHandler(err, req, res, next) {
     logFailure('api.request.failed',err,{requestId:req.requestId});
   }
 
-  res.status(status).json({ error: message, request_id: req.requestId || null });
+  const codes={400:'INVALID_REQUEST',401:'UNAUTHENTICATED',403:'FORBIDDEN',404:'NOT_FOUND',409:'CONFLICT',410:'GONE',413:'PAYLOAD_TOO_LARGE',422:'UNPROCESSABLE_INPUT',429:'RATE_LIMITED',500:'INTERNAL_ERROR',502:'UPSTREAM_ERROR',503:'SERVICE_UNAVAILABLE',504:'UPSTREAM_TIMEOUT'};
+  res.status(status).json({ error: message, code: codes[status] || 'REQUEST_FAILED', request_id: req.requestId || null });
 };

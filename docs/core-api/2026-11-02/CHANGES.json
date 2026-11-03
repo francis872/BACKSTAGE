@@ -1,0 +1,156 @@
+{
+  "checked_at": "2026-11-03T00:07:21.844Z",
+  "base_commit": "2c34c095ab32ba7b448e55a2a02200836dafa5cc",
+  "branch": "core-api/audit-identity-20261102",
+  "scope": "application_contract_test_sources_changed_in_this_increment",
+  "files": [
+    {
+      "path": "backend/api/index.js",
+      "sha256": "5a44bea87001b21530e6704e7495a6087eb16bd7f5e77da3df71552b8c3b7643"
+    },
+    {
+      "path": "backend/controllers/auth.controller.js",
+      "sha256": "6a7649ecd629016324fc1c1c147b24f1adee014d7c3207de55ee816ff7284c38"
+    },
+    {
+      "path": "backend/domain/accountSecurity.test.js",
+      "sha256": "5feb2e422430c3df410738059cfc10a84852e7455fdc4f0401daf125aee564f1"
+    },
+    {
+      "path": "backend/domain/accountSecurityHttp.test.js",
+      "sha256": "09b2382c145c8bb06c689b38251fe8dbd6b93af8d59f9c0cb02e188f33b1ad81"
+    },
+    {
+      "path": "backend/domain/applicationStartup.test.js",
+      "sha256": "c6ad0cc816d9ffe0e2a97f1a813a3639c21b37f11c3a2e17b0297d0b96fdc32e"
+    },
+    {
+      "path": "backend/domain/authProxy.test.js",
+      "sha256": "703cd0f0d2573e4a0d0ecf23a5b01f91287ab6420b50415a2079e9035ed0c06f"
+    },
+    {
+      "path": "backend/domain/authorizationPolicy.js",
+      "sha256": "56b3f5efd96a72f4ad550e943a1df17918d10c932f31bff15c0afbdec4dfd93d"
+    },
+    {
+      "path": "backend/domain/identity.dto.js",
+      "sha256": "1a7499194f7c3954124665490f14c54d93214ec900c53d5a15fab2fb061e355b"
+    },
+    {
+      "path": "backend/domain/identityContinuity.test.js",
+      "sha256": "ed1f17ca91e732edfe406614ef232a030d15b346010622538583ea143d9de5bb"
+    },
+    {
+      "path": "backend/domain/identityContract.test.js",
+      "sha256": "575672baebcf69fbba54c95d0597d6317936f4e64ef2b70a1cf49cb88f5c88d4"
+    },
+    {
+      "path": "backend/domain/mongoIdentity.test.js",
+      "sha256": "a09e7c84ce13f96153c31fb2c7de5b6bd56ab6ed1dc81bac5a7b5e00fd9ce01a"
+    },
+    {
+      "path": "backend/domain/originAccount.test.js",
+      "sha256": "459738bda5615cba8f8e64e4bf675a766ede942f1e3ff09e010e2c3adaf466a0"
+    },
+    {
+      "path": "backend/domain/platformCore.test.js",
+      "sha256": "9ffb662274cbaecd5b830b1c9237ac01bfa7df41dd8185894a4a1fc2c2fca1c4"
+    },
+    {
+      "path": "backend/index.js",
+      "sha256": "f285e419a734d5ecf381636d85eb38b6f54b07c277716e6c3f91335883fcdacd"
+    },
+    {
+      "path": "backend/infrastructure/coreOpenApi.js",
+      "sha256": "5803de86b5e2e4aa0a8bedd6a24d242cbd38a42f65b5aff485abbbc648c17e5d"
+    },
+    {
+      "path": "backend/infrastructure/identityOpenApi.js",
+      "sha256": "f5d86cb68c5d9f22c0835f096f6a8ef41f1434da59a945bbd0a8610a4c744032"
+    },
+    {
+      "path": "backend/middleware/errorHandler.js",
+      "sha256": "101ded5ae9076192efe2b4dcdbd8cb7af56d81801f0fe3c804edf89b27083c4a"
+    },
+    {
+      "path": "backend/middleware/rbac.js",
+      "sha256": "a453e6f7c33b0bcd97d2aa02427c7288f67086f0051658f53bd41d2e8b1e77da"
+    },
+    {
+      "path": "backend/middleware/technicalPermission.js",
+      "sha256": "72d23d6d87236acae2fb46c928432ed77ba6353785926b2a27e32ac7e4ef5f36"
+    },
+    {
+      "path": "backend/repositories/mongoMembership.repository.js",
+      "sha256": "c5303c221507c421736b95f8a2ebc5546d04d0b72c6e2d9e715ec40dd82fe0b6"
+    },
+    {
+      "path": "backend/routes/auth.routes.js",
+      "sha256": "7e119121a6e6c747cc177e83e9ec5b8ff441f8f54c09ad0d741320c29f1cf9de"
+    },
+    {
+      "path": "backend/routes/operations.routes.js",
+      "sha256": "847cacfcf3f5dfc4fc349446c9e01669c6363494b40c45608eec317838515901"
+    },
+    {
+      "path": "backend/scripts/inventory-core-api.js",
+      "sha256": "3c35c49e13b6a81f81a9db062c44b518c6e1ff4df458eaa31fa65c7f1b77c20e"
+    },
+    {
+      "path": "backend/services/identityMfa.service.js",
+      "sha256": "7521fbf2215d2d4d995f9cdf01209d5d05260576df1c58625b06a3907835d2c7"
+    },
+    {
+      "path": "backend/services/mongoIdentity.service.js",
+      "sha256": "091153877143417997a549fb7f2ebaa78ce27d8f2c1eee5d6add7175f326c51c"
+    },
+    {
+      "path": "backend/services/platformAudit.service.js",
+      "sha256": "761b2860454907cff71bf539e0208c9863b69acb9e6d906d4a58bab00e96e5a9"
+    },
+    {
+      "path": "frontend/scripts/core-browser-regression.mjs",
+      "sha256": "59af83a82d9ed1d218077566b2f1bc7c2d10230db4e7a58f6e5b012badd2b45c"
+    },
+    {
+      "path": "frontend/scripts/identity-continuity-scenarios.mjs",
+      "sha256": "2abbd9649b8858f8052f2cabe8e8fdc84bc2e083d5334aa09d602a7b5ffb359d"
+    },
+    {
+      "path": "frontend/scripts/origin-browser-scenarios.mjs",
+      "sha256": "7d8b49e19fb8bbbda98db20126d344020b6f3cf939bf7d9fed5c4abec7315908"
+    },
+    {
+      "path": "frontend/scripts/soi-browser-smoke.mjs",
+      "sha256": "bf98bab3fc39c03ee46d80d1a9b1bb06104ea4cf80a208aaa7aa893f87e5ade5"
+    },
+    {
+      "path": "frontend/src/App.jsx",
+      "sha256": "8368c5b8d5c4a978f591eb75ab3de4dca466e575bf4e24c8832615d1b3a35bc3"
+    },
+    {
+      "path": "frontend/src/components/InvitationJoin.jsx",
+      "sha256": "cee8f20934f645612fed3806bf909116e283722dc8a8d9f4dd143c98a796202d"
+    },
+    {
+      "path": "frontend/src/lib/invitationIntent.mjs",
+      "sha256": "a127fd5c94fedd0b3bd55b6a0ade8b32e82ee2eebf3f68ccd293445ef24e5a0f"
+    },
+    {
+      "path": "frontend/src/pages/Account.jsx",
+      "sha256": "97b6639ebb6fd799a8b2eefac62ecbe1458413d020ec5768894e11c4c20f4bfc"
+    },
+    {
+      "path": "frontend/src/pages/MissionControl.jsx",
+      "sha256": "babc210539fbed1f7529419569095689972e67850cd088e4629317edad2b71bd"
+    },
+    {
+      "path": "frontend/src/pages/UsersAdmin.jsx",
+      "sha256": "6bc4458a33b14df8f3dfea0a2f7ec49809baf1d8764af0785b3ceb6ec9d85b4c"
+    },
+    {
+      "path": "frontend/tests/invitationIntent.test.mjs",
+      "sha256": "bab687a8b90c049f937ec21b3828f7bbaa342f15ea991da4b7894b8f8737768a"
+    }
+  ]
+}

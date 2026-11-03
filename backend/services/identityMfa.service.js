@@ -9,13 +9,12 @@ const sha = value => crypto.createHash('sha256').update(value).digest('hex');
 function createIdentityMfaService({ infrastructure = require('../infrastructure/platformMongo'), cipher = createHebraCipher(), now = Date.now, issueSession } = {}) {
   const binding = (id, enrollment) => ({ user_id: id, enrollment_id: enrollment, purpose: 'backstage.identity.totp' });
   const issue = (...args) => { if (typeof issueSession !== 'function') C.fail('La emisión de sesiones no está disponible.', 503); return issueSession(...args); };
-  const audit = (db, session, userId, org, action) => appendPlatformAudit(infrastructure, db, session, { organizationId: org, userId }, `identity.mfa.${action}`, 'identity_users', userId, { secret_material: 'omitted' });
+  const audit = (db, session, userId, _org, action) => appendPlatformAudit(infrastructure, db, session, { organizationId: null, userId }, `identity.mfa.${action}`, 'identity_users', userId, { secret_material: 'omitted' });
   async function self(db, session, context, password) {
     const user = await validateSessionIn(db, context, session, now());
     if (password !== undefined && (typeof password !== 'string' || Buffer.byteLength(password) > 72 || !verifyPassword(password, user.password_hash))) C.fail('Confirma tu contraseña actual.', 403);
-    const member = await db.collection('identity_memberships').findOne({ organization_id: C.identifier(context.organization_id), user_id: user.user_id }, { session });
-    const org = await db.collection('identity_organizations').findOne({ organization_id: C.identifier(context.organization_id), status: 'active' }, { session });
-    if (!member || !org) C.fail('La organización no está disponible.', 403); return user;
+    // MFA protects the global identity, including a session whose old membership was revoked.
+    return user;
   }
   async function status(context) {
     const db = await infrastructure.getMongoDatabase(), user = await self(db, undefined, context);

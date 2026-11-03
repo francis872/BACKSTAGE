@@ -1,0 +1,9 @@
+Identity UI: personal_account_has_no_workspace_requests_or_resource_navigation
+UI: Cuenta
+Identity UI: personal_profile_is_editable_without_memberships
+Identity UI: persisted_technical_capability_has_personal_diagnostics_without_organization
+Identity UI: technical_revocation_removes_tools
+UI: Rechazar invitación
+Identity UI: recipient_inspection_and_rejection_do_not_grant_membership_or_persist_token
+UI: Aceptar invitación
+Identity UI: explicit_acceptance_activates_invited_workspace

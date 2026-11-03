@@ -1,8 +1,4 @@
-const ROLES = Object.freeze({
-  ADMIN: 'admin',
-  ANALYST: 'analyst',
-  VIEWER: 'viewer',
-});
+const { ORGANIZATION_ROLES: ROLES } = require('../domain/authorizationPolicy');
 
 /**
  * Middleware factory: allows access only to authenticated users whose role

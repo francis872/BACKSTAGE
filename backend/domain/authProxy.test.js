@@ -29,7 +29,7 @@ test('real login tokens survive the web proxy; signature, expiry and workspace i
   const credentials = { name: 'Local test', email: 'proxy-local@example.test', password: 'local-password-for-tests', organization_name: 'Local workspace' };
   const registration = await request('/auth/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(credentials) });
   assert.equal(registration.status, 201);
-  const login = await request('/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(credentials) });
+  const login = await request('/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({email:credentials.email,password:credentials.password}) });
   assert.equal(login.status, 200);
   const session = await login.json();
   const headers = { Authorization: `Bearer ${session.token}`, 'X-Organization-Id': String(session.user.organization_id) };

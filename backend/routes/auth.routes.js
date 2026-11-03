@@ -6,6 +6,7 @@ const { createAtlasRateLimiter } = require('../middleware/atlasRateLimiter');
 const limiter = process.env.VERCEL ? createAtlasRateLimiter : createRateLimiter;
 
 const router = express.Router();
+router.use((req,res,next)=>{res.set('Cache-Control','no-store');res.vary('Authorization');next();});
 const {requireActiveSession}=require('./accountSecurity.routes');
 
 const loginLimiter = limiter({ namespace: 'login',
@@ -20,9 +21,10 @@ const registerLimiter = limiter({ namespace: 'register',
 router.post('/login', loginLimiter, authController.login);
 router.post('/register', registerLimiter, authController.register);
 router.use('/mfa', require('./identityMfa.routes').createIdentityMfaRouter());
-router.post('/invitations/accept', authenticate, requireActiveSession, limiter({namespace:'invitation_accept',windowMs:15*60*1000,max:20}), require('../utils/asyncHandler')(async (req,res) => res.json(await require('../services/mongoIdentity.service').service.acceptInvitation(req.body || {},req.user.user_id))));
+for(const[action,method]of [['accept','acceptInvitation'],['inspect','inspectInvitation'],['reject','rejectInvitation']])router.post(`/invitations/${action}`,authenticate,requireActiveSession,limiter({namespace:'invitation_'+action,windowMs:15*60*1000,max:20}),authController[method]);
 router.get('/me', authenticate, requireActiveSession, authController.me);
-router.patch('/me',authenticate,require('../middleware/organizationContext').requireOrganizationContext,require('../utils/asyncHandler')(async(req,res)=>res.json(await require('../services/mongoIdentity.service').service.updateOwnProfile(req.user.user_id,req.organization.organization_id,req.body||{}))));
+router.patch('/me',authenticate,requireActiveSession,authController.updateProfile);
+router.get('/permissions',authenticate,requireActiveSession,authController.permissions);
 router.get('/organizations', authenticate, requireActiveSession, authController.listOrganizations);
 router.post('/switch-organization', authenticate, requireActiveSession, authController.switchOrganization);
 router.use(require('./accountSecurity.routes').createAccountSecurityRouter());

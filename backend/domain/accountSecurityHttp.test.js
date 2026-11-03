@@ -51,6 +51,6 @@ test('HTTP credentials, protected resources and active WebSockets share session 
   const denied=new WebSocket(base.replace('http:','ws:')+'/ws/operations',{headers:{Authorization:`Bearer ${owner.token}`}});
   t.after(()=>denied.terminate());
   await new Promise((resolve,reject)=>{denied.once('unexpected-response',(req,res)=>{assert.equal(res.statusCode,403);res.resume();denied.terminate();resolve();});denied.once('error',()=>{});denied.once('open',()=>reject(Error('Revoked session opened a socket')));});
-  const fresh=await identity.login({...credentials,password:'fixture-new-password'});assert.equal((await request('/auth/me',fresh.token)).status,200);assert.equal(fresh.user.user_id,owner.user.user_id);assert.equal(fresh.user.organization_id,owner.user.organization_id);assert.equal(fresh.user.role,'admin');
+  const fresh=await identity.login({email:credentials.email,password:'fixture-new-password'});assert.equal((await request('/auth/me',fresh.token)).status,200);assert.equal(fresh.user.user_id,owner.user.user_id);assert.equal(fresh.user.organization_id,owner.user.organization_id);assert.equal(fresh.user.role,'admin');
   assert.equal((await request('/auth/logout',fresh.token,{})).status,200);assert.equal((await request('/resource',fresh.token)).status,401);
 });

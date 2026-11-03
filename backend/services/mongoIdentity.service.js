@@ -1,9 +1,12 @@
 const crypto = require('node:crypto');
 const ApiError = require('../utils/ApiError');
-const { createPasswordHash, verifyPassword, isLegacyHash, createToken } = require('../auth');
+const { createPasswordHash, verifyPassword, isLegacyHash } = require('../auth');
 const { appendPlatformAudit } = require('./platformAudit.service');
 const { emailAddress, passwordValue } = require('../domain/identityCredentials');
-const ROLES = ['admin', 'analyst', 'viewer'];
+const { ORGANIZATION_ROLES, permissionSnapshot } = require('../domain/authorizationPolicy');
+const { presentIdentity, PERSONAL_CONTEXT, input: validateInput } = require('../domain/identity.dto');
+const { findActiveMemberships } = require('../repositories/mongoMembership.repository');
+const ROLES = Object.values(ORGANIZATION_ROLES);
 const INDEX_PLAN = Object.freeze([
   ['identity_users', { user_id: 1 }, { unique: true }], ['identity_users', { email: 1 }, { unique: true }],
   ['identity_organizations', { organization_id: 1 }, { unique: true }], ['identity_organizations', { slug: 1 }, { unique: true }],
@@ -22,14 +25,12 @@ function roleValue(value = 'viewer') {
   if (!ROLES.includes(value)) throw new ApiError(400, 'Rol inválido.');
   return value;
 }
-function publicUser(user) {
-  return { user_id: user.user_id, email: user.email, name: user.name, mfa_enabled: user.mfa?.enabled === true, email_verified: Boolean(user.email_verified_at), ...(user.profile?.phone!=null?{phone:user.profile.phone}:{}), created_at: user.created_at, updated_at: user.updated_at };
-}
-function resolveMembership(memberships, requested) {
-  if (!memberships.length) throw new ApiError(403, 'El usuario no tiene organizaciones asignadas.');
-  const membership = requested == null || requested === '' ? memberships[0] : memberships.find((item) => item.organization_id === identifier(requested));
-  if (!membership) throw new ApiError(403, 'No tienes acceso a la organización solicitada.');
-  return membership;
+const publicUser = presentIdentity;
+function identityContext(memberships, requested, strict = false) {
+  if (requested == null || requested === '') return memberships[0] || { ...PERSONAL_CONTEXT };
+  const match = memberships.find(item => item.organization_id === identifier(requested));
+  if (!match && strict) throw new ApiError(403, 'No tienes acceso a la organización solicitada.');
+  return match || { ...PERSONAL_CONTEXT };
 }
 function slug(name) {
   const base = name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0,48);
@@ -60,15 +61,7 @@ function createMongoIdentityService(injected) {
     return { collections: [...new Set(INDEX_PLAN.map((entry) => entry[0]))], seedUsers: false };
   }
   async function membershipsIn(db, userId, session) {
-    const user = await db.collection('identity_users').findOne({ user_id: identifier(userId) }, { session });
-    if (!user || user.status === 'disabled') return [];
-    const memberships = await db.collection('identity_memberships').find({ user_id: user.user_id }, { session }).toArray();
-    const organizations = await db.collection('identity_organizations').find({ organization_id: { $in: memberships.map((item) => item.organization_id) }, status: 'active' }, { session }).toArray();
-    const byId = new Map(organizations.map((item) => [item.organization_id, item]));
-    return memberships.filter((item) => byId.has(item.organization_id) && ROLES.includes(item.role)).map((item) => ({
-      organization_id: item.organization_id, organization_slug: byId.get(item.organization_id).slug,
-      organization_name: byId.get(item.organization_id).name, role: item.role,
-    })).sort((a,b) => a.organization_name.localeCompare(b.organization_name));
+    return (await findActiveMemberships(db,identifier(userId),session)).filter(item=>ROLES.includes(item.role)).sort((a,b)=>a.organization_name.localeCompare(b.organization_name));
   }
   async function getUserMemberships(userId, securityContext) { return read(async db => {
     if(securityContext)await require('./accountSecurity.service').validateSessionIn(db,{...securityContext,user_id:identifier(userId)});
@@ -79,15 +72,17 @@ function createMongoIdentityService(injected) {
     return read(async (db) => (await db.collection('identity_organizations').find({ status: 'active' }).toArray())
       .map((item) => ({ organization_id: item.organization_id, organization_name: item.name, organization_slug: item.slug })));
   }
-  async function sessionResult(user, memberships, organizationId, db, session) {
-    const active = resolveMembership(memberships, organizationId);
-    const sessionUser = { ...publicUser(user), role: active.role, ...active, memberships };
+  async function sessionResult(user, memberships, organizationId, db, session, {strict=true}={}) {
+    const active = identityContext(memberships, organizationId, strict && organizationId != null);
+    const sessionUser = { ...publicUser(user, {includeTechnical:true}), role: active.role, ...active, memberships };
     const token=await require('./accountSecurity.service').issueSessionToken(infrastructure(),db,session,sessionUser);
     return { token, user: sessionUser };
   }
   async function register(input = {}) {
-    if (!input?.email || !input?.password || !input?.name || !input?.organization_name) throw new ApiError(400, 'name, email, password y organization_name son requeridos.');
-    const email = emailAddress(input.email), name = label(input.name,'name'), organizationName = label(input.organization_name,'organization_name',2);
+    validateInput(input, ['name','email','password','organization_name','invitation_token']);
+    if (!input?.email || !input?.password || !input?.name || !input.invitation_token&&!input.organization_name) throw new ApiError(400, 'Completa nombre, correo, contraseña y organización o invitación.');
+    if(input.invitation_token!=null&&(typeof input.invitation_token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(input.invitation_token)))throw new ApiError(400,'Invitación inválida.');
+    const email = emailAddress(input.email), name = label(input.name,'name'), organizationName = input.invitation_token?null:label(input.organization_name,'organization_name',2);
     const password = passwordValue(input.password);
     if (input.role != null || input.organization_id != null || input.organization_slug != null) throw new ApiError(400, 'El registro crea un workspace nuevo; para unirse a otro se requiere invitación.');
     const passwordHash = createPasswordHash(password);
@@ -95,6 +90,20 @@ function createMongoIdentityService(injected) {
     if (!process.env.JWT_SECRET) throw new ApiError(503, 'El servicio de acceso no está disponible.');
     return transaction(async (db, session) => {
       if (await db.collection('identity_users').findOne({ email }, { session })) throw new ApiError(409, 'El email ya está registrado.');
+      if(input.invitation_token){
+        const invitation=await db.collection('identity_invitations').findOne({token_hash:crypto.createHash('sha256').update(input.invitation_token).digest('hex')},{session});
+        if(!invitation||invitation.status!=='pending'||new Date(invitation.expires_at)<=new Date())throw new ApiError(410,'La invitación venció, fue utilizada o está revocada.');
+        if(invitation.email!==email)throw new ApiError(403,'Utiliza el correo destinatario de la invitación.');
+        await requireAdmin(db,session,invitation.organization_id,invitation.created_by);
+        const organization=await db.collection('identity_organizations').findOne({organization_id:invitation.organization_id,status:'active'},{session}),userId=await infrastructure().nextId('identity_users',session),now=new Date();
+        const user={user_id:userId,email,name,password_hash:passwordHash,created_at:now,updated_at:now};
+        await db.collection('identity_users').insertOne(user,{session});
+        await db.collection('identity_memberships').insertOne({user_id:userId,organization_id:organization.organization_id,role:roleValue(invitation.role),created_at:now,invitation_id:invitation.invitation_id},{session});
+        const changed=await db.collection('identity_invitations').updateOne({invitation_id:invitation.invitation_id,status:'pending'},{$set:{status:'accepted',accepted_by:userId,accepted_at:now}},{session});
+        if(changed.matchedCount!==1)throw new ApiError(409,'La invitación cambió durante el registro.');
+        await auditMutation(db,session,userId,organization.organization_id,'invitation.accepted','identity_memberships',userId,{invitation_id:invitation.invitation_id,role:invitation.role,registration:true});
+        return {...await sessionResult(user,await membershipsIn(db,userId,session),organization.organization_id,db,session),organization:{organization_id:organization.organization_id,name:organization.name,slug:organization.slug},invitation_accepted:true};
+      }
       const organizationId = await infrastructure().nextId('identity_organizations', session);
       const userId = await infrastructure().nextId('identity_users', session);
       const now = new Date();
@@ -108,14 +117,15 @@ function createMongoIdentityService(injected) {
     });
   }
   async function login(input = {}) {
+    validateInput(input, ['email','password','organization_id']);
     if (!input?.email || !input?.password) throw new ApiError(400, 'email y password son requeridos.');
     const email = emailAddress(input.email);
     if (typeof input.password !== 'string' || Buffer.byteLength(input.password,'utf8') > 72) throw new ApiError(400, 'Contraseña inválida.');
     return transaction(async (db,session) => {
       const user = await db.collection('identity_users').findOne({ email },{session});
       if (!user || user.status === 'disabled' || !verifyPassword(input.password, user.password_hash)) throw new ApiError(401, 'Credenciales inválidas.');
-      const memberships = await membershipsIn(db,user.user_id);
-      const selected = resolveMembership(memberships,input.organization_id);
+      const memberships = await membershipsIn(db,user.user_id,session);
+      const selected = identityContext(memberships,input.organization_id,input.organization_id!=null);
       if (user.mfa?.enabled) return require('./identityMfa.service').createIdentityMfaService({infrastructure:infrastructure()}).challengeIn(db,session,user,selected.organization_id);
       const result = await sessionResult(user,memberships,input.organization_id,db,session);
       if (isLegacyHash(user.password_hash)) await db.collection('identity_users').updateOne({ user_id: user.user_id }, { $set: { password_hash: createPasswordHash(passwordValue(input.password)), updated_at: new Date() } },{session});
@@ -127,7 +137,7 @@ function createMongoIdentityService(injected) {
       const user = await db.collection('identity_users').findOne({ user_id: identifier(userId) });
       if (!user || user.status === 'disabled') throw new ApiError(404, 'Usuario no encontrado.');
       const memberships = await membershipsIn(db,userId);
-      return { ...publicUser(user), ...resolveMembership(memberships,organizationId), memberships };
+      return { ...publicUser(user,{includeTechnical:true}), ...identityContext(memberships,organizationId), memberships };
     });
   }
   async function switchOrganization(userId, organizationId) {
@@ -137,16 +147,18 @@ function createMongoIdentityService(injected) {
       return sessionResult(user,await membershipsIn(db,userId,session),organizationId,db,session);
     });
   }
-  async function updateOwnProfile(userId,org,input={}) {
+  async function updateOwnProfile(userId,org,input={},securityContext) {
     if(Object.keys(input).some(key=>!['name','phone'].includes(key)))throw new ApiError(400,'Solo puedes modificar tu nombre y teléfono desde Cuenta.');
-    const name=label(input.name,'name');
-    if(typeof input.phone!=='string'||input.phone.length>40||!/^[0-9+().\s-]*$/.test(input.phone))throw new ApiError(400,'Teléfono inválido.');
+    validateInput(input,['name','phone']);
+    if(!Object.keys(input).length)throw new ApiError(400,'Indica el dato de tu perfil que deseas actualizar.');
+    const name=input.name==null?undefined:label(input.name,'name');
+    if(input.phone!=null&&(typeof input.phone!=='string'||input.phone.length>40||!/^[0-9+().\s-]*$/.test(input.phone)))throw new ApiError(400,'Teléfono inválido.');
     await transaction(async(db,session)=>{
-      await db.collection('identity_organizations').updateOne({organization_id:identifier(org)},{$inc:{membership_revision:1}},{session});
-      await memberIn(db,userId,org,session);
+      if(securityContext)await require('./accountSecurity.service').validateSessionIn(db,{...securityContext,user_id:identifier(userId)},session);
       const user=await db.collection('identity_users').findOne({user_id:identifier(userId)},{session});
-      await db.collection('identity_users').updateOne({user_id:identifier(userId)},{$set:{name,profile:{...(user.profile||{}),phone:input.phone.trim()},updated_at:new Date()}},{session});
-      await appendPlatformAudit(infrastructure(),db,session,{organizationId:org,userId},'account.profile_updated','identity_users',userId,{fields:['name','phone']});
+      if(!user||user.status==='disabled')throw new ApiError(404,'Usuario no disponible.');
+      await db.collection('identity_users').updateOne({user_id:identifier(userId)},{$set:{...(name===undefined?{}:{name}),...(input.phone==null?{}:{profile:{...(user.profile||{}),phone:input.phone.trim()}}),updated_at:new Date()}},{session});
+      await appendPlatformAudit(infrastructure(),db,session,{organizationId:null,userId},'account.profile_updated','identity_users',userId,{fields:Object.keys(input)});
     });
     return me(userId,org);
   }
@@ -178,6 +190,7 @@ function createMongoIdentityService(injected) {
   }
   const auditMutation = (db, session, actor, org, action, type, target, metadata) => appendPlatformAudit(infrastructure(), db, session, { userId: identifier(actor), organizationId: identifier(org) }, action, type, target, metadata);
   async function createUser(input, org, actor) {
+    validateInput(input,['name','email','password','role']);
     const email = emailAddress(input.email), name = input.name ? label(input.name,'name') : null, password = passwordValue(input.password), role = roleValue(input.role);
     return transaction(async (db,session) => {
       await requireAdmin(db, session, org, actor);
@@ -203,6 +216,7 @@ function createMongoIdentityService(injected) {
     }
   }
   async function updateUser(userId,input,org,actor) {
+    validateInput(input,['name','role']);
     const changes = {};
     if (input.name != null) changes.display_name = label(input.name,'name');
     if (input.role != null) changes.role = roleValue(input.role);
@@ -244,12 +258,14 @@ function createMongoIdentityService(injected) {
   function publicInvitation(row) {
     return { invitation_id: row.invitation_id, organization_id: row.organization_id, email: row.email, role: row.role,
       status: row.status === 'pending' && new Date(row.expires_at) <= new Date() ? 'expired' : row.status,
-      created_by: row.created_by, created_at: row.created_at, expires_at: row.expires_at };
+      created_by: row.created_by, created_at: row.created_at, expires_at: row.expires_at,
+      delivery: row.delivery || {method:'manual_link',state:'ready_to_share'} };
   }
   async function listInvitations(org) {
     return read(async db => (await db.collection('identity_invitations').find({ organization_id: identifier(org) }).sort({ created_at: -1 }).limit(100).toArray()).map(publicInvitation));
   }
   async function createInvitation(input, org, actor) {
+    validateInput(input,['email','role']);
     const email = emailAddress(input.email), role = roleValue(input.role);
     const token = crypto.randomBytes(32).toString('base64url');
     const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
@@ -257,7 +273,7 @@ function createMongoIdentityService(injected) {
       await requireAdmin(db,session,org,actor);
       const now = new Date();
       const row = { invitation_id: crypto.randomUUID(), organization_id: identifier(org), email, role, token_hash: tokenHash,
-        status: 'pending', created_by: identifier(actor), created_at: now, expires_at: new Date(now.getTime() + 7 * 86400000) };
+        status: 'pending', delivery:{method:'manual_link',state:'ready_to_share'}, created_by: identifier(actor), created_at: now, expires_at: new Date(now.getTime() + 7 * 86400000) };
       const existing = await db.collection('identity_users').findOne({ email }, {session});
       if (existing && await db.collection('identity_memberships').findOne({user_id:existing.user_id,organization_id:identifier(org)},{session})) throw new ApiError(409, 'La cuenta ya pertenece a esta organización.');
       await db.collection('identity_invitations').insertOne(row,{session});
@@ -277,11 +293,20 @@ function createMongoIdentityService(injected) {
       return {invitation_id:id,status:'revoked'};
     });
   }
-  async function acceptInvitation(input,userId) {
+  async function acceptInvitation(input,userId,securityContext) {
+    validateInput(input,['token']);
     if(typeof input.token !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(input.token)) throw new ApiError(400,'Invitación inválida.');
     const tokenHash=crypto.createHash('sha256').update(input.token).digest('hex');
     return transaction(async (db,session) => {
+      if(securityContext)await require('./accountSecurity.service').validateSessionIn(db,{...securityContext,user_id:identifier(userId)},session);
       const row=await db.collection('identity_invitations').findOne({token_hash:tokenHash},{session});
+      if(row?.status==='accepted'&&row.accepted_by===identifier(userId)){
+        const user=await db.collection('identity_users').findOne({user_id:identifier(userId)},{session});
+        if(!user||user.status==='disabled'||user.email!==row.email)throw new ApiError(403,'Inicia sesión con la cuenta destinataria de la invitación.');
+        const memberships=await membershipsIn(db,user.user_id,session);
+        if(!memberships.some(member=>member.organization_id===row.organization_id))throw new ApiError(410,'La membresía de esta invitación ya no está vigente.');
+        return {...await sessionResult(user,memberships,row.organization_id,db,session),invitation_replayed:true};
+      }
       if(!row || row.status!=='pending' || new Date(row.expires_at)<=new Date())throw new ApiError(410,'La invitación venció, fue utilizada o está revocada.');
       await requireAdmin(db,session,row.organization_id,row.created_by);
       const user=await db.collection('identity_users').findOne({user_id:identifier(userId)},{session});
@@ -293,11 +318,36 @@ function createMongoIdentityService(injected) {
       return sessionResult(user,await membershipsIn(db,user.user_id,session),row.organization_id,db,session);
     });
   }
+  async function recipientInvitation(db,session,input,userId,securityContext) {
+    validateInput(input,['token']);
+    if(typeof input.token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(input.token))throw new ApiError(400,'Invitación inválida.');
+    const user=securityContext?await require('./accountSecurity.service').validateSessionIn(db,{...securityContext,user_id:identifier(userId)},session):await db.collection('identity_users').findOne({user_id:identifier(userId)},{session});
+    if(!user||user.status==='disabled')throw new ApiError(401,'Inicia sesión para continuar.');
+    const row=await db.collection('identity_invitations').findOne({token_hash:crypto.createHash('sha256').update(input.token).digest('hex')},{session});
+    if(!row)throw new ApiError(410,'La invitación no está disponible.');
+    if(user.email!==row.email)throw new ApiError(403,'Inicia sesión con la cuenta destinataria de la invitación.');
+    if(row.status!=='pending'||new Date(row.expires_at)<=new Date())throw new ApiError(410,'La invitación venció, fue utilizada, rechazada o está revocada.');
+    const organization=await db.collection('identity_organizations').findOne({organization_id:row.organization_id,status:'active'},{session});
+    if(!organization)throw new ApiError(410,'La organización invitante no está disponible.');
+    return {row,user,organization};
+  }
+  async function inspectInvitation(input,userId,securityContext) {
+    return read(async db=>{const{row,organization}=await recipientInvitation(db,undefined,input,userId,securityContext);return {...publicInvitation(row),organization_name:organization.name,delivery:row.delivery||{method:'manual_link',state:'ready_to_share'}};});
+  }
+  async function rejectInvitation(input,userId,securityContext) {
+    return transaction(async(db,session)=>{const{row}=await recipientInvitation(db,session,input,userId,securityContext);
+      const changed=await db.collection('identity_invitations').updateOne({invitation_id:row.invitation_id,status:'pending'},{$set:{status:'declined',declined_at:new Date(),declined_by:identifier(userId)}},{session});
+      if(changed.matchedCount!==1)throw new ApiError(409,'La invitación cambió; consulta de nuevo su estado.');
+      await auditMutation(db,session,userId,row.organization_id,'invitation.declined','identity_invitations',row.invitation_id);
+      return {invitation_id:row.invitation_id,status:'declined'};
+    });
+  }
   async function mfaSessionIn(db,session,userId,organizationId) {
     const user=await db.collection('identity_users').findOne({user_id:identifier(userId)},{session});
     if(!user||user.status==='disabled')throw new ApiError(401,'Usuario no disponible.');
-    return sessionResult(user,await membershipsIn(db,userId,session),organizationId,db,session);
+    return sessionResult(user,await membershipsIn(db,userId,session),organizationId,db,session,{strict:false});
   }
-  return { validateSession, mfaSessionIn, updateOwnProfile, createInvitation, listInvitations, revokeInvitation, acceptInvitation, initializeIdentityIndexes, register, login, me, switchOrganization, getUserMemberships, listActiveOrganizations, listUsers, getUserById, createUser, updateUser, updateUserPassword, deleteUser };
+  const permissions = async (userId,organizationId) => permissionSnapshot(await me(userId,organizationId));
+  return { inspectInvitation, rejectInvitation, permissions, validateSession, mfaSessionIn, updateOwnProfile, createInvitation, listInvitations, revokeInvitation, acceptInvitation, initializeIdentityIndexes, register, login, me, switchOrganization, getUserMemberships, listActiveOrganizations, listUsers, getUserById, createUser, updateUser, updateUserPassword, deleteUser };
 }
 module.exports = { createMongoIdentityService, INDEX_PLAN, service: createMongoIdentityService() };

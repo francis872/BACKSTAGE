@@ -83,6 +83,7 @@ test('HTTP register/login/me/switch and users admin use Mongo fresh memberships 
   assert.equal((await request('/users',null,viewer.token)).status,403);
   assert.equal((await request('/auth/switch-organization',{organization_id:999},session.token)).status,403);
   await identity.deleteUser(member.user_id,session.user.organization_id,session.user.user_id);
-  assert.equal((await request('/auth/me',null,viewer.token)).status,403);
+  const personal=await request('/auth/me',null,viewer.token);assert.equal(personal.status,200);
+  const personalProfile=await personal.json();assert.equal(personalProfile.organization_id,null);assert.equal(personalProfile.role,null);assert.deepEqual(personalProfile.memberships,[]);
   assert.equal((await request('/users',null,viewer.token)).status,403);
 });

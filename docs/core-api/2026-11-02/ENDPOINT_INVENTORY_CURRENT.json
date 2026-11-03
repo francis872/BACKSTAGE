@@ -1,0 +1,6597 @@
+{
+  "checked_at": "2026-11-03T00:04:50.162Z",
+  "source_commit": "2c34c095ab32ba7b448e55a2a02200836dafa5cc",
+  "working_branch": "core-api/audit-identity-20261102",
+  "uncommitted_changes": true,
+  "scope": "local_runtime_router_inventory_no_database_or_external_calls",
+  "endpoint_count": 383,
+  "unique_endpoint_count": 383,
+  "unresolved_mounts": [],
+  "OpenAPI": {
+    "document_version": "3.1.1",
+    "contract_version": "1.1.0",
+    "documented_operations": 118,
+    "matched_operations": 118,
+    "unmatched_operations": []
+  },
+  "components": {
+    "controllers": 24,
+    "services": 79,
+    "repositories": 9,
+    "routes": 42,
+    "middleware": 10,
+    "domain": 30
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "*",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/analysis/:id/candidates/:locationId",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/analysis/:id/candidates",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/analysis/:id/candidates",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/analysis/:id/commands",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/analysis/:id/probability",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/analysis/:id/probability",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/analysis/:id/report/generate",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/analysis/:id/report",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/analysis/:id/risks/review",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/analysis/:id/risks",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/analysis/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/analysis/compare",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/analysis/operations",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/analysis/plan",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/analysis/projects",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/analysis",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/analysis",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/analytics/algorithms",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/analytics/financial",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/analytics/gis",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/analytics/jobs/:id/export",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/analytics/jobs/:id/reproducibility",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/analytics/jobs/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/analytics/jobs",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/analytics/multicriteria/ahp-weights",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/analytics/multicriteria/sensitivity",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/analytics/multicriteria",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/analytics/risk-simulation",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/analytics/spatial-rules",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "<anonymous>"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/:id/community/analyses/:record/history",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>",
+        "rateLimiter"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/:id/community/analyses/:record/reproduce",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>",
+        "rateLimiter"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/:id/community/analyses/:record",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>",
+        "rateLimiter"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/:id/community/documents/:record/analyze",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>",
+        "rateLimiter"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/:id/community/documents/:record/erase",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>",
+        "rateLimiter"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/:id/community/documents/:record/history",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>",
+        "rateLimiter"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/:id/community/documents/:record",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>",
+        "rateLimiter"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/:id/community/documents",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>",
+        "rateLimiter"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/:id/community/documents",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>",
+        "rateLimiter"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/:id/community/shares/:record/document",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>",
+        "rateLimiter"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/:id/community/shares/:record/respond",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>",
+        "rateLimiter"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/:id/community/shares",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>",
+        "rateLimiter"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/:id/community/shares",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>",
+        "rateLimiter"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/analysis/:analysis/reproduce",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/layers/horizontal-property/:id/analysis/:analysis",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/analysis/preview",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/layers/horizontal-property/:id/analysis",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/analysis",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/archive",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/economics/preview",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/economics/scenarios/:scenario/approve",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/economics/scenarios/:scenario/reproduce",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/economics/scenarios/:scenario/revise",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/layers/horizontal-property/:id/economics/scenarios/:scenario",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/layers/horizontal-property/:id/economics/scenarios",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/economics/scenarios",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/layers/horizontal-property/:id/normative/dictionary",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "rateLimiter",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/normative/documents/:record/erase",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "rateLimiter",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/normative/documents/:record/review",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "rateLimiter",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/normative/documents",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "rateLimiter",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/normative/evaluations/:record/reproduce",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "rateLimiter",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/normative/evaluations/:record/review",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "rateLimiter",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/normative/evaluations",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "rateLimiter",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/normative/interpretations",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "rateLimiter",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/layers/horizontal-property/:id/normative/records/:record/history",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "rateLimiter",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/layers/horizontal-property/:id/normative/records/:record",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "rateLimiter",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/normative/reviewer-grants",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "rateLimiter",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/operations/:type",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/layers/horizontal-property/:id/operations/economics",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/layers/horizontal-property/:id/operations/history",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/operations/records/:record/erase-content",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property/:id/operations/records/:record/transition",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/layers/horizontal-property/:id/operations/records/:record",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/layers/horizontal-property/:id/operations",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/layers/horizontal-property/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/assets/layers/horizontal-property/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/layers/horizontal-property/catalog",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/layers/horizontal-property/geojson",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets/layers/horizontal-property",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets/layers/horizontal-property",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/assets",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/audit-logs/chain-status",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/audit-logs",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/auth/capabilities",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/change-password",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "authenticate",
+        "wrapped",
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/forgot-password",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "rateLimiter",
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/invitations/accept",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "authenticate",
+        "wrapped",
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/invitations/inspect",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "authenticate",
+        "wrapped",
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/invitations/reject",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "authenticate",
+        "wrapped",
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/logout",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "authenticate",
+        "wrapped",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "authenticate",
+        "wrapped",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/auth/me",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "authenticate",
+        "wrapped",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/mfa/confirm",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate"
+      ],
+      "handlers": [
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/mfa/disable",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate"
+      ],
+      "handlers": [
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/mfa/setup",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate"
+      ],
+      "handlers": [
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/auth/mfa/status",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/mfa/verify-login",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/auth/organizations",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "authenticate",
+        "wrapped",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/auth/permissions",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "authenticate",
+        "wrapped",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/request-verification",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "authenticate",
+        "wrapped",
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/reset-password",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/sessions/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "authenticate",
+        "wrapped",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/sessions/revoke-all",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "authenticate",
+        "wrapped",
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/auth/sessions",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "authenticate",
+        "wrapped",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/switch-organization",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "authenticate",
+        "wrapped",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/verify-email",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clean-com/cases/:caseId/audit",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clean-com/cases/:caseId/layers/:layerId/features",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clean-com/cases",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/comparisons/:id/export",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/comparisons/:id/project",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/comparisons/:id/reproducibility",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/comparisons/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/comparisons/studies/:id/recalculate",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/comparisons/studies/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/comparisons/studies/preview",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/comparisons/studies",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/comparisons/studies",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/comparisons",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/comparisons",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/computational/catalog",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "catalog"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/computational/metrics",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/computational/openapi",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/computational/perception/satellite/search",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/computational/perception/sources",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "perceptionSources"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/computational/runs/:id/cancel",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/computational/runs/:id/defense-approval",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/computational/runs/:id/queue",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/computational/runs/:id/repeat",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/computational/runs/:id/reproducibility",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/computational/runs/:id/retry",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/computational/runs/:id/tasks/:task/geojson",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/computational/runs/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/computational/runs/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/computational/runs/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/computational/runs",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/computational/runs",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "rateLimiter",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/feed/:id/comments",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/feed",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/feed",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/geography/autocomplete",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/geography/capabilities",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/geography/elevation",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/geography/geocode",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/geography/profile",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/geography/reverse",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/geography/route-plans/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/geography/route-plans",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/geography/route-plans",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/geography/routes",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/geography/surface",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/georepository/inspect",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/georepository/repositories",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/georepository/repositories",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/georepository/snapshots/:id/link",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/georepository/snapshots/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/georepository/snapshots/from-official",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/georepository/snapshots",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/georepository/snapshots",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/insights/opportunities/:locationId/projects",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/insights/opportunities",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/insights/summary",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/integrations/events/:id/complete",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/events/pending",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/integrations/events",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/integrations/sources/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/sources/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/integrations/sources/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/sources",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/integrations/sources",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/layers/:id/features",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/layers/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/layers",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/locations/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/locations/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/locations/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/locations/nearby",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/locations",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/locations",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/official/context",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/official/layers/:id/features",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/official/layers",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/operational-events/:id/acknowledge",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/operational-events/:id/resolve",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/operational-events/alerts",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/operational-events/summary",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/operational-events",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/operations/analysis/:id/diagnostics",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/operations/business-rules/exceptions",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/operations/business-rules/review",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/operations/business-rules",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/operations/business-rules",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/operations/executions",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/operations/health",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate"
+      ],
+      "handlers": [
+        "wrapped",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/operations/metrics",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/operations/monitor",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/operations/openapi",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "<anonymous>"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/real-estate/portfolio",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/real-estate/properties",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/real-estate/valuations/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/real-estate/valuations/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/real-estate/valuations/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/real-estate/valuations",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/real-estate/valuations",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/recommendation/example",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations/:id/review",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/recommendations/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/recommendations/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/recommendations/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations/from-analysis/:analysisRunId",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/recommendations/summary",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/recommendations",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/retail-zones/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/retail-zones/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/retail-zones/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/retail-zones",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/retail-zones",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/risk-assessments/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/risk-assessments/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/risk-assessments/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/risk-assessments/locations/:locationId/history",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/risk-assessments",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/risk-assessments",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/risk-components/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/risk-components/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/risk-components/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/risk-components",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/risk-components",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/scoring/evaluate",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/scoring/latest/:location_id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/soi/assets/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/assets",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/assets",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/bsie/gi-star",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/bsie/jobs/:id/cancel",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/bsie/jobs/:id/export",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/bsie/jobs/:id/retry",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/bsie/jobs/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/bsie/jobs",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/bsie/jobs",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/bsie/kde",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/bsie/local-moran",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/bsie/methods",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/bsie/moran",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/bsie/recommend",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/bsie/regression",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/bsie/temporal",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/bsie/validate",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/bsie/weights",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/catalog",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/comparisons",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/comparisons",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/configuration",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/soi/configuration",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/soi/crews/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/crews",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/crews",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/soi/fleet/sources/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/fleet/sources",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/fleet/sources",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/fleet/status",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/fleet/vehicles/:id/positions",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/fleet/vehicles/:id/positions",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/geo/autocomplete",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/geo/capabilities",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/geo/elevation",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/geo/geocode",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/geo/profile",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/geo/reverse",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/geo/route-plans/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/geo/route-plans",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/geo/route-plans",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/geo/routes",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/geo/surface",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/historical/cases/:caseId/audit",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/historical/cases/:caseId/layers/:layerId/features",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/historical/cases",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/imports/commit",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/imports/preview",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/soi/incidents/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/incidents",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/incidents",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/operations/:id/assets",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/soi/operations/:id/assets",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/soi/operations/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/operations",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/operations",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/sanitary/alerts/:id/state",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/sanitary/catalog",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/sanitary/climate",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/sanitary/coverage",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/sanitary/dashboard",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/sanitary/events",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/sanitary/executions/:kind/:id/cancel",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/sanitary/executions/:kind/:id/retry",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/sanitary/integrations/:id/status",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/sanitary/integrations/:id/sync",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/sanitary/openapi.json",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/sanitary/optimization/:id/approve",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/sanitary/optimization/:id/compare",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/sanitary/optimization/:id/export",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/sanitary/optimization/:id/reproduce",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/sanitary/optimization/:id/reproducibility",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/sanitary/optimization",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/sanitary/predict",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/sanitary/reports/:id/export",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/sanitary/reports",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/sanitary/resources/:kind/:id/history",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/sanitary/resources/:kind/:id/void",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/sanitary/resources/:kind/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/soi/sanitary/resources/:kind/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/sanitary/resources/:kind",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/sanitary/resources/:kind",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/soi/service-orders/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/service-orders",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/service-orders",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/summary",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/trips/:id/points",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/trips/:id/points",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/soi/trips/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/soi/trips/expired",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/trips/policy",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/trips",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/trips",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/soi/vehicles/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/soi/vehicles",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/soi/vehicles",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/spatial/geocode",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/spatial/ingest/geojson",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/spatial/ingest/remote",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/spatial/intent",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/spatial/jobs",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/spatial/live-context",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/spatial/measure",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/spatial/nearby",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/spatial/reverse-geocode",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/spatial/risk/evaluate",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/spatial/risk/scenario",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/spatial/routes/compute",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/spatial/search",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/spatial/sources/:id/status",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/spatial/sources",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/spatial/sources",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/spatial/status",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/spatial/tiles/:z/:x/:y",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/spatial/weather",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/terrain/analyze",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/terrain/hydrology",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/terrain/profile",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/terrain/surface",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/territorial/dimension-scores",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/territorial/dimension-scores",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/territorial/facilities",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/territorial/facilities",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/territorial/gaps",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/territorial/units/:id/gaps/:gapId/projects",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/territorial/units/:id/gaps/detect",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/territorial/units/:id/gaps",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/territorial/units/:id/index/recompute",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/territorial/units/:id/index",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/territorial/units/:id/simulate",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/territorial/units/:id/simulations",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/territorial/units/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/territorial/units/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/territorial/units/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/territorial/units",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/territorial/units",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped"
+      ],
+      "handlers": [
+        "<anonymous>",
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/users/:id/password",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/users/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/users/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/users/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/users/invitations/:id",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/users/invitations",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/users/invitations",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/users",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/users",
+      "middleware": [
+        "platformSecurity",
+        "<anonymous>",
+        "auditLogger",
+        "<anonymous>",
+        "<anonymous>",
+        "authenticate",
+        "wrapped",
+        "<anonymous>"
+      ],
+      "handlers": [
+        "wrapped"
+      ]
+    }
+  ]
+}

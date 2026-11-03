@@ -66,7 +66,8 @@ app.use('/cleancom', (req, res) => res.status(404).json({ error: 'Archivo intern
 // Serve static files from frontend/dist
 const frontendDistPath = path.join(__dirname, '..', 'frontend', 'dist');
 if (fs.existsSync(frontendDistPath)) {
-  app.use(require('./middleware/frontendStatic').frontendStatic(frontendDistPath));
+  const staticFiles=require('./middleware/frontendStatic').frontendStatic(frontendDistPath);
+  app.use((req,res,next)=>req.backstageApiRequest?next():staticFiles(req,res,next));
 }
 
 app.get('/health', (req, res) => readinessResponse(req, res, getMongoDatabase));
@@ -107,15 +108,18 @@ app.use('/soi/historical', cleanComRoutes);
 app.use('/clean-com', cleanComRoutes);
 app.use('/audit-logs', auditLogsRoutes);
 
-// SPA fallback: serve index.html for non-API routes
+// This endpoint must precede the SPA fallback to remain reachable.
+app.get('/recommendation/example', getExampleRecommendation);
+const spaRoutes=new Set(['/','/login','/signup','/dashboard','/recover-account','/reset-password','/verify-email']);
+// Serve only known SPA locations; an unknown API endpoint is a JSON 404.
 app.get('*', (req, res, next) => {
   // Skip if route starts with /api or already matched
-  if (req.path.startsWith('/api')) {
+  if (req.path.startsWith('/api') || !spaRoutes.has(req.path) || req.backstageApiRequest&&req.path!=='/') {
     return next();
   }
   
   const indexPath = path.join(__dirname, '..', 'frontend', 'dist', 'index.html');
-  if (fs.existsSync(indexPath)) {
+  if (!req.backstageApiRequest&&fs.existsSync(indexPath)) {
     return res.sendFile(indexPath);
   }
   
@@ -180,9 +184,7 @@ app.get('/', (req, res) => {
   });
 });
 
-// Backward compatibility with existing frontend route.
-app.get('/recommendation/example', getExampleRecommendation);
-
+app.use((req,res,next)=>next(new (require('./utils/ApiError'))(404,'La ruta solicitada no está disponible.')));
 app.use(errorHandler);
 
 if (require.main === module) {

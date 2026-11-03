@@ -9,4 +9,8 @@ const me = asyncHandler(async (req,res) => {
 });
 const listOrganizations = asyncHandler(async (req,res) => res.json(await service.getUserMemberships(req.user.user_id)));
 const switchOrganization = asyncHandler(async (req,res) => res.json(await service.switchOrganization(req.user.user_id,req.body?.organization_id)));
-module.exports = { login, register, me, listOrganizations, switchOrganization };
+const updateProfile = asyncHandler(async(req,res)=>res.json(await service.updateOwnProfile(req.user.user_id,req.user.organization_id,req.body||{},req.user)));
+const permissions = asyncHandler(async(req,res)=>res.json(await service.permissions(req.user.user_id,req.user.organization_id)));
+const invitation = method => asyncHandler(async(req,res)=>res.json(await service[method](req.body||{},req.user.user_id,req.user)));
+module.exports = { login, register, me, listOrganizations, switchOrganization, updateProfile, permissions,
+  acceptInvitation:invitation('acceptInvitation'), inspectInvitation:invitation('inspectInvitation'), rejectInvitation:invitation('rejectInvitation') };

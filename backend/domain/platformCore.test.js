@@ -14,16 +14,18 @@ async function setup() {
 }
 test('invitation binds recipient, server role and organization; stores only a hash and requires one explicit acceptance', async () => {
   const { infrastructure, identity, owner, recipient, org, actor } = await setup();
-  const created = await identity.createInvitation({ email: recipient.user.email, role: 'analyst', organization_id: 999, expires_at: '2099-01-01' }, org, actor);
+  await assert.rejects(identity.createInvitation({email:recipient.user.email,role:'analyst',organization_id:999,expires_at:'2099-01-01'},org,actor),{statusCode:400});
+  const created = await identity.createInvitation({email:recipient.user.email,role:'analyst'},org,actor);
   assert.match(created.token, /^[A-Za-z0-9_-]{43}$/);
   assert.equal(created.invitation.token_hash, undefined);
   assert.equal(infrastructure.documents('identity_invitations')[0].token, undefined);
   assert(!JSON.stringify(infrastructure.documents('identity_invitations')).includes(created.token));
   await assert.rejects(identity.acceptInvitation({ token: created.token }, actor), { statusCode: 403 });
-  const accepted = await identity.acceptInvitation({ token: created.token, role: 'admin', organization_id: 999 }, recipient.user.user_id);
+  await assert.rejects(identity.acceptInvitation({token:created.token,role:'admin',organization_id:999},recipient.user.user_id),{statusCode:400});
+  const accepted = await identity.acceptInvitation({token:created.token},recipient.user.user_id);
   assert.equal(accepted.user.organization_id, org); assert.equal(accepted.user.role, 'analyst');
   assert.equal((await identity.me(recipient.user.user_id, recipient.user.organization_id)).role, 'admin');
-  await assert.rejects(identity.acceptInvitation({ token: created.token }, recipient.user.user_id), { statusCode: 410 });
+  const replay=await identity.acceptInvitation({token:created.token},recipient.user.user_id);assert.equal(replay.invitation_replayed,true);assert.equal(replay.user.role,'analyst');
   assert(!(await identity.listInvitations(org)).some(row => row.token_hash || row.token));
   const audit = createMongoAuditService(infrastructure);
   assert.equal((await audit.verifyAuditChain(org)).valid, true);
