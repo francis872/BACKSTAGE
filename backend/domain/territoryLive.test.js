@@ -67,6 +67,12 @@ test('una fuente caída no oculta la otra ni fabrica valores meteorológicos', a
   await service.liveContext(6.2, -75.6);
   assert.equal(requests, 2, 'reutiliza el resultado y la pausa de la fuente caída');
 });
+test('map-only context never requests weather; legacy context still includes it and Airheart can request it separately',async()=>{
+  const urls=[],service=createTerritoryLiveService({fetchImpl:async url=>{urls.push(String(url));return response(String(url).includes('open-meteo')?conditions:{elements:[]});}});
+  const mapOnly=await service.liveContext(5.69,-76.66,1200,{includeWeather:false});assert.equal(mapOnly.weather.status,'not_requested');assert.equal(mapOnly.cartography.status,'available');assert(!urls.some(url=>url.includes('open-meteo')));
+  const legacy=await service.liveContext(5.69,-76.66,1200);assert.equal(legacy.weather.status,'available');assert.equal(urls.filter(url=>url.includes('open-meteo')).length,1);
+  assert.equal((await service.weather(5.69,-76.66)).status,'available');assert.equal(urls.filter(url=>url.includes('open-meteo')).length,1);
+});
 test('consulta una alternativa cartográfica cuando falla la primera y comunica su procedencia', async () => {
   const urls = [];
   const service = createTerritoryLiveService({ fetchImpl: async (url) => {

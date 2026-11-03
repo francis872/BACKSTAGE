@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-11-03T17:30:56.231Z",
+  "base_commit": "a1aca2c",
+  "regressions": [
+    {
+      "file": "origin-browser.json",
+      "passed": 21,
+      "runtime_errors": 0
+    },
+    {
+      "file": "account-security-browser.json",
+      "passed": 13,
+      "runtime_errors": 0
+    },
+    {
+      "file": "identity-continuity-browser.json",
+      "passed": 6,
+      "runtime_errors": 0
+    },
+    {
+      "file": "comparison-regression.json",
+      "passed": 5,
+      "runtime_errors": 0
+    }
+  ],
+  "phase2_checks": 17,
+  "public_source_checks": [
+    {
+      "name": "explicit_public_Nominatim_read",
+      "status": "VALIDADO"
+    },
+    {
+      "name": "official_IGAC_Quibdo",
+      "status": "VALIDADO"
+    },
+    {
+      "name": "weather_OpenMeteo",
+      "status": "VALIDADO"
+    }
+  ],
+  "atlas_validated": false,
+  "production_modified": false
+}

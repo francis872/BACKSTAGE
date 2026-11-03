@@ -20,6 +20,10 @@ const accountSecurityTest=process.argv.includes('--account-security');
 const identityContinuityTest=process.argv.includes('--identity-continuity');
 const identityRequests=[];
 const comparisonRegression=process.argv.includes('--comparisons-regression');
+const explorerVisuals=process.argv.includes('--explorer-phase2-captures');
+const explorerPhase2Test=process.argv.includes('--explorer-phase2')||explorerVisuals;
+const {explorerPhase2Fixture}=await import('./explorer-phase2-fixture.mjs');
+const explorerFixture=explorerPhase2Test?explorerPhase2Fixture():null;
 const {accountSecurityFixture}=await import('./account-security-scenarios.mjs');
 let securityFixture;
 let originGeocodeUnavailable=false;
@@ -27,7 +31,7 @@ const usability=process.argv.includes('--usability');
 const spatial=process.argv.includes('--spatial');
 const engines=process.argv.includes('--engines')||spatial;
 const phase5=process.argv.includes('--phase5')||engines;
-const phase4=identityContinuityTest||accountSecurityTest||originTest||usability||phase5||process.argv.includes('--phase4');
+const phase4=explorerPhase2Test||identityContinuityTest||accountSecurityTest||originTest||usability||phase5||process.argv.includes('--phase4');
 const phase3=phase4||process.argv.includes('--phase3');
 const members=[{user_id:9991,organization_id:9992,name:'Fixture owner',email:'fixture@example.invalid',role:'admin'},{user_id:9993,organization_id:9992,name:'Fixture member',email:'member@example.invalid',role:'analyst'}];
 const invitations=[];
@@ -55,8 +59,8 @@ const server = http.createServer(async (req, res) => {
 server.listen(0, '127.0.0.1');
 await new Promise((resolve) => server.once('listening', resolve));
 const origin = remoteSite?.replace(/\/$/,'')||`http://127.0.0.1:${server.address().port}`;
-const processBrowser = spawn(browser, ['--headless=new', '--disable-gpu', ...(originTest?['--disable-webgl']:[]), '--no-first-run', '--no-default-browser-check', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
-let socket;
+const processBrowser = spawn(browser, ['--headless=new', ...(explorerPhase2Test?['--use-angle=swiftshader','--enable-unsafe-swiftshader']:['--disable-gpu']), ...(originTest?['--disable-webgl']:[]), '--no-first-run', '--no-default-browser-check', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
+let socket,closing=false,cancelPending=()=>{};
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 try {
   let port;
@@ -67,10 +71,13 @@ try {
   await new Promise((resolve) => socket.addEventListener('open', resolve, { once: true }));
   let id = 0;
   const tasks = new Map(), errors = [];
+  cancelPending=()=>{closing=true;for(const task of tasks.values())task.resolve({cancelled:true});tasks.clear();};
+  socket.addEventListener('close',cancelPending);
   let cancelledRequests = 0;
   const call = (method, params = {}) => new Promise((resolve, reject) => {
     const key = ++id;
-    const timeout=setTimeout(()=>{tasks.delete(key);reject(Error(`CDP timeout: ${method}`));},15000);timeout.unref();
+    const budget=explorerPhase2Test?(method==='Page.captureScreenshot'?90000:45000):15000;
+    const timeout=setTimeout(()=>{tasks.delete(key);if(closing)resolve({cancelled:true});else reject(Error(`CDP timeout: ${method}${explorerPhase2Test&&method==='Runtime.evaluate'?' '+String(params.expression).slice(0,180):''}`));},budget);timeout.unref();
     tasks.set(key, { resolve:value=>{clearTimeout(timeout);resolve(value);}, reject:error=>{clearTimeout(timeout);reject(error);} });
     socket.send(JSON.stringify({ id: key, method, params }));
   });
@@ -78,7 +85,14 @@ try {
     const message = JSON.parse(event.data);
     if (message.id) { const task = tasks.get(message.id); tasks.delete(message.id); if (message.error?.message==='Invalid InterceptionId.') {cancelledRequests++;task?.resolve({cancelled:true});} else if (message.error) task?.reject(Error(message.error.message)); else task?.resolve(message.result); return; }
     if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.text + ': ' + (message.params.exceptionDetails.exception?.description || ''));
+    if(message.method==='Page.javascriptDialogOpening'&&message.params.type==='beforeunload')await call('Page.handleJavaScriptDialog',{accept:true});
+    if(explorerPhase2Test&&message.method==='Page.javascriptDialogOpening')console.log('Phase2 dialog: '+message.params.type);
+    if(explorerPhase2Test&&message.method==='Network.responseReceived'){
+      const url=new URL(message.params.response.url);
+      if(['tiles.openfreemap.org','s3.amazonaws.com'].includes(url.hostname))(explorerFixture.publicResponses||=[]).push({host:url.hostname,status:message.params.response.status});
+    }
     if (message.method === 'Fetch.requestPaused') {
+      if(closing)return;
       const { requestId, request } = message.params;
       const url = new URL(request.url);
       if (url.pathname.startsWith('/api/')) {
@@ -86,12 +100,14 @@ try {
         const endpoint = url.pathname.replace('/api', '');
         if(identityContinuityTest)identityRequests.push({endpoint,method:request.method});
         const securityReply=accountSecurityTest?securityFixture.reply(endpoint,request.method,request.postData):null;
-        if(securityReply){body=securityReply.body;status=securityReply.status;}
+        const explorerReply=explorerPhase2Test?await explorerFixture.reply(endpoint,request,url):null;
+        if(explorerReply){body=explorerReply.body;status=explorerReply.status;}
+        else if(securityReply){body=securityReply.body;status=securityReply.status;}
         else if((originTest||identityContinuityTest)&&endpoint==='/auth/me'&&request.method==='PATCH'){Object.assign(user,JSON.parse(request.postData));body=user;}
         else if(identityContinuityTest&&endpoint==='/auth/login')body={token:'identity-continuity-fixture',user};
         else if(identityContinuityTest&&endpoint==='/auth/invitations/reject')body={status:'declined'};
         else if(identityContinuityTest&&endpoint==='/operations/health')body={status:'healthy',components:{mongodb:{status:'connected',latency_ms:1},supervisor:{status:'idle',cycles:0,errors:0},auto_recovery:{status:'idle',success_rate_pct:null}}};
-        else if(originTest&&endpoint==='/analysis/projects'&&request.method==='POST'){const input=JSON.parse(request.postData);const project={analysis_run_id:projects.length+1,organization_id:user.organization_id,project_name:input.project_name,city:input.city,status:'pending',metadata:{analysis_type:'operational_project',territory:input.territory,analysis_context:input.analysis_context}};projects.push(project);body=project;status=201;}
+        else if((originTest||explorerPhase2Test)&&endpoint==='/analysis/projects'&&request.method==='POST'){const input=JSON.parse(request.postData);const project={analysis_run_id:projects.length+1,organization_id:user.organization_id,project_name:input.project_name,city:input.city,status:'pending',metadata:{analysis_type:'operational_project',territory:input.territory,analysis_context:input.analysis_context}};projects.push(project);body=project;status=201;}
         else if(originTest&&endpoint==='/geography/geocode'){if(originGeocodeUnavailable){body={error:'Error interno del servidor.'};status=503;}else body={results:[{id:'declared-fixture',name:'Geographic fixture',displayName:'Declared geographic fixture, not real Quibdó',coordinates:[0,0],country:'Fixture',source:{name:'Declared test provider',license:'Fixture only'}}]};}
         else if(originTest&&endpoint==='/feed'&&request.method==='POST'){const input=JSON.parse(request.postData);const row={...input,operational_event_id:feedPosts.length+1,created_at:new Date().toISOString(),author_name:user.name,comments:[]};feedPosts.unshift(row);body=row;status=201;}
         else if(originTest&&endpoint==='/feed'){body={data:feedPosts};}
@@ -146,7 +162,8 @@ try {
         else if(endpoint==='/analysis/operations'||/\/analysis\/\d+\/candidates$/.test(endpoint))body=[];
         else if (['/locations','/real-estate/properties','/retail-zones','/territorial/units','/insights/opportunities','/risk-assessments','/spatial/sources','/spatial/jobs'].includes(endpoint)) body = [];
         await call('Fetch.fulfillRequest', { requestId, responseCode: status, responseHeaders: [{ name: 'Content-Type', value: 'application/json' }], body: Buffer.from(JSON.stringify(body)).toString('base64') });
-      } else if (!request.url.startsWith(origin)) await call('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
+      } else if(explorerPhase2Test&&['tiles.openfreemap.org','s3.amazonaws.com'].includes(url.hostname))await call('Fetch.continueRequest',{requestId});
+      else if (!request.url.startsWith(origin)) await call('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
       else await call('Fetch.continueRequest', { requestId });
     }
   });
@@ -154,9 +171,11 @@ try {
   if(identityContinuityTest)Object.assign(user,{organization_id:null,organization_name:null,role:null,memberships:[],technical_permissions:[]});
   securityFixture=accountSecurityFixture(user);
   await call('Runtime.enable'); await call('Page.enable');
+  if(explorerPhase2Test)await call('Network.enable');
   await call('Fetch.enable', { patterns: [{ urlPattern: '*' }] });
   const isolatedSocket = phase4 ? `window.WebSocket=class {constructor(){this.readyState=3;this.timer=setTimeout(()=>this.onerror?.(new Event('error')),0);}close(){clearTimeout(this.timer);}};` : '';
-  const bootScript=await call('Page.addScriptToEvaluateOnNewDocument', { source: `${isolatedSocket}localStorage.setItem('backstage_token','isolated-fixture');localStorage.setItem('backstage_user',${JSON.stringify(JSON.stringify(user))});` });
+  const deviceFixture=explorerPhase2Test?`window.__phase2DeviceRequests=0;Object.defineProperty(navigator,'geolocation',{value:{getCurrentPosition(success){window.__phase2DeviceRequests++;setTimeout(()=>success({coords:{longitude:-76.658,latitude:5.691,accuracy:25},timestamp:Date.now()}),20);},clearWatch(){}},configurable:true});`:'';
+  const bootScript=await call('Page.addScriptToEvaluateOnNewDocument', { source: `if(location.origin===${JSON.stringify(origin)}){${isolatedSocket}${deviceFixture}localStorage.setItem('backstage_token','isolated-fixture');localStorage.setItem('backstage_user',${JSON.stringify(JSON.stringify(user))});}` });
   const evaluate = async (expression) => {
     const result = await call('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
     if (result.exceptionDetails) throw Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
@@ -174,7 +193,9 @@ try {
     await call('Input.dispatchKeyEvent',{type:'keyDown',key,code:key,windowsVirtualKeyCode:keyCode,modifiers,...(key==='Enter'?{text:'\r',unmodifiedText:'\r'}:{})});
     await call('Input.dispatchKeyEvent',{type:'keyUp',key,code:key,windowsVirtualKeyCode:keyCode,modifiers});
   };
-  if(identityContinuityTest){const{runIdentityContinuityScenarios}=await import('./identity-continuity-scenarios.mjs');await runIdentityContinuityScenarios({call,evaluate,until,pause,origin,errors,click,user,requests:identityRequests});}
+  if(explorerVisuals){const{runExplorerPhase2Captures}=await import('./explorer-phase2-captures.mjs');await runExplorerPhase2Captures({call,evaluate,pause,origin,errors,user,fixture:explorerFixture});}
+  else if(explorerPhase2Test){const{runExplorerPhase2Scenarios}=await import('./explorer-phase2-scenarios.mjs');await runExplorerPhase2Scenarios({call,evaluate,until,pause,origin,errors,click,fixture:explorerFixture,projects});}
+  else if(identityContinuityTest){const{runIdentityContinuityScenarios}=await import('./identity-continuity-scenarios.mjs');await runIdentityContinuityScenarios({call,evaluate,until,pause,origin,errors,click,user,requests:identityRequests});}
   else if(comparisonRegression){const {runComparisonRegression}=await import('./comparison-regression-scenarios.mjs');await runComparisonRegression({call,evaluate,until,pause,origin,errors,click,assets,snapshots});}
   else if(originTest){const {runOriginScenarios}=await import('./origin-browser-scenarios.mjs');await runOriginScenarios({call,evaluate,until,pause,origin,errors,user,setGeocodeUnavailable:value=>{originGeocodeUnavailable=value;}});}
   else if(accountSecurityTest){const {runAccountSecurityScenarios}=await import('./account-security-scenarios.mjs');await runAccountSecurityScenarios({call,evaluate,until,pause,origin,errors,user,fixture:securityFixture,bootScript});}
@@ -567,8 +588,9 @@ try {
   await fs.writeFile(fileURLToPath(new URL(usability?'../../docs/backstage-2.0/evidence/usability-browser.json':spatial?'../../docs/backstage-2.0/evidence/phase-5-spatial-browser.json':engines?'../../docs/backstage-2.0/evidence/phase-5-engines-browser.json':phase5?'../../docs/backstage-2.0/evidence/phase-5-browser.json':phase4?'../../docs/backstage-2.0/evidence/phase-4-browser.json':phase3?'../../docs/backstage-2.0/evidence/phase-3-browser.json':phase2?'../../docs/backstage-2.0/evidence/phase-2-browser.json':remoteSite?'../../docs/evidence/soi-cloud-ui.json':'../../docs/evidence/soi-browser-smoke.json',import.meta.url)),JSON.stringify(report,null,2),'utf8');
   console.log(JSON.stringify(report));
   }
-  await call('Browser.close').catch(() => {});
+  cancelPending();await call('Browser.close').catch(() => {});
 } finally {
+  cancelPending();
   socket?.close(); processBrowser.kill(); server.close();
   // Generated browser profile remains under the OS temp directory; no recursive deletion.
 }

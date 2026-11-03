@@ -1,0 +1,10 @@
+
+> backstage-intelligence-frontend@3.1.0 test:explorer-visuals
+> node scripts/soi-browser-smoke.mjs --explorer-phase2-captures
+
+Visual artifact: explorer-panel-320
+Visual artifact: explorer-panel-390
+Visual artifact: explorer-panel-768
+Visual artifact: explorer-panel-1440
+Visual artifact: explorer-panel-1920
+Visual artifact: explorer-map-recovered

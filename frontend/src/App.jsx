@@ -1,5 +1,4 @@
 import { contextFromProject, restoreValidatedProjectContext } from './lib/projectContext.mjs';
-import TerritoryLiveBar from './components/TerritoryLiveBar';
 import { mergeOperationalContext } from './lib/territory';
 import { useMobileNavigation } from './lib/useMobileNavigation';
 import { lazy, Suspense, useState, useEffect, useMemo, useRef, Component } from 'react';
@@ -38,7 +37,7 @@ import AuditLogsAdmin from './pages/AuditLogsAdmin';
 import ProbabilityEngine from './pages/ProbabilityEngine';
 
 import { apiRequest } from './lib/api';
-import { clearSession, establishSession, getSessionUser, getSessionToken, setSession, getBrowserValue } from './lib/auth';
+import { clearSession, establishSession, getSessionUser, getSessionToken, setSession, getBrowserValue, setBrowserValue } from './lib/auth';
 import { clearStoredOperationalContext, getStoredOperationalContext, setStoredOperationalContext, historySafeOperationalContext } from './lib/operationalContext';
 
 const TerritorialExplorer = lazy(() => import('./pages/NativeTerritorialExplorer'));
@@ -154,6 +153,7 @@ const BackstageApp = () => {
     setShowPassword(false);
   }, [location.pathname]);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [navigationCollapsed,setNavigationCollapsed]=useState(()=>getBrowserValue('backstage:navigation-collapsed')==='true');
   const { isMobile, triggerRef, panelRef } = useMobileNavigation(mobileNavOpen, () => setMobileNavOpen(false));
   const [organizationSettingsView, setOrganizationSettingsView] = useState('overview');
   useEffect(() => {
@@ -589,7 +589,7 @@ const BackstageApp = () => {
   }
 
   return (
-    <div className="app shell origin-shell">
+    <div className={`app shell origin-shell ${navigationCollapsed?'navigation-collapsed':''}`}>
       <a className="ui-skip-link" href="#backstage-main">Saltar al contenido principal</a>
       <button
         type="button"
@@ -609,6 +609,7 @@ const BackstageApp = () => {
           <p className="eyebrow">Origin</p>
           <h1>BACKSTAGE</h1>
         </div>
+        <button type="button" className="secondary navigation-fold" aria-label={navigationCollapsed?'Expandir navegación':'Plegar navegación'} aria-expanded={!navigationCollapsed} onClick={()=>setNavigationCollapsed(old=>{const next=!old;setBrowserValue('backstage:navigation-collapsed',String(next));return next;})}>{navigationCollapsed?'»':'«'}</button>
         <nav className="side-menu" aria-label="Navegación principal">
           {Object.entries(groupedMenu).map(([group, entries]) => (
             <div key={group} className="menu-group">
@@ -621,12 +622,15 @@ const BackstageApp = () => {
                   disabled={!hasOrganization && ['territorial-explorer','feed'].includes(item.key)}
                   className={primaryPage(activePage) === item.key ? 'active' : ''}
                   aria-current={primaryPage(activePage) === item.key ? 'page' : undefined}
+                  aria-label={item.label}
+                  title={navigationCollapsed?item.label:undefined}
+                  data-nav-icon={{'territorial-explorer':'◎',feed:'≡',profile:'○','organization-settings':'▦'}[item.key]}
                   onClick={() => {
                     navigateOperational(item.key);
                     setMobileNavOpen(false);
                   }}
                 >
-                  {item.label}
+                  <span className="navigation-label">{item.label}</span>
                 </button>
                 ))}
             </div>
@@ -637,9 +641,7 @@ const BackstageApp = () => {
       <main id="backstage-main" tabIndex={-1} inert={isMobile && mobileNavOpen ? '' : undefined} className="content-panel" key={`${sessionUser.user_id}:${sessionUser.organization_id}`}>
         <header className="origin-topbar"><div><strong>BACKSTAGE</strong><span>{sessionUser.organization_name || 'Cuenta personal'}</span></div></header>
         {hasOrganization && <div hidden={!isExplorerPage(activePage)} className="explorer-workspace-frame">
-          <TerritoryLiveBar compact operationalContext={operationalContext} onSelect={territory=>navigateOperational('territorial-explorer',{territory,preserveProject:true})} onOpenProject={project=>navigateOperational('portfolio-projects',contextFromProject(project,sessionUser.organization_id))}/>
-          {contextError && <div role="alert" className="message"><p>{contextError}</p><button type="button" onClick={()=>setContextRetry(v=>v+1)}>Recuperar proyecto</button></div>}
-          <ExplorerWorkspace page={isExplorerPage(activePage)?activePage:'territorial-explorer'} context={operationalContext} user={sessionUser} onNavigate={navigateOperational} onCameraChange={mapContext=>{setOperationalContext(old=>{const next={...old,organization_id:sessionUser.organization_id,mapContext};setStoredOperationalContext(next);return next;});}} panel={isExplorerPage(activePage)?renderPage():null}/>
+          <ExplorerWorkspace active={isExplorerPage(activePage)} page={isExplorerPage(activePage)?activePage:'territorial-explorer'} context={operationalContext} user={sessionUser} contextError={contextError} onRetry={()=>setContextRetry(v=>v+1)} onNavigate={navigateOperational} onCameraChange={mapContext=>{setOperationalContext(old=>{const next={...old,organization_id:sessionUser.organization_id,mapContext};setStoredOperationalContext(next);return next;});}} panel={isExplorerPage(activePage)?renderPage():null}/>
         </div>}
         {(!hasOrganization || !isExplorerPage(activePage))&&<div className="origin-account-content"><CapabilityBoundary name={activePage} resetKey={activePage}>{renderPage()}</CapabilityBoundary></div>}
 

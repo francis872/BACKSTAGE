@@ -1,0 +1,68 @@
+{
+  "checked_at": "2026-11-03T00:35:43.847Z",
+  "mode": "real_built_React_and_MapLibre_WebGL_public_cartography_isolated_application_API_and_synthetic_DEM",
+  "checks": [
+    {
+      "view": "2D",
+      "canvas_webgl2": true,
+      "button_selected": true,
+      "surface_requests_so_far": 1
+    },
+    {
+      "view": "3D",
+      "canvas_webgl2": true,
+      "button_selected": true,
+      "surface_requests_so_far": 2
+    },
+    {
+      "view": "Globo",
+      "canvas_webgl2": true,
+      "button_selected": true,
+      "surface_requests_so_far": 2
+    }
+  ],
+  "surface_requests": [
+    {
+      "bbox": [
+        -111.09375,
+        -51.81825044444756,
+        111.09375000000085,
+        70.73833687067466
+      ],
+      "status": 200,
+      "fixture": true
+    },
+    {
+      "bbox": [
+        -180,
+        -63.36247065251122,
+        180,
+        85
+      ],
+      "status": 200,
+      "fixture": true
+    },
+    {
+      "bbox": [
+        -180,
+        -58.45310531245724,
+        180,
+        85
+      ],
+      "status": 200,
+      "fixture": true
+    }
+  ],
+  "synthetic_dem_upstream_calls": 2,
+  "real_runtime_exceptions": [],
+  "public_cartography_responses": {
+    "tiles.openfreemap.org:200": 27,
+    "s3.amazonaws.com:200": 18
+  },
+  "atlas_writes": 0,
+  "mutation_attempts": 0,
+  "live_application_dem_certified": false,
+  "polar_clamp_exercised": true,
+  "production_or_preview_modified": false,
+  "screenshot_status": "captured"
+}

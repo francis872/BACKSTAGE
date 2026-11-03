@@ -1,3 +1,9 @@
+# Explorador contextual: revisión de Fase 2 · 3 de noviembre de 2026
+
+Una herramienta principal visible y recuperación compacta de minimizadas; cuatro destinos, barra plegable y mapa completo. Se conservan borradores y criterios al cambiar herramientas, con aviso antes de cerrar una edición. Búsqueda, ubicación del dispositivo y meteorología se abren de forma independiente. Las pruebas comprueban cinco anchuras y el estado del mapa; las capturas y sus datos de prueba están identificados. La aceptación humana y la ubicación física del dispositivo siguen pendientes. **Cambios locales, sin despliegue y sin iniciar Fase 3.** [Antes/después, pruebas y límites](../explorer-phase2/2026-11-02/REPORT.md).
+
+---
+
 # Cuenta e invitaciones de Core API ? 2 de noviembre de 2026
 
 La navegaci?n conserva Explorador Territorial, Feed, Cuenta y Organizaci?n. Se retiraron los accesos duplicados de la cabecera y el diagn?stico t?cnico de la administraci?n organizacional. Una cuenta sin membres?as mantiene su perfil e invitaciones y no monta herramientas organizacionales. El rechazo de invitaci?n deja un resultado visible; su token permanece solo en memoria. Pasaron seis comprobaciones espec?ficas en Chrome local y los recorridos anteriores de Explorador, comparador y seguridad de cuenta. Son pruebas con API interceptada declarada; la aceptaci?n humana y validaci?n remota del c?digo nuevo siguen pendientes. **Sin despliegue ni cambios de producci?n.** [Capturas y alcance](../core-api/2026-11-02/REPORT.md).

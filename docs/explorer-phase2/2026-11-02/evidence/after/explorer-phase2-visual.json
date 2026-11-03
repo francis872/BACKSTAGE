@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-11-03T17:25:16.303Z",
+  "mode": "clean_page_per_viewport_real_WebGL_and_public_cartography_isolated_application_API",
+  "snapshots": [
+    {
+      "file": "explorer-panel-320.png",
+      "css_width": 320,
+      "css_height": 1000,
+      "device_pixel_ratio": 1,
+      "bytes": 181912
+    },
+    {
+      "file": "explorer-panel-390.png",
+      "css_width": 390,
+      "css_height": 1000,
+      "device_pixel_ratio": 1,
+      "bytes": 220002
+    },
+    {
+      "file": "explorer-panel-768.png",
+      "css_width": 768,
+      "css_height": 1000,
+      "device_pixel_ratio": 1,
+      "bytes": 393469
+    },
+    {
+      "file": "explorer-panel-1440.png",
+      "css_width": 1440,
+      "css_height": 1000,
+      "device_pixel_ratio": 1,
+      "bytes": 903646
+    },
+    {
+      "file": "explorer-panel-1920.png",
+      "css_width": 1920,
+      "css_height": 1000,
+      "device_pixel_ratio": 0.75,
+      "bytes": 709779
+    },
+    {
+      "file": "explorer-map-recovered.png",
+      "css_width": 1920,
+      "css_height": 1000,
+      "device_pixel_ratio": 0.75,
+      "bytes": 925533
+    }
+  ],
+  "runtime_errors": [],
+  "application_context": "Declared Quibdo fixture; no Atlas records",
+  "wide_capture_note": "1920 CSS px rasterized at pixel ratio 0.75; other viewports use ratio 1",
+  "production_modified": false
+}

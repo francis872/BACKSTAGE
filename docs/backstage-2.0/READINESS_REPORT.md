@@ -1,3 +1,9 @@
+# Fase 2 del Explorador: revisión local · 3 de noviembre de 2026
+
+Gestor contextual, navegación plegable, borradores conservados, búsqueda/dispositivo/clima independientes y controles cartográficos reorganizados. Pasaron 531 pruebas backend, 70 frontend y 62 comprobaciones de navegador (45 de regresión y 17 específicas), con las limitaciones de fixtures y fuentes públicas declaradas. Se verificaron lecturas reales IGAC, Open-Meteo y Nominatim. Autocompletado Mapbox y persistencia Atlas de esta rama siguen pendientes de comprobación autorizada. **NO APTO PARA PRODUCCIÓN. Sin despliegue ni publicación GitHub; Fase 3 no iniciada.** [Informe, clasificación, evidencias y preparación GIO](../explorer-phase2/2026-11-02/REPORT.md).
+
+---
+
 # Core API: identidad y permisos ? 2 de noviembre de 2026
 
 Incremento local: cuenta personal conservada al retirar membres?as, invitaciones con inspecci?n/rechazo y registro en organizaci?n invitante, permisos t?cnicos separados y contratos actualizados. Pasaron 530 pruebas backend y 59 frontend; una ruta externa optativa fue omitida. Cuatro recorridos de navegador con fixtures suman 45 comprobaciones. La nueva rama no est? desplegada ni validada todav?a en Atlas; el Preview anterior conserva su c?digo. **NO APTO PARA PRODUCCI?N.** [Informe, matriz, evidencias y pendientes](../core-api/2026-11-02/REPORT.md).

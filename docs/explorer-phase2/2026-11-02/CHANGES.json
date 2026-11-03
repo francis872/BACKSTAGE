@@ -1,0 +1,119 @@
+{
+  "checked_at": "2026-11-03T17:30:56.391Z",
+  "base_commit": "a1aca2c9885a67f7cd1e779fe76601d04c3abf6c",
+  "branch": "explorer/phase2-20261102",
+  "files": [
+    {
+      "path": "backend/controllers/territoryLive.controller.js",
+      "sha256": "2ed708974e29d45a81103be155165d4317a6464e8ecf572bde74b8a411275a6a"
+    },
+    {
+      "path": "backend/domain/territoryLive.test.js",
+      "sha256": "77451af2e45c418ef6c03751125d7e59cbfdfd527ae7d6116e54807b48a81bca"
+    },
+    {
+      "path": "backend/scripts/verify-explorer-public-sources.js",
+      "sha256": "b6874885ee6ec63e6464ce7b18ab5a2a0e4120bffc280862e0d7f63155f8f52f"
+    },
+    {
+      "path": "backend/services/territoryLive.service.js",
+      "sha256": "00201d4cad40ea7d933409b0661ae301bbb25e588df5d1c40f289f0fb329f27f"
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "302343ee35e0693dfb25fe0e883d70c9635ef4a7ab966c75c6b3134c6483e049"
+    },
+    {
+      "path": "frontend/scripts/explorer-phase2-captures.mjs",
+      "sha256": "15dea0a0b6881275c8c8cf80ae99f6f7f6f9bf59cd7c4a820ee6cbecaad124ca"
+    },
+    {
+      "path": "frontend/scripts/explorer-phase2-fixture.mjs",
+      "sha256": "668700d468ac0e66d319757169f4aa01d24f3e9f99edc2b7c2d54b51f7c0801a"
+    },
+    {
+      "path": "frontend/scripts/explorer-phase2-scenarios.mjs",
+      "sha256": "a1f17c8b32072b349ccb4b8daeb279497a3f97935cd1a96edf3001df4d43c770"
+    },
+    {
+      "path": "frontend/scripts/origin-browser-scenarios.mjs",
+      "sha256": "1d353a3ad695598b5a21391e521be4114b92049666bed1f841dbc9514cd8f716"
+    },
+    {
+      "path": "frontend/scripts/soi-browser-smoke.mjs",
+      "sha256": "b143388d9fb53646cd4736a42b4680ac005de92afe72ff9e007016623fe7a6dc"
+    },
+    {
+      "path": "frontend/src/App.jsx",
+      "sha256": "b5d9bfd6a43a76007e9e228a5db273479f73eca00098f9a8ec310710f74d20df"
+    },
+    {
+      "path": "frontend/src/components/ExplorerPanels.jsx",
+      "sha256": "d1587d2e96d5f80eef7e8be3f9b21fcfaf0964157ddefb693ee6f8988dbf692b"
+    },
+    {
+      "path": "frontend/src/components/ExplorerWorkspace.jsx",
+      "sha256": "7be64a99373b9b15c7522cf7bfc0c67e677385391ac74f848a7cfc359e7b2f9a"
+    },
+    {
+      "path": "frontend/src/components/MapDrawingTools.jsx",
+      "sha256": "927cb6cfe1be67adbe0d83e1ea4044652e9d27402b8ebba28952c362093f9bbe"
+    },
+    {
+      "path": "frontend/src/components/MapLayerControl.jsx",
+      "sha256": "ddb03b628003e215c000c8800963718c04897cc3f3cc170adf31f242f0f56da4"
+    },
+    {
+      "path": "frontend/src/components/OfficialSelectionPanel.jsx",
+      "sha256": "e97c3fe93091ea4c818e67a1a19f45d4069865be28c26b2e2c2d6036eadf7356"
+    },
+    {
+      "path": "frontend/src/components/TerritoryLive.css",
+      "sha256": "25e3f706b4a8b81cd937c2f294797a3679e9e4dbd661cd7edce851e08c380f97"
+    },
+    {
+      "path": "frontend/src/components/TerritoryLiveBar.jsx",
+      "sha256": "2d746546c5a14726397ab7a1d7843c7d490ff3d7e2b7943c0f00e33d62016f5c"
+    },
+    {
+      "path": "frontend/src/lib/deviceLocation.mjs",
+      "sha256": "453b2b36adc0c3473b4f7a9d3849662852eb348748c71d283eb63e8776cda13a"
+    },
+    {
+      "path": "frontend/src/lib/explorerPanels.mjs",
+      "sha256": "9c79f0cb8bfec7c0d94d49da8362fc3195b3ddd62e4eadf3c869811c4d4643a6"
+    },
+    {
+      "path": "frontend/src/lib/mapDrawing.mjs",
+      "sha256": "89aa542068699ba809f144d6fd248bd9a6d600a8937970de7b3cfa96218ac5d6"
+    },
+    {
+      "path": "frontend/src/lib/mapPresentation.mjs",
+      "sha256": "fa580d274110c85bdd65f78c880373854a9f55adaa1d77143c9e8c7f7dd18543"
+    },
+    {
+      "path": "frontend/src/pages/NativeTerritorialExplorer.jsx",
+      "sha256": "e3802c0d8cbad0366fc70d5ab45910f0aa0c93e6c2cbb6e2e6fd6b27230e7d93"
+    },
+    {
+      "path": "frontend/src/styles/explorerSurface.css",
+      "sha256": "d21b107603bf42c39451ff2dd658bd487d29c48cd6242543e6e46c46d6f6b4af"
+    },
+    {
+      "path": "frontend/tests/deviceLocation.test.mjs",
+      "sha256": "f66a2e024a3e9ef0d4d47aca1dbc1f318216058035543f0de91cb6890668180f"
+    },
+    {
+      "path": "frontend/tests/explorerPanels.test.mjs",
+      "sha256": "5a5910e741beb7998b45bfae8b0beb5642747332a87365b497c7790e9ec95ffa"
+    },
+    {
+      "path": "frontend/tests/mapPresentationDrawing.test.mjs",
+      "sha256": "e34fdb2c323b6ae6c8481d5c249dfe545564a998a93096f38cdb8a8820e617d2"
+    },
+    {
+      "path": "frontend/tests/territorialSearchRendering.test.mjs",
+      "sha256": "784dd6e472d74a0467c374e545773c7d955dc92a9eb9cb838d3840022a36e0c7"
+    }
+  ]
+}

@@ -102,10 +102,10 @@ function createTerritoryLiveService({ fetchImpl = globalThis.fetch, now = Date.n
         source: { name: 'OpenStreetMap · Overpass', url: 'https://www.openstreetmap.org/copyright', providerUrl, license: 'ODbL 1.0' } };
     });
   }
-  async function liveContext(lat, lng, radius) {
+  async function liveContext(lat, lng, radius, {includeWeather=true}={}) {
     const coordinates = validateCoordinates(lat, lng);
     if (radius !== undefined && (!Number.isFinite(Number(radius)) || Number(radius) < 100 || Number(radius) > 5000)) throw new ApiError(400, 'El radio debe estar entre 100 y 5000 metros.');
-    const outcomes = await Promise.allSettled([weather(lat, lng), mapContext(lat, lng, radius)]);
+    const outcomes = await Promise.allSettled([includeWeather?weather(lat, lng):Promise.resolve({status:'not_requested'}), mapContext(lat, lng, radius)]);
     const section = (result) => result.status === 'fulfilled' ? result.value : { status: 'unavailable', message: 'La fuente no respondió. Puedes volver a consultar.' };
     return { coordinates, fetchedAt: new Date(now()).toISOString(), weather: section(outcomes[0]), cartography: section(outcomes[1]) };
   }

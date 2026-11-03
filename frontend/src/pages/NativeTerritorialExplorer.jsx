@@ -23,6 +23,8 @@ import './NativeTerritorialExplorer.css';
 import CommunityKnowledgePanel from '../components/CommunityKnowledgePanel';
 import OfficialSelectionPanel from '../components/OfficialSelectionPanel';
 import {useOfficialMapLayers} from '../lib/useOfficialMapLayers';
+import {ExplorerPanel,useExplorerPanels} from '../components/ExplorerPanels';
+import {terrainPreferences,effectiveTerrainMode,captureMapCamera} from '../lib/mapPresentation.mjs';
 
 maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
@@ -88,10 +90,10 @@ function contoursToGeoJSON(terrain) {
       }))),
   };
 }
-function applyTerrainMode(map, mode) {
+function applyTerrainMode(map, mode, exaggeration=1) {
   map.setLayoutProperty('backstage-terrain-fill', 'visibility', ['relief', 'slope'].includes(mode) ? 'visible' : 'none');
   map.setLayoutProperty('backstage-terrain-3d', 'visibility', 'none');
-  if (map.getSource('soi-dem')) map.setTerrain(mode === '3d' ? { source: 'soi-dem', exaggeration: 1 } : null);
+  if (map.getSource('soi-dem')) map.setTerrain(mode === '3d' ? { source: 'soi-dem', exaggeration } : null);
   map.setLayoutProperty('backstage-buildings-3d', 'visibility', mode === '3d' ? 'visible' : 'none');
   map.setLayoutProperty('backstage-contour-lines', 'visibility', ['contours', '3d'].includes(mode) ? 'visible' : 'none');
   map.setLayoutProperty('backstage-contour-labels', 'visibility', ['contours', '3d'].includes(mode) ? 'visible' : 'none');
@@ -346,7 +348,11 @@ function addBackstageLayers(map) {
 }
 
 function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialData, onNavigate, embedded = false, onCameraChange, economicOverlay, datasetOverlay, onSnapshot, studySelectionEnabled=false, workspacePage='territorial-explorer' }) {
-  const studyEnabledRef=useRef(studySelectionEnabled);studyEnabledRef.current=studySelectionEnabled;
+  const panels=useExplorerPanels(),panelsRef=useRef(panels);panelsRef.current=panels;
+  const studyInteractive=studySelectionEnabled&&(!panels.managed||panels.isVisible('portfolio-comparator'));
+  const studyEnabledRef=useRef(studyInteractive);studyEnabledRef.current=studyInteractive;
+  const drawingActiveRef=useRef(false);
+  const pickerActive=(context,key)=>Boolean(context?.[key])&&(!panelsRef.current.managed||panelsRef.current.isVisible(({projectPicker:'portfolio-projects',assetPicker:'portfolio-assets',candidatePicker:'portfolio-comparator',soiPicker:context?.returnPage||'soi'})[key]));
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const terrainRef = useRef(null);
@@ -374,7 +380,9 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
   const analysisTerrain = terrain?.parts ? terrain.parts[terrainPartIndex] || terrain.parts[0] : terrain;
   const [terrainLoading, setTerrainLoading] = useState(true);
   const [terrainError, setTerrainError] = useState('');
-  const [terrainMode, setTerrainMode] = useState('none');
+  const [terrainMode, setTerrainMode] = useState(()=>terrainPreferences(operationalContext?.mapContext).mode);
+  const [terrainExaggeration,setTerrainExaggeration]=useState(()=>terrainPreferences(operationalContext?.mapContext).exaggeration);
+  const exaggerationRef=useRef(terrainExaggeration);exaggerationRef.current=terrainExaggeration;
   const [dataZoom, setDataZoom] = useState(8);
   const [visibleFeatureCount, setVisibleFeatureCount] = useState(0);
   const [catalogRevision, setCatalogRevision] = useState(0);
@@ -384,6 +392,7 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
   const [mapError, setMapError] = useState('');
   const [mapAttempt, setMapAttempt] = useState(0);
   const [mapView, setMapView] = useState(operationalContext?.mapView || '2d');
+  const viewRef=useRef(mapView);viewRef.current=mapView;terrainModeRef.current=terrainMode;
   const [projects, setProjects] = useState([]);
   const [hoverName, setHoverName] = useState('');
   const propertyLayer = useLiveResource(`${PROPERTY_LAYER_PATH}/geojson`, 60000);
@@ -391,8 +400,15 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
   const officialLayers=useOfficialMapLayers(mapRef,mapReady,layerValues,geocodingViewbox,user.organization_id,datasetOverlay);
   const officialGeometry=studySelectionEnabled?operationalContext?.territorialStudy?.selections?.at(-1)?.geometry:selected?.geometry||operationalContext?.territory?.geometry;
   useEffect(()=>{setMapView(operationalContext?.mapView||'2d');},[operationalContext?.mapView]);
+  useEffect(()=>{const preferences=terrainPreferences(operationalContext?.mapContext);setTerrainMode(preferences.mode);setTerrainExaggeration(preferences.exaggeration);},[operationalContext?.mapContext?.terrainMode,operationalContext?.mapContext?.terrainExaggeration]);
   operationalContextRef.current = operationalContext;
   onNavigateRef.current = onNavigate;
+  const changeTerrain=(mode,exaggeration=terrainExaggeration)=>{
+    const preferences=terrainPreferences({terrainMode:mode,terrainExaggeration:exaggeration});
+    setTerrainMode(preferences.mode);setTerrainExaggeration(preferences.exaggeration);terrainModeRef.current=preferences.mode;exaggerationRef.current=preferences.exaggeration;
+    const camera=mapRef.current?captureMapCamera(mapRef.current,preferences):{...(operationalContext?.mapContext||{center:mapCenter,zoom:12}),terrainMode:preferences.mode,terrainExaggeration:preferences.exaggeration};
+    mapContextRef.current=camera;onNavigateRef.current?.(workspacePage,{mapContext:camera,replaceWorkspace:true});
+  };
 
   const activateTerritory = (item, coordinate) => {
     if (!item || !Array.isArray(coordinate) || coordinate.length < 2) return;
@@ -443,6 +459,7 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
       mapContext,
     };
     onNavigateRef.current?.('territorial-explorer', nextContext);
+    if(panelsRef.current.managed)panelsRef.current.openPanel('selection-info',{navigate:false});
   };
 
   const createTerritoryProject = async () => {
@@ -497,6 +514,7 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
       bearing: operationalContextRef.current?.mapContext?.bearing || 0,
       renderWorldCopies: false,
       attributionControl: false,
+      locale:{'NavigationControl.ZoomIn':'Acercar','NavigationControl.ZoomOut':'Alejar','NavigationControl.ResetBearing':'Arrastra para rotar; pulsa para orientar al norte','AttributionControl.ToggleAttribution':'Mostrar u ocultar las fuentes del mapa'},
       canvasContextAttributes: { antialias: true },
     }); } catch {
       setMapError('El mapa no pudo iniciar la aceleración gráfica. Puedes seguir usando la búsqueda y tus proyectos. Activa la aceleración gráfica del navegador o prueba otro dispositivo.');
@@ -505,9 +523,10 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
     }
     mapRef.current = map;
     map.on('error', () => setMessage('No fue posible cargar completamente el mapa territorial.'));
-    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-left');
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
     map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
     map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
+    map.once('load',()=>{const control=map.getContainer().querySelector('.maplibregl-ctrl-attrib');if(control?.classList.contains('maplibregl-compact-show'))control.querySelector('.maplibregl-ctrl-attrib-button')?.click();});
 
     const loadTerrain = async () => {
       const bounds = map.getBounds();
@@ -631,7 +650,7 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
       ['backstage-selected-territory-fill', 'backstage-selected-territory-line', 'backstage-selected-territory-point'].forEach((id) => {
         if (map.getLayer(id)) map.moveLayer(id);
       });
-      applyTerrainMode(map, terrainModeRef.current);
+      applyTerrainMode(map,effectiveTerrainMode(viewRef.current,terrainModeRef.current),exaggerationRef.current);
       map.addSource('backstage-live-places', { type: 'geojson', data: EMPTY_COLLECTION, attribution: 'OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors · ODbL' });
       map.addLayer({ id: 'backstage-live-places-points', type: 'circle', source: 'backstage-live-places', paint: { 'circle-radius': 5, 'circle-color': '#afc5ee', 'circle-stroke-color': '#162441', 'circle-stroke-width': 2 } });
       ['backstage-study-fill','backstage-study-lines','backstage-study-points','backstage-study-labels'].forEach(id=>map.moveLayer(id));
@@ -662,17 +681,13 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
       const nextCenter = map.getCenter(); setMapCenter([nextCenter.lng, nextCenter.lat]);
       const bounds = map.getBounds();
       setGeocodingViewbox([bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()]);
-      mapContextRef.current = {
-        center: [nextCenter.lng, nextCenter.lat],
-        zoom: map.getZoom(),
-        pitch: map.getPitch(), bearing: map.getBearing(),
-        bounds: [bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()],
-      };
+      mapContextRef.current=captureMapCamera(map,{mode:terrainModeRef.current,exaggeration:exaggerationRef.current});
       onCameraChange?.(mapContextRef.current);
       loadTerrain(); loadSpatialTiles();
       }, 1200);
     });
     map.on('click', (event) => {
+      if(drawingActiveRef.current)return;
       const context = operationalContextRef.current;
       if(studyEnabledRef.current&&context?.territorialTool){
         try{
@@ -686,14 +701,14 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
         }catch(error){setMessage(error.message);}
         return;
       }
-      if (context?.soiPicker) {
+      if (pickerActive(context,'soiPicker')) {
         const selection = { coordinates: [event.lngLat.lng, event.lngLat.lat], name: 'Punto seleccionado en mapa', source: 'map_selection', precision: 'user_selected', selectedAt: new Date().toISOString() };
         if (context.soiPicker === 'route') selection.stopIndex = context.routeStopIndex;
         onNavigateRef.current?.(context.returnPage || 'soi', { soiPicker: null, returnPage: null,
           ...(context.soiPicker === 'asset' ? { soiAssetSelection: selection } : { soiRouteSelection: selection }) });
         return;
       }
-      if (context?.projectPicker) {
+      if (pickerActive(context,'projectPicker')) {
         const coordinates = [event.lngLat.lng, event.lngLat.lat];
         const territory = {
           id: `site:${coordinates[0].toFixed(6)}:${coordinates[1].toFixed(6)}`,
@@ -709,7 +724,7 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
         onNavigateRef.current?.('portfolio-projects', { ...context, projectPicker: false, territory, city: territory.city, projectDraft: context.projectDraft });
         return;
       }
-      if (context?.assetPicker) {
+      if (pickerActive(context,'assetPicker')) {
         const coordinates = [event.lngLat.lng, event.lngLat.lat];
         const assetDraft = {
           ...(context.assetDraft || {}),
@@ -725,12 +740,13 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
         onNavigateRef.current?.('portfolio-assets', { territory, assetPicker: false, assetImport: false, assetDraft });
         return;
       }
-      if (!context?.candidatePicker) {
+      if (!pickerActive(context,'candidatePicker')) {
         const interactive=['backstage-location-points','backstage-location-lines','backstage-location-polygons','backstage-ph-points','backstage-ph-lines','backstage-ph-polygons','backstage-comparison-candidate-points','backstage-live-places-points'].filter(id=>map.getLayer(id));
         if(interactive.length&&map.queryRenderedFeatures(event.point,{layers:interactive}).length)return;
         const p=[((event.lngLat.lng+540)%360)-180,event.lngLat.lat],geometry={type:'Point',coordinates:p};
         setSelected({name:'Punto seleccionado en el mapa',type:'map_point',coordinates:p,geometry,source:'Selección del usuario; precisión no verificada'});
         map.getSource('backstage-selected-territory')?.setData({type:'FeatureCollection',features:[{type:'Feature',geometry,properties:{name:'Punto seleccionado'}}]});
+        if(panelsRef.current.managed)panelsRef.current.openPanel('selection-info',{navigate:false});
         return;
       }
       const coordinates = [event.lngLat.lng, event.lngLat.lat];
@@ -753,13 +769,13 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
       onNavigateRef.current?.('portfolio-comparator', { ...context, candidatePicker: false, candidates: candidates.slice(0, 6) });
     });
     ['backstage-location-points', 'backstage-location-lines', 'backstage-location-polygons'].forEach(layerId => map.on('click', layerId, (event) => {
-      if (studyEnabledRef.current&&operationalContextRef.current?.territorialTool || operationalContextRef.current?.candidatePicker || operationalContextRef.current?.assetPicker || operationalContextRef.current?.projectPicker) return;
+      if (drawingActiveRef.current || studyEnabledRef.current&&operationalContextRef.current?.territorialTool || ['candidatePicker','assetPicker','projectPicker','soiPicker'].some(key=>pickerActive(operationalContextRef.current,key))) return;
       const feature = event.features?.[0];
       if (feature) activateTerritory({ ...feature.properties, geometry: feature.geometry }, [event.lngLat.lng, event.lngLat.lat]);
     }));
     ['backstage-ph-points', 'backstage-ph-lines', 'backstage-ph-polygons'].forEach(layerId => map.on('click', layerId, event => {
       const context = operationalContextRef.current;
-      if (studyEnabledRef.current&&context?.territorialTool || context?.candidatePicker || context?.assetPicker || context?.projectPicker || context?.soiPicker) return;
+      if (drawingActiveRef.current || studyEnabledRef.current&&context?.territorialTool || ['candidatePicker','assetPicker','projectPicker','soiPicker'].some(key=>pickerActive(context,key))) return;
       const id = Number(event.features?.[0]?.properties?.location_id);
       const feature = propertyFeaturesRef.current.features.find(row => Number(row.properties.location_id) === id);
       if (!feature) return;
@@ -767,13 +783,13 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
         territory: { location_id: id, asset_id: `platform:${id}`, name: feature.properties.name, geometry: feature.geometry } });
     }));
     map.on('click', 'backstage-comparison-candidate-points', (event) => {
-      if (studyEnabledRef.current&&operationalContextRef.current?.territorialTool || operationalContextRef.current?.candidatePicker || operationalContextRef.current?.assetPicker || operationalContextRef.current?.projectPicker) return;
+      if (drawingActiveRef.current || studyEnabledRef.current&&operationalContextRef.current?.territorialTool || ['candidatePicker','assetPicker','projectPicker','soiPicker'].some(key=>pickerActive(operationalContextRef.current,key))) return;
       const feature = event.features?.[0];
       if (feature?.geometry?.type === 'Point') activateTerritory({ ...feature.properties, id: feature.id, type: 'comparison_candidate', geometry: feature.geometry }, feature.geometry.coordinates);
     });
     ['backstage-imported-points', 'backstage-imported-lines', 'backstage-imported-polygons'].forEach((layerId) => {
       map.on('click', layerId, (event) => {
-        if (studyEnabledRef.current&&operationalContextRef.current?.territorialTool || operationalContextRef.current?.candidatePicker || operationalContextRef.current?.assetPicker || operationalContextRef.current?.projectPicker) return;
+        if (drawingActiveRef.current || studyEnabledRef.current&&operationalContextRef.current?.territorialTool || ['candidatePicker','assetPicker','projectPicker','soiPicker'].some(key=>pickerActive(operationalContextRef.current,key))) return;
         const feature = event.features?.[0];
         if (!feature) return;
         activateTerritory({
@@ -786,16 +802,21 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
       });
     });
     map.on('click', 'backstage-live-places-points', (event) => {
-      if (studyEnabledRef.current&&operationalContextRef.current?.territorialTool || operationalContextRef.current?.candidatePicker || operationalContextRef.current?.assetPicker || operationalContextRef.current?.projectPicker) return;
+      if (drawingActiveRef.current || studyEnabledRef.current&&operationalContextRef.current?.territorialTool || ['candidatePicker','assetPicker','projectPicker','soiPicker'].some(key=>pickerActive(operationalContextRef.current,key))) return;
       const feature = event.features?.[0];
       if (feature) activateTerritory({ ...feature.properties, id: feature.properties.providerFeatureId || feature.properties.osmId || feature.id, geometry: feature.geometry, type: 'mapped_place' }, feature.geometry.coordinates);
     });
     map.on('mouseenter', 'backstage-location-points', () => { map.getCanvas().style.cursor = 'pointer'; });
     map.on('mouseleave', 'backstage-location-points', () => { map.getCanvas().style.cursor = ''; });
-    const resizeObserver = new ResizeObserver(() => map.resize());
+    let resizeFrame;
+    const resize=()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>map.resize());};
+    const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(containerRef.current);
+    const workspace=containerRef.current.closest('.explorer-workspace-frame');if(workspace)resizeObserver.observe(workspace);
+    window.addEventListener('resize',resize);document.addEventListener('fullscreenchange',resize);
     return () => {
       resizeObserver.disconnect();
+      cancelAnimationFrame(resizeFrame);window.removeEventListener('resize',resize);document.removeEventListener('fullscreenchange',resize);
       window.clearTimeout(moveTimer);
       terrainAbortRef.current?.abort();
       tileAbortRef.current?.abort();
@@ -822,10 +843,8 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
 
   useEffect(() => {
     const map = mapRef.current;
-    terrainModeRef.current = terrainMode;
     if (!map?.isStyleLoaded()) return;
     map.getSource('backstage-locations')?.setData(locationsToGeoJSON(locations));
-    applyTerrainMode(map, terrainMode);
     if (locations.length) {
       const match = operationalContext?.asset_id
         ? locations.find(row => row.asset_id === operationalContext.asset_id)
@@ -839,7 +858,7 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
   }, [locations, operationalContext?.city, operationalContext?.location_id, operationalContext?.asset_id]);
 
   const activePair = coordinatesOf(operationalContext?.territory);
-  const publicPlaces = useLiveResource(activePair ? '/spatial/live-context?' + new URLSearchParams({ lat: activePair[1], lng: activePair[0], radiusM: '1200' }) : null, 5 * 60000);
+  const publicPlaces = useLiveResource(activePair ? '/spatial/live-context?' + new URLSearchParams({ lat: activePair[1], lng: activePair[0], radiusM: '1200',weather:'false' }) : null, 5 * 60000);
   useEffect(() => {
     if (!mapReady) return;
     mapRef.current?.getSource('backstage-live-places')?.setData(publicPlaces.data?.cartography?.geojson || EMPTY_COLLECTION);
@@ -849,10 +868,10 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
     map.getSource('backstage-study-selections')?.setData(operationalContext?.comparison_mode==='visual'?studyFeatures(operationalContext?.territorialStudy,studySelectionEnabled?operationalContext?.territorialTool?.points||[]:[]):EMPTY_COLLECTION);
   },[mapReady,operationalContext?.territorialStudy,operationalContext?.territorialTool,operationalContext?.comparison_mode,studySelectionEnabled]);
   useEffect(()=>{
-    const map=mapRef.current;if(!mapReady||!map||!studySelectionEnabled||!operationalContext?.territorialTool)return;
+    const map=mapRef.current;if(!mapReady||!map||!studyInteractive||!operationalContext?.territorialTool)return;
     const wasEnabled=map.doubleClickZoom.isEnabled();map.doubleClickZoom.disable();map.getCanvas().style.cursor='crosshair';
     return()=>{if(wasEnabled)map.doubleClickZoom.enable();map.getCanvas().style.cursor='';};
-  },[mapReady,studySelectionEnabled,Boolean(operationalContext?.territorialTool)]);
+  },[mapReady,studyInteractive,Boolean(operationalContext?.territorialTool)]);
   useEffect(() => {
     const map = mapRef.current;
     if (!mapReady || !map) return;
@@ -882,9 +901,8 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
     const map = mapRef.current;
     if (!map?.isStyleLoaded()) return;
     if (terrainRef.current) map.getSource('backstage-terrain')?.setData(terrainToGeoJSON(terrainRef.current, terrainMode));
-    applyTerrainMode(map, terrainMode);
-    map.easeTo({ pitch: terrainMode === '3d' ? 62 : 0, duration: 500 });
-  }, [terrainMode]);
+    applyTerrainMode(map,effectiveTerrainMode(mapView,terrainMode),terrainExaggeration);
+  }, [terrainMode,mapView,terrainExaggeration,mapReady]);
 
   useEffect(() => {
     const data = propertyLayer.data?.type === 'FeatureCollection' ? propertyLayer.data : EMPTY_COLLECTION;
@@ -906,7 +924,6 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
       return pair ? [{ type:'Feature', id:project.analysis_run_id, geometry:{type:'Point',coordinates:pair}, properties:{name:project.project_name,project_id:project.analysis_run_id} }] : [];
     });
     map.getSource('backstage-projects')?.setData({ type:'FeatureCollection',features });
-    applyTerrainMode(map, mapView === '3d' ? '3d' : terrainMode === '3d' ? 'none' : terrainMode);
     const groups = { assets:['backstage-location-points','backstage-location-halo','backstage-location-lines','backstage-location-polygons'], projects:['backstage-project-points','backstage-project-labels'], candidates:['backstage-comparison-candidate-points','backstage-comparison-candidate-labels'], places:['backstage-live-places-points'], routes:['backstage-route-line'], imported:['backstage-imported-points','backstage-imported-lines','backstage-imported-polygons'] };
     groups.horizontal_property = ['backstage-ph-points', 'backstage-ph-lines', 'backstage-ph-polygons'];
     for (const [key, ids] of Object.entries(groups)) for (const id of ids) if (map.getLayer(id)) map.setLayoutProperty(id,'visibility',layerValues[key]===false?'none':'visible');
@@ -935,40 +952,42 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
     {key:'routes',label:'Rutas planificadas',available:true,source:'Ruta calculada o aportada',legend:'Planificación; no representa GPS en vivo'},
     {key:'imported',label:'Datos importados',available:true,source:'Fuentes registradas de la organización'},
     ...officialLayers.layers,
-    {key:'geo_repository',label:'Fuentes guardadas',available:true,manageOnly:true,source:'GeoRepository privado de la organización',manageLabel:'Abrir fuentes guardadas'},
+    {key:'geo_repository',label:'GIO · fuentes guardadas',available:true,manageOnly:true,source:'Fuentes privadas existentes de la organización; consolidación GIO pendiente',manageLabel:'Abrir fuentes guardadas'},
     ...['Satélite','Tráfico en vivo','Calidad del aire','Objetos orbitales'].map((label,i)=>({key:`unavailable-${i}`,label,available:false,reason:'Sin fuente autorizada conectada'})),
   ];
   return (
-    <section className={embedded?'explorer-map embedded':'explorer-map'} data-map-ready={mapReady} data-map-view={mapView} data-official-feature-count={officialLayers.featureCount} data-drawing-active={studySelectionEnabled&&Boolean(operationalContext?.territorialTool)}>
+    <section className={embedded?'explorer-map embedded':'explorer-map'} data-map-ready={mapReady} data-map-view={mapView} data-map-center={mapCenter.join(',')} data-map-zoom={mapReady?mapRef.current?.getZoom():undefined} data-map-terrain={terrainMode} data-map-exaggeration={terrainExaggeration} data-official-feature-count={officialLayers.featureCount} data-drawing-active={studyInteractive&&Boolean(operationalContext?.territorialTool)}>
       {economicOverlay&&<div role="status" aria-label="Leyenda de saldos económicos"><strong>{economicOverlay.title}</strong><p>{economicOverlay.legend}</p><small>{economicOverlay.omitted_unlocated} entidades sin geometría propia omitidas; captura {new Date(economicOverlay.captured_at).toLocaleString()}.</small></div>}
       <div className="score-row">
         <div>
           {!embedded && <h2>Explorador territorial</h2>}
           {operationalContext?.returnPage && <button type="button" onClick={() => onNavigate?.(operationalContext.returnPage, { soiPicker: null, returnPage: null })}>Regresar sin cambiar la selección</button>}
         </div>
-        <div className="form-actions">
-          {['2d','3d','globe'].map(view=><button type="button" key={view} aria-pressed={mapView===view} onClick={()=>{setMapView(view);onNavigate?.(workspacePage,{mapView:view,replaceWorkspace:true});}}>{view==='globe'?'Globo':view.toUpperCase()}</button>)}
-          <details><summary>Visualización del terreno</summary>
-          <button type="button" className="secondary" aria-pressed={terrainMode === 'none'} onClick={() => setTerrainMode('none')}>Sin superposición de relieve</button>
+        <div className="form-actions" role="group" aria-label="Vista del mapa">
+          {['2d','3d','globe'].map(view=><button type="button" key={view} aria-pressed={mapView===view} onClick={()=>{const camera=mapRef.current?captureMapCamera(mapRef.current,{mode:terrainMode,exaggeration:terrainExaggeration}):operationalContext?.mapContext;setMapView(view);onNavigate?.(workspacePage,{mapView:view,mapContext:camera,replaceWorkspace:true});}}>{view==='globe'?'Globo':view.toUpperCase()}</button>)}
+        </div>
+      </div>
+      <ExplorerPanel id="terrain" label="Terreno y vistas"><section className="terrain-configuration" aria-label="Visualización del terreno">
+          <p>Superposición del modelo de elevación para esta vista. Las opciones requieren muestras disponibles de la fuente actual.</p>
+          <button type="button" className="secondary" aria-pressed={terrainMode === 'none'} onClick={() => changeTerrain('none')}>Sin superposición de relieve</button>
           {['relief', 'slope', 'contours'].map((mode) => (
-            <button key={mode} type="button" aria-pressed={terrainMode === mode} disabled={mode !== '3d' && !terrain} title={!terrain && mode !== '3d' ? 'Espera a que cargue el DEM o vuelve a intentarlo.' : undefined} className={terrainMode === mode ? '' : 'secondary'} onClick={() => setTerrainMode(mode)}>
+            <button key={mode} type="button" aria-pressed={terrainMode === mode} disabled={!terrain} title={!terrain ? 'Espera a que cargue el DEM o vuelve a intentarlo.' : undefined} className={terrainMode === mode ? '' : 'secondary'} onClick={() => changeTerrain(mode)}>
               {mode === 'relief' ? 'Relieve' : mode === 'slope' ? 'Pendiente' : mode === 'contours' ? 'Curvas de nivel' : 'Vista 3D'}
             </button>
           ))}
-          </details>
-        </div>
-      </div>
-      {mapView === '3d' && <div className="form-actions"><label>Resaltar alturas <input type="range" min="0.5" max="3" step="0.25" defaultValue="1" onChange={(event) => {const map=mapRef.current;if(map?.isStyleLoaded()&&map.getSource('soi-dem'))map.setTerrain({ source: 'soi-dem', exaggeration: Number(event.target.value) });}} /></label><p>Permite resaltar visualmente las diferencias de altura del terreno.</p></div>}
-      <MapLayerControl layers={layerList} values={layerValues} onChange={(key,value)=>{if(value&&key.startsWith('igac-')){const b=mapRef.current?.getBounds();if(b&&(b.getEast()-b.getWest()>.5||b.getNorth()-b.getSouth()>.5))mapRef.current.easeTo({center:coordinatesOf(selected)||coordinatesOf(operationalContext?.territory)||mapCenter,zoom:12,duration:400});}onNavigate?.(workspacePage,{layers:{...layerValues,[key]:value},replaceWorkspace:true});}} onManage={key=>{if(key==='horizontal_property')onNavigate?.('territorial-explorer',{property_layer_open:true});if(key==='geo_repository')onNavigate?.(workspacePage,{geo_repository_open:true,replaceWorkspace:true});}} />
-      {officialLayers.warnings.length>0&&<p className="auth-hint" role="status">{officialLayers.warnings.join(' ')} El mapa y las otras herramientas siguen disponibles.</p>}
-      {['Point','Polygon'].includes(officialGeometry?.type)&&<OfficialSelectionPanel geometry={officialGeometry} user={user} onSnapshot={onSnapshot} projectId={operationalContext?.analysis_run_id}/>}
+      {mapView === '3d' && <div className="form-actions"><label>Resaltar alturas <input type="range" min="0.5" max="3" step="0.25" value={terrainExaggeration} onChange={event=>changeTerrain(terrainMode,Number(event.target.value))}/></label><p>Permite resaltar visualmente las diferencias de altura del terreno.</p></div>}
       {terrainLoading && <p className="auth-hint" role="status">Cargando terreno para esta vista…</p>}
       {terrainError && <div className="message" role="alert"><p>No pudimos cargar el terreno de este lugar. {terrainError}</p><button type="button" className="secondary" disabled={terrainLoading} onClick={() => reloadTerrainRef.current?.()}>Volver a cargar el terreno</button></div>}
       {terrain?.dataMode === 'procedural' && (
         <p className="auth-hint" role="status">Vista orientativa: las alturas, pendientes y curvas son simuladas. No representan mediciones reales del terreno.</p>
       )}
       {terrain?.viewportCoverage === 'latitude_clipped' && <p className="auth-hint">El relieve calculado cubre hasta −85° y 85° de latitud. Las zonas polares de la vista no tienen muestras DEM.</p>}
-      <details className="advanced-map-search"><summary>Búsqueda y rutas avanzadas</summary><SpatialSearch
+      </section></ExplorerPanel>
+      <ExplorerPanel id="layers" label="Capas del mapa"><MapLayerControl embedded layers={layerList} values={layerValues} onChange={(key,value)=>{if(value&&key.startsWith('igac-')){const b=mapRef.current?.getBounds();if(b&&(b.getEast()-b.getWest()>.5||b.getNorth()-b.getSouth()>.5))mapRef.current.easeTo({center:coordinatesOf(selected)||coordinatesOf(operationalContext?.territory)||mapCenter,zoom:12,duration:400});}onNavigate?.(workspacePage,{layers:{...layerValues,[key]:value},replaceWorkspace:true});}} onManage={key=>{if(key==='horizontal_property')onNavigate?.('territorial-explorer',{property_layer_open:true});if(key==='geo_repository')panels.openPanel('gio');}}/>
+        {officialLayers.warnings.length>0&&<p className="auth-hint" role="status">{officialLayers.warnings.join(' ')} El mapa y las otras herramientas siguen disponibles.</p>}
+      </ExplorerPanel>
+      <ExplorerPanel id="official" label="Datos oficiales del lugar">{['Point','Polygon'].includes(officialGeometry?.type)?<OfficialSelectionPanel embedded geometry={officialGeometry} user={user} onSnapshot={onSnapshot} projectId={operationalContext?.analysis_run_id}/>:<p>Selecciona un punto o área para consultar los datos oficiales disponibles.</p>}</ExplorerPanel>
+      <ExplorerPanel id="advanced" label="Búsqueda y rutas avanzadas"><div className="advanced-map-search"><SpatialSearch
         center={mapCenter}
         geocodingContext={{
           countryBias: operationalContext?.territory?.countryCode || operationalContext?.territory?.country || operationalContext?.countryCode || operationalContext?.country,
@@ -983,16 +1002,15 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
           const bounds = route.geometry.coordinates.reduce((box, coordinate) => box.extend(coordinate), new maplibregl.LngLatBounds(route.geometry.coordinates[0], route.geometry.coordinates[0]));
           map.fitBounds(bounds, { padding: 80, duration: 900 });
         }}
-      /></details>
+      /></div></ExplorerPanel>
 
       <div className="map-shell territorial-map" style={{ position: 'relative' }}>
         {mapError && <div className="map-unavailable" role="alert"><p>{mapError}</p><button type="button" onClick={()=>setMapAttempt(v=>v+1)}>Volver a abrir el mapa</button></div>}
         {hoverName && <output className="map-hover-label" aria-live="off">{hoverName}</output>}
         <div ref={containerRef} aria-label="Mapa territorial WebGL" style={{ width: '100%', height: '620px' }} />
       </div>
-        {selected && (
+      <ExplorerPanel id="selection-info" label="Lugar seleccionado">{selected ? (
           <article className="card territorial-inspector" aria-label="Lugar seleccionado y acciones">
-            <button type="button" className="secondary" onClick={() => setSelected(null)}>Cerrar</button>
             <h3>{selected.name}</h3>
             {user&&selected.origin==='platform'&&Number.isSafeInteger(Number(selected.location_id))&&Number(selected.location_id)>0&&!operationalContext?.property_layer_open&&<CommunityKnowledgePanel locationId={Number(selected.location_id)} user={user}/>}
             <p>{[selected.city || selected.municipality, selected.region, selected.country, selected.locationType || selected.type].filter(Boolean).join(' · ') || 'Territorio seleccionado'}</p>
@@ -1021,8 +1039,10 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
               }}>Añadir a comparación</button>
             </div>
           </article>
-        )}
+        ):<p>Selecciona un lugar en el mapa o desde la búsqueda para consultar sus acciones.</p>}</ExplorerPanel>
 
+      <ExplorerPanel id="selection" label="Seleccionar geometría">{({visible})=><>
+      <MapDrawingTools map={mapReady?mapRef.current:null} enabled={visible&&panels.workspaceVisible} exclusiveMode={studyInteractive&&Boolean(operationalContext?.territorialTool)} onInteractionChange={active=>{drawingActiveRef.current=active;}} onDirtyChange={dirty=>{if(dirty)panels.markChanged('selection');else panels.clearChanged('selection');}}/>
       <details className="advanced-territorial-tools">
         <summary>Herramientas avanzadas</summary>
         <div className="advanced-territorial-tools-content">
@@ -1048,7 +1068,6 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
               mapRef.current?.getSource('backstage-drainage')?.setData(result.drainage);
             }}
           />
-          <MapDrawingTools map={mapReady ? mapRef.current : null} exclusiveMode={studySelectionEnabled&&Boolean(operationalContext?.territorialTool)} />
           {canManageSpatialData && (
             <>
               <SpatialDataImporter
@@ -1064,11 +1083,10 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
           )}
         </div>
       </details>
+      </>}</ExplorerPanel>
 
-      {terrain && (
-        <details className="terrain-source-details"><summary>Fuente del relieve</summary><p>{terrain.dataMode === 'procedural' ? 'Alturas simuladas; no son mediciones del terreno.' : `Fuente: ${terrain.source?.name || terrain.provenance?.name || terrain.provenance?.source || 'sin especificar'}`}</p><p>Alturas del modelo en la vista: {terrain.statistics.minElevation.toFixed(0)}–{terrain.statistics.maxElevation.toFixed(0)} m. No sustituyen un levantamiento topográfico.</p></details>
-      )}
-      <details><summary>Información cartográfica avanzada</summary><p className="auth-hint">Teselas XYZ nivel {dataZoom} · {visibleFeatureCount} objetos importados visibles. La fecha y precisión dependen de cada fuente. Globo conserva el territorio; no incluye telemetría orbital.</p></details>
+      <ExplorerPanel id="terrain-source" label="Fuente del relieve">{terrain?<section className="terrain-source-details"><p>{terrain.dataMode === 'procedural' ? 'Alturas simuladas; no son mediciones del terreno.' : `Fuente: ${terrain.source?.name || terrain.provenance?.name || terrain.provenance?.source || 'sin especificar'}`}</p><p>Alturas del modelo en la vista: {terrain.statistics.minElevation.toFixed(0)}–{terrain.statistics.maxElevation.toFixed(0)} m. No sustituyen un levantamiento topográfico.</p></section>:<p>No hay un modelo de elevación cargado para esta vista.</p>}</ExplorerPanel>
+      <ExplorerPanel id="map-info" label="Información cartográfica"><p className="auth-hint">Teselas XYZ nivel {dataZoom} · {visibleFeatureCount} objetos importados visibles. La fecha y precisión dependen de cada fuente. Globo conserva el territorio; no incluye telemetría orbital.</p></ExplorerPanel>
       {message && <p className="message">{message}</p>}
     </section>
   );

@@ -2,14 +2,15 @@ import {useEffect,useRef,useState} from 'react';
 import {apiRequest} from '../lib/api';
 function attribute(feature,field){const key=Object.keys(feature.properties||{}).find(k=>k.toLowerCase()===field.name.toLowerCase());const value=feature.properties?.[key];if(value==null||value==='')return null;return field.domain?.find(d=>String(d.code)===String(value))?.name??String(value);}
 const fieldLabel=f=>({MpCodigo:'Código municipal DANE',MpNombre:'Municipio',Depto:'Departamento',MpNorma:'Referencia normativa de la fuente',NOMBRE_GEOGRAFICO:'Nombre en la fuente',TIPO_VIA:'Clasificación de la vía (código IGAC)',ESTADO_SUPERFICIE:'Superficie (código IGAC)',NUMERO_CARRILES:'Categoría de carriles (código IGAC; no cantidad)',ACCESIBILIDAD:'Accesibilidad (código IGAC)',ESTADO_DRENAJE:'Estado de drenaje (código IGAC)',FECHA:'Fecha declarada'}[f.name]||f.alias);
-export default function OfficialSelectionPanel({geometry,user,onSnapshot,projectId}){
+export default function OfficialSelectionPanel({geometry,user,onSnapshot,projectId,embedded=false}){
  const key=geometry?JSON.stringify(geometry):'',latest=useRef(key);latest.current=key;
  const[state,setState]=useState({loading:false,data:null,error:''}),[message,setMessage]=useState(''),[saving,setSaving]=useState(false),abort=useRef(null);
  useEffect(()=>{const c=new AbortController();setState({loading:!!geometry,data:null,error:''});setMessage('');if(geometry)apiRequest('/official/context',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({geometry}),signal:c.signal}).then(async r=>{const b=await r.json();if(!r.ok)throw Error(b.error||'No se pudo consultar el IGAC.');if(!c.signal.aborted)setState({loading:false,data:b,error:''});}).catch(e=>{if(!c.signal.aborted)setState({loading:false,data:null,error:e.message});});return()=>c.abort();},[key,user.organization_id]);
  useEffect(()=>()=>abort.current?.abort(),[]);
  async function save(layer){const requested=key;abort.current?.abort();const c=new AbortController();abort.current=c;setSaving(true);setMessage('Guardando una versión privada de la respuesta oficial…');try{const r=await apiRequest('/georepository/snapshots/from-official',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({layer_id:layer.layer_id,geometry}),signal:c.signal}),b=await r.json();if(!r.ok)throw Error(b.error||'No se pudo conservar esta fuente.');if(c.signal.aborted||latest.current!==requested)return;onSnapshot?.(b.data);setMessage('Fuente conservada con versión e integridad. Puedes incorporarla al proyecto o estudio.');if(projectId){const linked=await apiRequest(`/georepository/snapshots/${b.data.snapshot_id}/link`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({target_kind:'project',target_id:Number(projectId)}),signal:c.signal});if(!linked.ok)setMessage('Fuente guardada. No se pudo vincular al proyecto; puedes reintentar desde Fuentes guardadas.');}}catch(e){if(!c.signal.aborted&&latest.current===requested)setMessage(e.message);}finally{if(!c.signal.aborted)setSaving(false);}}
  if(!geometry)return null;
- return <details className="official-selection-panel"><summary>Datos oficiales del lugar {state.loading?'· consultando…':''}</summary><div>
+ const content=<div>
+  {state.loading&&<p role="status">Consultando datos oficiales del lugar…</p>}
   <p>Consulta del IGAC para tu selección. Las vías y cauces de una selección puntual se buscan en su entorno aproximado de 280 m.</p>
   {state.error&&<p role="status">{state.error} Puedes seguir usando el mapa.</p>}
   {state.data?.layers?.map(layer=><section key={layer.layer_id} className="official-result"><h3>{layer.label}</h3>{layer.status==='unavailable'?<p role="status">{layer.message}</p>:<>
@@ -20,5 +21,6 @@ export default function OfficialSelectionPanel({geometry,user,onSnapshot,project
    {['admin','analyst'].includes(user.role)&&layer.geojson.features.length>0&&<button type="button" className="secondary" disabled={saving} onClick={()=>save(layer)}>Conservar esta fuente</button>}
   </>}</section>)}
   <p>El catastro público y la elevación del IGAC requieren fuentes verificadas adicionales. No se muestran datos prediales privados.</p>{message&&<p role="status">{message}</p>}
- </div></details>;
+ </div>;
+ return embedded?<section className="official-selection-panel">{content}</section>:<details className="official-selection-panel"><summary>Datos oficiales del lugar {state.loading?'· consultando…':''}</summary>{content}</details>;
 }

@@ -4,7 +4,10 @@ const resolver = require('../services/territoryResolver.service');
 const { parseIntent } = require('../services/territoryIntent.service');
 
 exports.weather = asyncHandler(async (req, res) => res.json(await service.weather(req.query.lat, req.query.lng)));
-exports.liveContext = asyncHandler(async (req, res) => res.json(await service.liveContext(req.query.lat, req.query.lng, req.query.radiusM)));
+exports.liveContext = asyncHandler(async (req, res) => {
+  if(req.query.weather!=null&&!['true','false'].includes(req.query.weather))throw new (require('../utils/ApiError'))(400,'La opción meteorológica debe ser true o false.');
+  res.json(await service.liveContext(req.query.lat, req.query.lng, req.query.radiusM,{includeWeather:req.query.weather!=='false'}));
+});
 exports.intent = asyncHandler(async (req, res) => {
   const parsed = parseIntent(req.query.q);
   const territoryCandidates = [];

@@ -1,0 +1,63 @@
+
+> backstage-intelligence-frontend@3.1.0 test:core-ui
+> node scripts/core-browser-regression.mjs
+
+Origin UI: four_primary_destinations
+Origin UI: webgl_disabled_failure_is_local_and_navigation_survives
+Origin UI: geographic_selection_preserves_structured_source_without_crash
+Origin UI: project_creation_reuses_selected_territory
+Origin UI: capability_switch_retains_map_host_and_project
+Origin UI: both_comparison_initializations_survive_provider_metadata
+Origin UI: route_stops_are_visual_with_coordinates_progressively_disclosed
+Origin UI: sanitary_capability_remains_available
+Origin UI: account_profile_persists_without_operational_controls
+Origin UI: account_readability_preference_survives_reload
+Origin UI: organization_is_distinct_from_territory_and_account
+Origin UI: organization_admin_has_no_technical_tab_or_duplicate_navigation
+Origin UI: feed_post_and_refresh_use_api_contract
+Origin UI: project_survives_account_organization_and_feed
+Origin UI: provider_unavailable_explains_retry_without_replacing_territory_or_project
+Origin UI: reload_restores_project_view_and_layer_preferences
+Origin UI: responsive_no_horizontal_overflow_320
+Origin UI: responsive_no_horizontal_overflow_390
+Origin UI: responsive_no_horizontal_overflow_768
+Origin UI: responsive_no_horizontal_overflow_1440
+Origin UI: responsive_no_horizontal_overflow_1920
+{"checked_at":"2026-11-03T17:30:29.116Z","mode":"isolated_browser_api_fixtures_webgl_explicitly_disabled","checks":["four_primary_destinations","webgl_disabled_failure_is_local_and_navigation_survives","geographic_selection_preserves_structured_source_without_crash","project_creation_reuses_selected_territory","capability_switch_retains_map_host_and_project","both_comparison_initializations_survive_provider_metadata","route_stops_are_visual_with_coordinates_progressively_disclosed","sanitary_capability_remains_available","account_profile_persists_without_operational_controls","account_readability_preference_survives_reload","organization_is_distinct_from_territory_and_account","organization_admin_has_no_technical_tab_or_duplicate_navigation","feed_post_and_refresh_use_api_contract","project_survives_account_organization_and_feed","provider_unavailable_explains_retry_without_replacing_territory_or_project","reload_restores_project_view_and_layer_preferences","responsive_no_horizontal_overflow_320","responsive_no_horizontal_overflow_390","responsive_no_horizontal_overflow_768","responsive_no_horizontal_overflow_1440","responsive_no_horizontal_overflow_1920"],"screenshots":["explorer-desktop.png","explorer-320.png","explorer-390.png","explorer-768.png","explorer-1440.png","explorer-1920.png"],"runtime_errors":[],"geographic_coordinates":"synthetic [0,0], not Quibdó acceptance","live_provider_or_cartographic_rendering_certified":false}
+{"checked_at":"2026-11-03T17:30:33.926Z","mode":"isolated_ui_with_api_fixtures","passed":["login_recovery_link","authentication_backgrounds_are_neutral","missing_mail_provider_is_explicit_and_request_disabled","missing_link_disables_password_reset","token_removed_from_url_and_not_persisted","confirmation_validated_before_request","reset_submits_captured_token_and_returns_to_login","used_link_error_is_readable","verification_requires_explicit_confirmation","account_does_not_offer_unconfigured_mail","wrong_current_password_keeps_user_signed_in","successful_password_change_clears_browser_session","revoke_all_closes_current_browser"],"screenshots":["login-desktop.png","recovery-mobile.png","reset-confirmed-mobile.png","account-security-mobile.png"],"runtimeErrors":0,"real_email_delivery":false,"real_atlas_mutations":false}
+UI: Análisis territorial
+UI: + Añadir candidato
+UI: Criterios configurables
+UI: + Añadir candidato
+UI: + Añadir candidato
+UI: Añadir ubicación
+UI: + Añadir candidato
+UI: Añadir ubicación
+UI: Guardar resultado en BACKSTAGE
+UI: Cargar comparación #1
+UI: Comparar en mapa
+UI: Análisis territorial
+UI: Criterios configurables
+{
+  "checked_at": "2026-11-03T17:30:38.492Z",
+  "mode": "built_UI_isolated_API_fixtures_no_live_data",
+  "checks": [
+    "existing_candidate_dialog_accessible_Análisis territorial",
+    "existing_candidate_dialog_accessible_Criterios configurables",
+    "legacy_configurable_ranks_both_asset_origins_and_saves",
+    "legacy_saved_comparison_reopens",
+    "three_modes_share_explorer_and_preserve_legacy_access"
+  ],
+  "runtime_errors": [],
+  "production_modified": false,
+  "deployed": false
+}
+Identity UI: personal_account_has_no_workspace_requests_or_resource_navigation
+UI: Cuenta
+Identity UI: personal_profile_is_editable_without_memberships
+Identity UI: persisted_technical_capability_has_personal_diagnostics_without_organization
+Identity UI: technical_revocation_removes_tools
+UI: Rechazar invitación
+Identity UI: recipient_inspection_and_rejection_do_not_grant_membership_or_persist_token
+UI: Aceptar invitación
+Identity UI: explicit_acceptance_activates_invited_workspace

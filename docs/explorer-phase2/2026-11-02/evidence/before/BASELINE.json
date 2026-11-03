@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-11-03T00:34:32.938Z",
+  "base_commit": "a1aca2c",
+  "backend": {
+    "total": 531,
+    "passed": 530,
+    "skipped": 1,
+    "failed": 0
+  },
+  "frontend": {
+    "passed": 59,
+    "failed": 0
+  },
+  "build": {
+    "passed": true,
+    "existing_chunk_warning": true
+  },
+  "browser": {
+    "origin": 21,
+    "account_security": 13,
+    "comparison": 5,
+    "identity": 6,
+    "total": 45,
+    "mode": "isolated_API_fixtures",
+    "passed": true
+  },
+  "historical_artifacts_restored": 10,
+  "production_modified": false
+}
