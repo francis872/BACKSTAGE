@@ -89,6 +89,7 @@ export async function runExplorerPhase2Scenarios({call,evaluate,until,pause,orig
     await call('Input.dispatchMouseEvent',{type:'mousePressed',...target,button:'left',clickCount:1});await call('Input.dispatchMouseEvent',{type:'mouseReleased',...target,button:'left',clickCount:1});await pause(150);
   };
   await clickProjectMarker();await visible('portfolio-projects');
+  await header('portfolio-projects','Minimizar');await click('.explorer-project-context button');await visible('portfolio-projects');
   await open('Seleccionar geometría','selection');await named('selection','Punto');
   await clickProjectMarker();assert.deepEqual(await active(),['selection'],'An interactive project marker must not steal a drawing click');
   assert.equal(await evaluate("document.querySelector('.map-drawing-tools').dataset.drawingVertexCount"),'1');

@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-11-10T00:02:14.452Z",
+  "source_commit": "8395e2a",
+  "status": "blocked",
+  "environment": "staging",
+  "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+  "network_changes": 0,
+  "remote_configuration_changes": 0,
+  "application_writes": 0,
+  "secrets_saved": false,
+  "failure": {
+    "code": "PREVIEW_ENV_NOT_READABLE",
+    "status": null,
+    "diagnostic": null,
+    "environment_variable": "MONGODB_URI",
+    "variable_metadata": {
+      "type": "sensitive",
+      "key_matches": true,
+      "preview_only": true,
+      "string_value_available": false,
+      "decrypted": false
+    }
+  },
+  "control_plane": {
+    "command": "projects.getGroup",
+    "profile": "backstage-preview",
+    "exit": 1,
+    "session_expired": true,
+    "permission_denied": false,
+    "network": false
+  },
+  "finished_at": "2026-11-10T00:02:27.347Z"
+}

@@ -1,0 +1,117 @@
+
+> backstage-intelligence-frontend@3.1.0 test
+> node --test tests/*.test.mjs
+
+(node:21208) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/lib/territory.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ map retains composite identity and real line/polygon geometry; camera centers are not point observations (5.1844ms)
+✔ candidate selection keeps sanitary and general identities separate and never converts missing coordinates to zero (0.9577ms)
+✔ context distinguishes assets at the same point and clears asset identity when selecting a new territory (0.9414ms)
+✔ circle selection retains original center, metric radius and derived geometry; mismatched radius is rejected (13.0251ms)
+✔ Community is contextual and initially closed, and private controls are absent for viewers (9.9613ms)
+✔ regional camera bounds preserve CRS84 axis order and exact source coordinates (2.8927ms)
+✔ actual Mercator and globe polar bounds are clipped to the DEM contract (0.4673ms)
+✔ wrapped and unwrapped antimeridian cameras keep both hemispheres without covering Greenwich (2.1915ms)
+✔ polar-only coverage produces no provider request or fabricated grid (0.4582ms)
+✔ invalid, projected, empty, and reversed latitude bounds are rejected (0.63ms)
+✔ split surfaces retain two independent matrices and the true range of both parts (0.9312ms)
+✔ demo reuses exact existing property metrics and computes the declared rental scenario without market prices (5.3898ms)
+✔ missing expenses and vacancy remain missing, while explicit zero, negative cash flow and decimal arithmetic are retained (4.861ms)
+✔ two arbitrary locations compare only available equal-unit metrics and recalculate when visitor inputs change (2.5217ms)
+✔ derived ratios remain exact and comparable even when their significant digits exceed the input policy (1.4962ms)
+✔ synthetic learning inputs retain their origin and cannot impersonate official observations (1.1557ms)
+✔ demo DTO rejects private references, unsafe values, excess properties and invalid WGS84 or self-crossing areas (1.5866ms)
+✔ demo transport never sends organization credentials, cookies or an arbitrary endpoint (54.8609ms)
+✔ concurrent scenario saves use successive revisions and reset only rotates the visitor capability (5.1327ms)
+✔ an expired visitor session restarts without modifying personal authentication (1.6729ms)
+✔ concurrent starts create one visitor session and send a valid empty JSON command (8.0824ms)
+✔ shared controls retain readable contrast in normal, hover, pressed and semantic states (3.9758ms)
+✔ legacy consumers resolve to the authorized Origin monochrome identity (0.5052ms)
+✔ device location retains exact longitude/latitude, zero coordinates and supplied accuracy without inventing a municipality (5.1941ms)
+✔ cancelled device requests ignore late coordinates and permission callbacks, preserving the selected territory (0.6049ms)
+✔ a denied, unavailable or malformed device location never emits replacement coordinates (0.8489ms)
+✔ economic UI supports zero, signed openings and exact large string money without changing payment validation (3.2743ms)
+✔ economic map uses only own geometries and clears private overlay for another object, organization or role (1.8586ms)
+✔ contextual tools are mutually exclusive and minimizing retains the mounted draft owner (3.4568ms)
+✔ confirmed close discards only the specified panel and never a neighboring draft (0.5515ms)
+✔ panel registry reuses route tools and permits GIO preparation without another primary destination (0.5567ms)
+(node:1936) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/lib/territory.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ an unlocated PH unit opens its ancestor geometry while keeping the unit selection and project context (3.1317ms)
+✔ PH remains a map layer and does not add a fifth primary destination (1.786ms)
+✔ invitation credentials are removed from the URL and survive auth remounts only in page memory (2.4375ms)
+✔ invalid invitation fragments clear prior intent without being persisted or sent to another URL (0.6731ms)
+✔ terrain preferences retain valid exaggeration and camera information without changing the DEM source (4.7877ms)
+✔ drawing publishes only complete valid geometry and closes circles and polygons using the existing geodesic model (5.5673ms)
+✔ vertex repositioning changes only the selected coordinate and hidden editors release map clicks (1.2844ms)
+✔ operational money converts decimal text into exact minor units and displays it without binary rounding (2.3973ms)
+✔ normative UI requires an explicit evidenced value and preserves false rather than inventing an answer (5.2406ms)
+✔ normative UI preserves exact money, coefficient units and scoped document revisions (0.8749ms)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Modal (C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\origin-rendering-check.cjs:896:18)
+    at section
+    at ConfigurableComparator (C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\origin-rendering-check.cjs:1664:35)
+    at AdvancedComparator2 (C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\origin-rendering-check.cjs:2322:61)
+✔ the real comparator renders geographic provider source objects from a saved project (27.2508ms)
+✔ an existing project can open Reports with its operational completion action (14.8547ms)
+(node:30644) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/lib/auth.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ restricted browser storage cannot crash login, territory, project or comparison navigation (5.7627ms)
+✔ regional exploration retains a project, its canonical site and comparison without assigning them to another organization (1.447ms)
+✔ quota exhaustion preserves a workspace in memory and clearing it does not revive stale values (0.8561ms)
+✔ map coordinates and provider URLs become stable candidate identities accepted by the existing engine (1.0319ms)
+✔ late project recovery cannot erase evidence opened through navigation or force the legacy comparator (0.761ms)
+✔ four primary destinations integrate existing capabilities and retain deep links (3.6435ms)
+✔ neutral views consume platform contracts while historical comparison algorithm imports remain compatible (36.1304ms)
+✔ prepared web proxy preserves protected native study operations, current tenancy and every-request runtime guards (729.863ms)
+✔ a response lost after project commit reuses its command and reports one acknowledged project (78.4541ms)
+✔ an uncertain save preserves its command across a browser reload without storing project data (16.5709ms)
+✔ a save is not retried after the organization changes while its response is in flight (7.8469ms)
+✔ transport distinguishes lost mutation responses, timeouts, cancellation and a protected deployment HTML response (50.1911ms)
+✔ protected requests preserve Headers, application token and selected organization (55.0466ms)
+✔ concurrent unauthorized requests clear one session and emit one recovery event (2.4846ms)
+✔ late failure from a previous token cannot log out a new session (2.3238ms)
+✔ login rejection, permission denial and temporary service failure do not expire an existing session (3.1612ms)
+✔ access is stored only after the backend verifies the exact user and organization (5.9369ms)
+✔ progress follows road segments and recognizes a deviation (2.192ms)
+✔ GPS rejects stale positions and invalid accuracy (0.5749ms)
+✔ search, device location and Airheart render as independent tools, without an always-open weather window (9.4864ms)
+✔ weather distinguishes absent values, dated provider evidence and failed refresh without fabricated measurements (37.4462ms)
+(node:22920) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/lib/operationalContext.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ financial drafts are omitted from browser history and local storage without mutating the active study (6.7338ms)
+✔ map point selection, individual replacement and removal retain unrelated alternatives and clear stale property assumptions (2.233ms)
+✔ polygon and geodesic circle drawing keep point and area selections in one model (4.6273ms)
+✔ projected coordinates, self crossings, antimeridian polygons, non-finite inputs and malicious identifiers cannot enter the study (1.639ms)
+✔ los selectores de mapa de módulos distintos no compiten y conservan el borrador (2.1672ms)
+✔ cambiar de territorio descarta proyectos y coordenadas del objetivo anterior (0.6752ms)
+✔ mantiene el borrador y permite abrir un proyecto nuevo en un territorio nuevo (0.6568ms)
+✔ no hereda contexto de otra organización (0.959ms)
+✔ la asociación territorial excluye registros sin ubicación y homónimos extranjeros (0.8934ms)
+✔ acepta cero geográfico pero rechaza null, texto vacío y pares inválidos (1.7168ms)
+(node:27652) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/lib/territory.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ context persists composite identities and zero coordinates within the active user and tenant (4.4882ms)
+✔ unowned legacy context is ignored, and logout removes browser workspace references (0.7797ms)
+✔ recovering a project uses its canonical territory, assets and comparison without inheriting another project (1.3311ms)
+✔ selecting a new territory invalidates stale project and analysis references (0.5476ms)
+✔ starting an analysis without an existing territory retains its declared draft name (0.3858ms)
+✔ reopening the same canonical project restores its reference after a territory change (0.5049ms)
+ℹ tests 80
+ℹ suites 0
+ℹ pass 80
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1789.588

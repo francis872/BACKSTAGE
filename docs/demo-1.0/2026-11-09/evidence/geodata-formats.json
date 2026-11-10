@@ -1,0 +1,72 @@
+{
+  "checked_at": "2026-11-10T13:48:41.079402+00:00",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "gpkg_actual_GDAL_read_CRS_transform",
+      "passed": true,
+      "input": "controlled fixture, not public source"
+    },
+    {
+      "name": "shp_actual_GDAL_read_CRS_transform",
+      "passed": true,
+      "input": "controlled fixture, not public source"
+    },
+    {
+      "name": "GeoJSON_read_and_territorial_clip",
+      "passed": true,
+      "input": "controlled fixture"
+    },
+    {
+      "name": "all_real_acquired_datasets_sha256_and_geometry_validation",
+      "passed": true,
+      "datasets": [
+        {
+          "id": "medellin-comunas",
+          "features": 21,
+          "valid_WGS84_geometries": true,
+          "sha256_verified": true
+        },
+        {
+          "id": "medellin-barrios",
+          "features": 332,
+          "valid_WGS84_geometries": true,
+          "sha256_verified": true
+        },
+        {
+          "id": "medellin-equipamientos",
+          "features": 2139,
+          "valid_WGS84_geometries": true,
+          "sha256_verified": true
+        },
+        {
+          "id": "medellin-espacio-publico",
+          "features": 3743,
+          "valid_WGS84_geometries": true,
+          "sha256_verified": true
+        },
+        {
+          "id": "medellin-vias-centro",
+          "features": 2406,
+          "valid_WGS84_geometries": true,
+          "sha256_verified": true
+        },
+        {
+          "id": "medellin-manzanas-centro",
+          "features": 945,
+          "valid_WGS84_geometries": true,
+          "sha256_verified": true
+        },
+        {
+          "id": "dane-poblacion-2018",
+          "records": 1,
+          "geometry": "not published by provider; table only",
+          "sha256_verified": true
+        }
+      ]
+    }
+  ],
+  "heavy_installations": false,
+  "atlas_used": false,
+  "fixture_outputs": ".vercel\\demo-formats-9ebug0cx"
+}

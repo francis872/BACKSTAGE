@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { apiRequest } from '../lib/api';
 import {attachDrawingInteraction,drawingGeometry,drawingCollection,EMPTY_DRAWING} from '../lib/mapDrawing.mjs';
 
-function MapDrawingTools({ map, exclusiveMode = false, enabled = true, onInteractionChange, onDirtyChange }) {
+function MapDrawingTools({ map, exclusiveMode = false, enabled = true, onInteractionChange, onDirtyChange, onUseGeometry, request=apiRequest }) {
   const [mode, setMode] = useState('');
   const [coordinates, setCoordinates] = useState([]);
   const [finished,setFinished]=useState(false),[editing,setEditing]=useState(false),[opened,setOpened]=useState(true);
@@ -44,7 +44,7 @@ function MapDrawingTools({ map, exclusiveMode = false, enabled = true, onInterac
     if (!geometry) return;
     abort.current?.abort();const controller=new AbortController();abort.current=controller;const requested=fingerprint;setMeasuring(true);setMessage('');
     try {
-      const response = await apiRequest('/spatial/measure', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ geometry }),signal:controller.signal });
+      const response = await request('/spatial/measure', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ geometry }),signal:controller.signal });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'No fue posible medir la geometría.');
       if(!controller.signal.aborted&&latest.current===requested){setMeasurement(data);setMessage('');}
@@ -66,6 +66,7 @@ function MapDrawingTools({ map, exclusiveMode = false, enabled = true, onInterac
         {[['point', 'Punto'], ['line', 'Línea'], ['polygon', 'Polígono'],['circle','Círculo']].map(([key, label]) => <button key={key} type="button" aria-pressed={mode===key} className={mode === key ? '' : 'secondary'} onClick={() => chooseMode(key)}>{label}</button>)}
         {['line','polygon'].includes(mode)&&!finished&&<button type="button" onClick={finish} disabled={coordinates.length<(mode==='polygon'?3:2)}>{mode==='polygon'?'Cerrar polígono':'Terminar línea'}</button>}
         <button type="button" onClick={measure} disabled={!geometry||measuring||editing}>{measuring?'Midiendo…':'Medir'}</button>
+        {onUseGeometry&&<button type="button" onClick={()=>onUseGeometry(geometry)} disabled={!geometry||editing}>Usar esta selección</button>}
         <button type="button" className="secondary" onClick={download} disabled={!geometry||editing}>Exportar GeoJSON</button>
         <button type="button" className="secondary" onClick={clear}>Limpiar</button>
       </div>

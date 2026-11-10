@@ -1,0 +1,582 @@
+{
+  "version": "backstage-demo-geodata-1.0",
+  "created_at": "2026-11-10T00:04:46.050Z",
+  "scope": "Medellín; official public datasets only; separate from private GIO repositories",
+  "datasets": [
+    {
+      "id": "medellin-comunas",
+      "label": "Comunas y corregimientos",
+      "theme": "administrative",
+      "format": "geojson",
+      "geographic_level": "comuna_corregimiento",
+      "file": "medellin-comunas.geojson",
+      "feature_count": 21,
+      "sha256": "a3a4c06dbdf7f81910e93f00f91d9eb0de4e679e4a0cd622e3bd9f8727d04700",
+      "bytes": 494708,
+      "coverage": [
+        -75.71931328232502,
+        6.162914622132452,
+        -75.4718528121463,
+        6.374872027082819
+      ],
+      "query_bbox": null,
+      "coverage_status": "complete_layer_filtered_where_available",
+      "source": {
+        "name": "Distrito Especial de Ciencia, Tecnología e Innovación de Medellín - GeoMedellín",
+        "url": "https://www.medellin.gov.co/servidormapas/rest/services/ServiciosCiudad/CartografiaBase/MapServer/10",
+        "metadata_url": "https://www.medellin.gov.co/giscatalogacion/srv/api/records/a8a2a1b1-4c8b-4e7a-aef0-28605e7df171/formatters/xml",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "license_evidence_sha256": "153c0560b1b17fd5f22efc164e1d50222ea34daed8a55e2357b64252143144c6",
+        "attribution": "Distrito Especial de Ciencia, Tecnología e Innovación de Medellín - GeoMedellín - Dato de la dependencia titular indicada en los metadatos; adaptación BACKSTAGE con recorte, selección de atributos y reproyección. Adaptación CC BY-SA 4.0.",
+        "data_mode": "official",
+        "classification": "OFICIAL",
+        "fetched_at": "2026-11-09T23:54:27.118Z",
+        "reference_period": null,
+        "updated_at": null,
+        "resolution": "Generalización de consulta 2 m y redondeo 0.01 m en CRS nativo; no es precisión de levantamiento",
+        "limitations": [
+          "Datos de exploración; no avalúo, deslinde, levantamiento ni certificación urbanística."
+        ]
+      },
+      "acquisition": {
+        "where": "limitemunicipioid='001'",
+        "queries": [
+          "https://www.medellin.gov.co/servidormapas/rest/services/ServiciosCiudad/CartografiaBase/MapServer/10/query?f=geojson&where=limitemunicipioid%3D%27001%27&outFields=objectid%2Ccodigo%2Cnombre%2Csubtipo_comunacorregimiento%2Cfecha_actualizacion&returnGeometry=true&outSR=9377&resultOffset=0&resultRecordCount=1000&orderByFields=objectid+ASC&geometryPrecision=2&maxAllowableOffset=2"
+        ],
+        "original_pages": [
+          {
+            "sha256": "1ca95fb8b50d0de03325de98dc2ac0c3185dadbbcc8f115d3e4d7aafdb4d16f2",
+            "bytes": 304966,
+            "fetched_at": "2026-11-09T23:54:27.118Z",
+            "reused_download": true
+          }
+        ],
+        "source_crs": "EPSG:9377",
+        "processing": {
+          "input_format": ".geojson",
+          "source_crs": "EPSG:9377",
+          "output_crs": "EPSG:4326",
+          "axis_order": "longitude_latitude",
+          "transform": "pyproj always_xy",
+          "transform_description": "Inverse of Colombia Transverse Mercator + MAGNA-SIRGAS 2018 to WGS 84 (1) (with axis order normalized for visualization)",
+          "clip_bbox": null,
+          "input_features": 21,
+          "output_features": 21,
+          "repaired_geometries": 0,
+          "repaired_nonmatching_dimensional_artifacts_removed": 0,
+          "removed_empty_or_unsupported": 0,
+          "duplicate_ids_removed": 0,
+          "topology": "all_output_geometries_valid_shapely",
+          "sha256": "a3a4c06dbdf7f81910e93f00f91d9eb0de4e679e4a0cd622e3bd9f8727d04700",
+          "bytes": 494708,
+          "shapely_version": "2.2.0"
+        }
+      },
+      "limitations": []
+    },
+    {
+      "id": "medellin-barrios",
+      "label": "Barrios y veredas",
+      "theme": "administrative",
+      "format": "geojson",
+      "geographic_level": "barrio_vereda",
+      "file": "medellin-barrios.geojson",
+      "feature_count": 332,
+      "sha256": "43dd4eda61a22542b4ebb49e768359ee3aee19727b9c11c8a679bbca8ec9ad83",
+      "bytes": 1374268,
+      "coverage": [
+        -75.71931328232502,
+        6.162905762356223,
+        -75.47185521772333,
+        6.374872027082819
+      ],
+      "query_bbox": null,
+      "coverage_status": "complete_layer_filtered_where_available",
+      "source": {
+        "name": "Distrito Especial de Ciencia, Tecnología e Innovación de Medellín - GeoMedellín",
+        "url": "https://www.medellin.gov.co/servidormapas/rest/services/ServiciosCiudad/CartografiaBase/MapServer/9",
+        "metadata_url": "https://www.medellin.gov.co/giscatalogacion/srv/api/records/61a04bc9-2991-4495-8491-7f18f40a2972/formatters/xml",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "license_evidence_sha256": "5b0cc97e718568aaa0fd6b4f440577d42533b9e2bb533d2ae5db388a3213862b",
+        "attribution": "Distrito Especial de Ciencia, Tecnología e Innovación de Medellín - GeoMedellín - Dato de la dependencia titular indicada en los metadatos; adaptación BACKSTAGE con recorte, selección de atributos y reproyección. Adaptación CC BY-SA 4.0.",
+        "data_mode": "official",
+        "classification": "OFICIAL",
+        "fetched_at": "2026-11-09T23:54:29.849Z",
+        "reference_period": null,
+        "updated_at": null,
+        "resolution": "Generalización de consulta 2 m y redondeo 0.01 m en CRS nativo; no es precisión de levantamiento",
+        "limitations": [
+          "Datos de exploración; no avalúo, deslinde, levantamiento ni certificación urbanística."
+        ]
+      },
+      "acquisition": {
+        "where": "limitemunicipioid='001'",
+        "queries": [
+          "https://www.medellin.gov.co/servidormapas/rest/services/ServiciosCiudad/CartografiaBase/MapServer/9/query?f=geojson&where=limitemunicipioid%3D%27001%27&outFields=objectid%2Ccodigo%2Cnombre%2Cnombre_comuna_corregimiento%2Climitecomunacorregimientoid%2Cfecha_actualizacion&returnGeometry=true&outSR=9377&resultOffset=0&resultRecordCount=1000&orderByFields=objectid+ASC&geometryPrecision=2&maxAllowableOffset=2"
+        ],
+        "original_pages": [
+          {
+            "sha256": "54727a275472082bf5b6accc4c4193425b565093ca0f6c590ba2fb22a20a0c3a",
+            "bytes": 875826,
+            "fetched_at": "2026-11-09T23:54:29.849Z",
+            "reused_download": true
+          }
+        ],
+        "source_crs": "EPSG:9377",
+        "processing": {
+          "input_format": ".geojson",
+          "source_crs": "EPSG:9377",
+          "output_crs": "EPSG:4326",
+          "axis_order": "longitude_latitude",
+          "transform": "pyproj always_xy",
+          "transform_description": "Inverse of Colombia Transverse Mercator + MAGNA-SIRGAS 2018 to WGS 84 (1) (with axis order normalized for visualization)",
+          "clip_bbox": null,
+          "input_features": 332,
+          "output_features": 332,
+          "repaired_geometries": 3,
+          "repaired_nonmatching_dimensional_artifacts_removed": 0,
+          "removed_empty_or_unsupported": 0,
+          "duplicate_ids_removed": 0,
+          "topology": "all_output_geometries_valid_shapely",
+          "sha256": "43dd4eda61a22542b4ebb49e768359ee3aee19727b9c11c8a679bbca8ec9ad83",
+          "bytes": 1374268,
+          "shapely_version": "2.2.0"
+        }
+      },
+      "limitations": []
+    },
+    {
+      "id": "medellin-equipamientos",
+      "label": "Equipamientos colectivos",
+      "theme": "equipment",
+      "format": "geojson",
+      "geographic_level": null,
+      "file": "medellin-equipamientos.geojson",
+      "feature_count": 2139,
+      "sha256": "b2e153d0c6cebdf6237aadebbf0dfd9e3ea9ce5f5d2d6922a457a1110f3bede7",
+      "bytes": 1445315,
+      "coverage": [
+        -75.7135523827029,
+        6.1703069170655604,
+        -75.47757161659315,
+        6.369471174506448
+      ],
+      "query_bbox": null,
+      "coverage_status": "complete_layer_filtered_where_available",
+      "source": {
+        "name": "Distrito Especial de Ciencia, Tecnología e Innovación de Medellín - GeoMedellín",
+        "url": "https://www.medellin.gov.co/servidormapas/rest/services/ServiciosCiudad/CartografiaBase/MapServer/18",
+        "metadata_url": "https://www.medellin.gov.co/giscatalogacion/srv/api/records/f1e4ecce-0e45-452e-99b1-45c9b08959f5/formatters/xml",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "license_evidence_sha256": "085af7956f448ef7e59af44d71e03bb1ee8e953204f9837fbbab242303d0e7b4",
+        "attribution": "Distrito Especial de Ciencia, Tecnología e Innovación de Medellín - GeoMedellín - Dato de la dependencia titular indicada en los metadatos; adaptación BACKSTAGE con recorte, selección de atributos y reproyección. Adaptación CC BY-SA 4.0.",
+        "data_mode": "official",
+        "classification": "OFICIAL",
+        "fetched_at": "2026-11-09T23:54:31.830Z",
+        "reference_period": null,
+        "updated_at": null,
+        "resolution": "Generalización de consulta 2 m y redondeo 0.01 m en CRS nativo; no es precisión de levantamiento",
+        "limitations": [
+          "Datos de exploración; no avalúo, deslinde, levantamiento ni certificación urbanística."
+        ]
+      },
+      "acquisition": {
+        "where": "1=1",
+        "queries": [
+          "https://www.medellin.gov.co/servidormapas/rest/services/ServiciosCiudad/CartografiaBase/MapServer/18/query?f=geojson&where=1%3D1&outFields=objectid%2Cnombre%2Ctipo%2Cnivel%2Ccod_comuna%2Cnom_barrio%2Cfecha_actualizacion&returnGeometry=true&outSR=9377&resultOffset=0&resultRecordCount=1000&orderByFields=objectid+ASC&geometryPrecision=2&maxAllowableOffset=2",
+          "https://www.medellin.gov.co/servidormapas/rest/services/ServiciosCiudad/CartografiaBase/MapServer/18/query?f=geojson&where=1%3D1&outFields=objectid%2Cnombre%2Ctipo%2Cnivel%2Ccod_comuna%2Cnom_barrio%2Cfecha_actualizacion&returnGeometry=true&outSR=9377&resultOffset=1000&resultRecordCount=1000&orderByFields=objectid+ASC&geometryPrecision=2&maxAllowableOffset=2",
+          "https://www.medellin.gov.co/servidormapas/rest/services/ServiciosCiudad/CartografiaBase/MapServer/18/query?f=geojson&where=1%3D1&outFields=objectid%2Cnombre%2Ctipo%2Cnivel%2Ccod_comuna%2Cnom_barrio%2Cfecha_actualizacion&returnGeometry=true&outSR=9377&resultOffset=2000&resultRecordCount=1000&orderByFields=objectid+ASC&geometryPrecision=2&maxAllowableOffset=2"
+        ],
+        "original_pages": [
+          {
+            "sha256": "57e1d739d0fee5546bd2c9385ddd5f4b16b966a072e304bd657c98f313929df3",
+            "bytes": 501391,
+            "fetched_at": "2026-11-09T23:54:31.830Z",
+            "reused_download": true
+          },
+          {
+            "sha256": "2875bf328766221f5b69ebb0b0d6338c54f577cc68b9a60f516aca7713463eeb",
+            "bytes": 523899,
+            "fetched_at": "2026-11-09T23:54:32.216Z",
+            "reused_download": true
+          },
+          {
+            "sha256": "d4d25207ea49359c55967e949a2d31db69d5590354731c41e2f7bbff18986ff9",
+            "bytes": 94278,
+            "fetched_at": "2026-11-09T23:54:32.359Z",
+            "reused_download": true
+          }
+        ],
+        "source_crs": "EPSG:9377",
+        "processing": {
+          "input_format": ".geojson",
+          "source_crs": "EPSG:9377",
+          "output_crs": "EPSG:4326",
+          "axis_order": "longitude_latitude",
+          "transform": "pyproj always_xy",
+          "transform_description": "Inverse of Colombia Transverse Mercator + MAGNA-SIRGAS 2018 to WGS 84 (1) (with axis order normalized for visualization)",
+          "clip_bbox": null,
+          "input_features": 2139,
+          "output_features": 2139,
+          "repaired_geometries": 2,
+          "repaired_nonmatching_dimensional_artifacts_removed": 0,
+          "removed_empty_or_unsupported": 0,
+          "duplicate_ids_removed": 0,
+          "topology": "all_output_geometries_valid_shapely",
+          "sha256": "b2e153d0c6cebdf6237aadebbf0dfd9e3ea9ce5f5d2d6922a457a1110f3bede7",
+          "bytes": 1445315,
+          "shapely_version": "2.2.0"
+        }
+      },
+      "limitations": []
+    },
+    {
+      "id": "medellin-espacio-publico",
+      "label": "Espacio público existente",
+      "theme": "public_space",
+      "format": "geojson",
+      "geographic_level": null,
+      "file": "medellin-espacio-publico.geojson",
+      "feature_count": 3743,
+      "sha256": "0591504b8dde0ab3b05c6c4b72cbf84789e31a12197ce8f1699998a72ada935c",
+      "bytes": 2807104,
+      "coverage": [
+        -75.6927415395095,
+        6.171750719047269,
+        -75.48447092626772,
+        6.345949201831997
+      ],
+      "query_bbox": null,
+      "coverage_status": "complete_layer_filtered_where_available",
+      "source": {
+        "name": "Distrito Especial de Ciencia, Tecnología e Innovación de Medellín - GeoMedellín",
+        "url": "https://www.medellin.gov.co/servidormapas/rest/services/ServiciosCiudad/CartografiaBase/MapServer/17",
+        "metadata_url": "https://www.medellin.gov.co/giscatalogacion/srv/api/records/e9b01169-48fc-40bf-bf48-e2ffdbd899a9/formatters/xml",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "license_evidence_sha256": "0de8738420dab53b6428cb6bbd5fde8c36769b2d2b4ff1f78ae4169314776f2d",
+        "attribution": "Distrito Especial de Ciencia, Tecnología e Innovación de Medellín - GeoMedellín - Dato de la dependencia titular indicada en los metadatos; adaptación BACKSTAGE con recorte, selección de atributos y reproyección. Adaptación CC BY-SA 4.0.",
+        "data_mode": "official",
+        "classification": "OFICIAL",
+        "fetched_at": "2026-11-09T23:54:34.327Z",
+        "reference_period": null,
+        "updated_at": null,
+        "resolution": "Generalización de consulta 2 m y redondeo 0.01 m en CRS nativo; no es precisión de levantamiento",
+        "limitations": [
+          "Inventario de referencia POT: descripción del servicio remite a actualización 2011; no acredita estado actual ni acceso público efectivo.",
+          "Datos de exploración; no avalúo, deslinde, levantamiento ni certificación urbanística."
+        ]
+      },
+      "acquisition": {
+        "where": "1=1",
+        "queries": [
+          "https://www.medellin.gov.co/servidormapas/rest/services/ServiciosCiudad/CartografiaBase/MapServer/17/query?f=geojson&where=1%3D1&outFields=objectid%2Cnombre%2Ccategoria%2Csubcategoria%2Ccod_comuna%2Cnom_barrio%2Cfecha_actualizacion&returnGeometry=true&outSR=9377&resultOffset=0&resultRecordCount=1000&orderByFields=objectid+ASC&geometryPrecision=2&maxAllowableOffset=2",
+          "https://www.medellin.gov.co/servidormapas/rest/services/ServiciosCiudad/CartografiaBase/MapServer/17/query?f=geojson&where=1%3D1&outFields=objectid%2Cnombre%2Ccategoria%2Csubcategoria%2Ccod_comuna%2Cnom_barrio%2Cfecha_actualizacion&returnGeometry=true&outSR=9377&resultOffset=1000&resultRecordCount=1000&orderByFields=objectid+ASC&geometryPrecision=2&maxAllowableOffset=2",
+          "https://www.medellin.gov.co/servidormapas/rest/services/ServiciosCiudad/CartografiaBase/MapServer/17/query?f=geojson&where=1%3D1&outFields=objectid%2Cnombre%2Ccategoria%2Csubcategoria%2Ccod_comuna%2Cnom_barrio%2Cfecha_actualizacion&returnGeometry=true&outSR=9377&resultOffset=2000&resultRecordCount=1000&orderByFields=objectid+ASC&geometryPrecision=2&maxAllowableOffset=2",
+          "https://www.medellin.gov.co/servidormapas/rest/services/ServiciosCiudad/CartografiaBase/MapServer/17/query?f=geojson&where=1%3D1&outFields=objectid%2Cnombre%2Ccategoria%2Csubcategoria%2Ccod_comuna%2Cnom_barrio%2Cfecha_actualizacion&returnGeometry=true&outSR=9377&resultOffset=3000&resultRecordCount=1000&orderByFields=objectid+ASC&geometryPrecision=2&maxAllowableOffset=2"
+        ],
+        "original_pages": [
+          {
+            "sha256": "1474be42320afd2e2ba7fe1330b4435b19071f77ab0c51bc85d099592b4e4f0b",
+            "bytes": 491510,
+            "fetched_at": "2026-11-09T23:54:34.327Z",
+            "reused_download": true
+          },
+          {
+            "sha256": "2b9ec4154c8c2978dffd56dbb4cc853e81d769a1b04914c93a7401cd40d5c6cf",
+            "bytes": 581854,
+            "fetched_at": "2026-11-09T23:54:34.859Z",
+            "reused_download": true
+          },
+          {
+            "sha256": "8b59a147a4b0d2099dbe1eb27bc28cb7431f4a5442fca50ca1e479215f81197b",
+            "bytes": 584904,
+            "fetched_at": "2026-11-09T23:54:35.427Z",
+            "reused_download": true
+          },
+          {
+            "sha256": "a5496ff555e53f412f6689bb39da64a9a6d6243d671f961afa7742e2fd0a8010",
+            "bytes": 497236,
+            "fetched_at": "2026-11-09T23:54:35.911Z",
+            "reused_download": true
+          }
+        ],
+        "source_crs": "EPSG:9377",
+        "processing": {
+          "input_format": ".geojson",
+          "source_crs": "EPSG:9377",
+          "output_crs": "EPSG:4326",
+          "axis_order": "longitude_latitude",
+          "transform": "pyproj always_xy",
+          "transform_description": "Inverse of Colombia Transverse Mercator + MAGNA-SIRGAS 2018 to WGS 84 (1) (with axis order normalized for visualization)",
+          "clip_bbox": null,
+          "input_features": 3743,
+          "output_features": 3743,
+          "repaired_geometries": 71,
+          "repaired_nonmatching_dimensional_artifacts_removed": 1,
+          "removed_empty_or_unsupported": 0,
+          "duplicate_ids_removed": 0,
+          "topology": "all_output_geometries_valid_shapely",
+          "sha256": "0591504b8dde0ab3b05c6c4b72cbf84789e31a12197ce8f1699998a72ada935c",
+          "bytes": 2807104,
+          "shapely_version": "2.2.0"
+        }
+      },
+      "limitations": [
+        "Inventario de referencia POT: descripción del servicio remite a actualización 2011; no acredita estado actual ni acceso público efectivo."
+      ]
+    },
+    {
+      "id": "medellin-vias-centro",
+      "label": "Segmentos viales · recorte central",
+      "theme": "roads",
+      "format": "geojson",
+      "geographic_level": null,
+      "file": "medellin-vias-centro.geojson",
+      "feature_count": 2406,
+      "sha256": "7747ea21cfc54f6a16e9adda7baefc24c3e2f75e98cc299950cc8d6a856bf78b",
+      "bytes": 1001490,
+      "coverage": [
+        -75.59,
+        6.23,
+        -75.56,
+        6.26
+      ],
+      "query_bbox": [
+        -75.59,
+        6.23,
+        -75.56,
+        6.26
+      ],
+      "coverage_status": "bounded_central_extract",
+      "source": {
+        "name": "Distrito Especial de Ciencia, Tecnología e Innovación de Medellín - GeoMedellín",
+        "url": "https://www.medellin.gov.co/servidormapas/rest/services/transporte/VC_Segmento_vial/MapServer/0",
+        "metadata_url": "https://www.medellin.gov.co/giscatalogacion/srv/api/records/194c0621-26f3-410a-8cf1-6348cf257fb7/formatters/xml",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "license_evidence_sha256": "317c1914b2d58d85f0f82367c6afb05d490424ffd9f583d9961a218d0866235b",
+        "attribution": "Distrito Especial de Ciencia, Tecnología e Innovación de Medellín - GeoMedellín - Dato de la dependencia titular indicada en los metadatos; adaptación BACKSTAGE con recorte, selección de atributos y reproyección. Adaptación CC BY-SA 4.0.",
+        "data_mode": "official",
+        "classification": "OFICIAL",
+        "fetched_at": "2026-11-09T23:54:45.911Z",
+        "reference_period": null,
+        "updated_at": null,
+        "resolution": "Generalización de consulta 2 m y redondeo 0.01 m en CRS nativo; no es precisión de levantamiento",
+        "limitations": [
+          "Cobertura limitada al recorte central publicado; no contiene conectividad vial, tiempos de viaje, cierres ni condiciones de accesibilidad.",
+          "Datos de exploración; no avalúo, deslinde, levantamiento ni certificación urbanística."
+        ]
+      },
+      "acquisition": {
+        "where": "1=1",
+        "queries": [
+          "https://www.medellin.gov.co/servidormapas/rest/services/transporte/VC_Segmento_vial/MapServer/0/query?f=geojson&where=1%3D1&outFields=objectid%2Cid_op%2Cvia_gen%2Cvia_desde%2Cvia_hasta%2Clongitud%2Cnombre_barrio%2Cnombre_comuna%2Cfecha_inventario%2Cvigente&returnGeometry=true&outSR=6257&resultOffset=0&resultRecordCount=1000&orderByFields=objectid+ASC&geometryPrecision=2&maxAllowableOffset=2&geometry=-75.59%2C6.23%2C-75.56%2C6.26&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects",
+          "https://www.medellin.gov.co/servidormapas/rest/services/transporte/VC_Segmento_vial/MapServer/0/query?f=geojson&where=1%3D1&outFields=objectid%2Cid_op%2Cvia_gen%2Cvia_desde%2Cvia_hasta%2Clongitud%2Cnombre_barrio%2Cnombre_comuna%2Cfecha_inventario%2Cvigente&returnGeometry=true&outSR=6257&resultOffset=1000&resultRecordCount=1000&orderByFields=objectid+ASC&geometryPrecision=2&maxAllowableOffset=2&geometry=-75.59%2C6.23%2C-75.56%2C6.26&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects",
+          "https://www.medellin.gov.co/servidormapas/rest/services/transporte/VC_Segmento_vial/MapServer/0/query?f=geojson&where=1%3D1&outFields=objectid%2Cid_op%2Cvia_gen%2Cvia_desde%2Cvia_hasta%2Clongitud%2Cnombre_barrio%2Cnombre_comuna%2Cfecha_inventario%2Cvigente&returnGeometry=true&outSR=6257&resultOffset=2000&resultRecordCount=1000&orderByFields=objectid+ASC&geometryPrecision=2&maxAllowableOffset=2&geometry=-75.59%2C6.23%2C-75.56%2C6.26&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects"
+        ],
+        "original_pages": [
+          {
+            "sha256": "5d78825c00d86274bb2b69b79a660413763d95ac6a9fd80956b90ce0440675b3",
+            "bytes": 376542,
+            "fetched_at": "2026-11-09T23:54:45.911Z",
+            "reused_download": true
+          },
+          {
+            "sha256": "d26a4a604fe640fc8dcf548868fad016ad1be6dc4b0920fb4a29a06b5aab43cb",
+            "bytes": 382357,
+            "fetched_at": "2026-11-09T23:54:49.674Z",
+            "reused_download": true
+          },
+          {
+            "sha256": "fd13133e6819dbd952563aa9a6141586f6320812189dcddec2e92962973a4680",
+            "bytes": 158397,
+            "fetched_at": "2026-11-09T23:54:53.592Z",
+            "reused_download": true
+          }
+        ],
+        "source_crs": "EPSG:6257",
+        "processing": {
+          "input_format": ".geojson",
+          "source_crs": "EPSG:6257",
+          "output_crs": "EPSG:4326",
+          "axis_order": "longitude_latitude",
+          "transform": "pyproj always_xy",
+          "transform_description": "Inverse of Medellin urban grid + MAGNA-SIRGAS to WGS 84 (1) (with axis order normalized for visualization)",
+          "clip_bbox": [
+            -75.59,
+            6.23,
+            -75.56,
+            6.26
+          ],
+          "input_features": 2408,
+          "output_features": 2406,
+          "repaired_geometries": 0,
+          "repaired_nonmatching_dimensional_artifacts_removed": 0,
+          "removed_empty_or_unsupported": 2,
+          "duplicate_ids_removed": 0,
+          "topology": "all_output_geometries_valid_shapely",
+          "sha256": "7747ea21cfc54f6a16e9adda7baefc24c3e2f75e98cc299950cc8d6a856bf78b",
+          "bytes": 1001490,
+          "shapely_version": "2.2.0"
+        }
+      },
+      "limitations": [
+        "Cobertura limitada al recorte central publicado; no contiene conectividad vial, tiempos de viaje, cierres ni condiciones de accesibilidad."
+      ]
+    },
+    {
+      "id": "medellin-manzanas-centro",
+      "label": "Manzanas catastrales · recorte central",
+      "theme": "blocks",
+      "format": "geojson",
+      "geographic_level": null,
+      "file": "medellin-manzanas-centro.geojson",
+      "feature_count": 945,
+      "sha256": "3aba617097a1a987c63e57b9212a3dae8f309f744cb13bdd84a7e1b65f81507c",
+      "bytes": 541668,
+      "coverage": [
+        -75.59,
+        6.23,
+        -75.56,
+        6.26
+      ],
+      "query_bbox": [
+        -75.59,
+        6.23,
+        -75.56,
+        6.26
+      ],
+      "coverage_status": "bounded_central_extract",
+      "source": {
+        "name": "Distrito Especial de Ciencia, Tecnología e Innovación de Medellín - GeoMedellín",
+        "url": "https://www.medellin.gov.co/servidormapas/rest/services/ServiciosCiudad/CartografiaBase/MapServer/20",
+        "metadata_url": "https://www.medellin.gov.co/giscatalogacion/srv/api/records/e8585efd-773a-4775-9b3f-c845ee1acaea/formatters/xml",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "license_evidence_sha256": "274f00c3d09185f2d7005a68eb56cd3fb0c757faef630f9298b53aa5ab26a30b",
+        "attribution": "Distrito Especial de Ciencia, Tecnología e Innovación de Medellín - GeoMedellín - Dato de la dependencia titular indicada en los metadatos; adaptación BACKSTAGE con recorte, selección de atributos y reproyección. Adaptación CC BY-SA 4.0.",
+        "data_mode": "official",
+        "classification": "OFICIAL",
+        "fetched_at": "2026-11-09T23:54:57.891Z",
+        "reference_period": null,
+        "updated_at": null,
+        "resolution": "Generalización de consulta 2 m y redondeo 0.01 m en CRS nativo; no es precisión de levantamiento",
+        "limitations": [
+          "Manzanas catastrales del servicio municipal, no unidades censales DANE; sin atributos de personas ni propietarios.",
+          "Datos de exploración; no avalúo, deslinde, levantamiento ni certificación urbanística."
+        ]
+      },
+      "acquisition": {
+        "where": "1=1",
+        "queries": [
+          "https://www.medellin.gov.co/servidormapas/rest/services/ServiciosCiudad/CartografiaBase/MapServer/20/query?f=geojson&where=1%3D1&outFields=objectid%2Cbarrioveredaid%2Ccobama%2Ctipo_manzana%2Cfecha_sincronizacion&returnGeometry=true&outSR=9377&resultOffset=0&resultRecordCount=1000&orderByFields=objectid+ASC&geometryPrecision=2&maxAllowableOffset=2&geometry=-75.59%2C6.23%2C-75.56%2C6.26&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects"
+        ],
+        "original_pages": [
+          {
+            "sha256": "28bbfe8e364a44d7641fc7c561a48547c4c80f5cb4dfc52ff55f30698979e30b",
+            "bytes": 443041,
+            "fetched_at": "2026-11-09T23:54:57.891Z",
+            "reused_download": true
+          }
+        ],
+        "source_crs": "EPSG:9377",
+        "processing": {
+          "input_format": ".geojson",
+          "source_crs": "EPSG:9377",
+          "output_crs": "EPSG:4326",
+          "axis_order": "longitude_latitude",
+          "transform": "pyproj always_xy",
+          "transform_description": "Inverse of Colombia Transverse Mercator + MAGNA-SIRGAS 2018 to WGS 84 (1) (with axis order normalized for visualization)",
+          "clip_bbox": [
+            -75.59,
+            6.23,
+            -75.56,
+            6.26
+          ],
+          "input_features": 955,
+          "output_features": 945,
+          "repaired_geometries": 23,
+          "repaired_nonmatching_dimensional_artifacts_removed": 0,
+          "removed_empty_or_unsupported": 10,
+          "duplicate_ids_removed": 0,
+          "topology": "all_output_geometries_valid_shapely",
+          "sha256": "3aba617097a1a987c63e57b9212a3dae8f309f744cb13bdd84a7e1b65f81507c",
+          "bytes": 541668,
+          "shapely_version": "2.2.0"
+        }
+      },
+      "limitations": [
+        "Manzanas catastrales del servicio municipal, no unidades censales DANE; sin atributos de personas ni propietarios."
+      ]
+    },
+    {
+      "id": "dane-poblacion-2018",
+      "label": "Población censada · Medellín 2018",
+      "theme": "demographics",
+      "format": "table",
+      "geographic_level": "municipality",
+      "file": "dane-poblacion-2018.json",
+      "feature_count": 1,
+      "sha256": "130dc857894bf15ca35c5ef521fed2f395b36fc92d97bb5dea060837270c461b",
+      "bytes": 142,
+      "coverage": null,
+      "query_bbox": null,
+      "coverage_status": "municipal_nonspatial_reference",
+      "source": {
+        "name": "Departamento Administrativo Nacional de Estadística - DANE",
+        "url": "https://geoportal.dane.gov.co/mparcgis/rest/services/INDICADORES_DE_POBLACION/Serv_Mpios_DistribucionPoblacionTotalCen_2018/MapServer/4",
+        "metadata_url": "https://geoportal.dane.gov.co/acerca-del-geoportal/licencia-y-condiciones-de-uso/",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "license_evidence_sha256": "7908232ee8464eda559be3f9f1113fedafb065caf696aa308b85425140360d35",
+        "attribution": "Departamento Administrativo Nacional de Estadística - DANE: www.dane.gov.co",
+        "data_mode": "official",
+        "classification": "OFICIAL",
+        "fetched_at": "2026-11-09T23:55:04.449Z",
+        "reference_period": "2018",
+        "updated_at": null,
+        "resolution": "Municipio completo, personas censadas en 2018",
+        "limitations": [
+          "Total municipal de personas censadas en 2018; no es población actual, de comuna, de barrio ni de una propiedad.",
+          "El servicio solo devuelve atributos; la tabla se vincula al contexto municipal mediante código 05001 y no fabrica una geometría DANE.",
+          "Datos de exploración; no avalúo, deslinde, levantamiento ni certificación urbanística."
+        ]
+      },
+      "acquisition": {
+        "where": "MPIO_CCDGO='05001'",
+        "queries": [
+          "https://geoportal.dane.gov.co/mparcgis/rest/services/INDICADORES_DE_POBLACION/Serv_Mpios_DistribucionPoblacionTotalCen_2018/MapServer/4/query?f=geojson&where=MPIO_CCDGO%3D%2705001%27&outFields=OBJECTID_1%2CMPIO_CCDGO%2CMPIO_CNMBR%2CCL0_TT_PERSN&returnGeometry=true&outSR=4326&resultOffset=0&resultRecordCount=1000&orderByFields=OBJECTID_1+ASC&geometryPrecision=6&maxAllowableOffset=0.00002"
+        ],
+        "original_pages": [
+          {
+            "sha256": "6f59f9a5e20427e465a6fb0ed7b016f6bfd7c7cfd42a8a222dc0fc1e35079713",
+            "bytes": 186,
+            "fetched_at": "2026-11-09T23:55:04.449Z",
+            "reused_download": true
+          }
+        ],
+        "source_crs": null,
+        "processing": {
+          "source_crs": null,
+          "output_crs": null,
+          "transform": "none: official nonspatial table joined only by municipal code 05001",
+          "sha256": "130dc857894bf15ca35c5ef521fed2f395b36fc92d97bb5dea060837270c461b",
+          "bytes": 142
+        }
+      },
+      "limitations": [
+        "Total municipal de personas censadas en 2018; no es población actual, de comuna, de barrio ni de una propiedad.",
+        "El servicio solo devuelve atributos; la tabla se vincula al contexto municipal mediante código 05001 y no fabrica una geometría DANE."
+      ]
+    }
+  ],
+  "limitations": [
+    "Inventarios de referencia con fechas heterogéneas; la descarga no acredita su vigencia.",
+    "No hay precios de mercado, población de inmuebles, propietarios, viabilidad urbanística ni distancias de red vial.",
+    "Proyecciones municipales de hogares/vivienda encontradas en catálogo pero API pública de descarga devolvió HTTP500 durante auditoría; no se inventaron valores."
+  ]
+}

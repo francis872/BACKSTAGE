@@ -1,0 +1,7 @@
+BACKSTAGE Demo local: http://127.0.0.1:4189/demo
+Escenarios temporales cifrados; no se utiliza Atlas. Ctrl+C para cerrar.
+{"event":"http.completed","request_id":"85835a74-7622-4bfc-a9ca-266ee0b6e45c","method":"GET","route":"*","status":200,"duration_ms":28.93}
+{"event":"http.completed","request_id":"5a4652f6-4085-4e41-a40a-3b2cd1b436c2","method":"POST","route":"/demo/session","status":201,"duration_ms":62.57}
+{"event":"http.completed","request_id":"4d013f33-50f3-4908-b380-892b11974160","method":"GET","route":"/demo/catalog","status":200,"duration_ms":424.91}
+{"event":"http.completed","request_id":"27f850cd-583b-4752-9e56-96fff040e2ea","method":"GET","route":"/demo/scenario","status":200,"duration_ms":7.81}
+{"local_launcher":"passed","page":200,"guest_session":201,"layers":6,"statistical_tables":1,"Atlas":false,"bind":"127.0.0.1"}

@@ -1,3 +1,11 @@
+# Experiencia compartida y Demo 1.0 · 10 de noviembre de 2026
+
+La entrada `/demo` utiliza el mismo mapa y gestor de paneles de BACKSTAGE, sin registro ni organización. Selección libre, controles compactos, seis capas oficiales de Medellín, contexto con fuentes y períodos, comparación y arriendos con cálculos explicables. Se corrigieron el ancho del canvas demo y la recuperación del proyecto seleccionado en la plataforma real. Las capturas finales muestran el mapa en escritorio y móviles de 390×700 y 320×568.
+
+Pasaron 16 comprobaciones integrales con Express, datos adquiridos y cartografía reales, además de 64 regresiones de la interfaz existente con API aislada declarada. Se preservó una cuenta ajena de prueba en el navegador. **La aceptación humana sin ayuda sigue pendiente. Demo local sin publicar; no se acredita operación en Atlas ni preparación productiva.** [Recorrido, capturas, defectos y límites](../demo-1.0/2026-11-09/REPORT.md). Los apartados siguientes son históricos.
+
+---
+
 # Cierre visual y funcional de Fase 2 · 3 de noviembre de 2026
 
 La revisión añade protección del dibujo al seleccionar puntos de proyectos, aviso antes de cerrar un borrador GIO y comprobaciones de móviles con poca altura. Se corrigen controles que podían taparse al cambiar de tamaño y se mantiene accesible la atribución de fuentes. La captura previa vacía fue descartada y regenerada desde `a1aca2c`. La aceptación humana no se ha realizado; el bloqueo de Atlas impide aprobar integralmente la fase. [Defectos, pruebas y comparación visual](../explorer-phase2/2026-11-03-acceptance/REPORT.md).

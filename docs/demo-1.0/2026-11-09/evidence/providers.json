@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-11-10T14:02:28.393Z",
+  "remote_mutations": 0,
+  "Mapbox_requests": 0,
+  "secrets_read_or_saved": false,
+  "Mapbox": {
+    "token_present": true,
+    "type": "sensitive",
+    "credential_status": "not_read_not_retested",
+    "permanent_configured": false
+  },
+  "Nominatim": {
+    "status": "real_response_verified",
+    "responses": [
+      {
+        "host": "nominatim.openstreetmap.org",
+        "http_status": 200,
+        "duration_ms": 1152
+      }
+    ],
+    "matches": 4,
+    "clarification": {
+      "required": true,
+      "message": "La coincidencia no verifica el número del predio. Confirma el punto en el mapa antes de analizar.",
+      "reason": "address_number_unverified"
+    },
+    "sources": [
+      {
+        "provider": "OpenStreetMap Nominatim",
+        "name": "OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/search",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors",
+        "classification": "DERIVADO",
+        "fetched_at": "2026-11-10T14:02:40.106Z",
+        "reference_period": null,
+        "coordinate_method": "coincidencia del índice público de geocodificación, sin verificación catastral"
+      },
+      {
+        "provider": "OpenStreetMap Nominatim",
+        "name": "OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/search",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors",
+        "classification": "DERIVADO",
+        "fetched_at": "2026-11-10T14:02:40.106Z",
+        "reference_period": null,
+        "coordinate_method": "coincidencia del índice público de geocodificación, sin verificación catastral"
+      }
+    ],
+    "predial_match_certified": false
+  }
+}

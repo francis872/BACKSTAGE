@@ -41,6 +41,7 @@ import { clearSession, establishSession, getSessionUser, getSessionToken, setSes
 import { clearStoredOperationalContext, getStoredOperationalContext, setStoredOperationalContext, historySafeOperationalContext } from './lib/operationalContext';
 
 const TerritorialExplorer = lazy(() => import('./pages/NativeTerritorialExplorer'));
+const DemoExplorer = lazy(() => import('./pages/DemoExplorer'));
 import AssetsWorkspace from './pages/AssetsWorkspace';
 import { CORE_NAVIGATION, selectedPage, isExplorerPage, primaryPage } from './lib/navigationRegistry.mjs';
 import { MODULE_NAVIGATION, modulePage } from './modules/moduleRegistry';
@@ -668,6 +669,7 @@ function App() {
             <Route path="/reset-password" element={<AccountRecovery />} />
             <Route path="/verify-email" element={<AccountRecovery />} />
             <Route path="/dashboard" element={<BackstageApp />} />
+            <Route path="/demo" element={<Suspense fallback={<p role="status">Abriendo la demostración…</p>}><DemoExplorer/></Suspense>} />
             <Route path="/soi" element={<Navigate to="/dashboard?page=soi" replace />} />
             <Route path="/soi/routes" element={<Navigate to="/dashboard?page=soi-routes" replace />} />
             <Route path="/clean-com" element={<Navigate to="/dashboard?page=clean-com" replace />} />

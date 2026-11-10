@@ -17,7 +17,8 @@
     "test:workspace-ui": "node scripts/soi-browser-smoke.mjs --phase3",
     "test:core-ui": "node scripts/core-browser-regression.mjs",
     "test:explorer-ui": "node scripts/soi-browser-smoke.mjs --explorer-phase2",
-    "test:explorer-visuals": "node scripts/soi-browser-smoke.mjs --explorer-phase2-captures"
+    "test:explorer-visuals": "node scripts/soi-browser-smoke.mjs --explorer-phase2-captures",
+    "test:demo-ui": "node scripts/demo-browser.mjs"
   },
   "dependencies": {
     "maplibre-gl": "^6.11.2",

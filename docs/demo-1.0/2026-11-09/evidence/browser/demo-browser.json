@@ -1,0 +1,790 @@
+{
+  "started_at": "2026-11-10T14:23:52.364Z",
+  "status": "passed",
+  "mode": "real_local_Express_React_MapLibre_official_local_datasets_explicit_encrypted_RAM_guest_store",
+  "API_mocks": false,
+  "Atlas_certified": false,
+  "process_restart_persistence_certified": false,
+  "controlled_inputs": "Visitor-entered test amounts; not real offers or market prices.",
+  "checks": [
+    "01_enter_demo_without_registration_or_organization",
+    "02_explore_Medellin_with_real_MapLibre_and_public_cartography",
+    "02b_all_six_official_layers_are_queried_and_consumed_by_the_shared_Explorer",
+    "03_search_and_choose_a_result_from_real_official_local_data",
+    "04_select_an_arbitrary_point_by_clicking_the_real_map",
+    "05_read_real_territorial_context_with_source_and_coverage",
+    "06_enter_compact_property_parameters_for_the_selected_location",
+    "07_analyze_actual_inputs_with_the_shared_exact_financial_engine",
+    "08_parameter_edits_recalculate_the_result_without_market_imputation",
+    "09_select_and_describe_a_second_non_preloaded_property",
+    "10_compare_two_locations_using_real_computed_indicators_without_an_invented_ranking",
+    "11_inspect_rental_income_expenses_vacancy_and_yield_scenarios",
+    "12_draw_close_and_use_a_free_area_with_existing_geometry_tools",
+    "13_evaluate_territorial_context_without_certifying_development_viability",
+    "14_minimize_and_restore_shared_context_panels_without_discarding_the_scenario",
+    "15_reset_scenario_rotates_the_guest_capability_and_revokes_the_old_one"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/demo/session",
+      "status": 201,
+      "duration_ms": 28
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/catalog",
+      "status": 200,
+      "duration_ms": 226
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/layers/medellin-comunas",
+      "status": 200,
+      "duration_ms": 13
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/layers/medellin-comunas",
+      "status": 200,
+      "duration_ms": 17
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/layers/medellin-comunas",
+      "status": 200,
+      "duration_ms": 16
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/layers/medellin-comunas",
+      "status": 200,
+      "duration_ms": 16
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/layers/medellin-barrios",
+      "status": 200,
+      "duration_ms": 38
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/layers/medellin-equipamientos",
+      "status": 200,
+      "duration_ms": 11
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/layers/medellin-espacio-publico",
+      "status": 200,
+      "duration_ms": 10
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/layers/medellin-vias-centro",
+      "status": 200,
+      "duration_ms": 9
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/layers/medellin-manzanas-centro",
+      "status": 200,
+      "duration_ms": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/search",
+      "status": 200,
+      "duration_ms": 13
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/layers/medellin-comunas",
+      "status": 200,
+      "duration_ms": 13
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/context",
+      "status": 200,
+      "duration_ms": 14
+    },
+    {
+      "method": "PUT",
+      "path": "/api/demo/scenario",
+      "status": 200,
+      "duration_ms": 53
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/layers/medellin-comunas",
+      "status": 200,
+      "duration_ms": 16
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/context",
+      "status": 200,
+      "duration_ms": 22
+    },
+    {
+      "method": "PUT",
+      "path": "/api/demo/scenario",
+      "status": 200,
+      "duration_ms": 39
+    },
+    {
+      "method": "PUT",
+      "path": "/api/demo/scenario",
+      "status": 200,
+      "duration_ms": 5
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/analyze",
+      "status": 200,
+      "duration_ms": 9
+    },
+    {
+      "method": "PUT",
+      "path": "/api/demo/scenario",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/analyze",
+      "status": 200,
+      "duration_ms": 5
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/layers/medellin-comunas",
+      "status": 200,
+      "duration_ms": 17
+    },
+    {
+      "method": "PUT",
+      "path": "/api/demo/scenario",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/analyze",
+      "status": 200,
+      "duration_ms": 5
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/context",
+      "status": 200,
+      "duration_ms": 75
+    },
+    {
+      "method": "PUT",
+      "path": "/api/demo/scenario",
+      "status": 200,
+      "duration_ms": 50
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/analyze",
+      "status": 200,
+      "duration_ms": 208
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/layers/medellin-comunas",
+      "status": 200,
+      "duration_ms": 22
+    },
+    {
+      "method": "PUT",
+      "path": "/api/demo/scenario",
+      "status": 200,
+      "duration_ms": 4
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/analyze",
+      "status": 200,
+      "duration_ms": 7
+    },
+    {
+      "method": "PUT",
+      "path": "/api/demo/scenario",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/analyze",
+      "status": 200,
+      "duration_ms": 5
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/context",
+      "status": 200,
+      "duration_ms": 52
+    },
+    {
+      "method": "PUT",
+      "path": "/api/demo/scenario",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/analyze",
+      "status": 200,
+      "duration_ms": 8
+    },
+    {
+      "method": "PUT",
+      "path": "/api/demo/scenario",
+      "status": 200,
+      "duration_ms": 6
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/analyze",
+      "status": 200,
+      "duration_ms": 8
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/session",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/catalog",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/context",
+      "status": 200,
+      "duration_ms": 18
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/layers/medellin-comunas",
+      "status": 200,
+      "duration_ms": 19
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/layers/medellin-comunas",
+      "status": 200,
+      "duration_ms": 14
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/reset",
+      "status": 200,
+      "duration_ms": 5
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/scenario",
+      "status": 401,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/catalog",
+      "status": 200,
+      "duration_ms": 1
+    }
+  ],
+  "violations": [],
+  "runtime_errors": [],
+  "public_cartography": [
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "demo-desktop-1440.png",
+      "width": 1440,
+      "height": 1000,
+      "pixel_ratio": 1,
+      "bytes": 1518586,
+      "capture_duration_ms": 5244
+    },
+    {
+      "file": "demo-mobile-390.png",
+      "width": 390,
+      "height": 700,
+      "pixel_ratio": 1,
+      "bytes": 205167,
+      "capture_duration_ms": 935
+    },
+    {
+      "file": "demo-mobile-320.png",
+      "width": 320,
+      "height": 568,
+      "pixel_ratio": 1,
+      "bytes": 112692,
+      "capture_duration_ms": 872
+    }
+  ],
+  "production_modified": false,
+  "deployed": false,
+  "first_real_map_ready_ms": 4244,
+  "official_layers": {
+    "medellin-comunas": {
+      "features": 21,
+      "license": "CC BY-SA 4.0",
+      "fetched_at": "2026-11-09T23:54:27.118Z"
+    },
+    "medellin-barrios": {
+      "features": 300,
+      "license": "CC BY-SA 4.0",
+      "fetched_at": "2026-11-09T23:54:29.849Z"
+    },
+    "medellin-equipamientos": {
+      "features": 300,
+      "license": "CC BY-SA 4.0",
+      "fetched_at": "2026-11-09T23:54:31.830Z"
+    },
+    "medellin-espacio-publico": {
+      "features": 300,
+      "license": "CC BY-SA 4.0",
+      "fetched_at": "2026-11-09T23:54:34.327Z"
+    },
+    "medellin-vias-centro": {
+      "features": 300,
+      "license": "CC BY-SA 4.0",
+      "fetched_at": "2026-11-09T23:54:45.911Z"
+    },
+    "medellin-manzanas-centro": {
+      "features": 300,
+      "license": "CC BY-SA 4.0",
+      "fetched_at": "2026-11-09T23:54:57.891Z"
+    }
+  },
+  "context_evidence": {
+    "administrative_count": 2,
+    "source_count": 5,
+    "coverage": {
+      "status": "available",
+      "limitations": [
+        "Inventarios de referencia con fechas heterogéneas; la descarga no acredita su vigencia.",
+        "No hay precios de mercado, población de inmuebles, propietarios, viabilidad urbanística ni distancias de red vial.",
+        "Proyecciones municipales de hogares/vivienda encontradas en catálogo pero API pública de descarga devolvió HTTP500 durante auditoría; no se inventaron valores."
+      ]
+    },
+    "source_names": [
+      "Distrito Especial de Ciencia, Tecnología e Innovación de Medellín - GeoMedellín",
+      "Distrito Especial de Ciencia, Tecnología e Innovación de Medellín - GeoMedellín",
+      "Distrito Especial de Ciencia, Tecnología e Innovación de Medellín - GeoMedellín",
+      "Distrito Especial de Ciencia, Tecnología e Innovación de Medellín - GeoMedellín",
+      "Departamento Administrativo Nacional de Estadística - DANE"
+    ],
+    "aggregate_demographics_only": true
+  },
+  "reload_persistence": {
+    "same_server_process": true,
+    "restored_properties": 2,
+    "encrypted_RAM_only": true,
+    "Atlas_or_restart_proof": false
+  },
+  "preexisting_account_fixture_untouched": true,
+  "local_API_timing": {
+    "count": 46,
+    "p50_ms": 13,
+    "p95_ms": 75,
+    "maximum_ms": 226,
+    "production_load_test": false,
+    "renderer": "headless_software_WebGL"
+  },
+  "completed_at": "2026-11-10T14:24:30.945Z"
+}

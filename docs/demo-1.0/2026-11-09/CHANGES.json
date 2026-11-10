@@ -1,0 +1,508 @@
+{
+  "reference_commit": "8395e2a1d428dd5b3da7d4c3a7dc332dbbe9884b",
+  "branch": "stabilization/demo-1-20261109",
+  "algorithm": "SHA-256",
+  "self_excluded": true,
+  "files": [
+    {
+      "path": "backend/data/demo-medellin/dane-poblacion-2018.json",
+      "bytes": 142,
+      "sha256": "130dc857894bf15ca35c5ef521fed2f395b36fc92d97bb5dea060837270c461b"
+    },
+    {
+      "path": "backend/data/demo-medellin/dane-poblacion-2018.metadata.html",
+      "bytes": 21073,
+      "sha256": "7908232ee8464eda559be3f9f1113fedafb065caf696aa308b85425140360d35"
+    },
+    {
+      "path": "backend/data/demo-medellin/manifest.json",
+      "bytes": 31445,
+      "sha256": "20508d8c2c245fd8f7fab05182f437b9eb17dee4251d614ed5c0fea9e9461a45"
+    },
+    {
+      "path": "backend/data/demo-medellin/medellin-barrios.geojson",
+      "bytes": 1374268,
+      "sha256": "43dd4eda61a22542b4ebb49e768359ee3aee19727b9c11c8a679bbca8ec9ad83"
+    },
+    {
+      "path": "backend/data/demo-medellin/medellin-barrios.metadata.xml",
+      "bytes": 51690,
+      "sha256": "5b0cc97e718568aaa0fd6b4f440577d42533b9e2bb533d2ae5db388a3213862b"
+    },
+    {
+      "path": "backend/data/demo-medellin/medellin-comunas.geojson",
+      "bytes": 494708,
+      "sha256": "a3a4c06dbdf7f81910e93f00f91d9eb0de4e679e4a0cd622e3bd9f8727d04700"
+    },
+    {
+      "path": "backend/data/demo-medellin/medellin-comunas.metadata.xml",
+      "bytes": 49260,
+      "sha256": "153c0560b1b17fd5f22efc164e1d50222ea34daed8a55e2357b64252143144c6"
+    },
+    {
+      "path": "backend/data/demo-medellin/medellin-equipamientos.geojson",
+      "bytes": 1445315,
+      "sha256": "b2e153d0c6cebdf6237aadebbf0dfd9e3ea9ce5f5d2d6922a457a1110f3bede7"
+    },
+    {
+      "path": "backend/data/demo-medellin/medellin-equipamientos.metadata.xml",
+      "bytes": 47935,
+      "sha256": "085af7956f448ef7e59af44d71e03bb1ee8e953204f9837fbbab242303d0e7b4"
+    },
+    {
+      "path": "backend/data/demo-medellin/medellin-espacio-publico.geojson",
+      "bytes": 2807104,
+      "sha256": "0591504b8dde0ab3b05c6c4b72cbf84789e31a12197ce8f1699998a72ada935c"
+    },
+    {
+      "path": "backend/data/demo-medellin/medellin-espacio-publico.metadata.xml",
+      "bytes": 50153,
+      "sha256": "0de8738420dab53b6428cb6bbd5fde8c36769b2d2b4ff1f78ae4169314776f2d"
+    },
+    {
+      "path": "backend/data/demo-medellin/medellin-manzanas-centro.geojson",
+      "bytes": 541668,
+      "sha256": "3aba617097a1a987c63e57b9212a3dae8f309f744cb13bdd84a7e1b65f81507c"
+    },
+    {
+      "path": "backend/data/demo-medellin/medellin-manzanas-centro.metadata.xml",
+      "bytes": 37606,
+      "sha256": "274f00c3d09185f2d7005a68eb56cd3fb0c757faef630f9298b53aa5ab26a30b"
+    },
+    {
+      "path": "backend/data/demo-medellin/medellin-vias-centro.geojson",
+      "bytes": 1001490,
+      "sha256": "7747ea21cfc54f6a16e9adda7baefc24c3e2f75e98cc299950cc8d6a856bf78b"
+    },
+    {
+      "path": "backend/data/demo-medellin/medellin-vias-centro.metadata.xml",
+      "bytes": 47909,
+      "sha256": "317c1914b2d58d85f0f82367c6afb05d490424ffd9f583d9961a218d0866235b"
+    },
+    {
+      "path": "backend/domain/demoAnalysis.test.js",
+      "bytes": 4141,
+      "sha256": "dc7fa721e2efe8233a00cdca617f86f76d69c7ef5a658b3bf522cd604b04ee1f"
+    },
+    {
+      "path": "backend/domain/demoGeodata.contract.js",
+      "bytes": 4563,
+      "sha256": "b3ed774610fdbb0587013e379465f788a2684c6509dcababf0e714d0a3e8eb09"
+    },
+    {
+      "path": "backend/domain/demoGeodata.test.js",
+      "bytes": 5168,
+      "sha256": "6176a0f0b93bfdd03973af3193d662f8f0b2ca774204c13bab74226284508a76"
+    },
+    {
+      "path": "backend/domain/demoSearch.test.js",
+      "bytes": 6603,
+      "sha256": "b397b202b46a720ac0cc021754c7d4dc6460f9244ab752deb987cee8548ef26a"
+    },
+    {
+      "path": "backend/domain/demoSession.test.js",
+      "bytes": 13290,
+      "sha256": "216bc91f49ed48d3b378ff5acd87332a629e6daf960655273f817f18de1dd3c1"
+    },
+    {
+      "path": "backend/index.js",
+      "bytes": 9447,
+      "sha256": "a295d4a7129acad617754f4154fa626fd65127797dcbc1300b654242f4eee663"
+    },
+    {
+      "path": "backend/repositories/demoSessions.repository.js",
+      "bytes": 5359,
+      "sha256": "4a46a130232a212e0c40f9393c7d99a6d5c432ba2f503b667f774a842b2d3ca1"
+    },
+    {
+      "path": "backend/routes/demo.routes.js",
+      "bytes": 7757,
+      "sha256": "b6bc7f30a80bc87a36dd09fc6efb72019e7401faa3b7ac1c1b5513d0e7799f7e"
+    },
+    {
+      "path": "backend/scripts/demo-geodata-verify.py",
+      "bytes": 4137,
+      "sha256": "8b3c57370e02ce456cef577c71d801a9916d66d4a1b9d5389cff88cab7b6e14a"
+    },
+    {
+      "path": "backend/scripts/demo-geodata.js",
+      "bytes": 13312,
+      "sha256": "21625d116b6d03a7629e00d72686cca644d6dd13c3af1e9938187cf7d2116927"
+    },
+    {
+      "path": "backend/scripts/demo-geodata.py",
+      "bytes": 5854,
+      "sha256": "c37b469c088322908f450206a113f90ee5028f61c0bbfea2f45ebedce8f1e9da"
+    },
+    {
+      "path": "backend/scripts/demo-local.js",
+      "bytes": 2737,
+      "sha256": "e7547fae3779aa9ea22da2060cc14997983bb38728dcb238ca99d71c7cc79efe"
+    },
+    {
+      "path": "backend/services/demoAnalysis.service.js",
+      "bytes": 3127,
+      "sha256": "dffede7e949c2702254f3d50d17b2219e9ef142b2ff5d58df783d0e5a0f9402b"
+    },
+    {
+      "path": "backend/services/demoGeodata.service.js",
+      "bytes": 11726,
+      "sha256": "032363991df30f9bc96a4ddd856dab2d571b8a823a72cfe4adb1f065e20d32d9"
+    },
+    {
+      "path": "backend/services/demoSearch.service.js",
+      "bytes": 6113,
+      "sha256": "6814e3971cd2cc3e28fdd1277187b57b48b8755dec67cd58c5217c56499b902a"
+    },
+    {
+      "path": "backend/services/demoSession.service.js",
+      "bytes": 4544,
+      "sha256": "db8b405e7537ad0f4df37b939c7d05aa5ab0092deda952bfe8291920d74f207b"
+    },
+    {
+      "path": "backend/services/territoryResolver.service.js",
+      "bytes": 14696,
+      "sha256": "18b983307d4b767de021471db839bdbc5eb1b3a38dce4cc277156008df98fd8d"
+    },
+    {
+      "path": "docs/backstage-2.0/READINESS_REPORT.md",
+      "bytes": 47032,
+      "sha256": "d4e4fc2ff1f93149ac6080a21ea4eac76b051874d1a2cca781954e45f04fc43e"
+    },
+    {
+      "path": "docs/backstage-2.0/USABILITY_REPORT.md",
+      "bytes": 12209,
+      "sha256": "10331745896f6619f6bfacd45a7e8d66d8644bbf882c76ef553bd065b40c8a4d"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/ANALYSIS.md",
+      "bytes": 8565,
+      "sha256": "2136adbd6990746507a3c790c91ff615cd30ed0aa646a6cbd90972476c3b2e02"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/ARCHITECTURE.md",
+      "bytes": 5207,
+      "sha256": "0405043ae741c385b9095573a660de002ccbde360e1bc0a21de674f7b17ef9e7"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/AUDIT.md",
+      "bytes": 7367,
+      "sha256": "c4184dc36f856bcac4cc6e3871a84080826dba46e820d7abcac46bec97efc0e8"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/GEODATA.md",
+      "bytes": 7366,
+      "sha256": "7b1e40c230e7800df4fbcfb84ae09373b16ca950786cac04934e4c631976b63d"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/REPORT.md",
+      "bytes": 12619,
+      "sha256": "a3a2eb6045fe4f1ce7adfb62cca3f2114fa7ed6de8bafab562e0ed800918a53d"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/SECURITY.md",
+      "bytes": 8525,
+      "sha256": "0a9306afab8356dc77fa96c0258215a2c84ed5bf75a8ba35024b6c2793c4e8ac"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/README.md",
+      "bytes": 5029,
+      "sha256": "ae50a62709ab4baf57e3453ae3de348f23ec53d463a83d28b94d7e36c3ab456e"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/SUMMARY.json",
+      "bytes": 6068,
+      "sha256": "213d1103fb72918c4ed17ad114545533fabf12c65c96a60689bcd57d9e90d9d4"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/atlas-preflight.json",
+      "bytes": 859,
+      "sha256": "8c93b53474c6e8614b4c890ab3734cfe2e17ad76084fd715e8eb9d5e8214253d"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/backend-final.txt",
+      "bytes": 72545,
+      "sha256": "78127e9aacbd60c8af1548100a1b6ad176e071e31c6a4d0f2e765ee4d1e6dad9"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/baseline/backend-baseline.txt",
+      "bytes": 68104,
+      "sha256": "ac5d08d1e67966cc8dbb0454a1ee27c9ae7c8f2d3ac90ddac6b3ecb375b5ae2a"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/baseline/build-baseline.txt",
+      "bytes": 2190,
+      "sha256": "a11eeda817da2020ed0c406cfa0e4b1bee5a1e15f755b80412d841b540f3fdc6"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/baseline/core-baseline.txt",
+      "bytes": 4950,
+      "sha256": "40474a1ef26b24c0cf05ab33ef24d1ec2d25a40da4d9f540fe7e660fee5eb966"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/baseline/explorer-baseline.txt",
+      "bytes": 1747,
+      "sha256": "0fea42c9afc46926fba409d4fcac3fcc50eb01c595fed595347393b2208c72c0"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/baseline/frontend-baseline.txt",
+      "bytes": 11606,
+      "sha256": "2ef65f5093f1c0e5e1f0db01cb2ac04a3ad73daf90405692c553d5ffdcadd6e7"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/baseline/science-baseline-recheck.txt",
+      "bytes": 2932,
+      "sha256": "5e1994375b3387063ce34e9f113ed1e1c80bfbdc809b6dbc0285347b9aa4865c"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/browser/demo-browser.json",
+      "bytes": 16735,
+      "sha256": "9ee904967f966919af4ecaf9c4272a5eac0c0a1e22148bd4a8b3ceac97903e9b"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/browser/demo-desktop-1440.png",
+      "bytes": 1518586,
+      "sha256": "be0676f9815b6a5e50c393c6b5a13c7828e6102730f4ef772e8944a20536b09e"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/browser/demo-mobile-320.png",
+      "bytes": 112692,
+      "sha256": "ff7c804e402868704045c6238a3aaf22167e1d3c597c1c7f30034621df811d6b"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/browser/demo-mobile-390.png",
+      "bytes": 205167,
+      "sha256": "c506d0680a956e4056a5aa5f521d8c1ac61667fc73f3afa161ed469b6047ad85"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/build-final.txt",
+      "bytes": 2358,
+      "sha256": "37e81de580f468f760ee18c932582275a7bab6da39599184ec1541d8411301db"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/core-final.txt",
+      "bytes": 4950,
+      "sha256": "afb312b8525aa28ef5a31c08fe4fd65dd6f4641edf5942aa59a9a0cdc1eb051f"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/demo-backend-targeted.txt",
+      "bytes": 5125,
+      "sha256": "08d1466b7b19aead4442f0e8e59c544db2c11901bb7479c29014643b7aa100e9"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/demo-browser-final.txt",
+      "bytes": 11241,
+      "sha256": "5f63a9b532d96a50980e6744d1a93e96060927bff721543cf930e18169d4f6ce"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/demo-width-before.json",
+      "bytes": 7706,
+      "sha256": "05e1c498691124b9611314b3acb344990e5ed2a0886031c0dc947037731526a4"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/demo-width-before.png",
+      "bytes": 32586,
+      "sha256": "8f59f9849d8168c0cf1b54a3ae43585d03a7b80a0a2cae11c0fea3fc90c863c8"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/explorer-final.txt",
+      "bytes": 1747,
+      "sha256": "0fea42c9afc46926fba409d4fcac3fcc50eb01c595fed595347393b2208c72c0"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/frontend-final.txt",
+      "bytes": 12729,
+      "sha256": "05a06df58d48b042ba8437fb1d52ef90026d3bba7b7d46c7fdef031d58fadd4f"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/geodata-formats.json",
+      "bytes": 1988,
+      "sha256": "f4fa6e1c909fde7d66833f49b1ebe18af63be95906197ba3ba50f440436051d6"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/geodata-formats.txt",
+      "bytes": 123,
+      "sha256": "f227f2f6bc71606212a64f10580887e6f5f5925f8a5ef2b32b75a3b0039bc1d0"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/local-launcher.txt",
+      "bytes": 842,
+      "sha256": "8df3a6e7f618ad79e92f2b462af09c62af4542632a0ef56cf8a1cf0be7fd93c6"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/providers.json",
+      "bytes": 1768,
+      "sha256": "09adf69a0d0781b346701255b52301f9e5792e125fbfa000c4cd51572b20c919"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/real-platform/account-security/account-security-browser.json",
+      "bytes": 950,
+      "sha256": "e17110e25e39c5c5333c43bff38a9afb2fcd94ea7e0c6540e9981f19ca9610b1"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/real-platform/account-security/account-security-mobile.png",
+      "bytes": 23613,
+      "sha256": "98152812ce99e013bf9ad96f30e99eeee176400a1548cf7016dc55716bd85d3e"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/real-platform/account-security/login-desktop.png",
+      "bytes": 67140,
+      "sha256": "7618105d78ca49b38c998ed3de11db467fbfccedfce4e390c922c9ef44f28018"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/real-platform/account-security/recovery-mobile.png",
+      "bytes": 61859,
+      "sha256": "d0ae1638b4cd9a556b2f73ff26f88bdb6eed83fd50736932dfb2e9810af92ce4"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/real-platform/account-security/reset-confirmed-mobile.png",
+      "bytes": 84077,
+      "sha256": "32bbba901842605e8c98872867afe9fdae7533e0378d0a354be3fbc9778c8778"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/real-platform/comparison-regression.json",
+      "bytes": 494,
+      "sha256": "6fce95f4347c25900f4abd6aac789048fead037c841d6e4b2b72c344ecb9f302"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/real-platform/explorer/explorer-layout-latest.json",
+      "bytes": 5423,
+      "sha256": "5106c537dc9effa86aee83d3510f495d661c0d267e3be2991a2a22ae466e0b40"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/real-platform/explorer/explorer-phase2-browser.json",
+      "bytes": 37090,
+      "sha256": "43bb61219969532a4b68f4ec62d18bbe04978a01c7e038f73413bd86ec581f44"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/real-platform/identity/identity-continuity-browser.json",
+      "bytes": 694,
+      "sha256": "63163b5f9b72b6b528a843ff2c2f47257567530bdfdc2204261c43e118dfd8fd"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/real-platform/identity/invitation-rejected.png",
+      "bytes": 39543,
+      "sha256": "0606e21be248bf348f9434291b349bdd76f845069bd71e3f3298fe028ba30d15"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/real-platform/identity/personal-account-mobile.png",
+      "bytes": 15549,
+      "sha256": "823d39533bd545627fc404e08c439b07222a7bafe31acbb6c84310bf700b4618"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/real-platform/identity/personal-technical-permission.png",
+      "bytes": 76369,
+      "sha256": "da7a0d94120806d852040a4dbab206cc922e16f4c3a066ac0504310e313654c6"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/real-platform/origin/explorer-1440.png",
+      "bytes": 73481,
+      "sha256": "009067e2d89d5739b275cd3687fd822cb444a586e5234e5f559113c17da091d4"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/real-platform/origin/explorer-1920.png",
+      "bytes": 75047,
+      "sha256": "555ccff43e5736428ca4f5eeebca2a0ce87527740818783fff606b0a52fb349c"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/real-platform/origin/explorer-320.png",
+      "bytes": 40132,
+      "sha256": "ceab222cc83c0fd68e9f4694baa7ff000ccc1fc27991fb0d19b91dbf05a2e865"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/real-platform/origin/explorer-390.png",
+      "bytes": 41055,
+      "sha256": "003d4f6bc7a2c54135c2f0de8abd23e2c9d9ef857e67daa7aad96e956e198d8d"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/real-platform/origin/explorer-768.png",
+      "bytes": 37485,
+      "sha256": "ccab02b1ada63b1cc2795d4adfd41a150a57d316ac3b4f5abf66166c0cd049e9"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/real-platform/origin/explorer-desktop.png",
+      "bytes": 73481,
+      "sha256": "009067e2d89d5739b275cd3687fd822cb444a586e5234e5f559113c17da091d4"
+    },
+    {
+      "path": "docs/demo-1.0/2026-11-09/evidence/real-platform/origin/origin-browser.json",
+      "bytes": 1626,
+      "sha256": "e42045ccd20924bf42a0daec7be0bbb47d2a6e1c2aa36029e72428e75cfedd38"
+    },
+    {
+      "path": "frontend/package.json",
+      "bytes": 1168,
+      "sha256": "1154b9eb96641d3fdd54b181f919b6cc6026706a8d6a3168d2d4bfb053b8306c"
+    },
+    {
+      "path": "frontend/scripts/demo-browser.mjs",
+      "bytes": 26790,
+      "sha256": "4770bf998d757376296a9e8745bbff6c21d5011f494a2a938a256f30908d8333"
+    },
+    {
+      "path": "frontend/scripts/explorer-phase2-scenarios.mjs",
+      "bytes": 23014,
+      "sha256": "460734e1b6cfe5d0a9e53b1dd58df806971f8981d09eeb0c0025168f38bbd7b3"
+    },
+    {
+      "path": "frontend/src/App.jsx",
+      "bytes": 38584,
+      "sha256": "33343cade6d98aef0d28da912995ccf1d013f6ab8503c2d3f9ed1c9fd2fd19c6"
+    },
+    {
+      "path": "frontend/src/components/ExplorerTools.jsx",
+      "bytes": 3362,
+      "sha256": "ba2caa254212d7842fc9081045e8bf34816dfaa3d726decd747d9bf9901bc7dd"
+    },
+    {
+      "path": "frontend/src/components/ExplorerWorkspace.jsx",
+      "bytes": 6622,
+      "sha256": "2e8f655d993dbe1883307fad8b17c6da7954b7cf44eb53613218cb84026f2184"
+    },
+    {
+      "path": "frontend/src/components/MapDrawingTools.jsx",
+      "bytes": 9067,
+      "sha256": "3794e7a76effbf2fb23efcd3c1cd153dce77b87867a587bb5b696721bb7d6d21"
+    },
+    {
+      "path": "frontend/src/lib/demoClient.mjs",
+      "bytes": 2788,
+      "sha256": "795c01cddbda6a7f21910510dd31860a4dcc0b73f074f4bb0e3295d47dfabbde"
+    },
+    {
+      "path": "frontend/src/lib/useOfficialMapLayers.js",
+      "bytes": 3144,
+      "sha256": "392b2eb9218f0e617453fc30d2cf4f9b2e5e3ca5d2f2a2df793d952bfc1d10cb"
+    },
+    {
+      "path": "frontend/src/pages/DemoExplorer.css",
+      "bytes": 3316,
+      "sha256": "ef141d3e3463bcc3aa7432b45c12430394982920a3d7f3ff365916393b674c14"
+    },
+    {
+      "path": "frontend/src/pages/DemoExplorer.jsx",
+      "bytes": 24370,
+      "sha256": "850ae793603b7c5090a78b9417f536e3564be8aefe1a2fbb745751ffc468af66"
+    },
+    {
+      "path": "frontend/src/pages/NativeTerritorialExplorer.jsx",
+      "bytes": 78496,
+      "sha256": "52c4f9fb2e4b8f4481ace6da1ef3b3c26c81176bc0624f638c76d87cf0ad1fcc"
+    },
+    {
+      "path": "frontend/tests/demoAnalysis.test.mjs",
+      "bytes": 6378,
+      "sha256": "3ad1b21594a5c93a4c9e1ad2cb23081e1bb61daa27fa145b15ba7b66c921736f"
+    },
+    {
+      "path": "frontend/tests/demoClient.test.mjs",
+      "bytes": 3498,
+      "sha256": "16cdd9a6551868ced7a4be087500bd878e1805af6c0521be4b8c60862ad82f0d"
+    },
+    {
+      "path": "shared/demoAnalysis.mjs",
+      "bytes": 12183,
+      "sha256": "a890d5144266bb1a7e60eee3e288a8280ff8ec988703862dc00b4b56ea17d298"
+    }
+  ]
+}

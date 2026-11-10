@@ -58,6 +58,8 @@ app.use(cors((req, callback) => {
   callback(allowed ? null : new Error('Not allowed by CORS'), { origin: allowed, credentials: true });
 }));
 
+// Demo owns its smaller JSON limit before the general application parser.
+app.use('/demo', require('./routes/demo.routes').createDemoRouter());
 app.use(express.json({ limit: process.env.JSON_BODY_LIMIT || '5mb' }));
 app.use(auditLogger);
 // Processed Clean Com artifacts are delivered only through authenticated APIs.
@@ -110,7 +112,7 @@ app.use('/audit-logs', auditLogsRoutes);
 
 // This endpoint must precede the SPA fallback to remain reachable.
 app.get('/recommendation/example', getExampleRecommendation);
-const spaRoutes=new Set(['/','/login','/signup','/dashboard','/recover-account','/reset-password','/verify-email']);
+const spaRoutes=new Set(['/','/login','/signup','/dashboard','/demo','/recover-account','/reset-password','/verify-email']);
 // Serve only known SPA locations; an unknown API endpoint is a JSON 404.
 app.get('*', (req, res, next) => {
   // Skip if route starts with /api or already matched

@@ -3,6 +3,35 @@ const { randomUUID } = require('node:crypto');
 
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const CACHE_MAX_ENTRIES = 500;
+// All public Nominatim clients in this process share a conservative queue.
+// Hosted clients still require the existing Mongo lease across processes.
+const publicQueue = [];
+let publicActive = false, publicNextAt = 0, publicWakeup;
+function publicAdmission(intervalMs) {
+  if (publicQueue.length >= 4) return Promise.reject(new ApiError(503, 'La búsqueda territorial está ocupada. Espera un momento.'));
+  return new Promise((resolve, reject) => {
+    const entry = { resolve, reject, intervalMs: Math.max(1000, intervalMs), timer: null };
+    entry.timer = setTimeout(() => {
+      const index = publicQueue.indexOf(entry);
+      if (index >= 0) { publicQueue.splice(index, 1); reject(new ApiError(503, 'La búsqueda territorial está ocupada. Intenta nuevamente.')); }
+    }, 10000);
+    publicQueue.push(entry); drainPublicQueue();
+  });
+}
+function drainPublicQueue() {
+  if (publicActive || !publicQueue.length) return;
+  const wait = Math.max(0, publicNextAt - Date.now());
+  if (wait) { if (!publicWakeup) publicWakeup = setTimeout(() => { publicWakeup = null; drainPublicQueue(); }, wait); return; }
+  const entry = publicQueue.shift(); clearTimeout(entry.timer); publicActive = true;
+  let released = false;
+  entry.resolve(() => {
+    if (released) return; released = true;
+    publicNextAt = Date.now() + entry.intervalMs; publicActive = false; drainPublicQueue();
+  });
+}
+function assertLocalDemoAdmission(env) {
+  if (env.BACKSTAGE_DEMO_ENABLED !== 'true' || env.BACKSTAGE_DEMO_STORE !== 'memory' || [env, process.env].some(value => value.VERCEL || value.VERCEL_ENV || value.NODE_ENV === 'production' || value.BACKSTAGE_RUNTIME_ENV === 'production')) throw new ApiError(503, 'La búsqueda de una sola instancia solo está permitida en la demostración local explícita.');
+}
 const EXPLICIT_COUNTRIES = new Set([
   'colombia', 'peru', 'perú', 'usa', 'united states', 'estados unidos', 'mexico', 'méxico',
   'ecuador', 'venezuela', 'chile', 'argentina', 'brazil', 'brasil', 'canada', 'canadá',
@@ -19,22 +48,36 @@ function createTerritoryResolver({
   cacheMaxEntries = CACHE_MAX_ENTRIES,
   now = Date.now,
   mongoInfrastructure,
+  localDemoSingleProcess = false,
+  runtimeEnvironment = process.env,
+  fixedSearchScope = null,
 } = {}) {
+  if (localDemoSingleProcess) assertLocalDemoAdmission(runtimeEnvironment);
+  let scope;
+  if (fixedSearchScope) {
+    const { countryCode, bbox } = fixedSearchScope;
+    if (!/^[a-z]{2}$/.test(countryCode || '') || !Array.isArray(bbox) || bbox.length !== 4 || !bbox.every(Number.isFinite) || bbox[0] < -180 || bbox[2] > 180 || bbox[1] < -90 || bbox[3] > 90 || bbox[0] >= bbox[2] || bbox[1] >= bbox[3]) throw new ApiError(503, 'La cobertura fija del buscador no es válida.');
+    scope = { countryCode, bbox: [...bbox] };
+  }
   const cache = new Map();
   let requestQueue = Promise.resolve();
   let lastRequestAt = 0;
 
   async function queryProvider(url) {
-    const previous = requestQueue;
+    const previous = localDemoSingleProcess ? Promise.resolve() : requestQueue;
     let release;
-    requestQueue = new Promise((resolve) => { release = resolve; });
+    if (localDemoSingleProcess) release = () => {};
+    else requestQueue = new Promise((resolve) => { release = resolve; });
     await previous;
 
-    let sharedLease;
+    let sharedLease, releasePublic;
     try {
       // Public Nominatim permits one request/second for the whole application.
       // MongoDB coordinates all instances; unavailable storage fails closed.
       if (minIntervalMs > 0 && new URL(baseUrl).hostname === 'nominatim.openstreetmap.org') {
+        if (localDemoSingleProcess) assertLocalDemoAdmission(runtimeEnvironment);
+        releasePublic = await publicAdmission(minIntervalMs);
+        if (!localDemoSingleProcess) {
         const infrastructure = mongoInfrastructure || require('../infrastructure/platformMongo');
         const database = await infrastructure.getMongoDatabase();
         const collection = database.collection('soi_provider_locks');
@@ -48,6 +91,7 @@ function createTerritoryResolver({
           }
         }
         sharedLease = { collection, token };
+        }
       }
       const waitMs = Math.max(0, minIntervalMs - (now() - lastRequestAt));
       if (waitMs) await new Promise((resolve) => setTimeout(resolve, waitMs));
@@ -70,6 +114,7 @@ function createTerritoryResolver({
           await sharedLease.collection.updateOne({ _id: 'nominatim-public', token: sharedLease.token }, { $set: { expires_at: new Date(now() + minIntervalMs) }, $unset: { token: '' } });
         } catch { /* Expiring lease remains conservative if release fails. */ }
       }
+      releasePublic?.();
       release();
     }
   }
@@ -127,6 +172,7 @@ function createTerritoryResolver({
         sourceCount: 1,
         confidence: null,
         updatedAt: null,
+        fetchedAt: new Date(now()).toISOString(),
         query,
       },
     };
@@ -185,6 +231,12 @@ function createTerritoryResolver({
     if (cached !== undefined) return cached;
 
     const url = applyContext(new URL(baseUrl), query, context);
+    if (scope) {
+      const [west, south, east, north] = scope.bbox;
+      url.searchParams.set('countrycodes', scope.countryCode);
+      url.searchParams.set('viewbox', `${west},${north},${east},${south}`);
+      url.searchParams.set('bounded', '1');
+    }
     url.searchParams.set('format', 'jsonv2');
     url.searchParams.set('addressdetails', '1');
     url.searchParams.set('limit', String(limit));

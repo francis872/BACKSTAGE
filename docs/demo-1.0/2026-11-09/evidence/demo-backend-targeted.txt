@@ -1,0 +1,43 @@
+✔ [demo/isolated] analysis obtains geographic context only from its server adapter and keeps aggregate demographics at their original scale (38.7759ms)
+✔ [demo/isolated] arbitrary area uses existing geometry measurements without assigning census values or declaring development viable (2.3761ms)
+✔ [demo/isolated] missing geographic resources are explicit and do not fabricate context or discard independently calculated visitor metrics (5.212ms)
+✔ public geographic adapter distinguishes holes, boundaries and crossing areas without centroid shortcuts (4.3503ms)
+✔ real curated public data locate a free Medellin point and retain census scale, licenses and historical dates (326.5496ms)
+✔ bounded map extraction reports truncation and official search never invents an address (335.5751ms)
+✔ selected area uses actual geometry intersections and does not apportion municipal demographics to a parcel (251.1391ms)
+✔ public dataset integrity is checked before queries, independently of organization credentials (10.9894ms)
+✔ [demo/search isolated] official matches and valid provided coordinates avoid the remote provider entirely (5.4088ms)
+✔ [demo/search isolated HTTP provider] existing resolver fixes Colombia and Medellín bounds, preserves provenance and requires clarification for civic numbers (3.4464ms)
+✔ [demo/search isolated] cache and in-flight coalescing are shared; requests from distinct resolver clients are at least one second apart (2025.8484ms)
+✔ [demo/search isolated] local-only admission rejects hosted/production; Mongo mode still fails closed without its real shared lease (1010.236ms)
+✔ [demo/search isolated HTTP route] real endpoint requires visitor scope and exposes only bounded provider matches and safe failures (1020.9666ms)
+✔ [demo/local] independent capabilities retain only their own scenario, reject stale revisions, rotate on reset and expire even without TTL cleanup (16.3127ms)
+✔ [demo/Mongo isolated] existing Hebra encrypts payloads, repositories touch only demo collection, restart recovers and reset does not affect operational data (8.3164ms)
+✔ [demo/Mongo isolated] unavailable Mongo never falls back to memory and memory is forbidden in hosted or production runtime (1.2145ms)
+✔ [demo/HTTP isolated] guest APIs require their own capability, reject identity/org scope, enforce JSON/origin/size and isolate visitors (307.2597ms)
+✔ [demo/HTTP isolated] data, analysis and geometry endpoints share scoped capabilities, limits and opaque unknown failures (82.7372ms)
+✔ [demo/HTTP isolated] session creation has a bounded quota and the feature remains disabled by default (76.9943ms)
+{"event":"http.completed","request_id":"ab384fea-bd19-4bed-878c-bf2124e0254b","method":"GET","route":"/auth/me","status":401,"duration_ms":7.4}
+{"event":"auth.session.rejected","error_type":"JsonWebTokenError","code":"UNEXPECTED_ERROR","request_ref":"6a70f1a032d776aaac853213f56f8698"}
+{"event":"http.completed","request_id":"22e20316-a354-4414-8693-567c6fed7523","method":"GET","route":"/auth/me","status":401,"duration_ms":2.89}
+{"event":"http.completed","request_id":"bf074690-8a43-4c2f-a561-c0c9a0bfcf7a","method":"GET","route":"/auth/organizations","status":401,"duration_ms":0.89}
+{"event":"auth.session.rejected","error_type":"JsonWebTokenError","code":"UNEXPECTED_ERROR","request_ref":"be4fffac1e43f900f0860c1049379a7e"}
+{"event":"http.completed","request_id":"230eb798-5283-46a4-acb4-bb263f07e4c6","method":"GET","route":"/auth/organizations","status":401,"duration_ms":1.26}
+{"event":"http.completed","request_id":"df7204ff-bce5-4c00-91c0-0ec4f614dc15","method":"GET","route":"unmatched","status":401,"duration_ms":0.84}
+{"event":"auth.session.rejected","error_type":"JsonWebTokenError","code":"UNEXPECTED_ERROR","request_ref":"1df55389a91a849a5391b527774353d0"}
+{"event":"http.completed","request_id":"a6771454-494d-48d5-9d2b-7b0776fb95f1","method":"GET","route":"unmatched","status":401,"duration_ms":1.12}
+{"event":"http.completed","request_id":"e589409a-bfd3-4177-a848-c86c5f7ec1af","method":"GET","route":"unmatched","status":401,"duration_ms":1.25}
+{"event":"auth.session.rejected","error_type":"JsonWebTokenError","code":"UNEXPECTED_ERROR","request_ref":"4c9837a2c600079e5c73ee36bdaa1d2b"}
+{"event":"http.completed","request_id":"f60beaf1-bded-4fe3-9a69-400866f2412b","method":"GET","route":"unmatched","status":401,"duration_ms":1.85}
+{"event":"http.completed","request_id":"2e7132d1-a6e1-44ae-97a5-f27d1c3ddabd","method":"GET","route":"unmatched","status":401,"duration_ms":1.11}
+{"event":"auth.session.rejected","error_type":"JsonWebTokenError","code":"UNEXPECTED_ERROR","request_ref":"ce3996ea84b973e7182441d376b8fa2a"}
+{"event":"http.completed","request_id":"1971ff8c-cfb7-460b-b913-80bad7dde65a","method":"GET","route":"unmatched","status":401,"duration_ms":1.2}
+✔ [demo/HTTP actual private routes] guest header and capability cannot become an Identity session or reach private organizations, Feed or projects (1271.7329ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8394.5083

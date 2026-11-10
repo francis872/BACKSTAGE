@@ -1,0 +1,215 @@
+{
+  "checked_at": "2026-11-10T14:43:20.965Z",
+  "work_started": "2026-11-09",
+  "work_closed": "2026-11-10",
+  "reference_commit": "8395e2a1d428dd5b3da7d4c3a7dc332dbbe9884b",
+  "branch": "stabilization/demo-1-20261109",
+  "original_checkout": {
+    "preserved": true,
+    "grouped_status_entries": 505,
+    "individual_status_files": 1425,
+    "head": "ce18b6d7b79867d940e1689d61755446acbf974c"
+  },
+  "backend": {
+    "tests": 554,
+    "passed": 553,
+    "failed": 0,
+    "skipped": 1,
+    "exit_code": 0,
+    "execution": "new_full_suite_sequential_existing_Python_packages"
+  },
+  "frontend": {
+    "tests": 80,
+    "passed": 80,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "build": {
+    "passed": true,
+    "exit_code": 0,
+    "existing_large_chunk_warning": true
+  },
+  "baseline": {
+    "backend": {
+      "tests": 534,
+      "passed": 532,
+      "failed": 1,
+      "skipped": 1,
+      "failure": "Python Moran bridge timed out under concurrent workload"
+    },
+    "frontend_passed": 70,
+    "core_browser_checks": 45,
+    "explorer_browser_checks": 19,
+    "initial_failures_preserved": true
+  },
+  "real_platform_browser": {
+    "core_checks": 45,
+    "explorer_checks": 19,
+    "total": 64,
+    "runtime_errors": 0,
+    "regressions": [
+      {
+        "file": "real-platform/origin/origin-browser.json",
+        "checked_at": "2026-11-10T14:18:48.009Z",
+        "checks": 21,
+        "runtime_errors": 0,
+        "mode": "isolated_browser_api_fixtures_webgl_explicitly_disabled"
+      },
+      {
+        "file": "real-platform/account-security/account-security-browser.json",
+        "checked_at": "2026-11-10T14:18:51.845Z",
+        "checks": 13,
+        "runtime_errors": 0,
+        "mode": "isolated_ui_with_api_fixtures"
+      },
+      {
+        "file": "real-platform/identity/identity-continuity-browser.json",
+        "checked_at": "2026-11-10T14:18:59.372Z",
+        "checks": 6,
+        "runtime_errors": 0,
+        "mode": "isolated_browser_api_fixtures"
+      },
+      {
+        "file": "real-platform/comparison-regression.json",
+        "checked_at": "2026-11-10T14:18:55.960Z",
+        "checks": 5,
+        "runtime_errors": 0,
+        "mode": "built_UI_isolated_API_fixtures_no_live_data"
+      }
+    ],
+    "application_API": "isolated_declared_fixtures",
+    "explorer_rendering": "real_WebGL_and_public_tiles",
+    "Atlas_certified": false,
+    "physical_geolocation_certified": false
+  },
+  "demo_browser": {
+    "checks": 16,
+    "status": "VALIDADO_LOCAL",
+    "API_mocks": false,
+    "backend": "real_Express_same_application",
+    "official_layers_queried_and_consumed": 6,
+    "guest_store": "explicit_encrypted_RAM",
+    "Atlas_certified": false,
+    "process_restart_persistence_certified": false,
+    "preexisting_account_fixture_untouched": true,
+    "violations": 0,
+    "runtime_errors": 0,
+    "first_real_map_ready_ms": 4244,
+    "local_API_timing": {
+      "count": 46,
+      "p50_ms": 13,
+      "p95_ms": 75,
+      "maximum_ms": 226,
+      "production_load_test": false,
+      "renderer": "headless_software_WebGL"
+    },
+    "screenshots": [
+      {
+        "file": "demo-desktop-1440.png",
+        "width": 1440,
+        "height": 1000,
+        "pixel_ratio": 1,
+        "bytes": 1518586,
+        "capture_duration_ms": 5244
+      },
+      {
+        "file": "demo-mobile-390.png",
+        "width": 390,
+        "height": 700,
+        "pixel_ratio": 1,
+        "bytes": 205167,
+        "capture_duration_ms": 935
+      },
+      {
+        "file": "demo-mobile-320.png",
+        "width": 320,
+        "height": 568,
+        "pixel_ratio": 1,
+        "bytes": 112692,
+        "capture_duration_ms": 872
+      }
+    ]
+  },
+  "geodata": {
+    "format_checks": 4,
+    "official_resources": [
+      {
+        "id": "medellin-comunas",
+        "format": "geojson",
+        "records": 21,
+        "sha256": "a3a4c06dbdf7f81910e93f00f91d9eb0de4e679e4a0cd622e3bd9f8727d04700"
+      },
+      {
+        "id": "medellin-barrios",
+        "format": "geojson",
+        "records": 332,
+        "sha256": "43dd4eda61a22542b4ebb49e768359ee3aee19727b9c11c8a679bbca8ec9ad83"
+      },
+      {
+        "id": "medellin-equipamientos",
+        "format": "geojson",
+        "records": 2139,
+        "sha256": "b2e153d0c6cebdf6237aadebbf0dfd9e3ea9ce5f5d2d6922a457a1110f3bede7"
+      },
+      {
+        "id": "medellin-espacio-publico",
+        "format": "geojson",
+        "records": 3743,
+        "sha256": "0591504b8dde0ab3b05c6c4b72cbf84789e31a12197ce8f1699998a72ada935c"
+      },
+      {
+        "id": "medellin-vias-centro",
+        "format": "geojson",
+        "records": 2406,
+        "sha256": "7747ea21cfc54f6a16e9adda7baefc24c3e2f75e98cc299950cc8d6a856bf78b"
+      },
+      {
+        "id": "medellin-manzanas-centro",
+        "format": "geojson",
+        "records": 945,
+        "sha256": "3aba617097a1a987c63e57b9212a3dae8f309f744cb13bdd84a7e1b65f81507c"
+      },
+      {
+        "id": "dane-poblacion-2018",
+        "format": "table",
+        "records": 1,
+        "sha256": "130dc857894bf15ca35c5ef521fed2f395b36fc92d97bb5dea060837270c461b"
+      }
+    ],
+    "public_data_acquired": true,
+    "private_data_used": false,
+    "licenses": [
+      "CC BY-SA 4.0",
+      "CC BY 4.0"
+    ]
+  },
+  "atlas": {
+    "status": "BLOQUEADO",
+    "data_writes": 0,
+    "control_plane_session_expired": true,
+    "Preview_secret_not_readable": true,
+    "real_storage_acceptance": false
+  },
+  "mapbox": {
+    "status": "BLOQUEADO_PARA_CERTIFICACION",
+    "token_read": false,
+    "new_Mapbox_requests": 0,
+    "real_Nominatim_request_verified": true
+  },
+  "decisions": {
+    "BACKSTAGE_REAL": "VALIDADO_LOCAL_ACEPTACION_ATLAS_BLOQUEADA",
+    "BACKSTAGE_DEMO": "VALIDADO_LOCAL_NO_PUBLICADO",
+    "PRODUCCION": "NO_APTA"
+  },
+  "human_acceptance": false,
+  "production_load_test": false,
+  "deployed": false,
+  "GitHub_publication": false,
+  "merges": false,
+  "paid_services": false,
+  "network_changes": 0,
+  "credentials_changed": false,
+  "production_modified": false,
+  "future_phases_started": false,
+  "historical_evidence_preserved": true
+}

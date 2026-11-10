@@ -1,0 +1,1 @@
+{"status": "passed", "checks": 4, "datasets": 7, "evidence": "docs\\demo-1.0\\2026-11-09\\evidence\\geodata-formats.json"}

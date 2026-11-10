@@ -1,0 +1,40 @@
+✔ BSIE jobs persist scoped results, deduplicate, export and deny other tenants (10.0382ms)
+✔ BSIE cancellation, retries, errors and crashed final lease are bounded (2.64ms)
+✔ BSIE datasets and weight caches use current organization and exact immutable input (1.9096ms)
+✔ BSIE authenticated HTTP uses fresh role and supports queued result export (509.928ms)
+✔ Mongo audit chain detects content tampering and deletion of its final event (4.7544ms)
+✔ Mongo audit hashes survive actual BSON serialization of optional request metadata (6.085ms)
+✔ Node invokes real Python engine without blocking the event loop (3917.1782ms)
+✔ GIS known equatorial and antimeridian distances preserve symmetry and are not road distances (2.6462ms)
+✔ GIS closed ring reports boundary separately and rejects ambiguous coordinates, CRS and antimeridian polygons (2.7587ms)
+✔ GIS contract detects input/result/reference/rule tampering and never trusts a declared certification (7.9439ms)
+✔ optimization materializes existing defaults, rules, source and resource state; links one immutable project reference (14.619ms)
+✔ business constraints validate source, capacities, duplicate IDs, matrix units/order and objectives before search (8.8486ms)
+✔ tampering, resource changes and changed business configuration block new approval (16.9328ms)
+✔ independent verifier rejects mathematically invalid routes even if a new manifest is computed (7.9104ms)
+✔ repeated bounded search excludes timing noise, accepts another valid schedule and never overwrites the snapshot (8.3133ms)
+✔ capacity proof is independently checked and time-limited absence is not certified as a proof (2.8393ms)
+✖ real unchanged Python solver satisfies independently checked known tour and capacity infeasibility (526.7692ms)
+✔ result, project reference and domain event roll back together after a completion failure (6.7569ms)
+✔ configuration revisions and their audit fact commit together without inventing an operational rule (8.0979ms)
+✔ optimization HTTP allows current viewers to inspect/export but rejects replay, foreign organization and revoked access (578.4195ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 19
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6711.3218
+
+✖ failing tests:
+
+test at domain\spatialEvidence.test.js:66:1
+✖ real unchanged Python solver satisfies independently checked known tour and capacity infeasibility (526.7692ms)
+  Error: El entorno científico no devolvió un resultado válido. Verifica sus dependencias.
+      at ChildProcess.<anonymous> (C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\backend\services\bsie.service.js:38:107)
+      at ChildProcess.emit (node:events:508:28)
+      at maybeClose (node:internal/child_process:1101:16)
+      at ChildProcess._handle.onexit (node:internal/child_process:305:5) {
+    statusCode: 503
+  }

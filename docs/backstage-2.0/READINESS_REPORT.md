@@ -1,3 +1,11 @@
+# BACKSTAGE real y Demo 1.0: entrega local · 10 de noviembre de 2026
+
+Rama independiente `stabilization/demo-1-20261109`, base `8395e2a`. Se comparten el Explorador, paneles y motores existentes; la demo permite selección libre, contexto oficial de Medellín, análisis inmobiliario, comparación y escenarios temporales cifrados. Pasaron **553 pruebas backend, 80 frontend, 64 comprobaciones de interfaz existente y 16 de demo con API real local**; una integración externa optativa quedó omitida. La compilación y las verificaciones geográficas fueron satisfactorias.
+
+**BACKSTAGE REAL: validado localmente en el alcance, aceptación Atlas bloqueada. DEMO: validada localmente, sin publicar; almacenamiento alojado y aceptación humana pendientes. PRODUCCIÓN: NO APTA.** El recorrido local utiliza memoria cifrada explícita y no acredita persistencia Atlas. No se desplegó, publicó, fusionó ni modificó producción. [Informe de las cuatro entregas, matriz, evidencias y ejecución local](../demo-1.0/2026-11-09/REPORT.md). Los apartados siguientes son históricos.
+
+---
+
 # Cierre de Fase 2: aprobación integral bloqueada · 3 de noviembre de 2026
 
 Revisión del commit `96a2659` y correcciones locales acotadas: prioridad del editor frente a marcadores de proyectos, aviso de borrador GIO, controles móviles y diagnóstico geográfico seguro. La conexión Atlas de Preview permanece sensible y no se puede recuperar para la prueba local; el perfil administrativo de Atlas expiró. No se certifican persistencia, aislamiento ni cifrado del nuevo incremento. Mapbox conserva la alternativa de búsqueda explícita, dependiente del lease Atlas. **Fase 2: BLOQUEADA para aprobación integral. Producción: NO APTA. Sin despliegue, publicación ni Fase 3.** [Matriz de aceptación, ejecuciones nuevas, evidencias y acciones exactas](../explorer-phase2/2026-11-03-acceptance/REPORT.md).
