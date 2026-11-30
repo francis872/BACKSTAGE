@@ -1,0 +1,1964 @@
+{
+  "mode": "plan",
+  "version": 2,
+  "destructive": false,
+  "indexes": {
+    "dorsey_worlds": [
+      {
+        "key": {
+          "user_id": 1,
+          "world_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "user_id": 1,
+          "context.kind": 1,
+          "context.id": 1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "expires_at": 1
+        },
+        "options": {
+          "expireAfterSeconds": 0,
+          "name": "dorsey_world_retention_v1"
+        }
+      }
+    ],
+    "dorsey_preferences": [
+      {
+        "key": {
+          "user_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ],
+    "dorsey_grants": [
+      {
+        "key": {
+          "grant_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "resource_kind": 1,
+          "resource_id": 1,
+          "subject_user_id": 1,
+          "status": 1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "subject_user_id": 1,
+          "status": 1
+        },
+        "options": {}
+      }
+    ],
+    "identity_users": [
+      {
+        "key": {
+          "user_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "email": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "mfa_login.challenge_hash": 1
+        },
+        "options": {
+          "unique": true,
+          "name": "identity_mfa_challenge_v1",
+          "partialFilterExpression": {
+            "mfa_login.challenge_hash": {
+              "$type": "string"
+            }
+          }
+        }
+      }
+    ],
+    "identity_organizations": [
+      {
+        "key": {
+          "organization_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "slug": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ],
+    "identity_memberships": [
+      {
+        "key": {
+          "organization_id": 1,
+          "user_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "user_id": 1
+        },
+        "options": {}
+      }
+    ],
+    "identity_invitations": [
+      {
+        "key": {
+          "invitation_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "token_hash": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "created_at": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_configuration": [
+      {
+        "key": {
+          "organization_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ],
+    "soi_assets": [
+      {
+        "key": {
+          "location_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "location_id": -1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "external_id": 1
+        },
+        "options": {
+          "unique": true,
+          "partialFilterExpression": {
+            "external_id": {
+              "$type": "string"
+            }
+          }
+        }
+      },
+      {
+        "key": {
+          "geometry": "2dsphere"
+        },
+        "options": {}
+      }
+    ],
+    "soi_operations": [
+      {
+        "key": {
+          "operation_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "operation_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_vehicles": [
+      {
+        "key": {
+          "vehicle_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "plate": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ],
+    "soi_incidents": [
+      {
+        "key": {
+          "incident_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "incident_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_crews": [
+      {
+        "key": {
+          "crew_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "crew_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_service_orders": [
+      {
+        "key": {
+          "service_order_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "status": 1,
+          "service_order_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_imports": [
+      {
+        "key": {
+          "import_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "preview_hash": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ],
+    "soi_comparisons": [
+      {
+        "key": {
+          "comparison_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "comparison_id": -1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "created_by": 1,
+          "study_command_key": 1
+        },
+        "options": {
+          "unique": true,
+          "name": "territorial_study_command_v1",
+          "partialFilterExpression": {
+            "study_command_key": {
+              "$type": "string"
+            }
+          }
+        }
+      }
+    ],
+    "soi_route_plans": [
+      {
+        "key": {
+          "route_plan_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "route_plan_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_trips": [
+      {
+        "key": {
+          "trip_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "user_id": 1
+        },
+        "options": {
+          "unique": true,
+          "partialFilterExpression": {
+            "open": true
+          }
+        }
+      },
+      {
+        "key": {
+          "expires_at": 1
+        },
+        "options": {
+          "expireAfterSeconds": 0
+        }
+      }
+    ],
+    "soi_trip_points": [
+      {
+        "key": {
+          "point_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "trip_id": 1,
+          "recorded_at": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "user_id": 1,
+          "trip_id": 1,
+          "point_id": 1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "expires_at": 1
+        },
+        "options": {
+          "expireAfterSeconds": 0
+        }
+      }
+    ],
+    "soi_fleet_sources": [
+      {
+        "key": {
+          "source_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "active": 1
+        },
+        "options": {}
+      }
+    ],
+    "soi_vehicle_positions": [
+      {
+        "key": {
+          "position_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "vehicle_id": 1,
+          "source_id": 1,
+          "event_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "vehicle_id": 1,
+          "recorded_at": -1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "vehicle_id": 1,
+          "position_id": 1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "expires_at": 1
+        },
+        "options": {
+          "expireAfterSeconds": 0
+        }
+      }
+    ],
+    "soi_audit_events": [
+      {
+        "key": {
+          "audit_log_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "created_at": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_audit_heads": [],
+    "soi_provider_locks": [],
+    "bsie_jobs": [
+      {
+        "key": {
+          "job_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "request_hash": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "state": 1,
+          "lease_until": 1,
+          "created_at": 1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "expires_at": 1
+        },
+        "options": {
+          "expireAfterSeconds": 0
+        }
+      }
+    ],
+    "bsie_weights": [
+      {
+        "key": {
+          "organization_id": 1,
+          "request_hash": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "expires_at": 1
+        },
+        "options": {
+          "expireAfterSeconds": 0
+        }
+      }
+    ],
+    "soi_counters": [],
+    "soi_waste_categories": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "code": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ],
+    "soi_facilities": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_waste_containers": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_waste_movements": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "event_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ],
+    "soi_environmental_stations": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_sensors": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_measurements": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "event_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "sensor_id": 1,
+          "observed_at": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_alert_rules": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_sanitary_alerts": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "status": 1,
+          "last_observed_at": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_sanitation_networks": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_sanitation_inspections": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_emission_sources": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_emission_factors": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "name": 1,
+          "version": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ],
+    "soi_carbon_entries": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "event_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "activity_reference": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "business_activity_reference": 1
+        },
+        "options": {
+          "unique": true,
+          "partialFilterExpression": {
+            "active": true
+          }
+        }
+      }
+    ],
+    "soi_route_executions": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_optimization_scenarios": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_prediction_runs": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_climate_assessments": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_sanitary_reports": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_sanitary_integrations": [
+      {
+        "key": {
+          "record_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "record_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "soi_domain_events": [
+      {
+        "key": {
+          "event_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "event_key": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "event_id": 1
+        },
+        "options": {}
+      }
+    ],
+    "soi_sanitary_versions": [
+      {
+        "key": {
+          "version_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "resource_kind": 1,
+          "resource_id": 1,
+          "revision": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ],
+    "recommendations": [
+      {
+        "key": {
+          "recommendation_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "recommendation_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "layer_catalog": [
+      {
+        "key": {
+          "layer_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "layer_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "locations": [
+      {
+        "key": {
+          "location_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "location_id": -1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "metadata.horizontal_property.creation_key": 1
+        },
+        "options": {
+          "unique": true,
+          "name": "ph_creation_v1",
+          "partialFilterExpression": {
+            "metadata.horizontal_property.creation_key": {
+              "$type": "string"
+            }
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "metadata.horizontal_property.parent_id": 1,
+          "location_id": 1
+        },
+        "options": {
+          "name": "ph_parent_v1",
+          "partialFilterExpression": {
+            "metadata.horizontal_property.version": 1
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "metadata.horizontal_property.root_id": 1,
+          "location_id": 1
+        },
+        "options": {
+          "name": "ph_root_v1",
+          "partialFilterExpression": {
+            "metadata.horizontal_property.version": 1
+          }
+        }
+      }
+    ],
+    "risk_assessments": [
+      {
+        "key": {
+          "risk_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "risk_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "risk_components": [
+      {
+        "key": {
+          "component_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "component_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "property_valuations": [
+      {
+        "key": {
+          "valuation_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "valuation_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "retail_zones": [
+      {
+        "key": {
+          "retail_zone_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "retail_zone_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "analysis_runs": [
+      {
+        "key": {
+          "analysis_run_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "analysis_run_id": -1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "requested_by_user_id": 1,
+          "creation_key": 1
+        },
+        "options": {
+          "unique": true,
+          "name": "project_creation_v1",
+          "partialFilterExpression": {
+            "creation_key": {
+              "$type": "string"
+            }
+          }
+        }
+      }
+    ],
+    "analysis_results": [
+      {
+        "key": {
+          "analysis_result_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "analysis_result_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "analysis_run_candidates": [
+      {
+        "key": {
+          "analysis_run_candidate_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "analysis_run_candidate_id": -1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "analysis_run_id": 1,
+          "location_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ],
+    "operational_events": [
+      {
+        "key": {
+          "operational_event_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "operational_event_id": -1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "dedupe_key": 1
+        },
+        "options": {
+          "unique": true,
+          "partialFilterExpression": {
+            "dedupe_key": {
+              "$type": "string"
+            },
+            "resolved_at": {
+              "$eq": null
+            }
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "ph.location_id": 1,
+          "ph.command_key": 1
+        },
+        "options": {
+          "unique": true,
+          "name": "ph_operation_command_v1",
+          "partialFilterExpression": {
+            "kind": "ph.record.version"
+          }
+        }
+      },
+      {
+        "key": {
+          "kind": 1,
+          "owner_user_id": 1,
+          "entry_type": 1,
+          "operational_event_id": -1
+        },
+        "options": {
+          "name": "dorsey_personal_feed_owner_v1",
+          "partialFilterExpression": {
+            "kind": "dorsey.personal_feed"
+          }
+        }
+      },
+      {
+        "key": {
+          "kind": 1,
+          "visibility": 1,
+          "entry_type": 1,
+          "operational_event_id": -1
+        },
+        "options": {
+          "name": "dorsey_personal_feed_public_v1",
+          "partialFilterExpression": {
+            "kind": "dorsey.personal_feed"
+          }
+        }
+      },
+      {
+        "key": {
+          "kind": 1,
+          "parent_event_id": 1,
+          "operational_event_id": -1
+        },
+        "options": {
+          "name": "dorsey_personal_feed_comments_v1",
+          "partialFilterExpression": {
+            "kind": "dorsey.personal_feed"
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "ph.record_id": 1,
+          "ph.revision": 1
+        },
+        "options": {
+          "unique": true,
+          "name": "ph_operation_revision_v1",
+          "partialFilterExpression": {
+            "kind": "ph.record.version"
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "ph.record_id": 1
+        },
+        "options": {
+          "unique": true,
+          "name": "ph_operation_current_v1",
+          "partialFilterExpression": {
+            "kind": "ph.record.version",
+            "ph.current": true
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "ph.root_id": 1,
+          "ph.current": 1,
+          "operational_event_id": -1
+        },
+        "options": {
+          "name": "ph_operation_root_v1",
+          "partialFilterExpression": {
+            "kind": "ph.record.version"
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "territorial.location_id": 1,
+          "territorial.command_key": 1
+        },
+        "options": {
+          "unique": true,
+          "name": "territorial_analysis_command_v1",
+          "partialFilterExpression": {
+            "kind": "territorial.analysis"
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "territorial.location_id": 1,
+          "operational_event_id": -1
+        },
+        "options": {
+          "name": "territorial_analysis_object_v1",
+          "partialFilterExpression": {
+            "kind": "territorial.analysis"
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "economic.location_id": 1,
+          "economic.command_key": 1
+        },
+        "options": {
+          "unique": true,
+          "name": "economic_command_v1",
+          "partialFilterExpression": {
+            "kind": "economic.scenario.version"
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "economic.family_id": 1,
+          "economic.revision": 1
+        },
+        "options": {
+          "unique": true,
+          "name": "economic_revision_v1",
+          "partialFilterExpression": {
+            "kind": "economic.scenario.version"
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "economic.family_id": 1
+        },
+        "options": {
+          "unique": true,
+          "name": "economic_current_v1",
+          "partialFilterExpression": {
+            "kind": "economic.scenario.version",
+            "economic.current": true
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "economic.location_id": 1,
+          "economic.current": 1,
+          "operational_event_id": -1
+        },
+        "options": {
+          "name": "economic_object_v1",
+          "partialFilterExpression": {
+            "kind": "economic.scenario.version"
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "normative.location_id": 1,
+          "normative.command_key": 1
+        },
+        "options": {
+          "unique": true,
+          "name": "normative_command_v1",
+          "partialFilterExpression": {
+            "kind": "normative.record.version"
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "normative.family_id": 1,
+          "normative.revision": 1
+        },
+        "options": {
+          "unique": true,
+          "name": "normative_revision_v1",
+          "partialFilterExpression": {
+            "kind": "normative.record.version"
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "normative.family_id": 1
+        },
+        "options": {
+          "unique": true,
+          "name": "normative_current_v1",
+          "partialFilterExpression": {
+            "kind": "normative.record.version",
+            "normative.current": true
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "normative.location_id": 1,
+          "normative.current": 1,
+          "operational_event_id": -1
+        },
+        "options": {
+          "name": "normative_object_v1",
+          "partialFilterExpression": {
+            "kind": "normative.record.version"
+          }
+        }
+      },
+      {
+        "key": {
+          "outbox.state": 1,
+          "outbox.next_attempt_at": 1,
+          "operational_event_id": 1
+        },
+        "options": {
+          "name": "bco_outbox_v1",
+          "partialFilterExpression": {
+            "event_version": 1
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "community.location_id": 1,
+          "community.command_key": 1
+        },
+        "options": {
+          "unique": true,
+          "name": "community_command_v1",
+          "partialFilterExpression": {
+            "kind": "community.record.version"
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "community.family_id": 1,
+          "community.revision": 1
+        },
+        "options": {
+          "unique": true,
+          "name": "community_revision_v1",
+          "partialFilterExpression": {
+            "kind": "community.record.version"
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "community.family_id": 1
+        },
+        "options": {
+          "unique": true,
+          "name": "community_current_v1",
+          "partialFilterExpression": {
+            "kind": "community.record.version",
+            "community.current": true
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "community.location_id": 1,
+          "community.source_document_id": 1
+        },
+        "options": {
+          "unique": true,
+          "name": "community_analysis_source_v1",
+          "partialFilterExpression": {
+            "kind": "community.record.version",
+            "community.type": "analysis",
+            "community.current": true
+          }
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "community.location_id": 1,
+          "community.current": 1,
+          "operational_event_id": -1
+        },
+        "options": {
+          "name": "community_object_v1",
+          "partialFilterExpression": {
+            "kind": "community.record.version"
+          }
+        }
+      },
+      {
+        "key": {
+          "community.target_organization_id": 1,
+          "community.current": 1,
+          "operational_event_id": -1
+        },
+        "options": {
+          "name": "community_incoming_v1",
+          "partialFilterExpression": {
+            "kind": "community.record.version",
+            "community.type": "share"
+          }
+        }
+      }
+    ],
+    "analytics_jobs": [
+      {
+        "key": {
+          "analytics_job_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "analytics_job_id": -1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "kind": 1,
+          "status": 1,
+          "priority": -1,
+          "created_at": 1,
+          "lease_until": 1
+        },
+        "options": {
+          "name": "bco_queue_v1",
+          "partialFilterExpression": {
+            "kind": "bco.workflow"
+          }
+        }
+      },
+      {
+        "key": {
+          "expires_at": 1
+        },
+        "options": {
+          "name": "bco_retention_v1",
+          "expireAfterSeconds": 0,
+          "partialFilterExpression": {
+            "kind": "bco.workflow"
+          }
+        }
+      }
+    ],
+    "command_executions": [
+      {
+        "key": {
+          "command_execution_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "command_execution_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "territorial_units": [
+      {
+        "key": {
+          "unit_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "unit_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "territorial_facilities": [
+      {
+        "key": {
+          "facility_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "facility_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "territorial_dimension_scores": [
+      {
+        "key": {
+          "score_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "score_id": -1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "unit_id": 1,
+          "dimension": 1,
+          "measured_at": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ],
+    "territorial_index_snapshots": [
+      {
+        "key": {
+          "snapshot_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "snapshot_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "territorial_gaps": [
+      {
+        "key": {
+          "gap_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "gap_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "territorial_simulations": [
+      {
+        "key": {
+          "simulation_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "simulation_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "scoring_results": [
+      {
+        "key": {
+          "scoring_result_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "scoring_result_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "integration_sources": [
+      {
+        "key": {
+          "source_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "source_id": -1
+        },
+        "options": {}
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "name": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ],
+    "integration_events": [
+      {
+        "key": {
+          "event_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "event_id": -1
+        },
+        "options": {}
+      }
+    ],
+    "geo_repositories": [
+      {
+        "key": {
+          "organization_id": 1,
+          "repository_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "name": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ],
+    "geo_snapshots": [
+      {
+        "key": {
+          "organization_id": 1,
+          "snapshot_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "dataset_id": 1,
+          "revision": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "organization_id": 1,
+          "repository_id": 1,
+          "content_sha256": 1,
+          "metadata_sha256": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "coverage_geometry": "2dsphere"
+        },
+        "options": {}
+      }
+    ],
+    "geo_chunks": [
+      {
+        "key": {
+          "organization_id": 1,
+          "snapshot_id": 1,
+          "position": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ],
+    "geo_references": [
+      {
+        "key": {
+          "organization_id": 1,
+          "snapshot_id": 1,
+          "target_kind": 1,
+          "target_id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ],
+    "geo_quotas": []
+  }
+}

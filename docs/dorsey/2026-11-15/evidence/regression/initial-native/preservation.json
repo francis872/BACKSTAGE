@@ -1,0 +1,56 @@
+{
+  "historical_base": "e7f06ae17ea3285df4f25ed0f0692e7e7aaf6c3c",
+  "evidence_generated_by_this_test_run_only": true,
+  "files": [
+    {
+      "path": "docs/evidence/account-security-browser.json",
+      "restored_sha256": "859c3fce98478323ce0b5b442ffaca28901f45793c076aad179464f897843f35",
+      "restored_to_base": true
+    },
+    {
+      "path": "docs/evidence/account-security-ui/account-security-mobile.png",
+      "restored_sha256": "a518879361bc9da4c7f2551d3665094b1109e7dbc60db57d5cf219a7a8da1d7e",
+      "restored_to_base": true
+    },
+    {
+      "path": "docs/evidence/origin-browser.json",
+      "restored_sha256": "66275421a5b8bd1157cbced05fa7e123347dd9d619bcc9f4fa55e87c7fd0ecdd",
+      "restored_to_base": true
+    },
+    {
+      "path": "docs/evidence/origin-ui/explorer-1440.png",
+      "restored_sha256": "8660415fee7daea57a65639350db2b978b127bac124ccf8b25ec36fa2db68746",
+      "restored_to_base": true
+    },
+    {
+      "path": "docs/evidence/origin-ui/explorer-1920.png",
+      "restored_sha256": "f002ae74c426dccda32ab96fd43a3792c42be08a953e5e920ca48a94c1ec2c37",
+      "restored_to_base": true
+    },
+    {
+      "path": "docs/evidence/origin-ui/explorer-320.png",
+      "restored_sha256": "a25d653315103a6dacb0e6ea50458e0a758367d8142e4d44dc2944d4e9a840f6",
+      "restored_to_base": true
+    },
+    {
+      "path": "docs/evidence/origin-ui/explorer-390.png",
+      "restored_sha256": "628a0c9165380176d8088a21b1d6a79f3350d1e5fc6d00c176fbd6f2bc92cfe0",
+      "restored_to_base": true
+    },
+    {
+      "path": "docs/evidence/origin-ui/explorer-768.png",
+      "restored_sha256": "ff95c971db3c5469f40013fbea395a785862847f5a2bc1ed0e455c296bb1ac86",
+      "restored_to_base": true
+    },
+    {
+      "path": "docs/evidence/origin-ui/explorer-desktop.png",
+      "restored_sha256": "2e09a54cdf79756c9e62324067e7ba501183046fd04c7ba43b1f3313f88c8ee5",
+      "restored_to_base": true
+    },
+    {
+      "path": "docs/stabilization/2026-10-27/evidence/comparison-regression.json",
+      "restored_sha256": "228353a690cb6313043ac50c079cb2f9bbbcd571ab4a64a1683a5f74886ed3a7",
+      "restored_to_base": true
+    }
+  ]
+}

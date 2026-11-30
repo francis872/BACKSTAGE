@@ -1,0 +1,775 @@
+{
+  "generated_at": "2026-11-30T01:34:16.869Z",
+  "base_commit": "e7f06ae17ea3285df4f25ed0f0692e7e7aaf6c3c",
+  "implementation_commit": "3892be11c671eb59b942ace6d71d6332129ea170",
+  "algorithm": "SHA-256",
+  "sources": [
+    {
+      "path": "backend/controllers/analysis.controller.js",
+      "bytes": 4849,
+      "sha256": "057deff2f8087748b4cecde292eb23837617fd11f77b234c85a9c952c32a6646"
+    },
+    {
+      "path": "backend/controllers/auth.controller.js",
+      "bytes": 1736,
+      "sha256": "28e98d002b8164b518941e0fba7bcecfeede4f1624872eb58025c6c3bd9b634c"
+    },
+    {
+      "path": "backend/controllers/recommendations.controller.js",
+      "bytes": 2475,
+      "sha256": "48470aadbf1e97621277fb93bea184a9116ac5357bfb36bd7ad03598a0603e10"
+    },
+    {
+      "path": "backend/domain/applicationStartup.test.js",
+      "bytes": 4214,
+      "sha256": "60447f2fb399bc58d6e3121ae0983149d9c5065e808150acf7c837f75d560c44"
+    },
+    {
+      "path": "backend/domain/dorseyAuthorization.test.js",
+      "bytes": 18596,
+      "sha256": "674bdcc910b199beb688900d5e96edf129dd1a0040ebd62f74c40d3b25ed11a1"
+    },
+    {
+      "path": "backend/domain/dorseyComposer.js",
+      "bytes": 30172,
+      "sha256": "7c2eaae9e3b9c1804a2567759fc6a1173f7d795df825e4027edd6a41c63ac2ad"
+    },
+    {
+      "path": "backend/domain/dorseyComposer.test.js",
+      "bytes": 14186,
+      "sha256": "57dcbcca8b2a6120c1706356c8364c59a459d374eaf5cc78800d520b26571f3c"
+    },
+    {
+      "path": "backend/domain/dorseyGeography.test.js",
+      "bytes": 5157,
+      "sha256": "b9ff51d763c72555c3f97b81bfbe4fa6d804be05587fc57dcbbc972f04f238bc"
+    },
+    {
+      "path": "backend/domain/dorseyHttp.test.js",
+      "bytes": 12601,
+      "sha256": "c584d097ea8d2ec1baa92a40516836985db27aa331f1a41186690f59390f0966"
+    },
+    {
+      "path": "backend/domain/dorseyLegacyProjectAccess.test.js",
+      "bytes": 19700,
+      "sha256": "b8b72e6fd088724c1f4d51fbfa24ed58a018fb69940b9bea5e76098230f8ae12"
+    },
+    {
+      "path": "backend/domain/dorseyPolicy.js",
+      "bytes": 2142,
+      "sha256": "3144a4ded66f7c1e192fa3a5ca6bef4b19bb911d74eab34ae23523bef98e66ea"
+    },
+    {
+      "path": "backend/domain/dorseyState.js",
+      "bytes": 6854,
+      "sha256": "0935de47e737df2373b7d66b7bea2b2c23d892757902fea1115f3d5672740029"
+    },
+    {
+      "path": "backend/domain/dorseyWorld.test.js",
+      "bytes": 14101,
+      "sha256": "e23b634df3c185f81acb815db93efdaaed5825e44051c1cb8a5f140cf04e31f6"
+    },
+    {
+      "path": "backend/domain/helpers/dorseyBrowserFixture.js",
+      "bytes": 4391,
+      "sha256": "c2a15be56819ef793c12a253c6ad4fe8eea93988ed9e3bcd1203a830696a60ea"
+    },
+    {
+      "path": "backend/domain/helpers/soiMongoMemoryFixture.js",
+      "bytes": 6518,
+      "sha256": "a16de41b46fe79b2f68bcbbbd62588fac1747b9fc09473bf4c09dfebac14be09"
+    },
+    {
+      "path": "backend/domain/intelligenceCore.test.js",
+      "bytes": 12383,
+      "sha256": "e0089303691d93d8435ef039e5fc4a95f14086f077baea3e96204badf8d9999a"
+    },
+    {
+      "path": "backend/domain/mathematicalApiIntegration.test.js",
+      "bytes": 14980,
+      "sha256": "a59e56b942646e4e6316e53357bbcccaaf24aaa25176f7c69b3540fe4e4abc90"
+    },
+    {
+      "path": "backend/domain/originComparisonProject.test.js",
+      "bytes": 3111,
+      "sha256": "f98fb2fff44a14d2cc0336ff70ff9520b11c9bb40b4f2cb53d1b64058e3911ed"
+    },
+    {
+      "path": "backend/domain/platformCore.test.js",
+      "bytes": 18754,
+      "sha256": "6764a7c2bec6e5f21ef9758ad3bc5b818e6bd901d77583eade54d118aa80d30c"
+    },
+    {
+      "path": "backend/domain/productionOperations.test.js",
+      "bytes": 14548,
+      "sha256": "af9827c134fd7874dc5051d11fb4d752041ce2edd36694c5f443febfedc157dc"
+    },
+    {
+      "path": "backend/domain/workspaceFlow.test.js",
+      "bytes": 11197,
+      "sha256": "d1563bac49c338c812dab2f79ac80f53924c115f69779199fe62d5379d009abc"
+    },
+    {
+      "path": "backend/index.js",
+      "bytes": 9524,
+      "sha256": "a93732c2a05069414adef010707849036cfef5df3680b6145a290454b23709f2"
+    },
+    {
+      "path": "backend/infrastructure/coreOpenApi.js",
+      "bytes": 7416,
+      "sha256": "6d910268636f9f6cdf27064e2ef56812d07d339b81a717f12cfb510d6b37ec40"
+    },
+    {
+      "path": "backend/infrastructure/dorseyCatalog.js",
+      "bytes": 9697,
+      "sha256": "df9ac146cf1bf7a3e5583a184b08b4147af8328c6af97f4702faf415dedb5893"
+    },
+    {
+      "path": "backend/infrastructure/dorseyOpenApi.js",
+      "bytes": 7788,
+      "sha256": "d9e8a600314125517fe77ce45bb665ea653f464f2b7005d3dc4e38eaa12b17bd"
+    },
+    {
+      "path": "backend/infrastructure/dorseyProfiles.json",
+      "bytes": 429,
+      "sha256": "ad06d0c75822f4953407a6101b1062118da6e890590661872d9890dfe65134df"
+    },
+    {
+      "path": "backend/infrastructure/identityOpenApi.js",
+      "bytes": 9464,
+      "sha256": "325e1616b313b017da742ba11e7dc5bcb5368958c8dffcc1ec47b6272f083117"
+    },
+    {
+      "path": "backend/infrastructure/mongoIndexRegistry.js",
+      "bytes": 12919,
+      "sha256": "33a5a7345b1ab3aef799d4df1f51cccb73ec0e80e818c4c09027bb24487d3629"
+    },
+    {
+      "path": "backend/middleware/auditLogger.js",
+      "bytes": 3396,
+      "sha256": "193ebb25679d1895bc6a75cd0dcd85188c2594301475ce357b23e10b6d0a84bd"
+    },
+    {
+      "path": "backend/middleware/dorseyProjectAccess.js",
+      "bytes": 1667,
+      "sha256": "168deee9c7e20a57d66c9b02aa1e2ead9e45fdcdab3ca14f5e472c868b852d1f"
+    },
+    {
+      "path": "backend/repositories/dorseyGrants.repository.js",
+      "bytes": 1792,
+      "sha256": "6b19b583005bcdb5cd644b58b34da394402a11a982128a50cb308091c2b0e454"
+    },
+    {
+      "path": "backend/repositories/dorseyWorlds.repository.js",
+      "bytes": 3779,
+      "sha256": "2c9e41d117061a118a80676ec36303f81b891dd3fb317fbe606ce042577cdbb3"
+    },
+    {
+      "path": "backend/routes/analysis.routes.js",
+      "bytes": 2422,
+      "sha256": "dc63299160ba2d950ae6db29c6de551b36333f0189110b2bc871b999e4dd1067"
+    },
+    {
+      "path": "backend/routes/comparisons.routes.js",
+      "bytes": 1999,
+      "sha256": "28cbc065dcfbcb3d2c2a1d6fd9749e4299840025e248e69a74d80d467cd92420"
+    },
+    {
+      "path": "backend/routes/dorsey.routes.js",
+      "bytes": 4262,
+      "sha256": "438694bb171b9d1db171701b85dc805e001542f8ef6613189a9b7475a5b39aa6"
+    },
+    {
+      "path": "backend/routes/feed.routes.js",
+      "bytes": 2207,
+      "sha256": "bf01527130a0840b3aaec190a7d0766bc2ff9e135693feeee23da36c784679ce"
+    },
+    {
+      "path": "backend/scripts/benchmark-dorsey.js",
+      "bytes": 2176,
+      "sha256": "d82450393accc43f19ec805ded614ff4b4c5085b26c5a5127933615dabba3013"
+    },
+    {
+      "path": "backend/services/collaboration.service.js",
+      "bytes": 8424,
+      "sha256": "51a5377db8fb213f43f90e6f0676afa9708adb026a18ed193be561fdc0eb4557"
+    },
+    {
+      "path": "backend/services/comparisons.service.js",
+      "bytes": 11709,
+      "sha256": "47dcca7669000d6894d80520c49edff946cf6cae023b4271da623007501cfb07"
+    },
+    {
+      "path": "backend/services/dorseyAuthorization.service.js",
+      "bytes": 19283,
+      "sha256": "57fb1e54d78fc71819b52fb5b17dd022d16895efb6a1cfcd55283ea9e98a34d9"
+    },
+    {
+      "path": "backend/services/dorseyWorld.service.js",
+      "bytes": 18832,
+      "sha256": "23923137221738ff227528cd6541d5e5b2228fde3ddba3f2011f3b11ac332b3f"
+    },
+    {
+      "path": "backend/services/geography.service.js",
+      "bytes": 29265,
+      "sha256": "81e520bcd9ca39099ceab17b123833232aa822097ae8380e627e8a2a8c7534fa"
+    },
+    {
+      "path": "backend/services/mongoIdentity.service.js",
+      "bytes": 32713,
+      "sha256": "599e773770bcc3abd04854f05d4c10d958066d1f13101da436aec89eb0884a4e"
+    },
+    {
+      "path": "backend/services/personalFeed.service.js",
+      "bytes": 7343,
+      "sha256": "ef62dd18500588b426915d77f8fdb49211ed497d2ec313a36ca1506bbf3cb8ed"
+    },
+    {
+      "path": "backend/services/recommendations.service.js",
+      "bytes": 21242,
+      "sha256": "9a6722beb25c7e736e87dc82bcdf90dfd6ae1ad89e5d887a1987ea9950d60204"
+    },
+    {
+      "path": "frontend/package.json",
+      "bytes": 1226,
+      "sha256": "01000432a9c31020c4c58d645d34a5511f536b6b07a6768bd67580a72f760841"
+    },
+    {
+      "path": "frontend/scripts/account-security-scenarios.mjs",
+      "bytes": 9112,
+      "sha256": "8cd2ec430beef4fb34853349475135d01470dec4008f8c196f39bde4a6e6645a"
+    },
+    {
+      "path": "frontend/scripts/browser-evidence.mjs",
+      "bytes": 1497,
+      "sha256": "6fb0c15846f027f95b06f7669c44c864d81e4f5bb3b90eee9e208e38efe8721b"
+    },
+    {
+      "path": "frontend/scripts/comparison-regression-scenarios.mjs",
+      "bytes": 3790,
+      "sha256": "2d4f6d2cc2a6bdf37d19350b2134b22cab8db2add27e65fe8aa82c0ddce2f781"
+    },
+    {
+      "path": "frontend/scripts/dorsey-browser.mjs",
+      "bytes": 25321,
+      "sha256": "5232fed04f028825dbd63a601aee6344d9920456df74e40ecd201c36377ffffd"
+    },
+    {
+      "path": "frontend/scripts/explorer-phase2-scenarios.mjs",
+      "bytes": 23691,
+      "sha256": "02b8dfcd176c7c863b75f34271d52029322ecea8bf8d8ea83550e5bf24e06c0d"
+    },
+    {
+      "path": "frontend/scripts/identity-continuity-scenarios.mjs",
+      "bytes": 5528,
+      "sha256": "cb746b77400772e75cd1674be717907dd877676266f834de0b01a4a51ccffe25"
+    },
+    {
+      "path": "frontend/scripts/origin-browser-scenarios.mjs",
+      "bytes": 10130,
+      "sha256": "0f90aeb4563dbcf899cff2508042d8c96f5fb1490e4ecb6c4dcf5e87b51dd372"
+    },
+    {
+      "path": "frontend/scripts/soi-browser-smoke.mjs",
+      "bytes": 65535,
+      "sha256": "a100c80562823e14b714b2dec7a86e862fd2d547136666678506ee93215b988c"
+    },
+    {
+      "path": "frontend/src/App.jsx",
+      "bytes": 41698,
+      "sha256": "87b8d89fc80671b993ccb5e7138c6a5ad39d273a18a7b60275df17c8162a6a25"
+    },
+    {
+      "path": "frontend/src/components/AccountSecurityPanel.jsx",
+      "bytes": 5550,
+      "sha256": "242982d4f2bf2bc47277b33a1b87a7428fb7d26df0bb0bbf1b05af9adc7f8b4b"
+    },
+    {
+      "path": "frontend/src/components/DorseyWorkspace.css",
+      "bytes": 7024,
+      "sha256": "1a0dbb14e4281012050846cf92b8edcad5bc5d2dfdd2a00f59e9f88b5295c2ef"
+    },
+    {
+      "path": "frontend/src/components/DorseyWorkspace.jsx",
+      "bytes": 30556,
+      "sha256": "805e12f285073ab7ab7e1125b5d981b6e9c0f18a4f3e68b762379c18dd49a615"
+    },
+    {
+      "path": "frontend/src/components/ExplorerTools.jsx",
+      "bytes": 3931,
+      "sha256": "ad97b2b0d9d39b5b75f5682c0cf3da037b57c968a603a32779708046b684d0bf"
+    },
+    {
+      "path": "frontend/src/components/ExplorerWorkspace.jsx",
+      "bytes": 6856,
+      "sha256": "4b3e34b7212d1d381807a6ed5fb09415a8e34c51433e67b407c4b73a9cc30ecf"
+    },
+    {
+      "path": "frontend/src/components/IdentityMfaPanel.jsx",
+      "bytes": 5156,
+      "sha256": "6fb77be813d02f19a35480ea7d9eb1daad130b31d265d54710bbb592195c773a"
+    },
+    {
+      "path": "frontend/src/components/InvitationJoin.jsx",
+      "bytes": 3852,
+      "sha256": "a355a2a0d2cf5bc5bdb41d341b66d5150e898d68d6bf0a13face9204a239d419"
+    },
+    {
+      "path": "frontend/src/components/TerritoryLiveBar.jsx",
+      "bytes": 14684,
+      "sha256": "a946ef5bc277736af2d72b088b0d458f4256f3f4559ff7e96c88b52dc5282c89"
+    },
+    {
+      "path": "frontend/src/lib/api.js",
+      "bytes": 2877,
+      "sha256": "e2121b4f20c0c4ce614ebb202bfbd147e2eb8e6660a4db4692797e8d45f3c608"
+    },
+    {
+      "path": "frontend/src/lib/dorseyClient.mjs",
+      "bytes": 9070,
+      "sha256": "358c0ae22ab1fd8831b0069195e6c9d406036a0a70eb96d4c9f4438706321097"
+    },
+    {
+      "path": "frontend/src/lib/dorseyPreload.mjs",
+      "bytes": 3074,
+      "sha256": "459a3348b5c72cfc2a7f5db4f1f7be0d5de324dcde7cbca7a4dc45ecd768c2b4"
+    },
+    {
+      "path": "frontend/src/lib/dorseyRegistry.mjs",
+      "bytes": 10056,
+      "sha256": "52fd313501b63ca18558c606059b41e54b29aab8ca06aa4f73d99aa4eab11e0f"
+    },
+    {
+      "path": "frontend/src/lib/dorseyScope.mjs",
+      "bytes": 2869,
+      "sha256": "ef6ddf6fc198c8b2065bd2103d2b62ec19d5692443a4c0a37afedaa29482a6c2"
+    },
+    {
+      "path": "frontend/src/lib/usePendingChanges.js",
+      "bytes": 581,
+      "sha256": "2fc8077f1cd96bede73014a7719abc7724065c17b8f558db0dc54506ab15dc69"
+    },
+    {
+      "path": "frontend/src/pages/Account.jsx",
+      "bytes": 5076,
+      "sha256": "e13d58059aa84708160ede76837de41dc92f9d2e7f8f1995e645fe5a6e39d777"
+    },
+    {
+      "path": "frontend/src/pages/AssetsWorkspace.jsx",
+      "bytes": 10066,
+      "sha256": "22db596e47704e2daba07e46ab26cff0f34adca8e94c0d8bac89babc3af08760"
+    },
+    {
+      "path": "frontend/src/pages/Feed.jsx",
+      "bytes": 7150,
+      "sha256": "86bd2738cc756f7869170e231d19b9cb11bd1d32ca1b0238f43df30efbd8a07e"
+    },
+    {
+      "path": "frontend/src/pages/NativeTerritorialExplorer.jsx",
+      "bytes": 78871,
+      "sha256": "9b5524dcdbb2bf770a298e2df5c3482656881843b6184f85203552daa9189e81"
+    },
+    {
+      "path": "frontend/src/pages/RealEstatePortfolio.jsx",
+      "bytes": 22149,
+      "sha256": "1fac746376bde629d90103fa8b4dbc65797125748b8c2aac42070b753921d731"
+    },
+    {
+      "path": "frontend/src/pages/RetailZones.jsx",
+      "bytes": 21790,
+      "sha256": "7ea9a7764702236c998422c9d1b3ba1d0d9008963aa5837f9baeabec115ed00d"
+    },
+    {
+      "path": "frontend/tests/dorseyClient.test.mjs",
+      "bytes": 14569,
+      "sha256": "49414e2cd832590c779d7dd40b05260512ec7589963dd97cdeb2894c7ddcf2fe"
+    },
+    {
+      "path": "frontend/tests/projectCreation.test.mjs",
+      "bytes": 3861,
+      "sha256": "2ebf27f1b0c616c8d0f34af1b1181e216939efe07d1a7292ceeb1a71ddcb3086"
+    },
+    {
+      "path": "frontend/tests/session.test.mjs",
+      "bytes": 6829,
+      "sha256": "7b213e1d529dc4a820e2c526fea32fd56fdedb13c0cbc983553350311ccbf517"
+    }
+  ],
+  "documentation": [
+    {
+      "path": "docs/dorsey/2026-11-15/ARCHITECTURE.md",
+      "bytes": 7815,
+      "sha256": "b01a8f743e08b7703350497a1300163df27bd4ad77b9e81f6a4d11276cc8e752"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/AUDIT.md",
+      "bytes": 5546,
+      "sha256": "dca7b61ab4d8017aebc9e5bf4bb67dfc370a6228bcfd19bc48039171dc9d9af1"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/CLIENT.md",
+      "bytes": 4382,
+      "sha256": "bd344d459a14b4c0b1f7dc3a8b06808d47e32f28ca09a84ba47740305f612a86"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/CONTRACTS.md",
+      "bytes": 16057,
+      "sha256": "4326898997fe14b1806ea26c94fdc64d2c53ca91c28974b9d451b8e5b47eed9e"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/DECISIONS.md",
+      "bytes": 4605,
+      "sha256": "d6af257e1745fddc586a2d062c6e5e68355b484a4a83281770b0ad6ca9de1109"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/MATHEMATICS.md",
+      "bytes": 10794,
+      "sha256": "6890aeaacce41bebe38c060782861e09ed57536b70d3848a3eb8995f7f608652"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/REPORT.md",
+      "bytes": 14999,
+      "sha256": "8842d4a7baf2bea6046e079337359466f3bceaada42561e0ce92aea2a994dfc2"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/VISUAL_REVIEW.md",
+      "bytes": 3946,
+      "sha256": "797f259698eac1879013bf77d10cc040b65d670ace3329a93e9516da6141ea9a"
+    },
+    {
+      "path": "docs/backstage-2.0/READINESS_REPORT.md",
+      "bytes": 48021,
+      "sha256": "f4ea673d6f9647c9e0263d7f889cf1104f421640b62ab49440a4264e897f5720"
+    },
+    {
+      "path": "docs/backstage-2.0/USABILITY_REPORT.md",
+      "bytes": 13247,
+      "sha256": "3152907b58180c6339efc38fb963ec75271e3b750f28aa9f2c7885493b3f0fc3"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/.gitattributes",
+      "bytes": 99,
+      "sha256": "3bc9a2c1037b3a91fac43bfc7513737da4542a852dfe63758871c68730f44c31"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/browser/dorsey-browser.json",
+      "bytes": 44633,
+      "sha256": "3b3d9e0209448b2eb889fdce6c1e458bca786484fb4efc81b13aa212aea02412"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/browser/dorsey-map-desktop.png",
+      "bytes": 793492,
+      "sha256": "7ee1819d75cc5738fa19f089a0de11343900d14bd8757ae5eff4c24e5929212b"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/browser/dorsey-person-desktop.png",
+      "bytes": 79869,
+      "sha256": "5dbede8dfd8e9e9c3ab120a7a6453eb13445d46c3def1014dc256f7d3285d293"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/browser/dorsey-person-mobile-320.png",
+      "bytes": 29394,
+      "sha256": "51fc87bf456f5c1914d3efce4ddd60d269140d157e3e340fa057e9887fe69da5"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/browser/dorsey-person-mobile-390.png",
+      "bytes": 37200,
+      "sha256": "afd14e3ed2243f76435fd71b32ebbca9c2e58b9ac3125113a94213fac494cfb2"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/browser/dorsey-project-desktop.png",
+      "bytes": 820537,
+      "sha256": "9af6c1f9a91dfb26a7d4848924441193141e44bd9de5e59431b9739590420a30"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/browser/dorsey-project-mobile-320.png",
+      "bytes": 63203,
+      "sha256": "33425791294a42aa973fa8ba33d4e1d4881227c0b72372fc189666456935f381"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/browser/dorsey-project-mobile-390.png",
+      "bytes": 114454,
+      "sha256": "9112158cd5999a213c462dbd8255c97d320fc42d5e8491845096d334bc965b17"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/browser/dorsey-project-tablet-768.png",
+      "bytes": 400501,
+      "sha256": "bedfb4577a34bfca45cb1aa686deb1374456c2d884a572517c23a382f8bfa421"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/iterations/browser-cartography-timeout.json",
+      "bytes": 9963,
+      "sha256": "1a9aa4a9173fa03202f977e82ed8e2096b2a451de9949b0fdca6299bf0760cca"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/iterations/browser-first.json",
+      "bytes": 28503,
+      "sha256": "0d81635f89ca375be5b24548127f634368f6baa8f263bcd2d3f121e7eda58abf"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/iterations/browser-second.json",
+      "bytes": 28558,
+      "sha256": "9abd2589d6c31d66daca8526a64c049da16a473608f61a5095a920a2f769ccef"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/iterations/cartography-timeout.png",
+      "bytes": 40934,
+      "sha256": "5ba016e33ffe14e128e830acc53d3c3323ebbd492b75af55c0dcfe5731fe2f2b"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/iterations/feed-mobile-before.png",
+      "bytes": 32265,
+      "sha256": "fa566ce8c911832625e3fd6df2510c90cd04464685e0057427055595ef1befac"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/iterations/native-explorer-first.txt",
+      "bytes": 3773,
+      "sha256": "61d642fb829e6139e3854f231eb14770e3e1dea0a473d60c44155ab842300b05"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/iterations/native-layout-first.json",
+      "bytes": 4664,
+      "sha256": "8d92f4caa6b734b5de4ad8e65e126e4ed0f97b48d481b1f945e6cc3bf0213a84"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/iterations/project-mobile-before.png",
+      "bytes": 151175,
+      "sha256": "86114f9bb74008f8cd19cb23ad4b3515c1e4098ef262dba8a29f704917d2ad67"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/README.md",
+      "bytes": 2906,
+      "sha256": "ab9482522185267cedb378104652deef63c5ffe70fed79d78caf2ada16fadda1"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/account-security-browser.json",
+      "bytes": 950,
+      "sha256": "06f868cca6fd625864307c04494295cee553388950a75072f29e1496e17fa842"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/account-security-ui/account-security-mobile.png",
+      "bytes": 23380,
+      "sha256": "23157b590c4cfc5ed697db96fa8e51ff62e9a6ba408acf0030382599b7b44b9d"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/account-security-ui/login-desktop.png",
+      "bytes": 67140,
+      "sha256": "7618105d78ca49b38c998ed3de11db467fbfccedfce4e390c922c9ef44f28018"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/account-security-ui/recovery-mobile.png",
+      "bytes": 61859,
+      "sha256": "d0ae1638b4cd9a556b2f73ff26f88bdb6eed83fd50736932dfb2e9810af92ce4"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/account-security-ui/reset-confirmed-mobile.png",
+      "bytes": 84077,
+      "sha256": "32bbba901842605e8c98872867afe9fdae7533e0378d0a354be3fbc9778c8778"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/comparison-regression.json",
+      "bytes": 494,
+      "sha256": "594009826a4aa95a5f0a0e341116b2d66585b3e8c0951933c39d8e749a0495d0"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/explorer/explorer-layout-latest.json",
+      "bytes": 5423,
+      "sha256": "a3e0d06f1ca92b142b7e7d08d80b951f553ce7ab3ca57d95786330265b87dfc6"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/explorer/explorer-phase2-browser.json",
+      "bytes": 38976,
+      "sha256": "529ff3975948a72d1ec3ad361b6f438ef4e998cb191b8f6b84a010129733673e"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/identity-continuity-browser.json",
+      "bytes": 815,
+      "sha256": "1491dab69d713b8c779369f3a8f2aa92d898f78554eab81c260feb5c36e817a9"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/identity-continuity-ui/invitation-rejected.png",
+      "bytes": 41434,
+      "sha256": "a1e298f8a5144a095d73a39044d82f574773595271e39963d8001b53f4ba136e"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/identity-continuity-ui/personal-account-mobile.png",
+      "bytes": 15549,
+      "sha256": "823d39533bd545627fc404e08c439b07222a7bafe31acbb6c84310bf700b4618"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/identity-continuity-ui/personal-technical-permission.png",
+      "bytes": 88453,
+      "sha256": "2a0201d45b59e290b0a78dd3ebb7380452decb1a5986eb649db81346f98f4694"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/initial-native/docs/evidence/account-security-browser.json",
+      "bytes": 950,
+      "sha256": "86de99d5149bfb0e4d264d0ac68748cb6046ffeba2fcb8611b9666c6766d0ff4"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/initial-native/docs/evidence/account-security-ui/account-security-mobile.png",
+      "bytes": 23380,
+      "sha256": "23157b590c4cfc5ed697db96fa8e51ff62e9a6ba408acf0030382599b7b44b9d"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/initial-native/docs/evidence/origin-browser.json",
+      "bytes": 1626,
+      "sha256": "2c2d4c725e07d770b4028c1eb838422e270fecef573eaaa8636a33069d92918b"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/initial-native/docs/evidence/origin-ui/explorer-1440.png",
+      "bytes": 73481,
+      "sha256": "009067e2d89d5739b275cd3687fd822cb444a586e5234e5f559113c17da091d4"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/initial-native/docs/evidence/origin-ui/explorer-1920.png",
+      "bytes": 75047,
+      "sha256": "555ccff43e5736428ca4f5eeebca2a0ce87527740818783fff606b0a52fb349c"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/initial-native/docs/evidence/origin-ui/explorer-320.png",
+      "bytes": 40132,
+      "sha256": "ceab222cc83c0fd68e9f4694baa7ff000ccc1fc27991fb0d19b91dbf05a2e865"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/initial-native/docs/evidence/origin-ui/explorer-390.png",
+      "bytes": 41055,
+      "sha256": "777aeb51a530d0d70bd36a857f4c7dacb551ff99819b8f09784450d021ad3149"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/initial-native/docs/evidence/origin-ui/explorer-768.png",
+      "bytes": 37485,
+      "sha256": "ccab02b1ada63b1cc2795d4adfd41a150a57d316ac3b4f5abf66166c0cd049e9"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/initial-native/docs/evidence/origin-ui/explorer-desktop.png",
+      "bytes": 73481,
+      "sha256": "009067e2d89d5739b275cd3687fd822cb444a586e5234e5f559113c17da091d4"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/initial-native/docs/stabilization/2026-10-27/evidence/comparison-regression.json",
+      "bytes": 494,
+      "sha256": "4a83ffca73148d9f43f673f717c1dba885e564c21f0ccc9626fae6959a6316bd"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/initial-native/preservation.json",
+      "bytes": 2135,
+      "sha256": "008563ab80de30596eeba9232cfb5d3a663f32be6b74be9c1b9c1514c443bdbf"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/origin-browser.json",
+      "bytes": 1626,
+      "sha256": "bb14af7005d8063a13ed5863739ef3adcb4a0de6d28f5b9236c9b59036fbf341"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/origin-ui/explorer-1440.png",
+      "bytes": 73481,
+      "sha256": "009067e2d89d5739b275cd3687fd822cb444a586e5234e5f559113c17da091d4"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/origin-ui/explorer-1920.png",
+      "bytes": 75047,
+      "sha256": "555ccff43e5736428ca4f5eeebca2a0ce87527740818783fff606b0a52fb349c"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/origin-ui/explorer-320.png",
+      "bytes": 40132,
+      "sha256": "ceab222cc83c0fd68e9f4694baa7ff000ccc1fc27991fb0d19b91dbf05a2e865"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/origin-ui/explorer-390.png",
+      "bytes": 41055,
+      "sha256": "777aeb51a530d0d70bd36a857f4c7dacb551ff99819b8f09784450d021ad3149"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/origin-ui/explorer-768.png",
+      "bytes": 37485,
+      "sha256": "ccab02b1ada63b1cc2795d4adfd41a150a57d316ac3b4f5abf66166c0cd049e9"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/regression/origin-ui/explorer-desktop.png",
+      "bytes": 73481,
+      "sha256": "009067e2d89d5739b275cd3687fd822cb444a586e5234e5f559113c17da091d4"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/validation/backend-baseline.txt",
+      "bytes": 73162,
+      "sha256": "916ce52ef36eee6c5d139051c9d5466bb4ed7bb098eda3c15983bf0901bbfc35"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/validation/backend-final.txt",
+      "bytes": 80972,
+      "sha256": "3792ed4e85a553c6d4412a2c81531b411adb8feb61628ea712c4b81217c3386c"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/validation/backend-gate-final.txt",
+      "bytes": 78057,
+      "sha256": "c31cc7d89faab9ffcceb07639e4a2ba0f9754d7e0dfd0fad4692c0c88d35846a"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/validation/composer-performance.json",
+      "bytes": 505,
+      "sha256": "ed63d6a2920389a73ad5652d5a405f89ca737687d200cfece5763441f66b9ec2"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/validation/dorsey-browser.txt",
+      "bytes": 34141,
+      "sha256": "dbcb5ac984bbcdd2a3e26bcbf349d8b8c8c86d38f97911a1fc3dd3559236ff8b"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/validation/frontend-baseline.txt",
+      "bytes": 12852,
+      "sha256": "94ac8b6b60618c8314df206113f695078907b9f5f4b4871eb84c99d3f57dcd4e"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/validation/frontend-build.txt",
+      "bytes": 6326,
+      "sha256": "b6b6ef5712d4d3ced51b3a27fcfad09fa27c0fc384bdb9f4ca7f60b831a76919"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/validation/frontend-final.txt",
+      "bytes": 14553,
+      "sha256": "c81b1c18443d9221796c76d50fb0550403666e14ee780fa5bc8bc23e2c8c192c"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/validation/mongo-plan.txt",
+      "bytes": 39128,
+      "sha256": "311489c5a5b19e39be4b2966f9430e934850ede4c6da56921fffd359bb057021"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/validation/native-browser-core.txt",
+      "bytes": 5019,
+      "sha256": "6d1e84392abe162e7ebeadec1a73387ea953db2b26c115a82b12f254dfdf92a6"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/validation/native-browser-explorer.txt",
+      "bytes": 1652,
+      "sha256": "42b24937cfc90ed0e53b3f5331874590ef87247268607bb24227e055b7aea49b"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/validation/original-checkout.json",
+      "bytes": 379,
+      "sha256": "67553a8e63ea9ca58ac351f2e92f71e3e54cabbddf25891f6bf987b234d37d95"
+    },
+    {
+      "path": "docs/dorsey/2026-11-15/evidence/validation/summary.json",
+      "bytes": 1025,
+      "sha256": "4da4342840ee90f23aed3ded11d62dfd524e22730d369bab9afa2294fee4b9bc"
+    }
+  ],
+  "secret_pattern_review": {
+    "output_contains_no_matched_values": true,
+    "runtime_findings": [],
+    "fixture_findings": [
+      {
+        "path": "backend/domain/productionOperations.test.js",
+        "kind": "embedded_database_credentials",
+        "present_in_base": true,
+        "classification": "preexisting_test_fixture_sentinel"
+      }
+    ],
+    "limitation": "Bounded pattern review of changed source, delivery documentation and textual evidence; not a guarantee that every possible secret is detectable."
+  }
+}

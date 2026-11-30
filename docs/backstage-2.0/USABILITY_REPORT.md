@@ -1,3 +1,11 @@
+# DORSEY: revisión de experiencia local · 29 de noviembre de 2026
+
+Contexto y tarea visibles, apertura intencional, suspensión/recuperación y borradores protegidos. Se reutilizan Feed, Cuenta, proyectos y mapa nativos. Se corrigieron etiquetas residuales tras revocación, avisos obsoletos, superposiciones de tarjeta/controles y medición de herramientas al cambiar la altura móvil. Las capturas finales cubren escritorio, tablet 768 y móviles 390×700/320×568, con cartografía pública real y registros de ensayo identificados.
+
+**65 comprobaciones de interfaz nativa y 12 recorridos con backend real local aprobados, sin excepciones JavaScript.** La persistencia del E2E es un adaptador Mongo aislado declarado; no acredita Atlas. La aceptación humana sin ayuda y el móvil físico permanecen pendientes. No se desplegó ni publicó. [Capturas, correcciones y límites](../dorsey/2026-11-15/VISUAL_REVIEW.md), [informe y matriz](../dorsey/2026-11-15/REPORT.md). Los apartados siguientes conservan su alcance histórico.
+
+---
+
 # Experiencia compartida y Demo 1.0 · 10 de noviembre de 2026
 
 La entrada `/demo` utiliza el mismo mapa y gestor de paneles de BACKSTAGE, sin registro ni organización. Selección libre, controles compactos, seis capas oficiales de Medellín, contexto con fuentes y períodos, comparación y arriendos con cálculos explicables. Se corrigieron el ancho del canvas demo y la recuperación del proyecto seleccionado en la plataforma real. Las capturas finales muestran el mapa en escritorio y móviles de 390×700 y 320×568.

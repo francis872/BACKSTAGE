@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-11-30T01:34:16.313Z",
+  "backend": {
+    "passed": 608,
+    "failed": 0,
+    "skipped": 1
+  },
+  "frontend": {
+    "passed": 94,
+    "failed": 0
+  },
+  "native_browser": {
+    "suites": [
+      {
+        "file": "origin-browser.json",
+        "passed": 21
+      },
+      {
+        "file": "account-security-browser.json",
+        "passed": 13
+      },
+      {
+        "file": "comparison-regression.json",
+        "passed": 5
+      },
+      {
+        "file": "identity-continuity-browser.json",
+        "passed": 7
+      },
+      {
+        "file": "explorer/explorer-phase2-browser.json",
+        "passed": 19
+      }
+    ],
+    "total_passed": 65
+  },
+  "dorsey_browser": {
+    "passed": 12,
+    "runtime_errors": 0,
+    "manifest_responses": 38,
+    "API_interception": false,
+    "precalculated_manifests": false,
+    "Mongo_adapter": "declared_isolated_fixture",
+    "Atlas_certified": false
+  },
+  "build_passed": true,
+  "production_modified": false,
+  "published": false,
+  "deployed": false
+}

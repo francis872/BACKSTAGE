@@ -1,3 +1,11 @@
+# DORSEY: integración validada localmente · 29 de noviembre de 2026
+
+Rama local `feature/dorsey-20261115`: composición matemática, autorización contextual vigente, estado Hebra, ciclo de vida, precarga estática y renderer sobre los servicios y componentes existentes. Se comprobaron Feed sin organización, proyectos externos, borradores, revocación e invitaciones nativas sin duplicar identidad. **608 pruebas backend aprobadas, 94 frontend, 65 comprobaciones de interfaz nativa y 12 recorridos DORSEY; compilación correcta.** Una integración externa optativa quedó omitida.
+
+**Validación real de este código en Atlas: bloqueada. Aceptación humana y móvil físico: pendientes. Sin despliegue, publicación ni fusión; producción permanece sin cambios.** El checkout original y sus modificaciones se conservaron. [Informe, matriz de veinte requisitos, evidencias, límites, archivos y hashes](../dorsey/2026-11-15/REPORT.md). Los apartados siguientes son históricos.
+
+---
+
 # BACKSTAGE real y Demo 1.0: entrega local · 10 de noviembre de 2026
 
 Rama independiente `stabilization/demo-1-20261109`, base `8395e2a`. Se comparten el Explorador, paneles y motores existentes; la demo permite selección libre, contexto oficial de Medellín, análisis inmobiliario, comparación y escenarios temporales cifrados. Pasaron **553 pruebas backend, 80 frontend, 64 comprobaciones de interfaz existente y 16 de demo con API real local**; una integración externa optativa quedó omitida. La compilación y las verificaciones geográficas fueron satisfactorias.

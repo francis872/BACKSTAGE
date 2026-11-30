@@ -1,0 +1,2 @@
+# Preserve captured console spacing; source files keep normal whitespace checks.
+*.txt -whitespace
