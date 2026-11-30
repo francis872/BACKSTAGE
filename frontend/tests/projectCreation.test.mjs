@@ -7,7 +7,8 @@ const authUrl = moduleUrl(fs.readFileSync(new URL('../src/lib/auth.js', import.m
 const auth = await import(authUrl);
 const apiUrl = moduleUrl(fs.readFileSync(new URL('../src/lib/api.js', import.meta.url), 'utf8')
   .replace("'./auth'", JSON.stringify(authUrl))
-  .replace("'./requestTransport.mjs'", JSON.stringify(new URL('../src/lib/requestTransport.mjs', import.meta.url).href)));
+  .replace("'./requestTransport.mjs'", JSON.stringify(new URL('../src/lib/requestTransport.mjs', import.meta.url).href))
+  .replace("'./dorseyScope.mjs'", JSON.stringify(new URL('../src/lib/dorseyScope.mjs', import.meta.url).href)));
 const source = fs.readFileSync(new URL('../src/lib/projectCreation.js', import.meta.url), 'utf8')
   .replace("'./api'", JSON.stringify(apiUrl)).replace("'./auth'", JSON.stringify(authUrl));
 let generation = 0;

@@ -59,7 +59,7 @@ const responseRows = body => {
   return rows;
 };
 
-export default function TerritoryLiveBar({ operationalContext, onSelect, onOpenProject, compact = false, active = true, onDraftChange }) {
+export default function TerritoryLiveBar({ operationalContext, onSelect, onOpenProject, compact = false, active = true, onDraftChange, request=apiRequest, privateAccess=true }) {
   const territory = operationalContext?.territory;
   const [query,setQuery] = useState(''), [results,setResults] = useState([]), [suggestions,setSuggestions] = useState([]);
   const [message,setMessage] = useState(''), [busy,setBusy] = useState(false), [predictive,setPredictive] = useState(false);
@@ -73,8 +73,9 @@ export default function TerritoryLiveBar({ operationalContext, onSelect, onOpenP
   useEffect(() => {
     if (!active) { searchAbort.current?.abort(); suggestionAbort.current?.abort(); setBusy(false); setSuggestions([]); return; }
     const controller = new AbortController();
-    Promise.allSettled(['/assets?limit=100','/analysis?limit=100','/geography/capabilities'].map(async path => {
-      const response = await apiRequest(path,{signal:controller.signal}); return response.ok ? response.json() : null;
+    Promise.allSettled([privateAccess?'/assets?limit=100':null,privateAccess?'/analysis?limit=100':null,'/geography/capabilities'].map(async path => {
+      if(!path)return null;
+      const response = await request(path,{signal:controller.signal}); return response.ok ? response.json() : null;
     })).then(rows => {
       if (controller.signal.aborted) return;
       const values = rows.map(row => row.status === 'fulfilled' ? row.value : null);
@@ -82,12 +83,12 @@ export default function TerritoryLiveBar({ operationalContext, onSelect, onOpenP
       setPredictive(values[2]?.autocomplete === true);
     });
     return () => controller.abort();
-  }, [active,operationalContext?.organization_id]);
+  }, [active,operationalContext?.organization_id,request,privateAccess]);
   useEffect(() => {
     if (!active || !predictive || busy || submitted || query.trim().length < 3) { setSuggestions([]); return; }
     setSuggestionError('');
     const controller = new AbortController(); suggestionAbort.current = controller;
-    const timer = setTimeout(() => apiRequest(`/geography/autocomplete?q=${encodeURIComponent(query.trim())}`,{signal:controller.signal,timeoutMs:18000}).then(async response => {
+    const timer = setTimeout(() => request(`/geography/autocomplete?q=${encodeURIComponent(query.trim())}`,{signal:controller.signal,timeoutMs:18000}).then(async response => {
       const body = await response.json(); if (!response.ok) throw new Error(body.error || 'No se pudieron consultar las sugerencias.');
       const rows = responseRows(body); if (!controller.signal.aborted) { setSuggestions(rows); setHighlight(-1); }
     }).catch(error => { if (!controller.signal.aborted) { setSuggestions([]); setSuggestionError(`${error.message} Puedes pulsar Buscar lugar.`); } }),600);
@@ -109,7 +110,7 @@ export default function TerritoryLiveBar({ operationalContext, onSelect, onOpenP
     const controller = new AbortController(); searchAbort.current = controller;
     setBusy(true); setMessage(''); setResults([]); setSuggestions([]); setSubmitted(true); setHighlight(-1); setSuggestionError('');
     try {
-      const response = await apiRequest(`/geography/geocode?${new URLSearchParams({q,limit:'5'})}`,{signal:controller.signal,timeoutMs:18000});
+      const response = await request(`/geography/geocode?${new URLSearchParams({q,limit:'5'})}`,{signal:controller.signal,timeoutMs:18000});
       const body = await response.json(); if (!response.ok) throw new Error(body.error || 'La búsqueda no está disponible.');
       const rows = responseRows(body); if (controller.signal.aborted) return;
       setResults(rows);

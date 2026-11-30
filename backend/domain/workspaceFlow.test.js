@@ -8,7 +8,7 @@ const { createAssetsService } = require('../services/assets.service');
 const { workspaceTerritory } = require('./workspaceContext');
 const context = { organizationId: 7, userId: 1, role: 'analyst' };
 function setup() {
-  const f = fixture({ locations: [{ organization_id: 7, location_id: 1, name: 'General', type: 'equipment', longitude: 0, latitude: 0 }], soi_assets: [{ organization_id: 7, location_id: 1, name: 'Sanitary', geometry: { type: 'Point', coordinates: [1, 2] } }], soi_configuration: [{ organization_id: 7, capabilities: ['assets'] }] });
+  const f = fixture({ identity_users: [{user_id:1,status:'active'}], identity_organizations: [{organization_id:7,status:'active'}], identity_memberships: [{user_id:1,organization_id:7,role:'analyst'}], locations: [{ organization_id: 7, location_id: 1, name: 'General', type: 'equipment', longitude: 0, latitude: 0 }], soi_assets: [{ organization_id: 7, location_id: 1, name: 'Sanitary', geometry: { type: 'Point', coordinates: [1, 2] } }], soi_configuration: [{ organization_id: 7, capabilities: ['assets'] }] });
   const infra = { getMongoDatabase: async () => f.options.database, withMongoTransaction: f.options.transaction, nextId: f.options.nextId, cleanDocument: row => row && Object.fromEntries(Object.entries(row).filter(([key]) => key !== '_id')) };
   return { f, infra, service: createComparisonService(infra) };
 }
@@ -82,6 +82,9 @@ test('project conversion enforces tenant, role, asset ownership and existing-lin
 
 test('HTTP workflow registers an asset, saves evidence, creates and recovers the original scoped project', async t => {
   const { f, infra, service } = setup();
+  // The project guard validates native identity and membership from the same
+  // fixture store; a mocked organization header alone is no longer authority.
+  Object.assign(f.data(), { identity_users: [{ user_id: 1, status: 'active', name: 'Controlled workflow actor' }], identity_organizations: [{ organization_id: 7, name: 'Controlled workflow organization', status: 'active' }], identity_memberships: [{ user_id: 1, organization_id: 7, role: 'analyst' }] });
   const runtime = require('../infrastructure/platformMongo'), originalRuntime = { ...runtime };
   const organizations = require('../services/organization.service'), originalMemberships = organizations.getUserMemberships;
   let memberships = [{ organization_id: 7, role: 'analyst' }];

@@ -3,12 +3,18 @@ const { DATA_TYPES } = require('../domain/provenance');
 const intelligence = require('./intelligenceContract.service');
 function createComparisonService(infrastructure = require('../infrastructure/platformMongo')) {
  const { getMongoDatabase: db, withMongoTransaction, nextId, cleanDocument } = infrastructure;
+ const authorization = require('./dorseyAuthorization.service').createDorseyAuthorizationService({ infrastructure });
  const reject = message => { throw new ApiError(400, message); };
  const identifier = value => { if (!['string','number'].includes(typeof value) || !Number.isSafeInteger(Number(value)) || Number(value) <= 0) reject('Identificador inválido.'); return Number(value); };
  const scoped = context => ({ organization_id: identifier(context.organizationId) });
  const inputObject = value => { if (!value || typeof value !== 'object' || Array.isArray(value)) reject('Se requiere un objeto.'); };
  const writer = context => { scoped(context); identifier(context.userId); if (!['admin','analyst'].includes(context.role)) throw new ApiError(403,'Permiso denegado.'); };
  const text = (value, field) => { if (typeof value !== 'string' || !value.trim() || value.length > 200) reject(`${field} inválido.`); return value.trim(); };
+ const projectAccess = (context, projectId, operation, options = {}) => authorization.requireAccess(
+  context.sessionUser || { user_id: identifier(context.userId) },
+  { kind: 'organization', id: String(identifier(context.organizationId)) },
+  operation, { kind: 'project', id: String(projectId) }, options,
+ );
  // Keep historical collection/IDs: this is a platform contract over existing snapshots.
  async function list(context) { return (await (await db()).collection('soi_comparisons').find({...scoped(context),kind:{$ne:'territorial.study'}}).sort({ comparison_id: -1 }).limit(100).toArray()).map(cleanDocument); }
  async function get(context, value) { const row=await (await db()).collection('soi_comparisons').findOne({...scoped(context),comparison_id:identifier(value),kind:{$ne:'territorial.study'}}); if(!row)throw new ApiError(404,'Comparación no disponible.'); return cleanDocument(row); }
@@ -58,6 +64,7 @@ function createComparisonService(infrastructure = require('../infrastructure/pla
    if(requestedProject&&requestedProject!==snapshot.project_analysis_run_id)throw new ApiError(409,'La comparación ya está vinculada a otro proyecto.');
    const project=await (await db()).collection('analysis_runs').findOne({...scoped(context),analysis_run_id:snapshot.project_analysis_run_id});
    if(!project)throw new ApiError(409,'El proyecto vinculado ya no está disponible.');
+   await projectAccess(context,project.analysis_run_id,'read');
    return cleanDocument(project);
   }
   if (!(await intelligence.verifyComparisonSnapshot(snapshot)).verified) throw new ApiError(409,'No se puede crear un proyecto: el análisis guardado no pudo reproducirse.');
@@ -78,6 +85,7 @@ function createComparisonService(infrastructure = require('../infrastructure/pla
     if(requestedProject&&requestedProject!==current.project_analysis_run_id)throw new ApiError(409,'La comparación ya está vinculada a otro proyecto.');
     const project=await database.collection('analysis_runs').findOne({...scoped(context),analysis_run_id:current.project_analysis_run_id},{session});
     if(!project)throw new ApiError(409,'El proyecto vinculado ya no está disponible.');
+    await projectAccess(context,project.analysis_run_id,'read',{db:database,session});
     return cleanDocument(project);
    }
    const verified = await intelligence.verifyComparisonSnapshot(current);
@@ -86,6 +94,8 @@ function createComparisonService(infrastructure = require('../infrastructure/pla
    if(requestedProject){
     const project=await database.collection('analysis_runs').findOne({...scoped(context),analysis_run_id:requestedProject},{session});
     if(!project||project.metadata?.analysis_type!=='operational_project')throw new ApiError(404,'Proyecto operativo no disponible.');
+    await projectAccess(context,requestedProject,'read',{db:database,session});
+    await projectAccess(context,requestedProject,'update',{db:database,session,write:true});
     const metadata={...project.metadata,comparison_snapshot_id:id,comparison_candidates,comparison_evidence:intelligence.comparisonReference(current),comparison_history:[...new Set([...(project.metadata.comparison_history||[]),project.metadata.comparison_snapshot_id,id].filter(Boolean))]};
     const updated_at=new Date();
     await database.collection('analysis_runs').updateOne({...scoped(context),analysis_run_id:requestedProject},{$set:{metadata,updated_at}},{session});

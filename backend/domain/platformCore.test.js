@@ -137,7 +137,7 @@ test('disabled administrator does not satisfy the last-active-administrator inva
 });
 test('asset, analysis and project facts share their mutation transaction and audit failures roll back state', async () => {
   const {fixture}=require('./helpers/soiMongoMemoryFixture');
-  const f=fixture({locations:[],soi_configuration:[{organization_id:7,capabilities:['assets']}]});
+  const f=fixture({identity_users:[{user_id:1,status:'active'}],identity_organizations:[{organization_id:7,status:'active'}],identity_memberships:[{user_id:1,organization_id:7,role:'analyst'}],locations:[],soi_configuration:[{organization_id:7,capabilities:['assets']}]});
   const infra={getMongoDatabase:async()=>f.options.database,withMongoTransaction:f.options.transaction,nextId:f.options.nextId,cleanDocument:row=>row&&Object.fromEntries(Object.entries(row).filter(([k])=>k!=='_id'))};
   const context={organizationId:7,userId:1,role:'analyst'};
   const assets=require('../services/assets.service').createAssetsService(infra);

@@ -1,4 +1,5 @@
-import assert from 'node:assert/strict';import fs from 'node:fs/promises';import{fileURLToPath}from'node:url';
+import assert from 'node:assert/strict';import fs from 'node:fs/promises';
+import { browserEvidenceUrl } from './browser-evidence.mjs';
 export async function runComparisonRegression({call,evaluate,until,pause,origin,errors,click,assets,snapshots}){
  const checks=[];await call('Page.navigate',{url:origin+'/dashboard?page=portfolio-comparator'});await until("document.body.innerText.includes('3. Resultados')");
  for(const mode of ['Análisis territorial','Criterios configurables']){
@@ -18,5 +19,5 @@ export async function runComparisonRegression({call,evaluate,until,pause,origin,
  assert.equal(snapshots.length,1);assert.equal(snapshots[0].result.ranking[0].id,'platform:1');checks.push('legacy_configurable_ranks_both_asset_origins_and_saves');
  await evaluate("[...document.querySelectorAll('details')].find(d=>d.textContent.includes('Cargar comparación #1')).open=true;true");await click('Cargar comparación #1');await until("document.body.innerText.includes('Comparación #1 recuperada.')");checks.push('legacy_saved_comparison_reopens');
  await click('Comparar en mapa');await until("!!document.querySelector('.territorial-comparator')");await click('Análisis territorial');await until("document.body.innerText.includes('3. Resultados')");await click('Criterios configurables');await until("document.body.innerText.includes('Criterios y evidencia')");checks.push('three_modes_share_explorer_and_preserve_legacy_access');
- assert.deepEqual(errors,[]);const report={checked_at:new Date().toISOString(),mode:'built_UI_isolated_API_fixtures_no_live_data',checks,runtime_errors:errors,production_modified:false,deployed:false};await fs.writeFile(fileURLToPath(new URL('../../docs/stabilization/2026-10-27/evidence/comparison-regression.json',import.meta.url)),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
+ assert.deepEqual(errors,[]);const report={checked_at:new Date().toISOString(),mode:'built_UI_isolated_API_fixtures_no_live_data',checks,runtime_errors:errors,production_modified:false,deployed:false};const reportUrl=browserEvidenceUrl('comparison-regression.json',new URL('../../docs/stabilization/2026-10-27/evidence/comparison-regression.json',import.meta.url));await fs.mkdir(new URL('.',reportUrl),{recursive:true});await fs.writeFile(reportUrl,JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
 }

@@ -41,6 +41,10 @@ const projects=[];
 let assetReply='normal';
 let projectReply='normal';
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
+// A new validation run can keep its evidence separate from historical reports.
+const docsRoot = fileURLToPath(new URL('../../docs/', import.meta.url));
+const evidenceOverride = process.env.SOI_UI_EVIDENCE_DIR ? path.resolve(process.env.SOI_UI_EVIDENCE_DIR) : null;
+if (evidenceOverride && !evidenceOverride.startsWith(path.resolve(docsRoot) + path.sep)) throw Error('UI evidence override must stay inside this repository docs directory.');
 const siteArgument=process.argv.indexOf('--site-url');
 const remoteSite=siteArgument>=0?process.argv[siteArgument+1]:null;
 if(siteArgument>=0&&(!remoteSite||!/^https:\/\/[^/]+\.vercel\.app\/?$/.test(remoteSite)))throw new Error('Explicit HTTPS Vercel site URL required.');
@@ -101,7 +105,12 @@ try {
         if(identityContinuityTest)identityRequests.push({endpoint,method:request.method});
         const securityReply=accountSecurityTest?securityFixture.reply(endpoint,request.method,request.postData):null;
         const explorerReply=explorerPhase2Test?await explorerFixture.reply(endpoint,request,url):null;
-        if(explorerReply){body=explorerReply.body;status=explorerReply.status;}
+        // This suite exercises native legacy routes against its declared API
+        // fixture. Dorsey itself is exercised by dorsey-browser.mjs with the
+        // real router, policy and composer, not fabricated manifests here.
+        if(endpoint.startsWith('/dorsey/')){body={error:'Dorsey not installed in this legacy API fixture.'};status=404;}
+        else if(endpoint==='/feed/capabilities'){const allowed=!user.organization_id||['admin','analyst'].includes(user.role);body={can_publish:allowed,can_comment:allowed};}
+        else if(explorerReply){body=explorerReply.body;status=explorerReply.status;}
         else if(securityReply){body=securityReply.body;status=securityReply.status;}
         else if((originTest||identityContinuityTest)&&endpoint==='/auth/me'&&request.method==='PATCH'){Object.assign(user,JSON.parse(request.postData));body=user;}
         else if(identityContinuityTest&&endpoint==='/auth/login')body={token:'identity-continuity-fixture',user};
@@ -302,7 +311,7 @@ try {
   await evaluate('history.forward()');await until("!!document.getElementById('cleancom-title')");
 
   const viewports=[];
-  const screenshotDirectory=fileURLToPath(new URL(`../../docs/backstage-2.0/evidence/${usability?'usability':spatial?'phase-5-spatial-local':engines?'phase-5-engines-local':phase5?'phase-5-local':`phase-${phase4?4:phase3?3:phase2?2:1}`}-ui/`,import.meta.url));
+  const screenshotDirectory=evidenceOverride?path.join(evidenceOverride,`${usability?'usability':spatial?'phase-5-spatial-local':engines?'phase-5-engines-local':phase5?'phase-5-local':`phase-${phase4?4:phase3?3:phase2?2:1}`}-ui`):fileURLToPath(new URL(`../../docs/backstage-2.0/evidence/${usability?'usability':spatial?'phase-5-spatial-local':engines?'phase-5-engines-local':phase5?'phase-5-local':`phase-${phase4?4:phase3?3:phase2?2:1}`}-ui/`,import.meta.url));
   const designChecks=[];
   if(!remoteSite){
     await fs.mkdir(screenshotDirectory,{recursive:true});
@@ -585,7 +594,8 @@ try {
   report.cancelledFixtureRequests=cancelledRequests;
   if(phase2){report.phase=phase5?5:phase4?4:phase3?3:2;report.designChecks=designChecks;}
   if(phase3)report.workflowChecks=['asset_starts_clean_analysis','both_asset_sources_retained','saved_snapshot_creates_original_project','project_recovers_evidence','reload_preserves_context','back_forward_preserves_context','url_recovers_without_browser_workspace','project_retry_is_idempotent','edited_evidence_invalidates_saved_action','temporary_project_failure_preserves_context_and_retries','new_version_does_not_inherit_previous_project'];
-  await fs.writeFile(fileURLToPath(new URL(usability?'../../docs/backstage-2.0/evidence/usability-browser.json':spatial?'../../docs/backstage-2.0/evidence/phase-5-spatial-browser.json':engines?'../../docs/backstage-2.0/evidence/phase-5-engines-browser.json':phase5?'../../docs/backstage-2.0/evidence/phase-5-browser.json':phase4?'../../docs/backstage-2.0/evidence/phase-4-browser.json':phase3?'../../docs/backstage-2.0/evidence/phase-3-browser.json':phase2?'../../docs/backstage-2.0/evidence/phase-2-browser.json':remoteSite?'../../docs/evidence/soi-cloud-ui.json':'../../docs/evidence/soi-browser-smoke.json',import.meta.url)),JSON.stringify(report,null,2),'utf8');
+  const historicalReport=fileURLToPath(new URL(usability?'../../docs/backstage-2.0/evidence/usability-browser.json':spatial?'../../docs/backstage-2.0/evidence/phase-5-spatial-browser.json':engines?'../../docs/backstage-2.0/evidence/phase-5-engines-browser.json':phase5?'../../docs/backstage-2.0/evidence/phase-5-browser.json':phase4?'../../docs/backstage-2.0/evidence/phase-4-browser.json':phase3?'../../docs/backstage-2.0/evidence/phase-3-browser.json':phase2?'../../docs/backstage-2.0/evidence/phase-2-browser.json':remoteSite?'../../docs/evidence/soi-cloud-ui.json':'../../docs/evidence/soi-browser-smoke.json',import.meta.url));
+  await fs.writeFile(evidenceOverride?path.join(evidenceOverride,`harness-${originTest?'origin':accountSecurityTest?'account-security':comparisonRegression?'comparisons':identityContinuityTest?'identity-continuity':explorerPhase2Test?'explorer':'legacy'}-browser.json`):historicalReport,JSON.stringify(report,null,2),'utf8');
   console.log(JSON.stringify(report));
   }
   cancelPending();await call('Browser.close').catch(() => {});

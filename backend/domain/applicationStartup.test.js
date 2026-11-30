@@ -56,7 +56,7 @@ test('Vercel enruta /api/auth/register al backend JSON, no al fallback SPA', asy
   });
   assert.equal(response.status, 400);
   assert.match(response.headers.get('content-type'), /application\/json/);
-  const body=await response.json();assert.equal(body.code,'INVALID_REQUEST');assert.match(body.error,/organización o invitación/);
+  const body=await response.json();assert.equal(body.code,'INVALID_REQUEST');assert.match(body.error,/nombre, correo y contraseña/);
 });
 
 test('unknown API routes return correlated JSON 404 instead of the SPA and recommendation remains reachable',async context=>{

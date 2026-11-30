@@ -42,8 +42,8 @@ global.fetch = async (input, options) => {
 };
 
 const identityModule=require('../services/mongoIdentity.service');
-Object.assign(identityModule.service,identityModule.createMongoIdentityService(require('./helpers/fakeIdentityMongo').fakeIdentityMongo()));
 const documentFixture=require('./helpers/soiMongoMemoryFixture').fixture();
+Object.assign(identityModule.service,identityModule.createMongoIdentityService({getMongoDatabase:async()=>documentFixture.options.database,nextId:documentFixture.options.nextId,withMongoTransaction:documentFixture.options.transaction,cleanDocument:value=>value}));
 const mongo=require('../infrastructure/soiMongo');
 mongo.getMongoDatabase=async()=>documentFixture.options.database;mongo.nextId=documentFixture.options.nextId;mongo.withMongoTransaction=documentFixture.options.transaction;
 Object.assign(require('../infrastructure/atlasDocuments'),{nextId:mongo.nextId,withMongoTransaction:mongo.withMongoTransaction});
@@ -86,6 +86,7 @@ test('authenticated spatial and terrain APIs execute their mathematical engines'
       metadata: { analysis_type: 'operational_project', ...input.metadata },
     };
     projects.set(project.analysis_run_id, project);
+    await documentFixture.options.database.collection('analysis_runs').insertOne(project);
     return project;
   };
   analysisRepository.getAnalysisRunByIdForOrganization = async (id, organizationId) => {

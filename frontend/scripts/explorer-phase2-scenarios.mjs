@@ -1,8 +1,9 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import { browserEvidenceUrl } from './browser-evidence.mjs';
 
 export async function runExplorerPhase2Scenarios({call,evaluate,until,pause,origin,errors,fixture,projects}){
-  const checks=[],viewports=[],directory=new URL('../../docs/explorer-phase2/2026-11-02/evidence/after/',import.meta.url);
+  const checks=[],viewports=[],directory=browserEvidenceUrl('explorer/',new URL('../../docs/explorer-phase2/2026-11-02/evidence/after/',import.meta.url));
   await fs.mkdir(directory,{recursive:true});
   const pass=name=>{checks.push(name);console.log('Explorer Phase2: '+name);};
   const wait=async(expression,seconds=30)=>{for(let n=0;n<seconds*5;n++){if(await evaluate(`document.body&&(${expression})`))return;await pause(200);}throw Error('Phase2 timeout: '+expression+'\n'+await evaluate('document.body?.innerText.slice(0,3000)'));};
@@ -133,7 +134,13 @@ export async function runExplorerPhase2Scenarios({call,evaluate,until,pause,orig
 
   for(const [width,height] of [[320,1000],[390,1000],[768,1000],[1440,1000],[1920,1000],[320,568],[390,700]]){
     const deviceScaleFactor=width===1920?.75:1;
-    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor,mobile:width<768});await pause(250);await wait("(()=>{const t=document.querySelector('.explorer-toolbar'),s=document.querySelector('.unified-explorer');return Math.abs(parseFloat(getComputedStyle(s).getPropertyValue('--explorer-tools-bottom'))-(t.offsetTop+t.offsetHeight))<1;})()");assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),'No horizontal overflow '+width);
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor,mobile:width<768});await pause(250);
+    try { await wait("(()=>{const t=document.querySelector('.explorer-toolbar'),s=document.querySelector('.unified-explorer');return Math.abs(parseFloat(getComputedStyle(s).getPropertyValue('--explorer-tools-bottom'))-(t.offsetTop+t.offsetHeight))<1;})()"); }
+    catch(error) {
+      const diagnostic=await evaluate("(()=>{const t=document.querySelector('.explorer-toolbar'),s=document.querySelector('.unified-explorer');return {width:innerWidth,height:innerHeight,offsetTop:t?.offsetTop,offsetHeight:t?.offsetHeight,measured:getComputedStyle(s).getPropertyValue('--explorer-tools-bottom'),toolbarCount:document.querySelectorAll('.explorer-toolbar').length};})()");
+      await fs.writeFile(new URL('toolbar-failure.json',directory),JSON.stringify({checked_at:new Date().toISOString(),diagnostic},null,2));throw error;
+    }
+    assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),'No horizontal overflow '+width);
     const geometry=await evaluate("(()=>{const p=document.querySelector('.explorer-context-panel:not([hidden])'),r=p?.getBoundingClientRect();return r?{left:r.left,right:r.right,top:r.top,bottom:r.bottom}:null;})()");
     assert(geometry&&geometry.left>=-1&&geometry.right<=width+1&&geometry.top>=0&&geometry.bottom<=height+1,'Panel fits viewport '+width+'x'+height);
     const controls=await evaluate("(()=>{const selectors=['.explorer-toolbar','[aria-label=\"Vista del mapa\"]','.maplibregl-ctrl-group'];const rectangles=selectors.map(s=>{const r=document.querySelector(s)?.getBoundingClientRect();return r?{selector:s,left:r.left,right:r.right,top:r.top,bottom:r.bottom}:null;}).filter(Boolean);const overlap=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;return{rectangles,clear:rectangles.every((a,i)=>rectangles.slice(i+1).every(b=>!overlap(a,b)))};})()");

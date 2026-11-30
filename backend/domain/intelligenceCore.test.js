@@ -6,7 +6,7 @@ const { canonicalJson, hash } = require('../services/intelligenceContract.servic
 const engine = import('../../shared/comparison.mjs');
 const context = { organizationId: 7, userId: 1, role: 'analyst' };
 const input = () => ({ project_name: 'Exact budget fixture', candidates: [{ id: 'a', name: 'A', lat: 0, lng: 0 }, { id: 'b', name: 'B', lat: 1, lng: 1 }, { id: 'c', name: 'C', lat: 2, lng: 2 }], criteria: [{ id: 'cost', name: 'Cost', definition: 'SIMULATED budget', unit: 'COP', source: 'Independent fixture', weight: '1', direction: 'cost', normalization: 'minmax', missing: 'block' }], observations: { a: { cost: { value: '9007199254740992.01', data_type: 'SIMULATED' } }, b: { cost: { value: '9007199254740992.02', data_type: 'SIMULATED' } }, c: { cost: { value: '9007199254740992.03', data_type: 'SIMULATED' } } } });
-function setup() { const f = fixture(); const infra = { getMongoDatabase: async () => f.options.database, withMongoTransaction: f.options.transaction, nextId: f.options.nextId, cleanDocument: row => row }; return { f, infra, service: createComparisonService(infra) }; }
+function setup() { const f = fixture({identity_users:[{user_id:1,status:'active'}],identity_organizations:[{organization_id:7,status:'active'}],identity_memberships:[{user_id:1,organization_id:7,role:'analyst'}]}); const infra = { getMongoDatabase: async () => f.options.database, withMongoTransaction: f.options.transaction, nextId: f.options.nextId, cleanDocument: row => row }; return { f, infra, service: createComparisonService(infra) }; }
 
 test('known monetary cents beyond binary integer precision remain distinct and produce 100/50/0', async () => {
   const { evaluateComparison } = await engine, result = evaluateComparison(input());

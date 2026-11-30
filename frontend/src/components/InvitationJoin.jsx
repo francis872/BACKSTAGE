@@ -2,13 +2,15 @@ import { useEffect, useState } from 'react';
 import { apiRequest } from '../lib/api';
 import Button from './ui/Button';
 import Input from './ui/Input';
+import {usePendingChanges} from '../lib/usePendingChanges';
 
-export default function InvitationJoin({ initialToken = '', email, onAccepted, onRejected }) {
+export default function InvitationJoin({ initialToken = '', email, onAccepted, onRejected, onDismiss, onPendingChanges }) {
   const [token, setToken] = useState(initialToken);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [expanded,setExpanded]=useState(Boolean(initialToken));
   const [details,setDetails]=useState(null),[checking,setChecking]=useState(false);
+  usePendingChanges(onPendingChanges,Boolean(token.trim()||busy));
   useEffect(()=>{setToken(initialToken);if(initialToken)setExpanded(true);},[initialToken]);
   useEffect(()=>{const controller=new AbortController();setDetails(null);setChecking(false);if(!/^[A-Za-z0-9_-]{43}$/.test(token.trim()))return()=>controller.abort();setChecking(true);setMessage('');
     const timer=setTimeout(()=>apiRequest('/auth/invitations/inspect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token.trim()}),signal:controller.signal}).then(async response=>{const data=await response.json();if(!response.ok)throw Error(data.error||'No pudimos consultar la invitación.');if(!data.organization_name||!data.role)throw Error('La respuesta de invitación está incompleta.');if(!controller.signal.aborted)setDetails(data);}).catch(error=>{if(!controller.signal.aborted)setMessage(error.message);}).finally(()=>{if(!controller.signal.aborted)setChecking(false);}),250);
@@ -35,6 +37,7 @@ export default function InvitationJoin({ initialToken = '', email, onAccepted, o
       <Input label="Código de invitación" value={token} onChange={event => setToken(event.target.value)} autoComplete="off" required minLength={43} maxLength={43} disabled={busy} />
       <Button type="submit" loading={busy} disabled={!details||checking}>Aceptar invitación</Button>
       <Button type="button" variant="secondary" disabled={busy||!details||checking} onClick={event=>act(event,true)}>Rechazar invitación</Button>
+      <Button type="button" variant="secondary" disabled={busy} onClick={()=>{setToken('');setDetails(null);setMessage('');setExpanded(false);onDismiss?.();}}>Cerrar invitación</Button>
     </form>
     {message && <p role="status">{message}</p>}
   </details>;

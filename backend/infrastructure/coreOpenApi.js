@@ -32,5 +32,8 @@ Object.assign(module.exports.paths, require('./communityOpenApi').paths);
 const identity=require('./identityOpenApi');
 Object.assign(module.exports.paths,identity.paths);
 Object.assign(module.exports.components.schemas,identity.schemas);
+const dorsey=require('./dorseyOpenApi');
+Object.assign(module.exports.paths,dorsey.paths);
+Object.assign(module.exports.components.schemas,dorsey.schemas);
 module.exports.components.schemas.Error={type:'object',required:['error'],properties:{error:{type:'string'},code:{type:'string'},request_id:{type:['string','null']}}};
 module.exports.info={...module.exports.info,title:'BACKSTAGE Core API',version:'1.1.0',description:'Contratos consolidados de identidad y capacidades existentes. Los endpoints heredados aún no inventariados en OpenAPI se identifican en la auditoría; este documento no certifica producción.'};

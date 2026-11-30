@@ -29,6 +29,30 @@ function fixture(seed = {}) {
     return {
       async findOne(filter, options = {}) { return structuredClone(sort(rows().filter((row) => match(row, filter)), options.sort)[0] || null); },
       find(filter) { let result = rows().filter((row) => match(row, filter)); const cursor = { sort(order) { result = sort(result, order); return cursor; }, skip(count) { result=result.slice(count); return cursor; }, limit(count) { result = result.slice(0, count); return cursor; }, async toArray() { return structuredClone(result); } }; return cursor; },
+      aggregate(pipeline) {
+        const expression = (value, row) => typeof value === 'string' && value.startsWith('$') ? get(row, value.slice(1)) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, expression(item, row)])) : value;
+        return { async toArray() {
+          let result = structuredClone(rows());
+          for (const stage of pipeline) {
+            if (stage.$match) result = result.filter(row => match(row, stage.$match));
+            else if (stage.$group) {
+              const groups = new Map();
+              for (const row of result) {
+                const key = expression(stage.$group._id, row), serialized = JSON.stringify(key);
+                if (!groups.has(serialized)) groups.set(serialized, { _id: key });
+                const group = groups.get(serialized);
+                for (const [field, accumulator] of Object.entries(stage.$group)) {
+                  if (field === '_id') continue;
+                  if (accumulator.$sum == null) throw new Error('Unsupported test aggregation accumulator');
+                  group[field] = (group[field] || 0) + Number(expression(accumulator.$sum, row));
+                }
+              }
+              result = [...groups.values()];
+            } else throw new Error('Unsupported test aggregation stage');
+          }
+          return result;
+        } };
+      },
       async countDocuments(filter) { return rows().filter(row=>match(row,filter)).length; },
       async insertOne(row) { const duplicate=name==='soi_assets'&&typeof row.external_id==='string'?rows().some(r=>r.organization_id===row.organization_id&&r.external_id===row.external_id):name==='soi_imports'?rows().some(r=>r.organization_id===row.organization_id&&r.preview_hash===row.preview_hash):false; if(duplicate){const error=new Error('isolated unique fixture');error.code=11000;throw error;} rows().push(structuredClone(row)); return { insertedId: sequence }; },
       async insertMany(batch) { rows().push(...structuredClone(batch)); return { insertedCount: batch.length }; },

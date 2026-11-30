@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { dorseyScope } from '../src/lib/dorseyScope.mjs';
 
 const moduleUrl = (source) => `data:text/javascript;base64,${Buffer.from(source).toString('base64')}`;
 const authUrl = moduleUrl(fs.readFileSync(new URL('../src/lib/auth.js', import.meta.url), 'utf8'));
 const auth = await import(authUrl);
-const api = await import(moduleUrl(fs.readFileSync(new URL('../src/lib/api.js', import.meta.url), 'utf8').replace("'./auth'", JSON.stringify(authUrl)).replace("'./requestTransport.mjs'",JSON.stringify(new URL('../src/lib/requestTransport.mjs',import.meta.url).href))));
+const api = await import(moduleUrl(fs.readFileSync(new URL('../src/lib/api.js', import.meta.url), 'utf8').replace("'./auth'", JSON.stringify(authUrl)).replace("'./requestTransport.mjs'",JSON.stringify(new URL('../src/lib/requestTransport.mjs',import.meta.url).href)).replace("'./dorseyScope.mjs'",JSON.stringify(new URL('../src/lib/dorseyScope.mjs',import.meta.url).href))));
 const user = { user_id: 7, organization_id: 3, name: 'Local test' };
 
 function setup(t) {
@@ -51,6 +52,52 @@ test('late failure from a previous token cannot log out a new session', async (t
   finish(Response.json({}, { status: 401 }));
   await pending;
   assert.equal(auth.getSessionToken(), 'new-token');
+});
+
+test('late success or denial from a previous territorial context cannot update the active world or close its session', async (t) => {
+  const events = setup(t);
+  let expired = 0, changed = 0;
+  events.addEventListener('backstage:session-expired', () => { expired++; });
+  events.addEventListener('backstage:data-changed', () => { changed++; });
+  for (const status of [200, 401, 403]) {
+    dorseyScope.enter({ userId: user.user_id, context: { kind: 'project', id: '41' } });
+    let finish;
+    globalThis.fetch = () => new Promise(resolve => { finish = resolve; });
+    const pending = api.apiRequest('/dorsey/projects/41', { method: 'PATCH', body: '{}' });
+    dorseyScope.enter({ userId: user.user_id, context: { kind: 'project', id: '42' } });
+    finish(Response.json({ private: 'previous-context' }, { status }));
+    await assert.rejects(pending, error => error.code === 'DORSEY_CONTEXT_CHANGED');
+    assert.equal(auth.getSessionToken(), 'existing-token');
+  }
+  assert.equal(expired, 0);
+  assert.equal(changed, 0);
+  dorseyScope.invalidate('test_completed');
+});
+
+test('readonly world preparation does not announce business data mutations', async (t) => {
+  const events = setup(t);
+  let changed = 0;
+  events.addEventListener('backstage:data-changed', () => { changed++; });
+  globalThis.fetch = async () => Response.json({});
+  for (const path of ['/dorsey/resolve', '/dorsey/availability', '/dorsey/prepare', '/dorsey/geography/capabilities', '/dorsey/geography/geocode', '/dorsey/geography/autocomplete']) await api.apiRequest(path, { method: 'POST', body: '{}' });
+  assert.equal(changed, 0);
+  await api.apiRequest('/dorsey/activate', { method: 'POST', body: '{}' });
+  assert.equal(changed, 1);
+});
+
+test('a response body that finishes parsing after navigation is also discarded', async (t) => {
+  setup(t);
+  dorseyScope.enter({ userId: user.user_id, context: { kind: 'project', id: '41' } });
+  let finishBody;
+  const streamed = Response.json({});
+  streamed.json = () => new Promise(resolve => { finishBody = resolve; });
+  globalThis.fetch = async () => streamed;
+  const response = await api.apiRequest('/dorsey/projects/41');
+  const pendingBody = response.json(), rejected = assert.rejects(pendingBody, error => error.code === 'DORSEY_CONTEXT_CHANGED');
+  dorseyScope.enter({ userId: user.user_id, context: { kind: 'project', id: '42' } });
+  finishBody({ private: 'previous-project' }); await rejected;
+  assert.equal(auth.getSessionToken(), 'existing-token');
+  dorseyScope.invalidate('test_completed');
 });
 
 test('login rejection, permission denial and temporary service failure do not expire an existing session', async (t) => {

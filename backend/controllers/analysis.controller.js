@@ -45,12 +45,12 @@ const getAnalysisById = asyncHandler(async (req, res) => {
 
 const listAnalysisRuns = asyncHandler(async (req, res) => {
   const rows = await analysisService.listAnalysisRuns(req.organization?.organization_id, req.query?.limit);
-  res.json(rows);
+  res.json(await require('../middleware/dorseyProjectAccess').filterProjectRows(req.user, req.organization.organization_id, rows));
 });
 
 const getOperationalBoard = asyncHandler(async (req, res) => {
   const rows = await analysisService.listOperationalBoard(req.organization?.organization_id, req.query?.limit);
-  res.json(rows);
+  res.json(await require('../middleware/dorseyProjectAccess').filterProjectRows(req.user, req.organization.organization_id, rows));
 });
 
 const compareCandidates = asyncHandler(async (req, res) => {

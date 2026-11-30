@@ -6,17 +6,17 @@ const listRecommendations = asyncHandler(async (req, res) => {
     status: req.query?.status,
     priority: req.query?.priority,
     limit: req.query?.limit,
-  });
+  }, req.user);
   res.json(rows);
 });
 
 const getSummary = asyncHandler(async (req, res) => {
-  const summary = await recommendationsService.getSummary(req.organization.organization_id);
+  const summary = await recommendationsService.getSummary(req.organization.organization_id, req.user);
   res.json(summary);
 });
 
 const getRecommendationById = asyncHandler(async (req, res) => {
-  const row = await recommendationsService.getRecommendationById(req.params.id, req.organization.organization_id);
+  const row = await recommendationsService.getRecommendationById(req.params.id, req.organization.organization_id, req.user);
   res.json(row);
 });
 
@@ -26,12 +26,12 @@ const createRecommendation = asyncHandler(async (req, res) => {
 });
 
 const updateRecommendation = asyncHandler(async (req, res) => {
-  const row = await recommendationsService.updateRecommendation(req.params.id, req.body || {}, req.organization);
+  const row = await recommendationsService.updateRecommendation(req.params.id, req.body || {}, req.organization, req.user);
   res.json(row);
 });
 
 const deleteRecommendation = asyncHandler(async (req, res) => {
-  const row = await recommendationsService.deleteRecommendation(req.params.id, req.organization);
+  const row = await recommendationsService.deleteRecommendation(req.params.id, req.organization, req.user);
   res.json({ message: 'Recomendación eliminada correctamente.', deleted: row });
 });
 

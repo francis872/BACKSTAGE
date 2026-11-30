@@ -1,9 +1,10 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
+import { browserEvidenceUrl } from './browser-evidence.mjs';
 export async function runOriginScenarios({call,evaluate,until,pause,origin,errors,user,setGeocodeUnavailable}) {
   const checks=[],screenshots=[];
-  const directory=fileURLToPath(new URL('../../docs/evidence/origin-ui/',import.meta.url));await fs.mkdir(directory,{recursive:true});
+  const directory=fileURLToPath(browserEvidenceUrl('origin-ui/'));await fs.mkdir(directory,{recursive:true});
   const pass=name=>{checks.push(name);console.log('Origin UI: '+name);};
   const capture=async name=>{const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true});await fs.writeFile(directory+name+'.png',Buffer.from(shot.data,'base64'));screenshots.push(name+'.png');};
   const tool=async label=>{assert(await evaluate(`(()=>{const menu=document.querySelector('[aria-controls=explorer-tool-menu]');if(menu?.getAttribute('aria-expanded')!=='true')menu?.click();return !!menu;})()`));await pause(100);assert(await evaluate(`(()=>{const b=[...document.querySelectorAll('#explorer-tool-menu button')].find(b=>b.textContent===${JSON.stringify(label)});b?.click();return !!b;})()`));await pause(200);};
@@ -51,6 +52,6 @@ export async function runOriginScenarios({call,evaluate,until,pause,origin,error
   for(const width of [320,390,768,1440,1920]){await call('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:width<768});await pause(250);assert(!await evaluate("document.documentElement.scrollWidth>innerWidth+1"));await capture('explorer-'+width);pass('responsive_no_horizontal_overflow_'+width);}
   assert.equal(errors.length,0,'Unexpected runtime exceptions');
   const report={checked_at:new Date().toISOString(),mode:'isolated_browser_api_fixtures_webgl_explicitly_disabled',checks,screenshots,runtime_errors:errors,geographic_coordinates:'synthetic [0,0], not Quibdó acceptance',live_provider_or_cartographic_rendering_certified:false};
-  await fs.writeFile(fileURLToPath(new URL('../../docs/evidence/origin-browser.json',import.meta.url)),JSON.stringify(report,null,2));
+  await fs.writeFile(fileURLToPath(browserEvidenceUrl('origin-browser.json')),JSON.stringify(report,null,2));
   console.log(JSON.stringify(report));
 }

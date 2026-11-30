@@ -2,6 +2,9 @@
 const unique = (key, options = {}) => ({ key, options: { unique: true, ...options } });
 const index = (key, options = {}) => ({ key, options });
 const INDEXES = {
+  dorsey_worlds: [unique({ user_id: 1, world_id: 1 }), index({ user_id: 1, 'context.kind': 1, 'context.id': 1 }), index({ expires_at: 1 }, { expireAfterSeconds: 0, name: 'dorsey_world_retention_v1' })],
+  dorsey_preferences: [unique({ user_id: 1 })],
+  dorsey_grants: [unique({ grant_id: 1 }), index({ resource_kind: 1, resource_id: 1, subject_user_id: 1, status: 1 }), index({ subject_user_id: 1, status: 1 })],
   identity_users: [unique({ user_id: 1 }), unique({ email: 1 })],
   identity_organizations: [unique({ organization_id: 1 }), unique({ slug: 1 })],
   identity_memberships: [unique({ organization_id: 1, user_id: 1 }), index({ user_id: 1 })],
@@ -55,6 +58,9 @@ INDEXES.locations.push(unique({ organization_id: 1, 'metadata.horizontal_propert
 INDEXES.locations.push(index({ organization_id: 1, 'metadata.horizontal_property.parent_id': 1, location_id: 1 }, { name: 'ph_parent_v1', partialFilterExpression: { 'metadata.horizontal_property.version': 1 } }));
 INDEXES.locations.push(index({ organization_id: 1, 'metadata.horizontal_property.root_id': 1, location_id: 1 }, { name: 'ph_root_v1', partialFilterExpression: { 'metadata.horizontal_property.version': 1 } }));
 INDEXES.operational_events.push(unique({ organization_id: 1, 'ph.location_id': 1, 'ph.command_key': 1 }, { name: 'ph_operation_command_v1', partialFilterExpression: { kind: 'ph.record.version' } }));
+INDEXES.operational_events.push(index({ kind: 1, owner_user_id: 1, entry_type: 1, operational_event_id: -1 }, { name: 'dorsey_personal_feed_owner_v1', partialFilterExpression: { kind: 'dorsey.personal_feed' } }));
+INDEXES.operational_events.push(index({ kind: 1, visibility: 1, entry_type: 1, operational_event_id: -1 }, { name: 'dorsey_personal_feed_public_v1', partialFilterExpression: { kind: 'dorsey.personal_feed' } }));
+INDEXES.operational_events.push(index({ kind: 1, parent_event_id: 1, operational_event_id: -1 }, { name: 'dorsey_personal_feed_comments_v1', partialFilterExpression: { kind: 'dorsey.personal_feed' } }));
 INDEXES.operational_events.push(unique({ organization_id: 1, 'ph.record_id': 1, 'ph.revision': 1 }, { name: 'ph_operation_revision_v1', partialFilterExpression: { kind: 'ph.record.version' } }));
 INDEXES.operational_events.push(unique({ organization_id: 1, 'ph.record_id': 1 }, { name: 'ph_operation_current_v1', partialFilterExpression: { kind: 'ph.record.version', 'ph.current': true } }));
 INDEXES.operational_events.push(index({ organization_id: 1, 'ph.root_id': 1, 'ph.current': 1, operational_event_id: -1 }, { name: 'ph_operation_root_v1', partialFilterExpression: { kind: 'ph.record.version' } }));

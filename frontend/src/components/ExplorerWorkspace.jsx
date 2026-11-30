@@ -10,10 +10,12 @@ import {economicOwner,scopedEconomicOverlay} from '../lib/economicOverlay.mjs';
 import ExplorerTools from './ExplorerTools';
 const Map=lazy(()=>import('../pages/NativeTerritorialExplorer'));
 
-function Workspace({page,context,user,onNavigate,onCameraChange,panel,contextError,onRetry}){
+function Workspace({page,context,user,onNavigate,onCameraChange,panel,contextError,onRetry,onPendingChanges}){
   const panels=useExplorerPanels();
   const cache=useRef(new globalThis.Map()),route=useRef({page:null,property:false,geo:false,entity:null});
   const cameraCallback=useRef(onCameraChange);cameraCallback.current=onCameraChange;
+  const pendingCallback=useRef(onPendingChanges);pendingCallback.current=onPendingChanges;
+  useEffect(()=>{pendingCallback.current?.(panels.changedIds);return()=>pendingCallback.current?.([]);},[panels.changedIds]);
   const propertyOpen=context?.property_layer_open===true,geoOpen=context?.geo_repository_open===true;
   const [geoLayer,setGeoLayer]=useState(null),[economicState,setEconomicState]=useState(null);
   const layer=geoLayer?.organizationId===user.organization_id?geoLayer.data:null;

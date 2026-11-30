@@ -27,7 +27,10 @@ function roleValue(value = 'viewer') {
 }
 const publicUser = presentIdentity;
 function identityContext(memberships, requested, strict = false) {
-  if (requested == null || requested === '') return memberships[0] || { ...PERSONAL_CONTEXT };
+  // Undefined preserves the historical login default. Null is an intentional
+  // personal context, including for a person with organizational memberships.
+  if (requested === null) return { ...PERSONAL_CONTEXT };
+  if (requested === undefined || requested === '') return memberships[0] || { ...PERSONAL_CONTEXT };
   const match = memberships.find(item => item.organization_id === identifier(requested));
   if (!match && strict) throw new ApiError(403, 'No tienes acceso a la organización solicitada.');
   return match || { ...PERSONAL_CONTEXT };
@@ -79,10 +82,13 @@ function createMongoIdentityService(injected) {
     return { token, user: sessionUser };
   }
   async function register(input = {}) {
-    validateInput(input, ['name','email','password','organization_name','invitation_token']);
-    if (!input?.email || !input?.password || !input?.name || !input.invitation_token&&!input.organization_name) throw new ApiError(400, 'Completa nombre, correo, contraseña y organización o invitación.');
+    validateInput(input, ['name','email','password','organization_name','invitation_token','account_type']);
+    if (!input?.email || !input?.password || !input?.name) throw new ApiError(400, 'Completa nombre, correo y contraseña.');
+    if (input.account_type != null && !['personal','organization'].includes(input.account_type)) throw new ApiError(400, 'Tipo de cuenta no válido.');
+    const personal = !input.invitation_token && (input.account_type === 'personal' || input.account_type == null && !input.organization_name);
+    if (input.account_type === 'personal' && (input.organization_name || input.invitation_token) || input.account_type === 'organization' && !input.organization_name && !input.invitation_token) throw new ApiError(400, 'Elige cuenta personal, organización o invitación sin combinarlas.');
     if(input.invitation_token!=null&&(typeof input.invitation_token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(input.invitation_token)))throw new ApiError(400,'Invitación inválida.');
-    const email = emailAddress(input.email), name = label(input.name,'name'), organizationName = input.invitation_token?null:label(input.organization_name,'organization_name',2);
+    const email = emailAddress(input.email), name = label(input.name,'name'), organizationName = input.invitation_token || personal ? null : label(input.organization_name,'organization_name',2);
     const password = passwordValue(input.password);
     if (input.role != null || input.organization_id != null || input.organization_slug != null) throw new ApiError(400, 'El registro crea un workspace nuevo; para unirse a otro se requiere invitación.');
     const passwordHash = createPasswordHash(password);
@@ -90,6 +96,13 @@ function createMongoIdentityService(injected) {
     if (!process.env.JWT_SECRET) throw new ApiError(503, 'El servicio de acceso no está disponible.');
     return transaction(async (db, session) => {
       if (await db.collection('identity_users').findOne({ email }, { session })) throw new ApiError(409, 'El email ya está registrado.');
+      if (personal) {
+        const userId = await infrastructure().nextId('identity_users', session), timestamp = new Date();
+        const user = { user_id: userId, email, name, password_hash: passwordHash, account_type: 'personal', created_at: timestamp, updated_at: timestamp };
+        await db.collection('identity_users').insertOne(user, { session });
+        await appendPlatformAudit(infrastructure(), db, session, { organizationId: null, userId }, 'account.personal_registered', 'identity_users', userId, { organization_created: false });
+        return { ...await sessionResult(user, [], null, db, session), organization: null };
+      }
       if(input.invitation_token){
         const invitation=await db.collection('identity_invitations').findOne({token_hash:crypto.createHash('sha256').update(input.invitation_token).digest('hex')},{session});
         if(!invitation||invitation.status!=='pending'||new Date(invitation.expires_at)<=new Date())throw new ApiError(410,'La invitación venció, fue utilizada o está revocada.');
@@ -140,8 +153,9 @@ function createMongoIdentityService(injected) {
       return { ...publicUser(user,{includeTechnical:true}), ...identityContext(memberships,organizationId), memberships };
     });
   }
-  async function switchOrganization(userId, organizationId) {
+  async function switchOrganization(userId, organizationId, securityContext) {
     return transaction(async(db,session)=>{
+      if(securityContext)await require('./accountSecurity.service').validateSessionIn(db,{...securityContext,user_id:identifier(userId)},session);
       const user=await db.collection('identity_users').findOne({user_id:identifier(userId)},{session});
       if(!user||user.status==='disabled')throw new ApiError(404,'Usuario no encontrado.');
       return sessionResult(user,await membershipsIn(db,userId,session),organizationId,db,session);

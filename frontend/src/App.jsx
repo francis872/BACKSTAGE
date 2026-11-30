@@ -1,7 +1,7 @@
 import { contextFromProject, restoreValidatedProjectContext } from './lib/projectContext.mjs';
 import { mergeOperationalContext } from './lib/territory';
 import { useMobileNavigation } from './lib/useMobileNavigation';
-import { lazy, Suspense, useState, useEffect, useMemo, useRef, Component } from 'react';
+import { lazy, Suspense, useState, useEffect, useMemo, useRef, useCallback, Component } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import './App.css';
 import './styles/immersive.css';
@@ -14,6 +14,7 @@ import './styles/usability.css';
 
 import CapabilityBoundary from './components/CapabilityBoundary';
 import ExplorerWorkspace from './components/ExplorerWorkspace';
+import DorseyWorkspace from './components/DorseyWorkspace';
 import Account from './pages/Account';
 import AccountRecovery from './pages/AccountRecovery';
 import Feed from './pages/Feed';
@@ -84,7 +85,7 @@ const BackstageApp = () => {
   const [activePage, setActivePage] = useState(() => selectedPage(window.location.search));
   const [operationalContext, setOperationalContext] = useState(() => getStoredOperationalContext());
   const [authForm, setAuthForm] = useState({ email: '', password: '' });
-  const [registerForm, setRegisterForm] = useState({ name: '', email: '', password: '', confirmPassword: '', organization_name: '' });
+  const [registerForm, setRegisterForm] = useState({ name: '', email: '', password: '', confirmPassword: '', organization_name: '', account_type: 'personal' });
   const [authMode, setAuthMode] = useState(() => window.location.pathname === '/signup' ? 'register' : 'login');
   const [sessionUser, setSessionUser] = useState(() => getSessionUser());
   const hasOrganization = Number(sessionUser?.organization_id) > 0;
@@ -94,11 +95,10 @@ const BackstageApp = () => {
     setPendingInvitation(captureInvitationIntent());
     navigate(location.pathname + location.search + window.location.hash, { replace: true, state: location.state });
   }, [location.hash, location.pathname, location.search, navigate]);
-  useEffect(() => {
-    if (sessionUser && !hasOrganization && !['profile', 'organization-settings'].includes(selectedPage(location.search))) {
-      navigate('/dashboard?page=organization-settings', { replace: true });
-    }
-  }, [sessionUser?.user_id, hasOrganization, location.search, navigate]);
+  const dorseyNavigator=useRef(null);
+  const dorseyRenderContext=useRef(null);
+  const registerDorseyNavigator=useCallback(fn=>{dorseyNavigator.current=fn;},[]);
+  const [contextLabel,setContextLabel]=useState('');
   useEffect(() => {
     let comfortable = false;
     try { comfortable = JSON.parse(getBrowserValue(`backstage:preferences:${sessionUser?.user_id}:${sessionUser?.organization_id}`) || '{}').comfortable === true; } catch {}
@@ -179,7 +179,7 @@ const BackstageApp = () => {
   const historyContexts = useRef(new Map());
   const [contextError, setContextError] = useState('');
   const [contextRetry, setContextRetry] = useState(0);
-  const navigateOperational = (page, context = null) => {
+  const commitOperationalNavigation = (page, context = null) => {
     let targetPage = page;
     if (page === 'admin-users') {
       setOrganizationSettingsView('members');
@@ -204,6 +204,7 @@ const BackstageApp = () => {
     while(historyContexts.current.size>160)historyContexts.current.delete(historyContexts.current.keys().next().value);
     navigate(`/dashboard?${params}`, {replace:context?.replaceWorkspace===true,state:{workspace:{user_id:sessionUser?.user_id,organization_id:sessionUser?.organization_id,volatile_id:volatileId,context:historySafeOperationalContext(nextContext)}}});
   };
+  const navigateOperational=(page,context=null)=>dorseyNavigator.current?dorseyNavigator.current(page,context):commitOperationalNavigation(page,context);
 
   useEffect(() => {
     if(!sessionUser)return;
@@ -260,31 +261,31 @@ const BackstageApp = () => {
   }, [sessionUser?.user_id, sessionUser?.organization_id, operationalContext?.analysis_run_id, contextRetry]);
 
   const clearInvitation = () => { clearInvitationIntent(); setPendingInvitation(''); };
-  const invitationJoin = <InvitationJoin initialToken={pendingInvitation} email={sessionUser?.email} onRejected={clearInvitation} onAccepted={async data => {
+  const invitationJoin = <InvitationJoin initialToken={pendingInvitation} email={sessionUser?.email} onRejected={clearInvitation} onDismiss={clearInvitation} onAccepted={async data => {
     const profile=await establishSession(data.token,data.user);
     clearInvitation();
     clearStoredOperationalContext();setOperationalContext(null);setSessionUser(profile);
     navigate('/dashboard?page=organization-settings',{replace:true});
   }} />;
-  const renderPage = () => {
-    if (!hasOrganization && activePage !== 'profile') return <section><h2>Organización</h2><p>Tu cuenta personal sigue activa. Acepta una invitación o elige una organización desde Cuenta para trabajar con sus recursos.</p>{invitationJoin}</section>;
-    const ModulePage = modulePage(activePage);
+  const renderPage = (page=activePage,extras={}) => {
+    if (!hasOrganization && !['profile','feed'].includes(page)) return <section><h2>Organización</h2><p>Tu cuenta personal sigue activa. Acepta una invitación o elige una organización desde Cuenta para trabajar con sus recursos.</p>{invitationJoin}</section>;
+    const ModulePage = modulePage(page);
     if (ModulePage) return <Suspense fallback={<p role="status">Cargando módulo…</p>}><ModulePage key={sessionUser?.organization_id} user={sessionUser} operationalContext={operationalContext} onNavigate={navigateOperational} /></Suspense>;
-    switch (activePage) {
+    switch (page) {
       case 'mission-control':
         return <MissionControl operationalContext={operationalContext} onNavigate={navigateOperational} />;
       case 'territorial-explorer':
         return null;
       case 'portfolio-assets':
-        return <AssetsWorkspace operationalContext={operationalContext} onNavigate={navigateOperational} canManageAssets={['admin','analyst'].includes(sessionUser?.role)} />;
+        return <AssetsWorkspace operationalContext={extras.operationalContext||operationalContext} onNavigate={navigateOperational} canManageAssets={['admin','analyst'].includes(sessionUser?.role)} initialDraft={extras.initialDraft} onDraftChange={extras.onDraftChange} onPendingChanges={extras.onPendingChanges}/>;
       case 'portfolio-projects':
-        return <RetailZones operationalContext={operationalContext} onNavigate={navigateOperational} canManageProjects={['admin', 'analyst'].includes(sessionUser?.role)} />;
+        return <RetailZones operationalContext={extras.operationalContext||operationalContext} onNavigate={navigateOperational} canManageProjects={['admin', 'analyst'].includes(sessionUser?.role)} initialDraft={extras.initialDraft} onDraftChange={extras.onDraftChange}/>;
       case 'portfolio-comparator':
-        return <AdvancedComparator operationalContext={operationalContext} onNavigate={navigateOperational} />;
+        return <AdvancedComparator operationalContext={extras.operationalContext||operationalContext} onNavigate={navigateOperational} />;
       case 'profile':
-        return <Account key={`${sessionUser?.user_id}:${sessionUser?.organization_id}`} user={sessionUser} onProfile={profile=>{setSession(getSessionToken(),profile);setSessionUser(profile);}} onLogout={handleLogout} onSwitchOrganization={handleOrganizationSwitch} switching={switchingOrg} technicalTools={canDiagnose ? <MissionControl diagnosticsOnly/> : null}/>;
+        return <Account key={`${sessionUser?.user_id}:${sessionUser?.organization_id}`} user={sessionUser} onProfile={profile=>{setSession(getSessionToken(),profile);setSessionUser(profile);}} onLogout={handleLogout} onSwitchOrganization={id=>dorseyNavigator.current?dorseyNavigator.current('feed',null,{context:{kind:id?'organization':'personal',id:String(id||sessionUser.user_id)},task:'read-feed',force:true}):handleOrganizationSwitch(id)} switching={switchingOrg} technicalTools={canDiagnose ? <MissionControl diagnosticsOnly/> : null} onPendingChanges={extras.onPendingChanges} invitationContent={!hasOrganization?invitationJoin:null}/>;
       case 'feed':
-        return <Feed user={sessionUser} onNavigate={navigateOperational}/>;
+        return <Feed user={sessionUser} onNavigate={navigateOperational} {...extras}/>;
       case 'organization-settings':
         if (!isAdmin) return (
           <section>
@@ -363,7 +364,7 @@ const BackstageApp = () => {
       const verifiedUser = await establishSession(data.token, data.user);
       setSessionUser(verifiedUser);
       setAuthForm({ email: '', password: '' });
-      navigate(pendingInvitation ? '/dashboard?page=organization-settings' : '/dashboard', { replace: true });
+      navigate(pendingInvitation ? '/dashboard?page=organization-settings' : verifiedUser.organization_id?'/dashboard':'/dashboard?page=feed', { replace: true });
     } catch (error) {
       setAuthMessage(error instanceof TypeError ? 'No pudimos conectar con BACKSTAGE.' : error.message || 'No se pudo iniciar sesión.');
     } finally {
@@ -379,7 +380,7 @@ const BackstageApp = () => {
       const response=await apiRequest('/auth/mfa/verify-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({challenge:mfaChallenge,code:mfaCode.trim()})});
       const data=await authResponseBody(response);if(!response.ok){setAuthMessage(response.status===429?`Inténtalo de nuevo en ${retryDelayMinutes(response)} minutos.`:data.error||'No se pudo comprobar el código.');return;}
       const profile=await establishSession(data.token,data.user);setSessionUser(profile);setMfaChallenge(null);setMfaCode('');setAuthForm({email:'',password:''});
-      navigate(pendingInvitation?'/dashboard?page=organization-settings':'/dashboard',{replace:true});
+      navigate(pendingInvitation?'/dashboard?page=organization-settings':profile.organization_id?'/dashboard':'/dashboard?page=feed',{replace:true});
     }catch(error){setAuthMessage(error.message||'No se pudo completar el acceso.');}
     finally{authRequestActive.current=false;setAuthBusy(false);}
   };
@@ -406,7 +407,7 @@ const BackstageApp = () => {
           name: registerForm.name.trim(),
           email: registerForm.email.trim(),
           password: registerForm.password,
-          ...(pendingInvitation ? { invitation_token: pendingInvitation } : { organization_name: registerForm.organization_name.trim() }),
+          ...(pendingInvitation ? { invitation_token: pendingInvitation } : registerForm.account_type==='organization'?{ account_type:'organization',organization_name: registerForm.organization_name.trim() }:{account_type:'personal'}),
         }),
       });
       const data = await authResponseBody(res);
@@ -414,12 +415,12 @@ const BackstageApp = () => {
         setAuthMessage(authErrorMessage(res, data, 'register'));
         return;
       }
-      if (!data.token || !data.user || !data.organization) throw new Error('La respuesta de registro está incompleta.');
+      if (!data.token || !data.user) throw new Error('La respuesta de registro está incompleta.');
       const verifiedUser = await establishSession(data.token, data.user);
       setSessionUser(verifiedUser);
-      setRegisterForm({ name: '', email: '', password: '', confirmPassword: '', organization_name: '' });
+      setRegisterForm({ name: '', email: '', password: '', confirmPassword: '', organization_name: '', account_type:'personal' });
       if (data.invitation_accepted) clearInvitation();
-      navigate(pendingInvitation ? '/dashboard?page=organization-settings' : '/dashboard', { replace: true });
+      navigate(pendingInvitation ? '/dashboard?page=organization-settings' : verifiedUser.organization_id?'/dashboard':'/dashboard?page=feed', { replace: true });
     } catch (error) {
       setAuthMessage(error instanceof TypeError ? 'No pudimos conectar con BACKSTAGE.' : error.message || 'No se pudo crear la cuenta.');
     } finally {
@@ -455,15 +456,26 @@ const BackstageApp = () => {
       clearStoredOperationalContext();
       setOperationalContext(null);
       setSessionUser(verifiedUser);
-      setAuthMessage(`Organización activa: ${data.user.organization_name}.`);
+      setContextLabel('');
+      setAuthMessage(data.user.organization_name?`Organización activa: ${data.user.organization_name}.`:'Espacio personal activo.');
+      return verifiedUser;
     } catch (error) {
       setAuthMessage(`Error: ${error.message}`);
+      return null;
     } finally {
       setSwitchingOrg(false);
     }
   };
 
   const isAdmin = sessionUser?.role === 'admin';
+  const renderDorseyOrganizationExplorer=(page,onCamera,extras={})=>{
+    const saved=extras.savedState||{};
+    const selection=saved.selection;
+    const previous=dorseyRenderContext.current;
+    if(!previous||previous.base!==operationalContext||previous.selection!==selection||previous.camera!==saved.map_camera)dorseyRenderContext.current={base:operationalContext,selection,camera:saved.map_camera,value:{...operationalContext,...(saved.map_camera?{mapContext:{...operationalContext?.mapContext,...saved.map_camera}}:{}),...(selection?.kind==='territory'?{territory:{...operationalContext?.territory,name:selection.name||operationalContext?.territory?.name,...(selection.coordinates?{coordinates:selection.coordinates}:{}),...(selection.geometry?{geometry:selection.geometry}:{})}}:{})}};
+    const restoredContext=dorseyRenderContext.current.value;
+    return <div className="explorer-workspace-frame"><ExplorerWorkspace active page={page} context={restoredContext} user={sessionUser} contextError={contextError} onRetry={()=>setContextRetry(v=>v+1)} onNavigate={navigateOperational} onPendingChanges={extras.onPendingPanels} onCameraChange={mapContext=>{onCamera(mapContext);setOperationalContext(old=>{const next={...old,organization_id:sessionUser.organization_id,mapContext};setStoredOperationalContext(next);return next;});}} panel={renderPage(page,{...extras,operationalContext:restoredContext})}/></div>;
+  };
   if (!sessionUser && location.pathname === '/') {
     return <OrbitalEntry onEnter={() => navigate('/login')} />;
   }
@@ -473,7 +485,7 @@ const BackstageApp = () => {
       <AccessFrame mode={authMode} onBack={() => navigate('/')}>
           <p className="eyebrow">BACKSTAGE</p>
           <h1 id="auth-heading">{authMode === 'login' ? 'Entra a BACKSTAGE' : 'Crea tu cuenta'}</h1>
-          <p>{authMode === 'login' ? 'Escribe el correo y la contraseña de tu cuenta.' : 'Completa tus datos para organizar los proyectos de tu empresa o equipo.'}</p>
+          <p>{authMode === 'login' ? 'Escribe el correo y la contraseña de tu cuenta.' : 'Comienza con tu espacio personal. También puedes crear una organización o aceptar una invitación.'}</p>
           <div className="auth-tabs" role="group" aria-label="Modo de autenticación">
             <button
               type="button"
@@ -565,7 +577,8 @@ const BackstageApp = () => {
                 />
                 <button type="button" className="password-visibility secondary" aria-pressed={showPassword} aria-controls="register-password register-confirm-password" onClick={()=>setShowPassword(value=>!value)}>{showPassword?'Ocultar contraseñas':'Mostrar contraseñas'}</button>
               </div>
-              {!pendingInvitation && <div className="field-row">
+              {!pendingInvitation&&<div className="field-row"><label htmlFor="register-account-type">Tipo de cuenta</label><select id="register-account-type" value={registerForm.account_type} onChange={event=>setRegisterForm(old=>({...old,account_type:event.target.value}))}><option value="personal">Personal</option><option value="organization">Crear una organización</option></select></div>}
+              {!pendingInvitation && registerForm.account_type==='organization' && <div className="field-row">
                 <label htmlFor="register-organization">Nombre del espacio de trabajo</label>
                 <input id="register-organization" name="register-organization" autoComplete="organization"
                   value={registerForm.organization_name}
@@ -578,7 +591,7 @@ const BackstageApp = () => {
                 />
                 <p id="organization-help" className="auth-hint">El nombre de tu empresa o equipo. Aquí reunirás sus proyectos.</p>
               </div>}
-              <p className="auth-hint">{pendingInvitation ? 'Crearás tu cuenta y aceptarás la invitación para este correo, con el rol asignado por la organización.' : 'Serás administrador de este espacio de trabajo.'}</p>
+              <p className="auth-hint">{pendingInvitation ? 'Crearás tu cuenta y aceptarás la invitación para este correo, con el rol asignado por la organización.' : registerForm.account_type==='organization'?'Serás administrador de este espacio de trabajo.':'Tu cuenta funciona sin organización. Podrás unirte a equipos después.'}</p>
               <div className="form-actions">
                 <button type="submit" disabled={authBusy}>{authBusy ? 'Creando cuenta…' : 'Crear cuenta'}</button>
               </div>
@@ -620,7 +633,6 @@ const BackstageApp = () => {
                 <button
                   key={item.key}
                   type="button"
-                  disabled={!hasOrganization && ['territorial-explorer','feed'].includes(item.key)}
                   className={primaryPage(activePage) === item.key ? 'active' : ''}
                   aria-current={primaryPage(activePage) === item.key ? 'page' : undefined}
                   aria-label={item.label}
@@ -640,11 +652,8 @@ const BackstageApp = () => {
       </aside>
 
       <main id="backstage-main" tabIndex={-1} inert={isMobile && mobileNavOpen ? '' : undefined} className="content-panel" key={`${sessionUser.user_id}:${sessionUser.organization_id}`}>
-        <header className="origin-topbar"><div><strong>BACKSTAGE</strong><span>{sessionUser.organization_name || 'Cuenta personal'}</span></div></header>
-        {hasOrganization && <div hidden={!isExplorerPage(activePage)} className="explorer-workspace-frame">
-          <ExplorerWorkspace active={isExplorerPage(activePage)} page={isExplorerPage(activePage)?activePage:'territorial-explorer'} context={operationalContext} user={sessionUser} contextError={contextError} onRetry={()=>setContextRetry(v=>v+1)} onNavigate={navigateOperational} onCameraChange={mapContext=>{setOperationalContext(old=>{const next={...old,organization_id:sessionUser.organization_id,mapContext};setStoredOperationalContext(next);return next;});}} panel={isExplorerPage(activePage)?renderPage():null}/>
-        </div>}
-        {(!hasOrganization || !isExplorerPage(activePage))&&<div className="origin-account-content"><CapabilityBoundary name={activePage} resetKey={activePage}>{renderPage()}</CapabilityBoundary></div>}
+        <header className="origin-topbar"><div><strong>BACKSTAGE</strong><span>{contextLabel||sessionUser.organization_name||'Cuenta personal'}</span></div></header>
+        <DorseyWorkspace user={sessionUser} page={activePage} operationalContext={operationalContext} onCommitNavigation={commitOperationalNavigation} onRegisterNavigator={registerDorseyNavigator} onSwitchOrganization={handleOrganizationSwitch} onContextChange={(context,label)=>setContextLabel(label||'')} renderPage={renderPage} renderOrganizationExplorer={renderDorseyOrganizationExplorer} legacyContent={<>{hasOrganization&&isExplorerPage(activePage)?<div className="explorer-workspace-frame"><ExplorerWorkspace active page={activePage} context={operationalContext} user={sessionUser} contextError={contextError} onRetry={()=>setContextRetry(v=>v+1)} onNavigate={navigateOperational} panel={renderPage()}/></div>:<div className="origin-account-content"><CapabilityBoundary name={activePage} resetKey={activePage}>{renderPage()}</CapabilityBoundary></div>}</>}/>
 
       </main>
     </div>

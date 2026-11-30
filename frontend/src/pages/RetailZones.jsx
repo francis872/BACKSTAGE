@@ -1,7 +1,8 @@
 import { contextFromProject } from '../lib/projectContext.mjs';
 import { getSessionUser } from '../lib/auth';
 import { useLiveResource, useLiveRefresh } from '../lib/useLiveResource';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { coordinatesOf } from '../lib/territory';
 import { apiRequest } from '../lib/api';
 import { submitProject } from '../lib/projectCreation';
 
@@ -54,23 +55,25 @@ const projectProfiles = {
   custom: [],
 };
 
-function RetailZones({ operationalContext, onNavigate, canManageProjects = false }) {
+function RetailZones({ operationalContext, onNavigate, canManageProjects = false, initialDraft={}, onDraftChange }) {
   const [zones, setZones] = useState([]);
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [form, setForm] = useState(emptyForm);
-  const [editingId, setEditingId] = useState(null);
+  const [form, setForm] = useState(()=>Object.fromEntries(Object.keys(emptyForm).map(key=>[key,initialDraft.zone?.[key]??emptyForm[key]])));
+  const [editingId, setEditingId] = useState(()=>Number.isSafeInteger(initialDraft.editingId)?initialDraft.editingId:null);
   const [message, setMessage] = useState('');
-  const [projectName, setProjectName] = useState(operationalContext?.projectDraft?.name || '');
-  const [projectType, setProjectType] = useState(operationalContext?.projectDraft?.type || 'real_estate_development');
-  const [projectObjective, setProjectObjective] = useState(operationalContext?.projectDraft?.objective || '');
-  const [projectTerritory, setProjectTerritory] = useState(operationalContext?.territory || null);
-  const [projectQuery, setProjectQuery] = useState('');
+  const [projectName, setProjectName] = useState(initialDraft.projectName ?? operationalContext?.projectDraft?.name ?? '');
+  const [projectType, setProjectType] = useState(projectTypes.some(([type])=>type===initialDraft.projectType)?initialDraft.projectType:operationalContext?.projectDraft?.type || 'real_estate_development');
+  const [projectObjective, setProjectObjective] = useState(initialDraft.projectObjective ?? operationalContext?.projectDraft?.objective ?? '');
+  const [projectTerritory, setProjectTerritory] = useState(initialDraft.territory || operationalContext?.territory || null);
+  const [projectQuery, setProjectQuery] = useState(initialDraft.projectQuery || '');
   const [submittedProjectQuery, setSubmittedProjectQuery] = useState('');
   const [projectSearchVersion, setProjectSearchVersion] = useState(0);
   const [territoryOptions, setTerritoryOptions] = useState([]);
   const [projectMessage, setProjectMessage] = useState('');
   const [projectBusy, setProjectBusy] = useState(false);
+  const draftCallback=useRef(onDraftChange);draftCallback.current=onDraftChange;
+  useEffect(()=>{const coordinates=coordinatesOf(projectTerritory);draftCallback.current?.({projectName,projectType,projectObjective,projectQuery,zone:form,editingId,territory:coordinates?{name:(projectTerritory.name||projectTerritory.displayName||'Ubicación aportada').slice(0,200),coordinates,...(typeof projectTerritory.city==='string'?{city:projectTerritory.city.slice(0,120)}:{})}:null});},[projectName,projectType,projectObjective,projectQuery,form,editingId,projectTerritory]);
 
   const loadZones = async () => {
     setLoading(true);
@@ -92,9 +95,9 @@ function RetailZones({ operationalContext, onNavigate, canManageProjects = false
 
   useEffect(() => {
     const territory = operationalContext?.territory;
-    setProjectTerritory(territory || null);
+    if(territory)setProjectTerritory(territory);
     const draft = operationalContext?.projectDraft;
-    if (draft) { setProjectName(draft.name || ''); setProjectType(draft.type || 'real_estate_development'); setProjectObjective(draft.objective || ''); }
+    if (draft&&!initialDraft.projectName&&!initialDraft.projectObjective) { setProjectName(draft.name || ''); setProjectType(draft.type || 'real_estate_development'); setProjectObjective(draft.objective || ''); }
   }, [operationalContext?.territory, operationalContext?.projectDraft]);
 
   useEffect(() => {

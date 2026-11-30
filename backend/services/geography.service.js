@@ -79,7 +79,7 @@ function createGeographyService({
     const key = String(organizationId);
     const current = usage.get(key);
     const entry = current && current.expires > now() ? current : { requests: 0, samples: 0, expires: now() + 60000 };
-    if (entry.requests >= 30 || entry.samples + samples > 1000) throw new ApiError(429, 'Cuota geográfica agotada: 30 consultas y 1000 muestras DEM por minuto y organización.');
+    if (entry.requests >= 30 || entry.samples + samples > 1000) throw new ApiError(429, key.startsWith('dorsey:') ? 'Cuota de búsqueda agotada: 30 consultas por minuto y contexto autorizado.' : 'Cuota geográfica agotada: 30 consultas y 1000 muestras DEM por minuto y organización.');
     entry.requests += 1; entry.samples += samples;
     usage.set(key, entry);
     if (usage.size > 1000) for (const [id, value] of usage) if (value.expires <= now()) usage.delete(id);
@@ -111,8 +111,7 @@ function createGeographyService({
     }
   }
 
-  async function geocode(organizationId, query = {}) {
-    requireOrganization(organizationId);
+  async function geocodeForScope(scopeKey, query = {}) {
     const q = queryText(query.q);
     if (/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)\s*,\s*[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(q)) {
       const point = coordinate(q.split(','));
@@ -122,8 +121,8 @@ function createGeographyService({
     const limit = integer(query.limit, 5, 1, 5, 'limit');
     // Use the already authorized persistent geocoder for explicit addresses too.
     // A search never silently selects its first match; the caller must confirm.
-    if(mapboxToken&&mapboxPermanent){const result=await autocomplete(organizationId,query);return{...result,validation:{result:result.results.length?'matches_found':'no_match',requires_selection:true}};}
-    quota(organizationId);
+    if(mapboxToken&&mapboxPermanent){const result=await autocompleteForScope(scopeKey,query);return{...result,validation:{result:result.results.length?'matches_found':'no_match',requires_selection:true}};}
+    quota(scopeKey);
     let viewboxBias;
     if (query.viewbox != null) {
       viewboxBias = String(query.viewbox).split(',').map(Number);
@@ -135,8 +134,7 @@ function createGeographyService({
     return { results, source: OSM_SOURCE, validation: { result: unresolved?'requires_clarification':places.length ? 'matches_found' : 'no_match',requires_selection:true,house_number_verified:false },...(unresolved?{clarification:{message:'Se encontraron calles o sectores, pero no se pudo verificar el número de la dirección ni un predio. Elige el barrio o tramo correcto, o añade una referencia.'}}:{}) };
   }
 
-  async function autocomplete(organizationId, query = {}) {
-    requireOrganization(organizationId);
+  async function autocompleteForScope(scopeKey, query = {}) {
     const q = queryText(query.q);
     const limit = integer(query.limit, 5, 1, 5, 'limit');
     // The public Nominatim usage policy explicitly forbids autocomplete.
@@ -144,7 +142,7 @@ function createGeographyService({
     // Box results must never enter that flow; permanent Geocoding is explicit.
     if (mapboxToken && mapboxPermanent) {
       if (q.includes(';') || q.split(/\s+/).length > 20) throw new ApiError(400, 'La búsqueda admite hasta 20 palabras y no admite punto y coma.');
-      quota(organizationId);
+      quota(scopeKey);
       const url = new URL('https://api.mapbox.com/search/geocode/v6/forward');
       for (const [key, value] of Object.entries({ q, limit, language: 'es', autocomplete: 'true', permanent: 'true', access_token: mapboxToken })) url.searchParams.set(key, String(value));
       if (query.countryBias != null) {
@@ -166,7 +164,7 @@ function createGeographyService({
       } catch { throw new ApiError(502, 'Mapbox devolvió un lugar incompleto o coordenadas inválidas.'); }
     }
     if (!photonUrl) throw new ApiError(503, 'Sugerencias geográficas pendientes de configurar. Puedes usar Buscar lugar.');
-    quota(organizationId);
+    quota(scopeKey);
     const url = new URL(photonUrl);
     url.searchParams.set('q', q);
     url.searchParams.set('limit', String(limit));
@@ -178,6 +176,29 @@ function createGeographyService({
       return normalizedPlace({ id: `photon:${p.osm_type}:${p.osm_id}`, name: p.name || p.street || q, displayName: [p.name, p.street, p.city, p.state, p.country].filter(Boolean).join(', '), type: p.osm_value || p.type, coordinates: feature.geometry?.coordinates, country: p.country || null, countryCode: p.countrycode || null, region: p.state || null, municipality: p.city || null }, source);
     });
     return { results, source };
+  }
+
+  // The legacy organizational API retains its original authority and quota.
+  // These internal scope helpers do not persist geographic or business data.
+  async function geocode(organizationId, query = {}) { requireOrganization(organizationId); return geocodeForScope(organizationId, query); }
+  async function autocomplete(organizationId, query = {}) { requireOrganization(organizationId); return autocompleteForScope(organizationId, query); }
+
+  async function publicSearch(contextKey, operation, query = {}) {
+    if (typeof contextKey !== 'string' || !/^user:[1-9][0-9]*:(personal|organization|project):[1-9][0-9]*$/.test(contextKey) || contextKey.length > 100) throw new ApiError(400, 'El contexto de búsqueda no es válido.');
+    if (!['capabilities', 'geocode', 'autocomplete'].includes(operation)) throw new ApiError(400, 'La operación de búsqueda no está registrada.');
+    const queryKeys = ['q', 'limit', 'countryBias', 'regionBias', 'viewbox', 'bounded'];
+    if (!query || typeof query !== 'object' || Array.isArray(query) || Object.keys(query).some(key => !queryKeys.includes(key)) || operation === 'capabilities' && Object.keys(query).length) throw new ApiError(400, 'La consulta de búsqueda no es válida.');
+    if (operation === 'capabilities') {
+      const { autocomplete, autocomplete_provider, autocomplete_status } = capabilitiesForSearch();
+      return { geocode: true, autocomplete, autocomplete_provider, autocomplete_status, profiles: [], elevation: false, surface: false };
+    }
+    try { return await (operation === 'geocode' ? geocodeForScope : autocompleteForScope)('dorsey:' + contextKey, query); }
+    catch (error) {
+      const diagnostic = publicGeocoderFailure(error);
+      if (diagnostic) throw geocoderFailure(diagnostic.code);
+      if (error instanceof ApiError && [400, 413, 429].includes(error.statusCode)) throw error;
+      throw geocoderFailure('GEOCODER_UNAVAILABLE');
+    }
   }
 
   async function reverse(organizationId, query = {}) {
@@ -359,12 +380,12 @@ function createGeographyService({
     }
   }
 
-  function capabilities(organizationId) {
-    requireOrganization(organizationId);
+  function capabilitiesForSearch() {
     const mapboxReady = Boolean(mapboxToken && mapboxPermanent);
-    return { autocomplete: mapboxReady || Boolean(photonUrl), autocomplete_provider: mapboxReady ? 'mapbox_geocoding_v6_permanent' : photonUrl ? 'photon' : null, autocomplete_status: mapboxReady || photonUrl ? 'configured' : mapboxToken ? 'permanent_storage_not_enabled' : 'not_configured', profiles: ['driving', 'walking', 'cycling'].filter((name) => Boolean(osrmUrls[name])), elevation: true, surface: true };
+    return { autocomplete: mapboxReady || Boolean(photonUrl), autocomplete_provider: mapboxReady ? 'mapbox_geocoding_v6_permanent' : photonUrl ? 'photon' : null, autocomplete_status: mapboxReady || photonUrl ? 'configured' : mapboxToken ? 'permanent_storage_not_enabled' : 'not_configured' };
   }
-  return { geocode, autocomplete, reverse, route, elevation, profile, surface, saveRoutePlan, listRoutePlans, getRoutePlan, capabilities };
+  function capabilities(organizationId) { requireOrganization(organizationId); return { ...capabilitiesForSearch(), profiles: ['driving', 'walking', 'cycling'].filter((name) => Boolean(osrmUrls[name])), elevation: true, surface: true }; }
+  return { geocode, autocomplete, publicSearch, reverse, route, elevation, profile, surface, saveRoutePlan, listRoutePlans, getRoutePlan, capabilities };
 }
 
 module.exports = { createGeographyService, createSoiGeoService: createGeographyService, coordinate, haversine, ...createGeographyService() };

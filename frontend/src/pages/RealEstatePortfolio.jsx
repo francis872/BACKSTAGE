@@ -1,6 +1,6 @@
 import { coordinatesOf, belongsToTerritory } from '../lib/territory';
 import { useLiveRefresh } from '../lib/useLiveResource';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { apiRequest } from '../lib/api';
 import AnalyticsEvidence from '../components/AnalyticsEvidence';
 import { decimal } from '../../../shared/decimal.mjs';
@@ -145,7 +145,7 @@ function FinancialAnalysisPanel({ property, projectId, onClose, onSaved }) {
   );
 }
 
-function RealEstatePortfolio({ operationalContext, onNavigate, canManageAssets = false }) {
+function RealEstatePortfolio({ operationalContext, onNavigate, canManageAssets = false, onPendingChanges }) {
   const [portfolio, setPortfolio] = useState(null);
   const [properties, setProperties] = useState([]);
   const [error, setError] = useState('');
@@ -156,6 +156,8 @@ function RealEstatePortfolio({ operationalContext, onNavigate, canManageAssets =
   const [assetForm, setAssetForm] = useState({ name: '', address: '', city: '', region: '', country: '', latitude: '', longitude: '' });
   const [analyzingPropertyId, setAnalyzingPropertyId] = useState(null);
   const [evidenceRevision, setEvidenceRevision] = useState(0);
+  const pendingCallback=useRef(onPendingChanges);pendingCallback.current=onPendingChanges;
+  useEffect(()=>{pendingCallback.current?.(showAssetForm||analyzingPropertyId!==null);return()=>pendingCallback.current?.(false);},[showAssetForm,analyzingPropertyId]);
 
   const loadPortfolio = async (background = false) => {
     if (!background) setLoading(true);

@@ -18,6 +18,10 @@ function buildAction(method) {
 }
 
 module.exports = function auditLogger(req, res, next) {
+  // These declarative reads accept a structured body, but neither compose nor
+  // static preloading may write an audit/business record as a side effect.
+  const dorseyPath = (req.originalUrl || req.path).split('?')[0].replace(/^\/api(?=\/|$)/, '');
+  if (req.method === 'POST' && /^\/dorsey\/(resolve|availability|prepare|geography\/(capabilities|geocode|autocomplete))$/.test(dorseyPath)) return next();
   if (!MUTATING_METHODS.has(req.method)) {
     next();
     return;
@@ -34,12 +38,12 @@ module.exports = function auditLogger(req, res, next) {
       duration_ms: Date.now() - startTime,
       ip: req.ip,
       user_agent: req.get('user-agent') || null,
-      body: /^\/(feed(?:\/|$)|auth(?:\/|$)|comparisons(?:\/|$)|georepository(?:\/|$)|official(?:\/|$)|assets\/layers\/horizontal-property(?:\/|$)|computational(?:\/|$)|integrations(?:\/|$))/.test(requestPath) ? {content:'omitted_for_privacy'} : sanitaryScience ? {analysis_payload:'omitted_for_retention_policy',operation:req.body?.operation||null} : requestPath.includes('/soi/bsie') ? { analysis_payload: 'omitted_for_retention_policy', operation: req.body?.operation } : (requestPath.includes('/soi/trips') || requestPath.includes('/soi/fleet') || requestPath.includes('/soi/bsie'))
+      body: /^\/(dorsey(?:\/|$)|feed(?:\/|$)|auth(?:\/|$)|comparisons(?:\/|$)|georepository(?:\/|$)|official(?:\/|$)|assets\/layers\/horizontal-property(?:\/|$)|computational(?:\/|$)|integrations(?:\/|$))/.test(requestPath) ? {content:'omitted_for_privacy'} : sanitaryScience ? {analysis_payload:'omitted_for_retention_policy',operation:req.body?.operation||null} : requestPath.includes('/soi/bsie') ? { analysis_payload: 'omitted_for_retention_policy', operation: req.body?.operation } : (requestPath.includes('/soi/trips') || requestPath.includes('/soi/fleet') || requestPath.includes('/soi/bsie'))
         ? { gps_payload: 'omitted_for_retention_policy', point_count: Array.isArray(req.body?.points) ? req.body.points.length : undefined, state: req.body?.state }
         : requestPath.includes('/soi/imports')
           ? { import_payload: 'omitted', format: req.body?.format, preview_hash: req.body?.preview_hash }
           : sanitizeBody(req.body),
-      query: (requestPath.includes('/soi/trips') || requestPath.includes('/soi/fleet') || requestPath.includes('/soi/bsie')) ? null : sanitizeBody(req.query),
+      query: (requestPath.startsWith('/dorsey') || requestPath.includes('/soi/trips') || requestPath.includes('/soi/fleet') || requestPath.includes('/soi/bsie')) ? null : sanitizeBody(req.query),
     };
     const auditTask=logAuditEvent({
       organization_id: req.organization?.organization_id || req.user?.organization_id || null,

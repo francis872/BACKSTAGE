@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import { browserEvidenceUrl } from './browser-evidence.mjs';
 export function accountSecurityFixture(user){
   const requests=[];let used=false;
   return {requests,reply(path,method,raw){
@@ -22,7 +23,7 @@ export function accountSecurityFixture(user){
 }
 export async function runAccountSecurityScenarios({call,evaluate,until,pause,origin,errors,user,fixture,bootScript}){
  const checks=[],screenshots=[];
- const directory=fileURLToPath(new URL('../../docs/evidence/account-security-ui/',import.meta.url));await fs.mkdir(directory,{recursive:true});
+ const directory=fileURLToPath(browserEvidenceUrl('account-security-ui/'));await fs.mkdir(directory,{recursive:true});
  await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
  await call('Page.removeScriptToEvaluateOnNewDocument',{identifier:bootScript.identifier});
  let navigation=0;
@@ -55,5 +56,5 @@ export async function runAccountSecurityScenarios({call,evaluate,until,pause,ori
  await signIn();await evaluate("[...document.querySelectorAll('summary')].find(e=>e.textContent==='Mis sesiones abiertas').click();[...document.querySelectorAll('summary')].find(e=>e.textContent==='Cerrar todas mis sesiones').click();true");await fill('security-revoke-password','correct-fixture');await submit('.account-security details details form');await until("!!document.getElementById('login-password')");assert.equal(await evaluate("localStorage.getItem('backstage_token')"),null);checks.push('revoke_all_closes_current_browser');
  assert.deepEqual(errors,[]);
  const report={checked_at:new Date().toISOString(),mode:'isolated_ui_with_api_fixtures',passed:checks,screenshots,runtimeErrors:errors.length,real_email_delivery:false,real_atlas_mutations:false};
- await fs.writeFile(fileURLToPath(new URL('../../docs/evidence/account-security-browser.json',import.meta.url)),JSON.stringify(report,null,2));console.log(JSON.stringify(report));return report;
+ await fs.writeFile(fileURLToPath(browserEvidenceUrl('account-security-browser.json')),JSON.stringify(report,null,2));console.log(JSON.stringify(report));return report;
 }

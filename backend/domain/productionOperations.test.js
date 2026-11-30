@@ -123,11 +123,11 @@ test('risk review, report closure and recommendation approval commit only with a
  await s.f.options.database.collection('recommendations').insertOne({organization_id:7,recommendation_id:12,analysis_run_id:9,status:'proposed'});
  const repo=require('../repositories/analysis.repository'),recommendations=require('../services/recommendations.service'),input={analysisRunId:9,organizationId:7,userId:1,riskSummary:{counts:{missing:0}},snapshot:{data_kind:'SIMULATED_FIXTURE'}};
  await assert.rejects(repo.saveRiskReview(input),{statusCode:409});await assert.rejects(repo.markReportGenerated(input),{statusCode:409});
- await assert.rejects(recommendations.reviewRecommendation(12,7,{user_id:1},{decision:'approved',notes:'Isolated approval fixture.'}),{statusCode:409});
+ await assert.rejects(recommendations.reviewRecommendation(12,7,{user_id:1},{decision:'approved',notes:'Isolated approval fixture.'},{infrastructure:s.infra}),{statusCode:409});
  assert.equal(s.f.data().recommendations[0].status,'proposed');assert.equal(s.f.data().analysis_runs[0].metadata.report_generated_at,undefined);
  await businessModule.service.review(s.context,{project_id:9,sources:[{reference:'Fixture review metadata',category:'IMPORTED',observed_at:new Date().toISOString()}]});
  assert((await repo.saveRiskReview(input)).metadata.risk_reviewed_at);
- assert.equal((await recommendations.reviewRecommendation(12,7,{user_id:1},{decision:'approved',notes:'Isolated approval fixture.'})).status,'approved');
+ assert.equal((await recommendations.reviewRecommendation(12,7,{user_id:1},{decision:'approved',notes:'Isolated approval fixture.'},{infrastructure:s.infra})).status,'approved');
  assert((await repo.markReportGenerated(input)).metadata.report_generated_at);
  assert.equal(s.f.data().soi_audit_events.filter(x=>x.action==='business_rules.gate_passed').length,3);
 });

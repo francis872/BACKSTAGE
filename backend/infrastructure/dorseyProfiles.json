@@ -1,0 +1,12 @@
+{
+  "version": "declared-profile-guidance-1",
+  "authority": "none; declared interests only, never credentials or permissions",
+  "professions": {
+    "arquitecto": ["professional-work", "explore"],
+    "ingeniero": ["professional-work", "explore"],
+    "abogado": ["professional-work", "profile"],
+    "avaluador": ["compare", "professional-work"],
+    "bombero": ["explore"],
+    "panadero": ["explore", "manage-assets"]
+  }
+}

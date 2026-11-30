@@ -348,7 +348,7 @@ function addBackstageLayers(map) {
 }
 
 function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialData, onNavigate, embedded = false, onCameraChange, economicOverlay, datasetOverlay, onSnapshot, studySelectionEnabled=false, workspacePage='territorial-explorer', publicExperience=null }) {
-  const isPublic=publicExperience?.mode==='demo',publicRef=useRef(publicExperience);publicRef.current=publicExperience;
+  const isPublic=['demo','dorsey'].includes(publicExperience?.mode),publicRef=useRef(publicExperience);publicRef.current=publicExperience;
   const panels=useExplorerPanels(),panelsRef=useRef(panels);panelsRef.current=panels;
   const studyInteractive=studySelectionEnabled&&(!panels.managed||panels.isVisible('portfolio-comparator'));
   const studyEnabledRef=useRef(studyInteractive);studyEnabledRef.current=studyInteractive;
@@ -896,14 +896,18 @@ function NativeTerritorialExplorer({ user, operationalContext, canManageSpatialD
   }, [operationalContext?.territory, mapReady]);
   useLiveRefresh(async () => {
     if(isPublic)return;
-    const response = await apiRequest('/assets?limit=500');
-    if (response.ok) {
+    try {
+      const response = await apiRequest('/assets?limit=500');
       const rows = await response.json();
+      if (!response.ok) throw new Error(rows.error || 'No fue posible actualizar los activos del mapa.');
       const located = (Array.isArray(rows.data) ? rows.data : []).filter(asset => !asset.metadata?.horizontal_property && assetMapTarget(asset));
       locationsRef.current = located;
       setLocations(located);
       tileCacheRef.current.clear();
       await reloadTilesRef.current?.();
+    } catch (error) {
+      if (error?.name === 'AbortError' || ['DORSEY_CONTEXT_CHANGED', 'SESSION_CONTEXT_CHANGED'].includes(error?.code)) return;
+      setMessage(error?.message || 'No fue posible actualizar los activos del mapa. Vuelve a intentarlo.');
     }
   });
 

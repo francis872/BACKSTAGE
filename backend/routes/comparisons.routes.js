@@ -7,7 +7,7 @@ const { service } = require('../services/comparisons.service');
 function createComparisonsRouter(comparisons = service, organizationService, {studies}={}) {
  const router=express.Router();router.use(authenticate,createRequireOrganizationContext(organizationService));
  router.use('/studies',require('./territorialStudy.routes').createStudyRouter(studies));
- const context=req=>({organizationId:req.organization.organization_id,userId:req.user.user_id,role:req.organization.role});
+ const context=req=>({organizationId:req.organization.organization_id,userId:req.user.user_id,role:req.organization.role,sessionUser:req.user});
  const read=authorizeRoles(ROLES.ADMIN,ROLES.ANALYST,ROLES.VIEWER);
  router.get('/',read,wrap(async(req,res)=>res.json({data:await comparisons.list(context(req))})));
  router.get('/:id',read,wrap(async(req,res)=>res.json({data:await comparisons.get(context(req),req.params.id)})));

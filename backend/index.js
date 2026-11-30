@@ -75,6 +75,7 @@ if (fs.existsSync(frontendDistPath)) {
 app.get('/health', (req, res) => readinessResponse(req, res, getMongoDatabase));
 app.use('/auth', authRoutes);
 app.use('/feed', require('./routes/feed.routes'));
+app.use('/dorsey', require('./routes/dorsey.routes').createDorseyRouter());
 
 app.use('/locations', locationsRoutes);
 app.use('/assets', require('./routes/assets.routes'));

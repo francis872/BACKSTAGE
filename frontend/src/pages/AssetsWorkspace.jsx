@@ -13,18 +13,22 @@ import EmptyState from '../components/ui/EmptyState';
 import LoadingState from '../components/ui/LoadingState';
 const assetTypeLabels = {equipment:'Equipo',facility:'Instalación',network:'Red',vehicle:'Vehículo',land:'Terreno',building:'Edificación',other:'Otro',plant:'Planta'};
 
-export default function AssetsWorkspace({ operationalContext, onNavigate, canManageAssets }) {
-  const [view, setView] = useState('general');
+export default function AssetsWorkspace({ operationalContext, onNavigate, canManageAssets, initialDraft={}, onDraftChange, onPendingChanges }) {
+  const [view, setView] = useState(initialDraft.view==='real-estate'?'real-estate':'general');
   const [assets, setAssets] = useState([]);
   const [pagination, setPagination] = useState(null);
-  const [offset, setOffset] = useState(0);
+  const [offset, setOffset] = useState(Number.isSafeInteger(initialDraft.offset)&&initialDraft.offset>=0?initialDraft.offset:0);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState('');
   const [messageRole, setMessageRole] = useState('status');
   const [loadError, setLoadError] = useState('');
-  const [showForm, setShowForm] = useState(false);
+  const [showForm, setShowForm] = useState(initialDraft.showForm===true);
   const [saving, setSaving] = useState(false);
-  const [draft, setDraft] = useState({ name: '', type: 'equipment' });
+  const [draft, setDraft] = useState({ name: initialDraft.draft?.name||'', type:assetTypeLabels[initialDraft.draft?.type]?initialDraft.draft.type:'equipment' });
+  const [realEstatePending,setRealEstatePending]=useState(false);
+  const draftCallback=useRef(onDraftChange),pendingCallback=useRef(onPendingChanges);draftCallback.current=onDraftChange;pendingCallback.current=onPendingChanges;
+  useEffect(()=>{draftCallback.current?.({draft:{name:draft.name,type:draft.type},view,offset,showForm});},[draft,view,offset,showForm]);
+  useEffect(()=>{pendingCallback.current?.(realEstatePending);return()=>pendingCallback.current?.(false);},[realEstatePending]);
   const requestVersion = useRef(0);
   const formTrigger = useRef(null);
   useEffect(()=>{if(showForm)document.getElementById('general-asset-name')?.focus({preventScroll:true});},[showForm]);
@@ -73,10 +77,10 @@ export default function AssetsWorkspace({ operationalContext, onNavigate, canMan
   return <section aria-label="Activos de BACKSTAGE">
     <h2>Activos</h2>
     <div className="form-actions" role="group" aria-label="Vistas del portafolio">
-      <Button variant={view === 'general' ? 'primary' : 'secondary'} aria-pressed={view === 'general'} onClick={() => setView('general')}>Inventario general</Button>
+      <Button variant={view === 'general' ? 'primary' : 'secondary'} aria-pressed={view === 'general'} onClick={() => {if(realEstatePending){setMessage('Guarda o cancela el formulario inmobiliario antes de cambiar de vista.');setMessageRole('alert');return;}setView('general');}}>Inventario general</Button>
       <Button variant={view === 'real-estate' ? 'primary' : 'secondary'} aria-pressed={view === 'real-estate'} onClick={() => setView('real-estate')}>Portafolio inmobiliario</Button>
     </div>
-    {view === 'real-estate' ? <RealEstatePortfolio operationalContext={operationalContext} onNavigate={onNavigate} canManageAssets={canManageAssets} /> : <>
+    {view === 'real-estate' ? <RealEstatePortfolio operationalContext={operationalContext} onNavigate={onNavigate} canManageAssets={canManageAssets} onPendingChanges={setRealEstatePending}/> : <>
       <p>Un activo es un lugar o recurso de tu organización: por ejemplo, un equipo, un vehículo o una instalación. Aquí puedes consultar su información. Las funciones sanitarias se gestionan en SOI.</p>
       {canManageAssets && <Button ref={formTrigger} onClick={() => setShowForm(value => !value)} aria-expanded={showForm} aria-controls={showForm ? 'general-asset-form' : undefined}>Registrar activo general</Button>}
       {showForm && <Card as="section" header={<h3>Registrar activo general</h3>}>

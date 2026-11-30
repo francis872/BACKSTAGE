@@ -7,6 +7,7 @@ const controller = require('../controllers/analysis.controller');
 const router = express.Router();
 
 router.use(authenticate, requireOrganizationContext);
+router.param('id', require('../middleware/dorseyProjectAccess').createProjectGuard());
 router.post('/projects', authorizeRoles(ROLES.ADMIN, ROLES.ANALYST), controller.createOperationalProject);
 router.post('/plan', authorizeRoles(ROLES.ADMIN, ROLES.ANALYST, ROLES.VIEWER), controller.createAnalysisPlan);
 router.get('/:id/candidates', authorizeRoles(ROLES.ADMIN, ROLES.ANALYST, ROLES.VIEWER), controller.listProjectCandidates);
