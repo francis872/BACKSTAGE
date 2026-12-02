@@ -3,11 +3,24 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { browserEvidenceUrl } from './browser-evidence.mjs';
 export async function runOriginScenarios({call,evaluate,until,pause,origin,errors,user,setGeocodeUnavailable}) {
-  const checks=[],screenshots=[];
+  const checks=[],screenshots=[],readiness=[];
   const directory=fileURLToPath(browserEvidenceUrl('origin-ui/'));await fs.mkdir(directory,{recursive:true});
   const pass=name=>{checks.push(name);console.log('Origin UI: '+name);};
   const capture=async name=>{const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true});await fs.writeFile(directory+name+'.png',Buffer.from(shot.data,'base64'));screenshots.push(name+'.png');};
-  const tool=async label=>{assert(await evaluate(`(()=>{const menu=document.querySelector('[aria-controls=explorer-tool-menu]');if(menu?.getAttribute('aria-expanded')!=='true')menu?.click();return !!menu;})()`));await pause(100);assert(await evaluate(`(()=>{const b=[...document.querySelectorAll('#explorer-tool-menu button')].find(b=>b.textContent===${JSON.stringify(label)});b?.click();return !!b;})()`));await pause(200);};
+  const tool=async label=>{
+    // Restored map buttons can mount before the lazy toolbar after reload.
+    // Use the existing bounded UI wait for this control, not a fixed delay or
+    // a different success condition; preserve diagnostics when it was absent.
+    const inspect="(()=>{const menu=document.querySelector('[aria-controls=explorer-tool-menu]');return{menu_present:Boolean(menu),menu_visible:Boolean(menu?.getClientRects().length),toolbar_count:document.querySelectorAll('.explorer-toolbar').length,map_views_present:Boolean(document.querySelector('[aria-label=\"Vista del mapa\"]')),document_ready:document.readyState};})()";
+    const before=await evaluate(inspect);
+    if(!before.menu_visible){
+      const started=Date.now();
+      await until("Boolean(document.querySelector('[aria-controls=explorer-tool-menu]')?.getClientRects().length)");
+      readiness.push({action:label,before,after:await evaluate(inspect),wait_ms:Date.now()-started});
+      await fs.writeFile(directory+'tool-readiness.json',JSON.stringify({checked_at:new Date().toISOString(),readiness},null,2));
+    }
+    assert(await evaluate(`(()=>{const menu=document.querySelector('[aria-controls=explorer-tool-menu]');if(menu?.getAttribute('aria-expanded')!=='true')menu?.click();return !!menu;})()`));await pause(100);assert(await evaluate(`(()=>{const b=[...document.querySelectorAll('#explorer-tool-menu button')].find(b=>b.textContent===${JSON.stringify(label)});b?.click();return !!b;})()`));await pause(200);
+  };
   const primary=async label=>{assert(await evaluate(`(()=>{const b=[...document.querySelectorAll('.side-menu button')].find(b=>b.textContent===${JSON.stringify(label)});b?.click();return !!b;})()`));await pause(200);};
   const fill=async(selector,value)=>evaluate(`(()=>{const input=document.querySelector(${JSON.stringify(selector)});if(!input)throw Error('Missing form field');Object.getOwnPropertyDescriptor(input.tagName==='TEXTAREA'?HTMLTextAreaElement.prototype:HTMLInputElement.prototype,'value').set.call(input,${JSON.stringify(value)});input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
   await call('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
