@@ -1,0 +1,313 @@
+{
+  "started_at": "2026-12-02T17:10:57.489Z",
+  "mode": "execute",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "TLS_and_verified_Atlas_test_target",
+      "status": "PASS",
+      "evidence": {
+        "tls_required": true,
+        "invalid_certificates_rejected": true,
+        "invalid_hostnames_rejected": true,
+        "authenticated_command_succeeded": true,
+        "transactional_topology": true
+      }
+    },
+    {
+      "name": "fresh_exclusive_namespace",
+      "status": "PASS",
+      "evidence": {
+        "existing_collections": 0,
+        "connection_bound_to_verified_database_and_user": true
+      }
+    },
+    {
+      "name": "native_schema_and_additive_indexes",
+      "status": "PASS",
+      "evidence": {
+        "schema_version": 2,
+        "collections": 14,
+        "indexes": 26,
+        "destructive_migration": false
+      }
+    },
+    {
+      "name": "native_synthetic_identity_creation",
+      "status": "PASS",
+      "evidence": {
+        "identities": 3,
+        "organizations": 2,
+        "personal_memberships": 0,
+        "native_sessions": true
+      }
+    },
+    {
+      "name": "HTTP_personal_Feed_encrypted_persistence_and_isolation",
+      "status": "PASS",
+      "evidence": {
+        "private_post_persisted": true,
+        "owner_comment_recovered": true,
+        "foreign_read_excluded": true,
+        "foreign_comment_rejected": true,
+        "plaintext_absent_in_storage": true
+      }
+    },
+    {
+      "name": "HTTP_canonical_persistence_and_cross_organization_rejection",
+      "status": "PASS",
+      "evidence": {
+        "persisted_revision": 2,
+        "foreign_world_rejected": true,
+        "foreign_organization_rejected": true,
+        "foreign_project_rejected": true,
+        "role_injection_rejected": true
+      }
+    },
+    {
+      "name": "application_ciphertext_and_AAD_integrity",
+      "status": "PASS",
+      "evidence": {
+        "algorithm": "AES-256-GCM",
+        "plaintext_absent_in_stored_world": true,
+        "changed_identity_binding_rejected": true,
+        "provider_disk_encryption_certified": false
+      }
+    },
+    {
+      "name": "independent_process_restart_persistence",
+      "status": "PASS",
+      "evidence": {
+        "new_process": true,
+        "new_Mongo_connection": true,
+        "original_encrypted_state_recovered": true
+      }
+    },
+    {
+      "name": "suspend_and_recover",
+      "status": "PASS",
+      "evidence": {
+        "recovered": true,
+        "unchanged_state": true
+      }
+    },
+    {
+      "name": "controlled_HTTP_read_load",
+      "status": "PASS",
+      "evidence": {
+        "requests": 24,
+        "concurrent_workers": 2,
+        "pacing_ms_per_worker": 500,
+        "successful_HTTP_responses": 24,
+        "identical_revision_and_state": true,
+        "latency_ms": {
+          "p50": 2669.2,
+          "p95": 3179.2,
+          "maximum": 3483.9
+        },
+        "SLA_threshold_applied": false,
+        "production_capacity_certified": false
+      }
+    },
+    {
+      "name": "logical_TTL_before_physical_deletion",
+      "status": "PASS",
+      "evidence": {
+        "expired_row_physically_present": true,
+        "HTTP_recovery_rejected": true,
+        "authenticated_cipher_binding_valid": true
+      }
+    },
+    {
+      "name": "physical_TTL_observed",
+      "status": "PASS",
+      "evidence": {
+        "deleted_by_server": true,
+        "maximum_wait_seconds": 120,
+        "elapsed_seconds": 6
+      }
+    },
+    {
+      "name": "HTTP_explicit_grant_then_revocation",
+      "status": "PASS",
+      "evidence": {
+        "granted_read_succeeded": true,
+        "revoked_read_rejected": true
+      }
+    },
+    {
+      "name": "expired_grant_reuse_rejected",
+      "status": "PASS",
+      "evidence": {
+        "expired_grant_still_retained": true,
+        "HTTP_project_denied": true
+      }
+    },
+    {
+      "name": "expired_and_revoked_native_session_reuse_rejected",
+      "status": "PASS",
+      "evidence": {
+        "expired_session_denied": true,
+        "logged_out_session_denied": true
+      }
+    },
+    {
+      "name": "transaction_session_authorization",
+      "status": "PASS",
+      "evidence": {
+        "decisions": 2,
+        "same_session": true
+      }
+    },
+    {
+      "name": "preferences_CAS_race",
+      "status": "PASS",
+      "evidence": {
+        "simultaneous_requests": 2,
+        "committed": 1,
+        "conflicts": 1,
+        "revision_delta": 1,
+        "persistent_rows": 1
+      }
+    },
+    {
+      "name": "activation_identical_command_race",
+      "status": "PASS",
+      "evidence": {
+        "simultaneous_requests": 2,
+        "successful_responses": 2,
+        "revision_delta": 1,
+        "persistent_rows": 1,
+        "replay_observed": true
+      }
+    },
+    {
+      "name": "state_CAS_race",
+      "status": "PASS",
+      "evidence": {
+        "simultaneous_requests": 2,
+        "committed": 1,
+        "conflicts": 1,
+        "revision_delta": 1
+      }
+    },
+    {
+      "name": "state_identical_command_race",
+      "status": "PASS",
+      "evidence": {
+        "simultaneous_requests": 2,
+        "successful_responses": 2,
+        "revision_delta": 1,
+        "domain_audit_delta": 1,
+        "replay_observed": true
+      }
+    },
+    {
+      "name": "rollback_after_audit_insert",
+      "status": "PASS",
+      "evidence": {
+        "state_unchanged": true,
+        "actor_barrier_unchanged": true,
+        "own_audit_unchanged": true,
+        "interruption_after_real_insert": true
+      }
+    },
+    {
+      "name": "revocation_between_authorization_and_write",
+      "status": "PASS",
+      "evidence": {
+        "pause_before_first_authorization_write": true,
+        "revocation_committed_first": true,
+        "stale_write_rejected": true,
+        "canonical_name_unchanged": true,
+        "actor_barrier_unchanged": true
+      }
+    },
+    {
+      "name": "recovery_after_grant_revocation",
+      "status": "PASS",
+      "evidence": {
+        "old_world_rejected": true,
+        "old_state_write_rejected": true,
+        "new_project_write_rejected": true
+      }
+    },
+    {
+      "name": "native_organization_and_personal_audit_chains",
+      "status": "PASS",
+      "evidence": {
+        "valid_chains": 3,
+        "complete": true,
+        "native_hash_function_used": true
+      }
+    },
+    {
+      "name": "real_client_close_and_reconnection",
+      "status": "PASS",
+      "evidence": {
+        "new_authenticated_client": true,
+        "persisted_preferences_recovered": true,
+        "memory_fallback": false
+      }
+    }
+  ],
+  "deployment": false,
+  "production_modified": false,
+  "memory_database_used": false,
+  "custody": {
+    "application_keys": "ephemeral_synthetic_test_keys_in_process_memory_only",
+    "original_environment_keys_certified": false
+  },
+  "provider_at_rest_encryption": {
+    "status": "NOT TESTED"
+  },
+  "human_desktop": {
+    "status": "NOT TESTED"
+  },
+  "physical_mobile": {
+    "status": "NOT TESTED"
+  },
+  "Preview_protection": {
+    "status": "NOT TESTED"
+  },
+  "target": {
+    "host_sha256": "1209941be8d9cf422038bf885d5c6ec7845e3929b4b166cdf9f0f82f739bec00",
+    "database_sha256": "7124c7c7cec9cee7ca1f2d5e4f0e8ddf52e2af19a5695a85d35e1a0049104226",
+    "database_user_sha256": "20283f5eeba4290581d1e1c69c743141a942460c5dfd665648bbf16af3a32eb9",
+    "control_plane_attestation_fresh": true,
+    "disposable_namespace": true
+  },
+  "run_id": "dorsey-cert-20261202-6f1b71689d75",
+  "latest_HTTP_rejection": {
+    "code": "VERIFICATION_OPERATION_FAILED",
+    "category": "Error",
+    "frames": [
+      {
+        "file": "backend/services/accountSecurity.service.js",
+        "line": 7,
+        "column": 30,
+        "function": "invalidSession"
+      },
+      {
+        "file": "backend/services/accountSecurity.service.js",
+        "line": 19,
+        "column": 72,
+        "function": "validateSessionIn"
+      },
+      {
+        "file": "backend/services/dorseyAuthorization.service.js",
+        "line": 139,
+        "column": 51,
+        "function": "async Object.listContexts"
+      }
+    ]
+  },
+  "cleanup": {
+    "status": "PASS",
+    "only_disposable_owned_namespace_touched": true,
+    "collections_removed": 14,
+    "dropDatabase_used": false,
+    "external_counters_rewound": false
+  },
+  "finished_at": "2026-12-02T17:14:10.512Z"
+}

@@ -1,0 +1,26 @@
+{
+  "captured_at": "2026-12-02T17:09:20.575Z",
+  "changed_packages": [
+    {
+      "path": "",
+      "before": "3.1.0",
+      "after": "3.1.0"
+    },
+    {
+      "path": "node_modules/cross-spawn",
+      "before": "7.0.6",
+      "after": "7.1.0"
+    },
+    {
+      "path": "node_modules/qs",
+      "before": "6.16.0",
+      "after": "6.16.1"
+    },
+    {
+      "path": "node_modules/ws",
+      "before": "8.21.3",
+      "after": "8.23.1"
+    }
+  ],
+  "unrelated_packages_changed": false
+}

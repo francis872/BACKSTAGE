@@ -1,0 +1,12 @@
+{"event":"http.completed","request_id":"354b4fd2-55d1-479b-8178-2395bea3f40d","method":"GET","route":"/auth/sessions","status":200,"duration_ms":12.01}
+PASS real sessions DTO includes registered isolated session
+{"event":"http.completed","request_id":"a931e536-54f0-4218-b8da-4eddf0a7c157","method":"GET","route":"/auth/mfa/status","status":200,"duration_ms":4.52}
+PASS real MFA DTO confirms disabled and available
+{"event":"http.completed","request_id":"7c9aec1f-513b-402e-8574-a9dd32b61d9e","method":"GET","route":"/dorsey/projects/:id","status":200,"duration_ms":6.23}
+{"event":"http.completed","request_id":"1235f608-7d73-4a36-a108-dff222f556e4","method":"GET","route":"/dorsey/projects/:id","status":200,"duration_ms":5.7}
+PASS owner read/update and professional read-only grants remain independent
+{"event":"http.completed","request_id":"cf58abb6-8ac2-4737-b752-746356b97e00","method":"PATCH","route":"/dorsey/projects/:id","status":200,"duration_ms":29.94}
+{"event":"http.completed","request_id":"aab60a3b-6417-4db0-b2d0-ddbbf14eda48","method":"PATCH","route":"/dorsey/projects/:id","status":200,"duration_ms":4.1}
+{"event":"http.completed","request_id":"61612ab8-e523-49d2-b218-1a238f341b23","method":"GET","route":"/dorsey/projects/:id","status":200,"duration_ms":3.11}
+PASS two native partial PATCH responses restore the same canonical project and metadata
+PASS isolated local HTTP only; Atlas, DOM, human acceptance, production and deployment NOT TESTED

@@ -1,0 +1,199 @@
+{
+  "schema": "dorsey-protected-preview-plan-1",
+  "prepared_on": "2026-12-02",
+  "target": "preview",
+  "runtime_environment": "staging",
+  "real_user_data": false,
+  "production_changes": false,
+  "alias_changes": false,
+  "publish_to_github": false,
+  "deployment_authorized": false,
+  "secret_values_in_plan": false,
+  "source": {
+    "baseline_commit": "fc0a0b544a5dfeea84c831ed0dc69b465a717405",
+    "candidate_commit": "9c0d1a60ab613678baab5641898100a64cb85142"
+  },
+  "projects": {
+    "api": {
+      "id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+      "name": "backstage-staging-api",
+      "target": "preview",
+      "protection_required": "vercel_auth_all_deployments",
+      "live_metadata_status": "NOT TESTED"
+    },
+    "web": {
+      "id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+      "name": "backstage-staging-web",
+      "target": "preview",
+      "protection_required": "vercel_auth_all_deployments",
+      "live_metadata_status": "NOT TESTED"
+    }
+  },
+  "environment_keys": {
+    "api": [
+      "MONGODB_URI",
+      "MONGODB_DB",
+      "MONGODB_SPATIAL_DB",
+      "BACKSTAGE_RUNTIME_ENV",
+      "BACKSTAGE_STAGING_TARGET_SHA256",
+      "BACKSTAGE_PRODUCTION_TARGET_SHA256",
+      "JWT_SECRET",
+      "JWT_ISSUER",
+      "HEBRA_ACTIVE_KEY_ID",
+      "HEBRA_ENCRYPTION_KEYS",
+      "SOI_SCIENCE_RPC_SECRET",
+      "SOI_SCIENCE_RPC_URL",
+      "SPATIAL_STORE",
+      "BACKSTAGE_DATA_STORE"
+    ],
+    "web": [
+      "BACKEND_URL",
+      "BACKEND_PROTECTION_BYPASS"
+    ]
+  },
+  "packages": {
+    "api": {
+      "directory": ".vercel/soi-api-1796231637527",
+      "manifest_sha256": "ddb49f872d276748bb7ab4d7b176f1cf03ccb9c6d3d4c3df60d7174d528413e2"
+    },
+    "web": {
+      "directory": ".vercel/soi-web-1796231637550",
+      "manifest_sha256": "59fbcd7d705b57c3928f80cfec84d6a7ba503fb6c8352b70785f2fb529ec5da0"
+    }
+  },
+  "criteria": [
+    {
+      "id": "atlas_connection",
+      "status": "PASS",
+      "evidence": {
+        "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+        "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+        "kind": "live_atlas_test",
+        "automated": true,
+        "fixture": false
+      }
+    },
+    {
+      "id": "least_privilege",
+      "status": "PASS",
+      "evidence": {
+        "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/control-plane-attestation.json",
+        "sha256": "e1ff5f62ae0a343034bdfc395d6ff46255a5b6c8d23612472a1d0d16e96c90f7",
+        "kind": "live_atlas_test",
+        "automated": true,
+        "fixture": false
+      }
+    },
+    {
+      "id": "encryption",
+      "status": "PASS",
+      "evidence": {
+        "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+        "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+        "kind": "live_atlas_test",
+        "automated": true,
+        "fixture": false
+      }
+    },
+    {
+      "id": "persistence",
+      "status": "PASS",
+      "evidence": {
+        "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+        "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+        "kind": "live_atlas_test",
+        "automated": true,
+        "fixture": false
+      }
+    },
+    {
+      "id": "expiry",
+      "status": "PASS",
+      "evidence": {
+        "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+        "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+        "kind": "live_atlas_test",
+        "automated": true,
+        "fixture": false
+      }
+    },
+    {
+      "id": "concurrency",
+      "status": "PASS",
+      "evidence": {
+        "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+        "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+        "kind": "live_atlas_test",
+        "automated": true,
+        "fixture": false
+      }
+    },
+    {
+      "id": "revocation",
+      "status": "PASS",
+      "evidence": {
+        "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+        "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+        "kind": "live_atlas_test",
+        "automated": true,
+        "fixture": false
+      }
+    },
+    {
+      "id": "tenant_isolation",
+      "status": "PASS",
+      "evidence": {
+        "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+        "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+        "kind": "live_atlas_test",
+        "automated": true,
+        "fixture": false
+      }
+    },
+    {
+      "id": "security_findings",
+      "status": "PASS",
+      "evidence": {
+        "path": "docs/dorsey/2026-12-02-certification/evidence/preview-security-index.json",
+        "sha256": "b4a8d2d96d16643e8e68000e11a9b185c3c2bb7ccc239e784f3e949da85f76db",
+        "kind": "known_security_validation",
+        "automated": true
+      }
+    },
+    {
+      "id": "functional_regression",
+      "status": "PASS",
+      "evidence": {
+        "path": "docs/dorsey/2026-12-02-certification/evidence/preview-regression-index.json",
+        "sha256": "81a43c8d6ee357c6e1591c769ee9bf633f35099381431327a0b2d7cecda16c45",
+        "kind": "automated_regression",
+        "automated": true
+      }
+    },
+    {
+      "id": "human_desktop",
+      "status": "NOT TESTED",
+      "evidence": null
+    },
+    {
+      "id": "human_physical_mobile",
+      "status": "NOT TESTED",
+      "evidence": null
+    },
+    {
+      "id": "preview_protection",
+      "status": "NOT TESTED",
+      "evidence": null
+    },
+    {
+      "id": "preview_environment_isolation",
+      "status": "NOT TESTED",
+      "evidence": null
+    },
+    {
+      "id": "rollback_plan",
+      "status": "NOT TESTED",
+      "evidence": null
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "started_at": "2026-12-02T15:37:03.760Z",
+  "status": "BLOCKED",
+  "project_is_authorized_staging": true,
+  "secrets_disclosed": false,
+  "existing_users_modified": false,
+  "network_managed_by_separate_authorized_script": true,
+  "minimum_privilege_verified": true,
+  "user_autoexpires": true,
+  "exclusive_database": true,
+  "failure": {
+    "stage": "execute_real_tests",
+    "code": "ATLAS_DATA_OPERATION_REJECTED",
+    "category": "MongoServerError",
+    "numeric_code": 8000
+  },
+  "temporary_user_cleanup": {
+    "status": "PASS",
+    "only_owned_user_removed": true
+  },
+  "finished_at": "2026-12-02T15:37:51.435Z"
+}

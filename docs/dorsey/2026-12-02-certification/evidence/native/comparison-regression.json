@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-02T15:41:35.027Z",
+  "mode": "built_UI_isolated_API_fixtures_no_live_data",
+  "checks": [
+    "existing_candidate_dialog_accessible_Análisis territorial",
+    "existing_candidate_dialog_accessible_Criterios configurables",
+    "legacy_configurable_ranks_both_asset_origins_and_saves",
+    "legacy_saved_comparison_reopens",
+    "three_modes_share_explorer_and_preserve_legacy_access"
+  ],
+  "runtime_errors": [],
+  "production_modified": false,
+  "deployed": false
+}

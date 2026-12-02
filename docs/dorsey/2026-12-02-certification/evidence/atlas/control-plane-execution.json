@@ -1,0 +1,32 @@
+{
+  "started_at": "2026-12-02T17:10:42.468Z",
+  "status": "PASS",
+  "project_is_authorized_staging": true,
+  "secrets_disclosed": false,
+  "existing_users_modified": false,
+  "network_managed_by_separate_authorized_script": true,
+  "minimum_privilege_verified": true,
+  "user_autoexpires": true,
+  "exclusive_database": true,
+  "authentication_attempts": 2,
+  "last_authentication_failure": {
+    "phase": "connect",
+    "numeric_code": 8000,
+    "bad_authentication": true,
+    "authorization_denied": false,
+    "user_inactive": false,
+    "ip_restriction": false,
+    "diagnostic_dictionary": [
+      "auth",
+      "authentication"
+    ],
+    "code_name": "AtlasError"
+  },
+  "application_checks": 25,
+  "namespace_cleanup": "PASS",
+  "temporary_user_cleanup": {
+    "status": "PASS",
+    "only_owned_user_removed": true
+  },
+  "finished_at": "2026-12-02T17:14:15.123Z"
+}

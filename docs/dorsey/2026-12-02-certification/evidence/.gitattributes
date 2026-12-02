@@ -1,0 +1,2 @@
+# Preserve console transcripts exactly; other file checks remain enabled.
+*.txt -whitespace

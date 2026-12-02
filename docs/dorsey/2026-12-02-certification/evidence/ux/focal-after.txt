@@ -1,0 +1,14 @@
+✔ the project and retail-zone forms expose persistent associated names for every field in their real rendered markup (17.628ms)
+✔ the native zone view is read-only without editing authority and does not offer a creation form (2.3403ms)
+✔ real zone action components distinguish viewer, analyst and admin instead of offering rejected actions (1.3436ms)
+✔ the actual sessions reader rejects failed or incomplete responses instead of presenting an empty successful result (36.9841ms)
+✔ the actual MFA reader preserves false and unavailable states and rejects an unknown or failed protection result (1.8213ms)
+✔ account readers propagate cancellation to the owner rather than rewriting it as successful data (0.798ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 470.6048

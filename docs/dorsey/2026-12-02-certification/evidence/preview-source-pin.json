@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-02T17:19:49.451Z",
+  "status": "PASS",
+  "candidate_commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+  "git_HEAD_matches_candidate": true,
+  "tracked_snapshot_input_roots_clean": true,
+  "untracked_snapshot_input_files": 0,
+  "input_roots": [
+    "backend",
+    "frontend",
+    "shared",
+    "bsie",
+    "sanitary",
+    "deployment"
+  ],
+  "package_manifests": {
+    "api": {
+      "directory": ".vercel/soi-api-1796231637527",
+      "manifest_sha256": "ddb49f872d276748bb7ab4d7b176f1cf03ccb9c6d3d4c3df60d7174d528413e2"
+    },
+    "web": {
+      "directory": ".vercel/soi-web-1796231637550",
+      "manifest_sha256": "59fbcd7d705b57c3928f80cfec84d6a7ba503fb6c8352b70785f2fb529ec5da0"
+    }
+  },
+  "local_commit_only": true,
+  "pushed": false,
+  "deployed": false
+}

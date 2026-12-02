@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-02T15:35:30.116Z",
+  "mode": "anonymous_transport_handshake_only",
+  "application_reads": 0,
+  "application_writes": 0,
+  "network_changes": 0,
+  "secrets_disclosed": false,
+  "tls_enabled": true,
+  "invalid_certificates_allowed": false,
+  "invalid_hostnames_allowed": false,
+  "replica_set_observed": true,
+  "status": "PASS"
+}

@@ -1,3 +1,11 @@
+# DORSEY: validaci?n t?cnica con Atlas de pruebas ? 2 de diciembre de 2026
+
+C?digo local `9c0d1a6`, sobre la rama `feature/dorsey-20261115`. Pasaron **630 pruebas backend, 100 frontend, 65 comprobaciones nativas de navegador, 15 DORSEY y 25 verificaciones reales en Atlas**; una integraci?n externa opcional omitida. Build correcto y auditor?as completas de dependencias sin avisos conocidos. Se comprobaron cifrado, reinicio, TTL, concurrencia, revocaci?n, aislamiento y auditor?a. Registros sint?ticos, usuarios temporales y regla de red propia retirados.
+
+**Candidato a Preview: BLOCKED.** Faltan aceptaci?n humana independiente en escritorio y m?vil f?sico, custodia de claves alojadas y protecci?n/configuraci?n actual del proveedor. Paquetes API/web preparados localmente; no se despleg?, fusion? ni public?. Producci?n y checkout original conservados. [Informe, matriz, evidencias y pendientes](../dorsey/2026-12-02-certification/REPORT.md). Los apartados siguientes son hist?ricos.
+
+---
+
 # DORSEY: integración validada localmente · 29 de noviembre de 2026
 
 Rama local `feature/dorsey-20261115`: composición matemática, autorización contextual vigente, estado Hebra, ciclo de vida, precarga estática y renderer sobre los servicios y componentes existentes. Se comprobaron Feed sin organización, proyectos externos, borradores, revocación e invitaciones nativas sin duplicar identidad. **608 pruebas backend aprobadas, 94 frontend, 65 comprobaciones de interfaz nativa y 12 recorridos DORSEY; compilación correcta.** Una integración externa optativa quedó omitida.

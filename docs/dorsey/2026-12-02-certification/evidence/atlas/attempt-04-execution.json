@@ -1,0 +1,123 @@
+{
+  "started_at": "2026-12-02T16:42:11.245Z",
+  "mode": "execute",
+  "status": "BLOCKED",
+  "checks": [
+    {
+      "name": "TLS_and_verified_Atlas_test_target",
+      "status": "PASS",
+      "evidence": {
+        "tls_required": true,
+        "invalid_certificates_rejected": true,
+        "invalid_hostnames_rejected": true,
+        "authenticated_command_succeeded": true,
+        "transactional_topology": true
+      }
+    },
+    {
+      "name": "fresh_exclusive_namespace",
+      "status": "PASS",
+      "evidence": {
+        "existing_collections": 0,
+        "connection_bound_to_verified_database_and_user": true
+      }
+    },
+    {
+      "name": "native_schema_and_additive_indexes",
+      "status": "PASS",
+      "evidence": {
+        "schema_version": 2,
+        "collections": 14,
+        "indexes": 26,
+        "destructive_migration": false
+      }
+    },
+    {
+      "name": "native_synthetic_identity_creation",
+      "status": "PASS",
+      "evidence": {
+        "identities": 3,
+        "organizations": 2,
+        "personal_memberships": 0,
+        "native_sessions": true
+      }
+    },
+    {
+      "name": "HTTP_personal_Feed_encrypted_persistence_and_isolation",
+      "status": "PASS",
+      "evidence": {
+        "private_post_persisted": true,
+        "owner_comment_recovered": true,
+        "foreign_read_excluded": true,
+        "foreign_comment_rejected": true,
+        "plaintext_absent_in_storage": true
+      }
+    },
+    {
+      "name": "HTTP_canonical_persistence_and_cross_organization_rejection",
+      "status": "PASS",
+      "evidence": {
+        "persisted_revision": 2,
+        "foreign_world_rejected": true,
+        "foreign_organization_rejected": true,
+        "foreign_project_rejected": true,
+        "role_injection_rejected": true
+      }
+    },
+    {
+      "name": "application_ciphertext_and_AAD_integrity",
+      "status": "PASS",
+      "evidence": {
+        "algorithm": "AES-256-GCM",
+        "plaintext_absent_in_stored_world": true,
+        "changed_identity_binding_rejected": true,
+        "provider_disk_encryption_certified": false
+      }
+    },
+    {
+      "name": "independent_process_restart_persistence",
+      "status": "PASS",
+      "evidence": {
+        "new_process": true,
+        "new_Mongo_connection": true,
+        "original_encrypted_state_recovered": true
+      }
+    }
+  ],
+  "deployment": false,
+  "production_modified": false,
+  "memory_database_used": false,
+  "custody": {
+    "application_keys": "ephemeral_synthetic_test_keys_in_process_memory_only",
+    "original_environment_keys_certified": false
+  },
+  "provider_at_rest_encryption": {
+    "status": "NOT TESTED"
+  },
+  "human_desktop": {
+    "status": "NOT TESTED"
+  },
+  "physical_mobile": {
+    "status": "NOT TESTED"
+  },
+  "Preview_protection": {
+    "status": "NOT TESTED"
+  },
+  "target": {
+    "host_sha256": "1209941be8d9cf422038bf885d5c6ec7845e3929b4b166cdf9f0f82f739bec00",
+    "database_sha256": "350bb58f07332b7cf7e4aafb208190e9214e3c34cd89c95ff6be3ad5da085af8",
+    "database_user_sha256": "81515d3a549e17d65e613cbd0b96e6596fab745cde175db94c7540bfe403b8aa",
+    "control_plane_attestation_fresh": true,
+    "disposable_namespace": true
+  },
+  "run_id": "dorsey-cert-20261202-be4379e3cab1",
+  "failure": {
+    "stage": "persistence_and_isolation",
+    "code": "ERR_ASSERTION"
+  },
+  "cleanup": {
+    "status": "BLOCKED",
+    "code": "VERIFICATION_OPERATION_FAILED"
+  },
+  "finished_at": "2026-12-02T16:43:32.866Z"
+}

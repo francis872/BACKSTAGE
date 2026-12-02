@@ -1,0 +1,10 @@
+{
+  "version": "7.18.7",
+  "dependencies": {
+    "react-router": "7.18.7"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dist.integrity": "sha512-EBWBKV1TjvScebAIvidowN0Bfh9Bg7p54IDBRVJkFXz0wBKTBblDNLxUvCewx/GdzTiC7VWV/MOjWqsLWEMygA=="
+}

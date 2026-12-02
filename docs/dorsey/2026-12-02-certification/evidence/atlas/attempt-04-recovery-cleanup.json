@@ -1,0 +1,16 @@
+{
+  "started_at": "2026-12-02T17:08:32.750Z",
+  "status": "PASS",
+  "secrets_disclosed": false,
+  "production_modified": false,
+  "collections_removed": 14,
+  "namespace_cleanup": {
+    "status": "PASS",
+    "sentinel_checked": true,
+    "empty_verified": true,
+    "dropDatabase_used": false
+  },
+  "recovery_user_removed": true,
+  "original_test_user_removed": true,
+  "finished_at": "2026-12-02T17:08:56.706Z"
+}

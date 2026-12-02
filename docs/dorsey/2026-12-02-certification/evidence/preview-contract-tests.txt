@@ -1,0 +1,18 @@
+✔ [Dorsey Preview/offline] plan keeps candidate blocked when Atlas, human acceptance, source pin or protection are unverified (2.1292ms)
+✔ [Dorsey Preview/offline] protected staging scope cannot become production, public, aliased, or a browser-secret manifest (3.9177ms)
+✔ [Dorsey Preview/offline] screenshots or isolated Mongo fixtures cannot satisfy physical-human or live-Atlas gates (225.2852ms)
+✔ [Dorsey Preview/package] current hashed UI, identity invitation, proxy and map sources are retained in a complete unlinked manifest (216.3121ms)
+✔ [Dorsey Preview/package] fixture/harness inclusion, unmanifested env, linked project and stale source bytes are rejected (189.6626ms)
+✔ [Dorsey Preview/offline] skipping package verification never promotes a metadata-only plan (0.3767ms)
+✔ [Dorsey Preview/package] changing current transitive lock resolution or noncritical runtime source invalidates an earlier snapshot (142.3474ms)
+✔ [Dorsey Preview/CLI] deployment flags and paths outside documentation are rejected before reading private files (2.5985ms)
+✔ [Dorsey Preview/web preparer] the actual copy script excludes browser harnesses while retaining current UI, proxy and shared sources (547.1964ms)
+✔ [Dorsey Preview/API preparer] the actual copy script excludes Python suites and retains native API and science runtime (983.7661ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2489.7417

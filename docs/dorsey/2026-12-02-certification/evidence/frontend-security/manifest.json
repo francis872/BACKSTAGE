@@ -1,0 +1,44 @@
+{
+  "checked_at": "2026-12-02T17:09:56.659Z",
+  "frontend_only": true,
+  "encoding": "UTF-8 without BOM",
+  "audit_after_exit": 0,
+  "tests_after_exit": 0,
+  "files": [
+    {
+      "file": "audit-after.json",
+      "bytes": 386,
+      "sha256": "3734a39e3db7bce3370dfc6bcfc7fd2a35b435e39d185b2dad0600bcfb671e80"
+    },
+    {
+      "file": "audit-before.json",
+      "bytes": 2824,
+      "sha256": "6fdd5d524498b8f55abb73b1eda28c2a419bfb91bf34965919eeda6e8f876b32"
+    },
+    {
+      "file": "install.txt",
+      "bytes": 28,
+      "sha256": "c9f2c54ac115d4ef2a38139d977285e14b0785a00e42f09863e5b995b2baf0fb"
+    },
+    {
+      "file": "lock-scope.json",
+      "bytes": 477,
+      "sha256": "67de1ef4632d76306df2ee5e4850bcb7589c8b6b27128baa9a24e3f459b950df"
+    },
+    {
+      "file": "registry-react-router-dom.json",
+      "bytes": 252,
+      "sha256": "e052a8d0b0991975046b1490d9bbe17f3736d99eaec2991973b26275e0b49df3"
+    },
+    {
+      "file": "restore-unrelated-transitive.txt",
+      "bytes": 27,
+      "sha256": "1e15dfaef5bd90a549275a5b6a05973fd59db782ab05554bb1b9949a6e279db1"
+    },
+    {
+      "file": "tests-after.txt",
+      "bytes": 15279,
+      "sha256": "9de93d2938f8e8b24ca1a83240ed56377881a9c3b31467daa7edc2325383e2c9"
+    }
+  ]
+}

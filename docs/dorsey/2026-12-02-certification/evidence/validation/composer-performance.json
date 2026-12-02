@@ -1,0 +1,15 @@
+{
+  "measured_at": "2026-12-02T16:41:25.064Z",
+  "engine": "actual_dorsey_composer_and_manifest_validator",
+  "input": "explicit_authorized_synthetic_decision_fixture_no_private_records",
+  "iterations": 200,
+  "p50_ms": 1.704,
+  "p95_ms": 3.22,
+  "maximum_ms": 3.911,
+  "process_heap_delta_bytes": 1351824,
+  "deterministic_ids": true,
+  "database_access": false,
+  "network_access": false,
+  "browser_component_memory_measured": false,
+  "production_load_or_capacity_certified": false
+}

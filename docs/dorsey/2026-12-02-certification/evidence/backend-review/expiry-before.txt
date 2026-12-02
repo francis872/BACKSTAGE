@@ -1,0 +1,38 @@
+✖ [Dorsey expiry boundary] expiry between metadata authorization and encrypted state read is unavailable, never an internal error (40.5408ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 227.6842
+
+✖ failing tests:
+
+test at backend\domain\dorseyWorld.test.js:80:1
+✖ [Dorsey expiry boundary] expiry between metadata authorization and encrypted state read is unavailable, never an internal error (40.5408ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + Comparison {}
+  - Comparison {
+  -   statusCode: 404
+  - }
+  
+      at async TestContext.<anonymous> (C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\backend\domain\dorseyWorld.test.js:95:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: Cannot read properties of null (reading 'value')
+        at Object.getWorld (C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\backend\services\dorseyWorld.service.js:131:51)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\backend\domain\dorseyWorld.test.js:95:3)
+        at async Test.run (node:internal/test_runner/test:1113:7)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3),
+    expected: { statusCode: 404 },
+    operator: 'rejects',
+    diff: 'simple'
+  }

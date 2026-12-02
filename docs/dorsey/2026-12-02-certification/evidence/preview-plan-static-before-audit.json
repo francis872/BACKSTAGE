@@ -1,0 +1,102 @@
+{
+  "checked_at": "2026-12-02T15:41:01.366Z",
+  "contract_status": "PASS",
+  "candidate_status": "BLOCKED",
+  "candidate_for_preview": false,
+  "deployment_authorized": false,
+  "provider_protection_verified": false,
+  "environment_values_verified": false,
+  "packages": [
+    {
+      "type": "api",
+      "status": "PASS",
+      "files_verified": 359,
+      "manifest_sha256": "271d1a4269d42c8fe1a2f842ab75f266c39a98ed5ca4af7967b53c2c0b7e829f",
+      "unlinked": true,
+      "private_env_and_test_harnesses_excluded": true
+    },
+    {
+      "type": "web",
+      "status": "PASS",
+      "files_verified": 210,
+      "manifest_sha256": "89c91c9676fef3190cbd31d74f97bcbd2e6d9202824ad125dad6b2ef7f9a3c84",
+      "unlinked": true,
+      "private_env_and_test_harnesses_excluded": true
+    }
+  ],
+  "blockers": [
+    {
+      "id": "atlas_connection",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "least_privilege",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "encryption",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "persistence",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "expiry",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "concurrency",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "revocation",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "tenant_isolation",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "security_findings",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "functional_regression",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "human_desktop",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "human_physical_mobile",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "preview_protection",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "preview_environment_isolation",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "rollback_plan",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "provider_api_metadata",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "provider_web_metadata",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "candidate_source_commit",
+      "status": "BLOCKED"
+    }
+  ],
+  "no_network_or_external_state_access": true
+}

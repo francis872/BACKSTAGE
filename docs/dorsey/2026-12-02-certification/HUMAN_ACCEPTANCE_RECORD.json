@@ -1,0 +1,46 @@
+{
+  "schema": "dorsey-human-acceptance-record-1",
+  "prepared_on": "2026-12-02",
+  "timezone": "America/Bogota",
+  "source_commit": null,
+  "test_target_fingerprint": null,
+  "contains_credentials_or_personal_identifiers": false,
+  "desktop": {
+    "status": "NOT TESTED",
+    "participant_alias": null,
+    "observer_alias": null,
+    "browser_and_version": null,
+    "operating_system": null,
+    "started_at": null,
+    "finished_at": null,
+    "assistance_given": null,
+    "tasks": [
+      { "id": "H1", "status": "NOT TESTED", "duration_seconds": null, "assistance_requests": null, "verified_effect": null, "evidence": [] },
+      { "id": "H2", "status": "NOT TESTED", "duration_seconds": null, "assistance_requests": null, "verified_effect": null, "evidence": [] },
+      { "id": "H3", "status": "NOT TESTED", "duration_seconds": null, "assistance_requests": null, "verified_effect": null, "evidence": [] },
+      { "id": "H4", "status": "NOT TESTED", "duration_seconds": null, "assistance_requests": null, "verified_effect": null, "evidence": [] },
+      { "id": "H5", "status": "NOT TESTED", "duration_seconds": null, "assistance_requests": null, "verified_effect": null, "evidence": [] },
+      { "id": "H6", "status": "NOT TESTED", "duration_seconds": null, "assistance_requests": null, "verified_effect": null, "evidence": [] }
+    ]
+  },
+  "physical_mobile": {
+    "status": "NOT TESTED",
+    "participant_alias": null,
+    "observer_alias": null,
+    "physical_device_observed": false,
+    "device_model": null,
+    "browser_and_version": null,
+    "operating_system": null,
+    "started_at": null,
+    "finished_at": null,
+    "assistance_given": null,
+    "tasks": [
+      { "id": "H1", "status": "NOT TESTED", "duration_seconds": null, "assistance_requests": null, "verified_effect": null, "evidence": [] },
+      { "id": "H2", "status": "NOT TESTED", "duration_seconds": null, "assistance_requests": null, "verified_effect": null, "evidence": [] },
+      { "id": "H3", "status": "NOT TESTED", "duration_seconds": null, "assistance_requests": null, "verified_effect": null, "evidence": [] },
+      { "id": "H4", "status": "NOT TESTED", "duration_seconds": null, "assistance_requests": null, "verified_effect": null, "evidence": [] },
+      { "id": "H5", "status": "NOT TESTED", "duration_seconds": null, "assistance_requests": null, "verified_effect": null, "evidence": [] },
+      { "id": "H6", "status": "NOT TESTED", "duration_seconds": null, "assistance_requests": null, "verified_effect": null, "evidence": [] }
+    ]
+  }
+}

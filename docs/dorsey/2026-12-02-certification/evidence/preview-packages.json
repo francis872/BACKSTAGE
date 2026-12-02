@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-12-02T17:22:13.238Z",
+  "status": "PASS",
+  "scope": "local_unlinked_only",
+  "source_baseline": "fc0a0b544a5dfeea84c831ed0dc69b465a717405",
+  "candidate_commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+  "deployed": false,
+  "provider_accessed": false,
+  "previous_package_evidence": "preview-packages-before-audit.json",
+  "packages": [
+    {
+      "type": "api",
+      "status": "PASS",
+      "files_verified": 359,
+      "manifest_sha256": "ddb49f872d276748bb7ab4d7b176f1cf03ccb9c6d3d4c3df60d7174d528413e2",
+      "unlinked": true,
+      "private_env_and_test_harnesses_excluded": true,
+      "directory": ".vercel/soi-api-1796231637527"
+    },
+    {
+      "type": "web",
+      "status": "PASS",
+      "files_verified": 210,
+      "manifest_sha256": "59fbcd7d705b57c3928f80cfec84d6a7ba503fb6c8352b70785f2fb529ec5da0",
+      "unlinked": true,
+      "private_env_and_test_harnesses_excluded": true,
+      "directory": ".vercel/soi-web-1796231637550"
+    }
+  ]
+}

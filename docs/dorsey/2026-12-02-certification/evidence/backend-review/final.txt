@@ -1,0 +1,37 @@
+✔ [Dorsey/native identity] personal registration creates one identity, no organization or membership, and preserves explicit personal context after memberships exist (32.2293ms)
+✔ [Dorsey/policy] the executable boolean formula denies each failed term and profession never supplies a grant (0.727ms)
+✔ [Dorsey transaction session] concrete project decisions never overlap database operations on the same session (22.5588ms)
+✔ [Dorsey/live authorization with isolated Mongo] external read grant addresses the same canonical project only, and read/edit/revoke remain separate (21.1135ms)
+✔ [Dorsey/authorization] explicit denials dominate organization access; expiry and session revocation invalidate decisions from current storage (14.7595ms)
+✔ [Dorsey/transaction barrier] saving own authorized state serializes access without changing policy versions or creating memberships (7.466ms)
+✔ [Dorsey/personal Feed] native users publish encrypted private/public content without memberships; private organization posts and private personal posts remain separate (24.8705ms)
+✔ [Dorsey/personal Feed] visibility tampering fails integrity and missing protection rolls back the attempted publication (9.6091ms)
+✔ [Dorsey/HTTP native Feed] account without organization reaches its Feed, cannot forge organizational context, and revoked native sessions are rejected (379.8773ms)
+✔ [Dorsey/HTTP native identity] register and login support Feed-only users and explicit personal switching preserves one identity (308.8572ms)
+✔ [Dorsey/legacy project HTTP] explicit denials also block native project links and remove list/Feed project references (18.3166ms)
+✔ [Dorsey actual HTTP/isolated Mongo] declarative reads, intentional lifecycle, CAS drafts and stale sessions use the real router and services (255.0502ms)
+✔ [Dorsey actual HTTP/isolated Mongo] caller role, foreign context and optional edit cannot bypass server permissions (46.8007ms)
+✔ [Dorsey telemetry privacy] resolver and preparation cause no audit writes, while mutations omit both drafts and query text (27.0509ms)
+✔ [Dorsey geography HTTP/isolated Mongo] public search revalidates personal and granted project contexts without writes or organizational lists (31.9129ms)
+✔ [Dorsey geography HTTP] provider and transport failures expose only the public geocoder diagnostic catalog (16.8203ms)
+✔ [Dorsey certification contract] plan is offline and does not claim Atlas acceptance (1.2228ms)
+✔ [Dorsey certification contract] missing ownership inputs are rejected before any database access (3.4601ms)
+✔ [Dorsey certification contract] an isolated memory adapter cannot certify transaction behavior (0.6212ms)
+✔ [Dorsey lifecycle] legal preparation, intentional activation, suspension and recovery are distinct; prediction cannot become activation (2.1094ms)
+✔ [Dorsey contracts] declared profiles cannot carry roles or credentials; drafts are bounded and map zero coordinates survive (2.482ms)
+✔ [Dorsey integration/isolated Mongo] resolver and preload perform no writes and profession alters relevance without expanding authority (68.6677ms)
+✔ [Dorsey integration/isolated Mongo] encrypted CAS state survives a recreated service, suspension and intentional recovery; retries are idempotent (63.3202ms)
+✔ [Dorsey expiry boundary] expiry between metadata authorization and encrypted state read is unavailable, never an internal error (10.9403ms)
+✔ [Dorsey integration/isolated Mongo] same project is shared by explicit read grant without membership, editing and direct recovery are denied after revocation (25.1166ms)
+✔ [Dorsey integration/isolated Mongo] optional editing uses the canonical project with CAS and current authorization; stale sessions never recover cached manifests (19.7961ms)
+✔ [Dorsey persistence/isolated Mongo] missing encryption or database failures never become a successful memory fallback (12.7078ms)
+✔ [Dorsey command separation] a save retry cannot impersonate suspension with the same key and body (28.6705ms)
+✔ [Dorsey grant retention] revoked and expired history remains intact without blocking a fresh bounded grant (6.8861ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1148.1222

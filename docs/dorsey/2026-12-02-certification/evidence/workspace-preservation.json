@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-02T17:20:35.790Z",
+  "branch": "feature/dorsey-20261115",
+  "code_commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+  "original": {
+    "head": "ce18b6d7b79867d940e1689d61755446acbf974c",
+    "branch": "recovery/backstage-2-audit-20261021",
+    "dirty_grouped": 505,
+    "dirty_expanded": 1425
+  },
+  "deployment": false,
+  "push": false,
+  "merge": false
+}

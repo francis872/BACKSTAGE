@@ -1,0 +1,13 @@
+✔ [Atlas verifier safety/offline] default CLI is a plan even with private environment material (460.3418ms)
+✔ [Atlas verifier safety/offline] modes and missing values cannot accidentally execute (5.4137ms)
+✔ [Atlas verifier safety/offline] exact disposable namespace, TLS and attested host/user/database are mandatory (6.5584ms)
+✔ [Atlas verifier safety/offline] stale or incomplete administrative evidence blocks before connection (2.0464ms)
+✔ [Atlas verifier cleanup/offline] refuses shared namespaces, missing ownership and unexpected collections (0.9679ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1164.3949

@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-02T16:42:02.283Z",
+  "status": "PASS",
+  "target": {
+    "project_is_authorized_staging": true,
+    "cluster_matches_configured_connection": true,
+    "database_name_is_test": true,
+    "minimum_privilege_verified": true,
+    "no_unrestricted_network": true,
+    "host_sha256": "1209941be8d9cf422038bf885d5c6ec7845e3929b4b166cdf9f0f82f739bec00",
+    "database_sha256": "350bb58f07332b7cf7e4aafb208190e9214e3c34cd89c95ff6be3ad5da085af8",
+    "database_user_sha256": "81515d3a549e17d65e613cbd0b96e6596fab745cde175db94c7540bfe403b8aa"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-12-02T17:22:13.238Z",
+  "status": "PASS",
+  "source_commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+  "scope": "Known dependency advisories and automated authentication, authorization and integration regression only",
+  "evidence": [
+    {
+      "path": "docs/dorsey/2026-12-02-certification/evidence/backend-security/audit-after.json",
+      "sha256": "fa9a8a5622f026ba226454e51890c0053ec1d1cedfeb53ebad453c2cd1c09f24",
+      "observed": {
+        "complete_audit": true,
+        "known_vulnerabilities": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-certification/evidence/frontend-security/audit-after.json",
+      "sha256": "3734a39e3db7bce3370dfc6bcfc7fd2a35b435e39d185b2dad0600bcfb671e80",
+      "observed": {
+        "complete_audit": true,
+        "known_vulnerabilities": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-certification/evidence/validation/backend-regression.txt",
+      "sha256": "a411a591cd3092c79f1ef32e8e139f64860dfb1660df34148bd897673fc4e6f8",
+      "observed": {
+        "tests": 631,
+        "pass": 630,
+        "fail": 0,
+        "skipped": 1
+      }
+    }
+  ],
+  "external_penetration_test_performed": false,
+  "unknown_vulnerabilities_certified": false,
+  "hosted_secret_custody_certified": false
+}

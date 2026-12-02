@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-12-02T17:08:26.167Z",
+  "scope": "offline_historical_packages",
+  "production_changes": false,
+  "packages": [
+    {
+      "type": "api",
+      "old_snapshot_rejected": true,
+      "eligible_for_final_candidate": false,
+      "reason": "Prior source snapshot no longer satisfies current-source integrity validation."
+    },
+    {
+      "type": "web",
+      "old_snapshot_rejected": true,
+      "eligible_for_final_candidate": false,
+      "reason": "Prior source snapshot no longer satisfies current-source integrity validation."
+    }
+  ]
+}

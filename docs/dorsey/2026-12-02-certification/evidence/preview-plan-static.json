@@ -1,0 +1,58 @@
+{
+  "checked_at": "2026-12-02T17:22:13.238Z",
+  "contract_status": "PASS",
+  "candidate_status": "BLOCKED",
+  "candidate_for_preview": false,
+  "deployment_authorized": false,
+  "provider_protection_verified": false,
+  "environment_values_verified": false,
+  "packages": [
+    {
+      "type": "api",
+      "status": "PASS",
+      "files_verified": 359,
+      "manifest_sha256": "ddb49f872d276748bb7ab4d7b176f1cf03ccb9c6d3d4c3df60d7174d528413e2",
+      "unlinked": true,
+      "private_env_and_test_harnesses_excluded": true
+    },
+    {
+      "type": "web",
+      "status": "PASS",
+      "files_verified": 210,
+      "manifest_sha256": "59fbcd7d705b57c3928f80cfec84d6a7ba503fb6c8352b70785f2fb529ec5da0",
+      "unlinked": true,
+      "private_env_and_test_harnesses_excluded": true
+    }
+  ],
+  "blockers": [
+    {
+      "id": "human_desktop",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "human_physical_mobile",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "preview_protection",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "preview_environment_isolation",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "rollback_plan",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "provider_api_metadata",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "provider_web_metadata",
+      "status": "NOT TESTED"
+    }
+  ],
+  "no_network_or_external_state_access": true
+}

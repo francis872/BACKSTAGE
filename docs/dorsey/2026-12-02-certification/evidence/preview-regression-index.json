@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-02T17:22:13.238Z",
+  "status": "PASS",
+  "source_commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+  "scope": "Automated unit, integration and browser regression with explicitly controlled synthetic records and fixture-based native browser cases",
+  "evidence": [
+    {
+      "path": "docs/dorsey/2026-12-02-certification/evidence/validation/backend-regression.txt",
+      "sha256": "a411a591cd3092c79f1ef32e8e139f64860dfb1660df34148bd897673fc4e6f8",
+      "observed": {
+        "tests": 631,
+        "pass": 630,
+        "fail": 0,
+        "skipped": 1
+      }
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-certification/evidence/frontend-security/tests-after.txt",
+      "sha256": "9de93d2938f8e8b24ca1a83240ed56377881a9c3b31467daa7edc2325383e2c9",
+      "observed": {
+        "tests": 100,
+        "pass": 100,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-certification/evidence/browser-final/dorsey-browser.json",
+      "sha256": "1476341162e1186f57bb50603b2b6c77cb0c16cfc292e68050431c78c2bcb500",
+      "observed": {
+        "checks": 15,
+        "runtime_errors": 0
+      }
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-certification/evidence/native-final/origin-browser.json",
+      "sha256": "24649bd3b47ffcaf26dce935b9bd521bcc27d2193bc24fb0e8e87e6902b7c941",
+      "observed": {
+        "checks": 21,
+        "runtime_errors": 0
+      }
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-certification/evidence/native-final/identity-continuity-browser.json",
+      "sha256": "9017db4f9ce0497a5c335addc28748af41a7e4fa10577c66d0d3fec4c7c842e7",
+      "observed": {
+        "checks": 7,
+        "runtime_errors": 0
+      }
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-certification/evidence/native-final/account-security-browser.json",
+      "sha256": "d4bf4467682a03a00fade9f23aa16be663c8ac0064e45c5a298cbcee2c2a43ad",
+      "observed": {
+        "checks": 13,
+        "runtime_errors": 0
+      }
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-certification/evidence/native-final/comparison-regression.json",
+      "sha256": "734da3b5ff79213f896699ef2e11f164b6e96debbecf85cb657ea02a2fafbc9c",
+      "observed": {
+        "checks": 5,
+        "runtime_errors": 0
+      }
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-certification/evidence/native-final/explorer/explorer-phase2-browser.json",
+      "sha256": "b766fbdfbccd004e3edbf52864d01ef2cd7f72a734f75d45f3452751995a2ec7",
+      "observed": {
+        "checks": 19,
+        "runtime_errors": 0
+      }
+    }
+  ],
+  "human_acceptance": false,
+  "physical_mobile": false,
+  "production_capacity_certified": false
+}
