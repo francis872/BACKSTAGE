@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-02T17:46:26.405Z",
+  "original_HEAD": "ce18b6d7b79867d940e1689d61755446acbf974c",
+  "original_branch": "recovery/backstage-2-audit-20261021",
+  "original_dirty_grouped": 505,
+  "original_dirty_expanded": 1425,
+  "previous_certification_directory_changes": [],
+  "production_mutations": 0,
+  "push": false,
+  "merge": false,
+  "deployment": false
+}

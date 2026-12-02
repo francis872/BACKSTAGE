@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-02T17:37:13.994Z",
+  "mode": "isolated_browser_api_fixtures_legacy_backend_without_Dorsey",
+  "checks": [
+    "personal_account_preserves_navigation_without_private_workspace_requests",
+    "personal_feed_is_explicitly_available_without_loading_organization_resources",
+    "personal_profile_is_editable_without_memberships",
+    "persisted_technical_capability_has_personal_diagnostics_without_organization",
+    "technical_revocation_removes_tools",
+    "recipient_inspection_and_rejection_do_not_grant_membership_or_persist_token",
+    "explicit_acceptance_activates_invited_workspace"
+  ],
+  "screenshots": [
+    "personal-account-mobile.png",
+    "personal-technical-permission.png",
+    "invitation-rejected.png"
+  ],
+  "runtime_errors": [],
+  "atlas_persistence_certified": false
+}

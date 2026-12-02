@@ -1,0 +1,22 @@
+{
+  "started_at": "2026-12-02T17:38:35.988Z",
+  "status": "FALLIDO",
+  "scope": "offline_local_source_and_declared_adapter_only",
+  "dependency_environment": "existing_current_installation_not_rebuilt_from_previous_lockfile",
+  "previous_source": "fc0a0b544a5dfeea84c831ed0dc69b465a717405",
+  "candidate_source": "9c0d1a60ab613678baab5641898100a64cb85142",
+  "observed_HEAD": "b6c522d801a769689f38717980a43416149ceae2",
+  "checks": [],
+  "hosted_rollback_executed": false,
+  "independent_process_restart": false,
+  "Atlas_accessed": false,
+  "provider_accessed": false,
+  "business_data_used": false,
+  "production_modified": false,
+  "deployed": false,
+  "failure": {
+    "code": "LOCAL_ROLLBACK_REHEARSAL_FAILED",
+    "details_redacted": true
+  },
+  "finished_at": "2026-12-02T17:38:36.173Z"
+}

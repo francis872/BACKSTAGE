@@ -1,0 +1,2 @@
+# Keep console transcripts intact while retaining source format checks.
+*.txt -whitespace

@@ -1,0 +1,24 @@
+{
+  "started_at": "2026-12-02T17:31:57.964Z",
+  "commit": "b6c522d801a769689f38717980a43416149ceae2",
+  "branch": "feature/dorsey-20261115",
+  "command": [
+    "node",
+    "backend/scripts/run-regression.js",
+    "--test-concurrency=1"
+  ],
+  "node": "v24.13.0",
+  "python_existing": true,
+  "python_version": "Python 3.14.2",
+  "status": "VALIDADO",
+  "external_integrations_opt_in": false,
+  "finished_at": "2026-12-02T17:33:29.375Z",
+  "exit_code": 0,
+  "tests": 631,
+  "pass": 630,
+  "fail": 0,
+  "cancelled": 0,
+  "skipped": 1,
+  "todo": 0,
+  "duration_ms": 91058.4106
+}

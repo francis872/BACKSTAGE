@@ -1,0 +1,20 @@
+{
+  "stage": "test",
+  "started_at": "2026-12-02T17:32:28.953Z",
+  "completed_at": "2026-12-02T17:32:31.528Z",
+  "command": [
+    "C:\\nvm4w\\nodejs\\node.exe",
+    "C:\\nvm4w\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+    "test"
+  ],
+  "cwd": "C:\\Users\\Usuario\\OneDrive\\Escritorio\\backstage_v310\\BACKSTAGE-3.1.0\\.vercel\\github-publication\\repository\\frontend",
+  "exit_code": 0,
+  "signal": null,
+  "error_code": null,
+  "stdout_bytes": 15141,
+  "stderr_bytes": 0,
+  "encoding": "UTF-8 without BOM",
+  "real_Atlas_test": false,
+  "deployment": false,
+  "human_acceptance": false
+}

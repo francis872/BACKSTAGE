@@ -1,0 +1,66 @@
+{
+  "checked_at": "2026-12-02T17:40:38.187Z",
+  "status": "VALIDADO",
+  "scope": "read_only_provider_snapshot_comparison",
+  "mutations": 0,
+  "projects": {
+    "preview_api": {
+      "status": "VALIDADO",
+      "project_and_protection_unchanged": true,
+      "environment_metadata_unchanged": true,
+      "secret_values_compared": false
+    },
+    "preview_web": {
+      "status": "VALIDADO",
+      "project_and_protection_unchanged": true,
+      "environment_metadata_unchanged": true,
+      "secret_values_compared": false
+    },
+    "production_api": {
+      "status": "VALIDADO",
+      "project_and_protection_unchanged": true,
+      "environment_metadata_unchanged": true,
+      "secret_values_compared": false
+    },
+    "production_web": {
+      "status": "VALIDADO",
+      "project_and_protection_unchanged": true,
+      "environment_metadata_unchanged": true,
+      "secret_values_compared": false
+    }
+  },
+  "aliases": [
+    {
+      "project": "preview_api",
+      "name": "backstage-staging-api.vercel.app",
+      "project_matches": true,
+      "deployment_id": "dpl_3UCZHLatCJz2cnQ3EsA6gv9VNmnv",
+      "current_mapping_only": true,
+      "mutations": 0
+    },
+    {
+      "project": "preview_web",
+      "name": "backstage-staging-web.vercel.app",
+      "project_matches": true,
+      "deployment_id": "dpl_6c168X4e52wSU4DdvmKCmSkjFt6K",
+      "current_mapping_only": true,
+      "mutations": 0
+    },
+    {
+      "project": "production_api",
+      "name": "backstage-api.vercel.app",
+      "project_matches": true,
+      "deployment_id": "dpl_FfGqHQQk5CEXGjcsje9yqaUSC1VE",
+      "current_mapping_only": true,
+      "mutations": 0
+    },
+    {
+      "project": "production_web",
+      "name": "backstage-web-seven.vercel.app",
+      "project_matches": true,
+      "deployment_id": "dpl_BCE7C3mvdoR4ftrRAahTiE78XHpo",
+      "current_mapping_only": true,
+      "mutations": 0
+    }
+  ]
+}

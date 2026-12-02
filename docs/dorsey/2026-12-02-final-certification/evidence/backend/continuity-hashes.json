@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-02T17:32:44.046Z",
+  "historical_manifest": "docs/dorsey/2026-12-02-certification/FILES_AND_HASHES.json",
+  "manifest_sha256": "1fadbd40ff75d792ff16179e1b3560bb1dcc24890f5d7771facc495f50359be4",
+  "implementation_commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+  "files_checked": 148,
+  "missing": [],
+  "mismatches": [],
+  "status": "VALIDADO"
+}

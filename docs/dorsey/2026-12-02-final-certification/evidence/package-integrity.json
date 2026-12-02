@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-02T17:46:26.402Z",
+  "scope": "local_prepared_source_integrity_only",
+  "status": "VALIDADO",
+  "packages": [
+    {
+      "type": "api",
+      "status": "PASS",
+      "files_verified": 359,
+      "manifest_sha256": "ddb49f872d276748bb7ab4d7b176f1cf03ccb9c6d3d4c3df60d7174d528413e2",
+      "unlinked": true,
+      "private_env_and_test_harnesses_excluded": true
+    },
+    {
+      "type": "web",
+      "status": "PASS",
+      "files_verified": 210,
+      "manifest_sha256": "59fbcd7d705b57c3928f80cfec84d6a7ba503fb6c8352b70785f2fb529ec5da0",
+      "unlinked": true,
+      "private_env_and_test_harnesses_excluded": true
+    }
+  ],
+  "candidate_readiness_inferred": false,
+  "historical_plan_readiness_not_reused": true,
+  "cloud_mutations": 0
+}

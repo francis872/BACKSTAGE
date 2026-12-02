@@ -1,0 +1,59 @@
+{
+  "schema": "dorsey-final-human-acceptance-record-1",
+  "prepared_on": "2026-12-02",
+  "timezone": "America/Bogota",
+  "candidate_code_commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+  "observation_performed": false,
+  "owner_acceptance": { "status": "PENDIENTE", "observed_at": null, "owner_alias": null, "evidence": [] },
+  "known_scope_limits": [
+    { "scenario": "A", "status": "BLOQUEADO", "reason": "Feed exists; a verified professional directory and complete own-opportunity management are not implemented." },
+    { "scenario": "B", "status": "BLOQUEADO", "reason": "Declared profiles and authorized projects exist; complete specialized professional opportunity workflow is not implemented." }
+  ],
+  "desktop": {
+    "status": "PENDIENTE",
+    "participant_alias": null,
+    "observer_alias": null,
+    "prior_experience": null,
+    "build_fingerprint": null,
+    "authorized_origin": null,
+    "backend_fingerprint": null,
+    "browser_and_OS": null,
+    "started_at": null,
+    "finished_at": null,
+    "interface_guidance_given": null,
+    "scenarios": [
+      { "id": "A", "status": "PENDIENTE", "duration_seconds": null, "help_requested": null, "implemented_subset_completed": null, "observations": null, "evidence": [] },
+      { "id": "B", "status": "PENDIENTE", "duration_seconds": null, "help_requested": null, "implemented_subset_completed": null, "observations": null, "evidence": [] },
+      { "id": "C", "status": "PENDIENTE", "duration_seconds": null, "help_requested": null, "implemented_subset_completed": null, "observations": null, "evidence": [] },
+      { "id": "D", "status": "PENDIENTE", "duration_seconds": null, "help_requested": null, "implemented_subset_completed": null, "observations": null, "evidence": [] },
+      { "id": "E", "status": "PENDIENTE", "duration_seconds": null, "help_requested": null, "implemented_subset_completed": null, "observations": null, "evidence": [] }
+    ]
+  },
+  "physical_mobile": {
+    "status": "PENDIENTE",
+    "physical_device_observed": false,
+    "device_model": null,
+    "participant_alias": null,
+    "observer_alias": null,
+    "prior_experience": null,
+    "same_participant_as_desktop": null,
+    "session_order_and_learning": null,
+    "build_fingerprint": null,
+    "authorized_origin": null,
+    "backend_fingerprint": null,
+    "browser_and_OS": null,
+    "started_at": null,
+    "finished_at": null,
+    "interface_guidance_given": null,
+    "scenarios": [
+      { "id": "A", "status": "PENDIENTE", "duration_seconds": null, "help_requested": null, "implemented_subset_completed": null, "observations": null, "evidence": [] },
+      { "id": "B", "status": "PENDIENTE", "duration_seconds": null, "help_requested": null, "implemented_subset_completed": null, "observations": null, "evidence": [] },
+      { "id": "C", "status": "PENDIENTE", "duration_seconds": null, "help_requested": null, "implemented_subset_completed": null, "observations": null, "evidence": [] },
+      { "id": "D", "status": "PENDIENTE", "duration_seconds": null, "help_requested": null, "implemented_subset_completed": null, "observations": null, "evidence": [] },
+      { "id": "E", "status": "PENDIENTE", "duration_seconds": null, "help_requested": null, "implemented_subset_completed": null, "observations": null, "evidence": [] }
+    ]
+  },
+  "contains_real_participant_data": false,
+  "contains_credentials": false,
+  "deployment_authorized": false
+}

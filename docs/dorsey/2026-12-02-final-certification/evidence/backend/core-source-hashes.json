@@ -1,0 +1,128 @@
+{
+  "checked_at": "2026-12-02T17:37:04.022Z",
+  "implementation_commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+  "HEAD": "b6c522d801a769689f38717980a43416149ceae2",
+  "status": "VALIDADO",
+  "files": [
+    {
+      "path": "backend/domain/dorseyPolicy.js",
+      "bytes": 2142,
+      "sha256": "3144a4ded66f7c1e192fa3a5ca6bef4b19bb911d74eab34ae23523bef98e66ea",
+      "implementation_blob": "9ca2394f38c021c5facfa15869dd366be7f2b4a8",
+      "HEAD_blob": "9ca2394f38c021c5facfa15869dd366be7f2b4a8",
+      "unchanged_between_commits": true
+    },
+    {
+      "path": "backend/domain/dorseyComposer.js",
+      "bytes": 30172,
+      "sha256": "7c2eaae9e3b9c1804a2567759fc6a1173f7d795df825e4027edd6a41c63ac2ad",
+      "implementation_blob": "64f1feb8e9c2ce35a674179a99aa498365aadbba",
+      "HEAD_blob": "64f1feb8e9c2ce35a674179a99aa498365aadbba",
+      "unchanged_between_commits": true
+    },
+    {
+      "path": "backend/infrastructure/dorseyCatalog.js",
+      "bytes": 9697,
+      "sha256": "df9ac146cf1bf7a3e5583a184b08b4147af8328c6af97f4702faf415dedb5893",
+      "implementation_blob": "24873df99cafb285017614a2eacd56804b463407",
+      "HEAD_blob": "24873df99cafb285017614a2eacd56804b463407",
+      "unchanged_between_commits": true
+    },
+    {
+      "path": "backend/infrastructure/dorseyProfiles.json",
+      "bytes": 429,
+      "sha256": "ad06d0c75822f4953407a6101b1062118da6e890590661872d9890dfe65134df",
+      "implementation_blob": "49b6406be52d1f7aabe5dd79916313d9ff38df56",
+      "HEAD_blob": "49b6406be52d1f7aabe5dd79916313d9ff38df56",
+      "unchanged_between_commits": true
+    },
+    {
+      "path": "backend/services/dorseyAuthorization.service.js",
+      "bytes": 19631,
+      "sha256": "3de1baeb9fc3915175857e4691915dc3744da19479ec203808ac3c289df8a99e",
+      "implementation_blob": "3f19898c4f7911ff1f24358c9f016e873856fc93",
+      "HEAD_blob": "3f19898c4f7911ff1f24358c9f016e873856fc93",
+      "unchanged_between_commits": true
+    },
+    {
+      "path": "backend/services/dorseyWorld.service.js",
+      "bytes": 18945,
+      "sha256": "4601f42e9b59d2b0c4c6b1e8b8aa76cb3896661e91b51a084872530d542648a3",
+      "implementation_blob": "f4b20f7187fc50a92642d9e000db074d1a61eb12",
+      "HEAD_blob": "f4b20f7187fc50a92642d9e000db074d1a61eb12",
+      "unchanged_between_commits": true
+    },
+    {
+      "path": "backend/repositories/dorseyWorlds.repository.js",
+      "bytes": 3779,
+      "sha256": "2c9e41d117061a118a80676ec36303f81b891dd3fb317fbe606ce042577cdbb3",
+      "implementation_blob": "69932475537afa6c39d7302ff8fd5b2ca5ee5007",
+      "HEAD_blob": "69932475537afa6c39d7302ff8fd5b2ca5ee5007",
+      "unchanged_between_commits": true
+    },
+    {
+      "path": "backend/services/personalFeed.service.js",
+      "bytes": 7343,
+      "sha256": "ef62dd18500588b426915d77f8fdb49211ed497d2ec313a36ca1506bbf3cb8ed",
+      "implementation_blob": "9c37b9b916687dc5d7a9a59c874f3b2f59c45583",
+      "HEAD_blob": "9c37b9b916687dc5d7a9a59c874f3b2f59c45583",
+      "unchanged_between_commits": true
+    },
+    {
+      "path": "backend/services/hebraCipher.service.js",
+      "bytes": 3245,
+      "sha256": "c6378820297167477b4d38e7340b092e6568e750d14a42cb8c95eb964cf0ade1",
+      "implementation_blob": "5c6ee5e7bd5aba94da088a8a6f9e9a45b9bbc1da",
+      "HEAD_blob": "5c6ee5e7bd5aba94da088a8a6f9e9a45b9bbc1da",
+      "unchanged_between_commits": true
+    },
+    {
+      "path": "backend/routes/dorsey.routes.js",
+      "bytes": 4262,
+      "sha256": "438694bb171b9d1db171701b85dc805e001542f8ef6613189a9b7475a5b39aa6",
+      "implementation_blob": "d75e49c338698047348fa2ac25b16d5e03f4bc0f",
+      "HEAD_blob": "d75e49c338698047348fa2ac25b16d5e03f4bc0f",
+      "unchanged_between_commits": true
+    },
+    {
+      "path": "backend/domain/dorseyState.js",
+      "bytes": 6854,
+      "sha256": "0935de47e737df2373b7d66b7bea2b2c23d892757902fea1115f3d5672740029",
+      "implementation_blob": "c836d3abfd212fbec298e32afd96caa10478237b",
+      "HEAD_blob": "c836d3abfd212fbec298e32afd96caa10478237b",
+      "unchanged_between_commits": true
+    },
+    {
+      "path": "frontend/src/lib/dorseyRegistry.mjs",
+      "bytes": 10056,
+      "sha256": "52fd313501b63ca18558c606059b41e54b29aab8ca06aa4f73d99aa4eab11e0f",
+      "implementation_blob": "7dad71215004e99ce82f9ba435adf03916804fc7",
+      "HEAD_blob": "7dad71215004e99ce82f9ba435adf03916804fc7",
+      "unchanged_between_commits": true
+    },
+    {
+      "path": "frontend/src/lib/dorseyClient.mjs",
+      "bytes": 9070,
+      "sha256": "358c0ae22ab1fd8831b0069195e6c9d406036a0a70eb96d4c9f4438706321097",
+      "implementation_blob": "a0c6007da82bc354e2ce89321ae382be9ea52f78",
+      "HEAD_blob": "a0c6007da82bc354e2ce89321ae382be9ea52f78",
+      "unchanged_between_commits": true
+    },
+    {
+      "path": "frontend/src/lib/dorseyPreload.mjs",
+      "bytes": 3074,
+      "sha256": "459a3348b5c72cfc2a7f5db4f1f7be0d5de324dcde7cbca7a4dc45ecd768c2b4",
+      "implementation_blob": "9766caabbbec62edfcbce0cb78b82312f6037d0b",
+      "HEAD_blob": "9766caabbbec62edfcbce0cb78b82312f6037d0b",
+      "unchanged_between_commits": true
+    },
+    {
+      "path": "frontend/src/components/DorseyWorkspace.jsx",
+      "bytes": 31694,
+      "sha256": "abde1d81266fe9daff1b20a7213b649bf0a5f476e4c8d8c22ba043dab6d97335",
+      "implementation_blob": "d35d1c50153eb019890ef12ff2675ea697f7c2ca",
+      "HEAD_blob": "d35d1c50153eb019890ef12ff2675ea697f7c2ca",
+      "unchanged_between_commits": true
+    }
+  ]
+}

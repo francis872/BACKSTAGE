@@ -1,0 +1,183 @@
+{
+  "checked_at": "2026-12-02T17:47:26.857Z",
+  "mode": "local_artifact_metadata_only",
+  "previous_source": "fc0a0b544a5dfeea84c831ed0dc69b465a717405",
+  "candidate_source": "9c0d1a60ab613678baab5641898100a64cb85142",
+  "source_refs_available": true,
+  "historical_records": [
+    {
+      "path": "docs/integration/2026-10-27/execution/protected-preview-deployment.json",
+      "sha256": "5469b2279903615cf271b4c09a2153f52c8d51c47779f806ff6961af5aad745e"
+    },
+    {
+      "path": "docs/integration/2026-10-27/execution/redeploy-2213/deployment.json",
+      "sha256": "cdb075cb86bbfe05c5da45fbbb5276d93011c77b8eb5b820e6835a4f02707fcf"
+    },
+    {
+      "path": "docs/backstage-2.0/evidence/readiness-rollback.json",
+      "sha256": "15f560c5e3ba47e292810e601590646cfd710eca59b9dfe1fa6fecd8f58b558b"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "current_source_snapshot",
+      "type": "api",
+      "directory": ".vercel/soi-api-1796231637527",
+      "expected_sha256": "ddb49f872d276748bb7ab4d7b176f1cf03ccb9c6d3d4c3df60d7174d528413e2",
+      "location": "isolated_repository",
+      "source_only_not_compiled_build": true,
+      "manifest_present": true,
+      "manifest_sha256_matches": true,
+      "full_manifest_payload_hashes_verified": true,
+      "files_verified": 359,
+      "project_linking_metadata_present": false
+    },
+    {
+      "kind": "current_source_snapshot",
+      "type": "api",
+      "directory": ".vercel/soi-api-1796231637527",
+      "expected_sha256": "ddb49f872d276748bb7ab4d7b176f1cf03ccb9c6d3d4c3df60d7174d528413e2",
+      "location": "original_checkout",
+      "source_only_not_compiled_build": true,
+      "manifest_present": false,
+      "manifest_sha256_matches": null,
+      "full_manifest_payload_hashes_verified": false,
+      "files_verified": 0,
+      "project_linking_metadata_present": false
+    },
+    {
+      "kind": "current_source_snapshot",
+      "type": "web",
+      "directory": ".vercel/soi-web-1796231637550",
+      "expected_sha256": "59fbcd7d705b57c3928f80cfec84d6a7ba503fb6c8352b70785f2fb529ec5da0",
+      "location": "isolated_repository",
+      "source_only_not_compiled_build": true,
+      "manifest_present": true,
+      "manifest_sha256_matches": true,
+      "full_manifest_payload_hashes_verified": true,
+      "files_verified": 210,
+      "project_linking_metadata_present": false
+    },
+    {
+      "kind": "current_source_snapshot",
+      "type": "web",
+      "directory": ".vercel/soi-web-1796231637550",
+      "expected_sha256": "59fbcd7d705b57c3928f80cfec84d6a7ba503fb6c8352b70785f2fb529ec5da0",
+      "location": "original_checkout",
+      "source_only_not_compiled_build": true,
+      "manifest_present": false,
+      "manifest_sha256_matches": null,
+      "full_manifest_payload_hashes_verified": false,
+      "files_verified": 0,
+      "project_linking_metadata_present": false
+    },
+    {
+      "kind": "historical_source_snapshot",
+      "type": "api",
+      "directory": ".vercel/soi-api-1793139232928",
+      "expected_sha256": "1dc3e2f11a6b0aef1db2ffa708c2893c654c6273fcd0a0c106cc22374042521d",
+      "location": "isolated_repository",
+      "source_only_not_compiled_build": true,
+      "manifest_present": true,
+      "manifest_sha256_matches": true,
+      "full_manifest_payload_hashes_verified": true,
+      "files_verified": 307,
+      "project_linking_metadata_present": false
+    },
+    {
+      "kind": "historical_source_snapshot",
+      "type": "api",
+      "directory": ".vercel/soi-api-1793139232928",
+      "expected_sha256": "1dc3e2f11a6b0aef1db2ffa708c2893c654c6273fcd0a0c106cc22374042521d",
+      "location": "original_checkout",
+      "source_only_not_compiled_build": true,
+      "manifest_present": false,
+      "manifest_sha256_matches": null,
+      "full_manifest_payload_hashes_verified": false,
+      "files_verified": 0,
+      "project_linking_metadata_present": false
+    },
+    {
+      "kind": "historical_source_snapshot",
+      "type": "web",
+      "directory": ".vercel/soi-web-1793139340940",
+      "expected_sha256": "d03b058b73b2a81bb36e7d73cb8983620f05aa91134b2343d2dadebd4c745973",
+      "location": "isolated_repository",
+      "source_only_not_compiled_build": true,
+      "manifest_present": true,
+      "manifest_sha256_matches": true,
+      "full_manifest_payload_hashes_verified": true,
+      "files_verified": 198,
+      "project_linking_metadata_present": false
+    },
+    {
+      "kind": "historical_source_snapshot",
+      "type": "web",
+      "directory": ".vercel/soi-web-1793139340940",
+      "expected_sha256": "d03b058b73b2a81bb36e7d73cb8983620f05aa91134b2343d2dadebd4c745973",
+      "location": "original_checkout",
+      "source_only_not_compiled_build": true,
+      "manifest_present": false,
+      "manifest_sha256_matches": null,
+      "full_manifest_payload_hashes_verified": false,
+      "files_verified": 0,
+      "project_linking_metadata_present": false
+    }
+  ],
+  "deployment_commit_mapping_certified": false,
+  "full_previous_build_reproduced": false,
+  "hosted_artifacts_downloaded": false,
+  "current_local_web_build": {
+    "index_present": true,
+    "index_sha256": "eaf9e7956d5409295f2dd184a20b7aad167686e6a68b5fe1a138e4c61711923d",
+    "previous_version_build": false,
+    "source_attestation_from_provider": false
+  },
+  "provider_metadata_reference": {
+    "path": "docs/dorsey/2026-12-02-final-certification/evidence/hosted/provider-metadata.json",
+    "sha256": "50785ab37d2c12bcbd31f36e543467244e1ada1897b558d55b6808955a5492ab",
+    "checked_at": "2026-12-02T17:33:06.941Z"
+  },
+  "existing_deployment_references": {
+    "preview_api": [
+      {
+        "id": "dpl_4mqxrPZZ6f6XdSmoommPx6JMmQkc",
+        "url": "backstage-staging-o8dpwgy6d-franciscogloopez-8505s-projects.vercel.app",
+        "ready_state": "READY",
+        "target": "preview",
+        "git_commit": null,
+        "API_web_binding_certified": false,
+        "candidate_9c0_mapping_certified": false
+      },
+      {
+        "id": "dpl_G9LT67FngUh463xxKtrnsNKVcpXF",
+        "url": "backstage-staging-nj4ppfj8c-franciscogloopez-8505s-projects.vercel.app",
+        "ready_state": "READY",
+        "target": "preview",
+        "git_commit": null,
+        "API_web_binding_certified": false,
+        "candidate_9c0_mapping_certified": false
+      }
+    ],
+    "preview_web": [
+      {
+        "id": "dpl_A5EqXg42X4uqUHXyGB73wpwvKLKr",
+        "url": "backstage-staging-lvl95b9b0-franciscogloopez-8505s-projects.vercel.app",
+        "ready_state": "READY",
+        "target": "preview",
+        "git_commit": null,
+        "API_web_binding_certified": false,
+        "candidate_9c0_mapping_certified": false
+      },
+      {
+        "id": "dpl_UBW2Kz1weV2SJpyHf8p4Xnq2UE5B",
+        "url": "backstage-staging-28p0d8mjs-franciscogloopez-8505s-projects.vercel.app",
+        "ready_state": "READY",
+        "target": "preview",
+        "git_commit": null,
+        "API_web_binding_certified": false,
+        "candidate_9c0_mapping_certified": false
+      }
+    ]
+  }
+}

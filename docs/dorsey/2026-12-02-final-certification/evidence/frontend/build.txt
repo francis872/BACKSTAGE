@@ -1,0 +1,56 @@
+
+> backstage-intelligence-frontend@3.1.0 build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 194 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                         1.27 kB │ gzip:   0.49 kB
+dist/assets/maplibre-gl-worker-Ceb832pW.js            507.81 kB
+dist/assets/SoiWorkspace-CoZEh6zp.css                   1.01 kB │ gzip:   0.42 kB
+dist/assets/SoiWorkspace-Cb0VzAej.css                   1.52 kB │ gzip:   0.58 kB
+dist/assets/CleanCom-yPKWIh8G.css                       2.45 kB │ gzip:   0.87 kB
+dist/assets/NativeTerritorialExplorer-3G7NZtO6.css      2.79 kB │ gzip:   0.91 kB
+dist/assets/DemoExplorer-TSTKFm4n.css                   3.31 kB │ gzip:   1.06 kB
+dist/assets/maplibre-gl-DFvSk16B.css                   83.13 kB │ gzip:  10.53 kB
+dist/assets/index-BbRdHql2.css                        112.66 kB │ gzip:  22.21 kB
+dist/assets/SoiWorkspace-37M84j-8.js                    0.63 kB │ gzip:   0.43 kB
+dist/assets/CleanComMap-BIvcc4Cr.js                     3.54 kB │ gzip:   1.63 kB
+dist/assets/CleanCom-BcGoNGf0.js                       13.46 kB │ gzip:   4.76 kB
+dist/assets/SoiRoutes-N8X2jV4M.js                      16.59 kB │ gzip:   6.13 kB
+dist/assets/DemoExplorer-2sh9c_2x.js                   27.10 kB │ gzip:   9.48 kB
+dist/assets/SoiWorkspace-gIDY8y0v.js                   73.12 kB │ gzip:  21.33 kB
+dist/assets/NativeTerritorialExplorer-B_0qiz7b.js      94.09 kB │ gzip:  28.14 kB
+dist/assets/index-DCukrVaF.js                         685.84 kB │ gzip: 202.46 kB
+dist/assets/maplibre-gl-pu9kBqlF.js                 1,025.27 kB │ gzip: 279.28 kB
+✓ built in 7.93s
+
+--- stderr ---
+[plugin vite:reporter] 
+(!) C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/components/ExplorerWorkspace.jsx is dynamically imported by C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/lib/dorseyRegistry.mjs but also statically imported by C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/App.jsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/pages/Account.jsx is dynamically imported by C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/lib/dorseyRegistry.mjs but also statically imported by C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/App.jsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/pages/Feed.jsx is dynamically imported by C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/lib/dorseyRegistry.mjs but also statically imported by C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/App.jsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/pages/RetailZones.jsx is dynamically imported by C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/lib/dorseyRegistry.mjs but also statically imported by C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/App.jsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/pages/AdvancedComparator.jsx is dynamically imported by C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/lib/dorseyRegistry.mjs but also statically imported by C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/App.jsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/pages/AssetsWorkspace.jsx is dynamically imported by C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/lib/dorseyRegistry.mjs but also statically imported by C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/App.jsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/App.jsx is dynamically imported by C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/lib/dorseyRegistry.mjs but also statically imported by C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/src/main.jsx, dynamic import will not move module into another chunk.
+
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

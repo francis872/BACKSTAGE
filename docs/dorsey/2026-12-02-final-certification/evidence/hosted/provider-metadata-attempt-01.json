@@ -1,0 +1,805 @@
+{
+  "checked_at": "2026-12-02T17:33:06.941Z",
+  "mode": "read_only_provider_metadata",
+  "status": "BLOQUEADO",
+  "credentials_from_existing_CLI_session": true,
+  "project_mutations": 0,
+  "deployment_mutations": 0,
+  "environment_mutations": 0,
+  "secret_values_retained": false,
+  "secret_values_decrypted": false,
+  "projects": {
+    "preview_api": {
+      "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+      "mutations": 0,
+      "secret_values_retained": false,
+      "project": {
+        "status": "BLOQUEADO",
+        "code": "VERCEL_SESSION_REQUEST_FAILED",
+        "http_status": null
+      },
+      "environment": {
+        "status": "VALIDADO",
+        "metadata_only": true,
+        "secret_value_equality_certified": false,
+        "keys": [
+          {
+            "key": "BACKSTAGE_ATLAS_NETWORK_CLIENT_ID",
+            "type": "sensitive",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1793135008968,
+            "updated_at": 1793135008968
+          },
+          {
+            "key": "BACKSTAGE_ATLAS_NETWORK_CLIENT_SECRET",
+            "type": "sensitive",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1793135010851,
+            "updated_at": 1793135010851
+          },
+          {
+            "key": "BACKSTAGE_ATLAS_NETWORK_MODE",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1793135574242,
+            "updated_at": 1793135574242
+          },
+          {
+            "key": "BACKSTAGE_ATLAS_NETWORK_SECRET_EXPIRES_AT",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1793135013526,
+            "updated_at": 1793135013526
+          },
+          {
+            "key": "BACKSTAGE_DATA_STORE",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792711230259,
+            "updated_at": 1793132522404
+          },
+          {
+            "key": "BACKSTAGE_RUNTIME_ENV",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1793068509480,
+            "updated_at": 1793132517076
+          },
+          {
+            "key": "BACKSTAGE_STAGING_TARGET_SHA256",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1793132519029,
+            "updated_at": 1793132519029
+          },
+          {
+            "key": "BSIE_REQUEST_WORKER",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792711230934,
+            "updated_at": 1793132530819
+          },
+          {
+            "key": "HEBRA_ACTIVE_KEY_ID",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1793068509793,
+            "updated_at": 1793132525867
+          },
+          {
+            "key": "HEBRA_ENCRYPTION_KEYS",
+            "type": "sensitive",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1793068510392,
+            "updated_at": 1793132524243
+          },
+          {
+            "key": "JWT_ISSUER",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792711229573,
+            "updated_at": 1793132513896
+          },
+          {
+            "key": "JWT_SECRET",
+            "type": "sensitive",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792711229359,
+            "updated_at": 1793132512167
+          },
+          {
+            "key": "MAPBOX_ACCESS_TOKEN",
+            "type": "sensitive",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792898219818,
+            "updated_at": 1792898219818
+          },
+          {
+            "key": "MAPBOX_GEOCODING_PERMANENT",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792898220483,
+            "updated_at": 1793573019249
+          },
+          {
+            "key": "MONGODB_DB",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1793068508967,
+            "updated_at": 1793132508882
+          },
+          {
+            "key": "MONGODB_DNS_SERVERS",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792711231399,
+            "updated_at": 1793132534271
+          },
+          {
+            "key": "MONGODB_SPATIAL_DB",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792711229113,
+            "updated_at": 1793132510517
+          },
+          {
+            "key": "MONGODB_URI",
+            "type": "sensitive",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792711228881,
+            "updated_at": 1793132535923
+          },
+          {
+            "key": "NODE_ENV",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792711229808,
+            "updated_at": 1793132515540
+          },
+          {
+            "key": "SOI_SCIENCE_RPC_SECRET",
+            "type": "sensitive",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792711230482,
+            "updated_at": 1793132527321
+          },
+          {
+            "key": "SOI_SCIENCE_RPC_URL",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792711230710,
+            "updated_at": 1793132529181
+          },
+          {
+            "key": "SPATIAL_STORE",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792711230043,
+            "updated_at": 1793132520679
+          },
+          {
+            "key": "VERCEL_SUPPORT_LARGE_FUNCTIONS",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792711231158,
+            "updated_at": 1793132532395
+          }
+        ]
+      },
+      "deployments": {
+        "status": "VALIDADO",
+        "items": [
+          {
+            "id": "dpl_4mqxrPZZ6f6XdSmoommPx6JMmQkc",
+            "url": "backstage-staging-o8dpwgy6d-franciscogloopez-8505s-projects.vercel.app",
+            "ready_state": "READY",
+            "target": "preview",
+            "created_at": 1793573060752,
+            "source": "cli",
+            "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+            "git_commit": null
+          },
+          {
+            "id": "dpl_G9LT67FngUh463xxKtrnsNKVcpXF",
+            "url": "backstage-staging-nj4ppfj8c-franciscogloopez-8505s-projects.vercel.app",
+            "ready_state": "READY",
+            "target": "preview",
+            "created_at": 1793571832326,
+            "source": "cli",
+            "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+            "git_commit": null
+          },
+          {
+            "id": "dpl_A85whPqDChAFVHmpLYBgi1RB48Wz",
+            "url": "backstage-staging-qt0lfdgyf-franciscogloopez-8505s-projects.vercel.app",
+            "ready_state": "READY",
+            "target": "preview",
+            "created_at": 1793139244182,
+            "source": "cli",
+            "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+            "git_commit": null
+          },
+          {
+            "id": "dpl_3UCZHLatCJz2cnQ3EsA6gv9VNmnv",
+            "url": "backstage-staging-qfa549cd9-franciscogloopez-8505s-projects.vercel.app",
+            "ready_state": "READY",
+            "target": "preview",
+            "created_at": 1793068592521,
+            "source": "cli",
+            "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+            "git_commit": "ce18b6d7b79867d940e1689d61755446acbf974c"
+          },
+          {
+            "id": "dpl_7krqxsyTUpmJeWT7AvKYyBKrLM8K",
+            "url": "backstage-staging-mz75v2cjh-franciscogloopez-8505s-projects.vercel.app",
+            "ready_state": "READY",
+            "target": "production",
+            "created_at": 1792711248464,
+            "source": "cli",
+            "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+            "git_commit": "ce18b6d7b79867d940e1689d61755446acbf974c"
+          }
+        ]
+      },
+      "domains": {
+        "status": "VALIDADO",
+        "items": [
+          {
+            "name": "backstage-staging-api.vercel.app",
+            "redirect": null,
+            "branch_specific": false
+          }
+        ]
+      }
+    },
+    "preview_web": {
+      "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+      "mutations": 0,
+      "secret_values_retained": false,
+      "project": {
+        "status": "VALIDADO",
+        "name": "backstage-staging-web",
+        "id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+        "team_matches": true,
+        "protection": "all",
+        "password_protection_configured": false,
+        "ip_protection_configured": false,
+        "repository_connected": false,
+        "production_target": {
+          "id": "dpl_84mL7n9tzpACuuaY94U9cLopoHRa",
+          "url": "backstage-staging-nprveif20-franciscogloopez-8505s-projects.vercel.app",
+          "ready_state": "READY"
+        }
+      },
+      "environment": {
+        "status": "VALIDADO",
+        "metadata_only": true,
+        "secret_value_equality_certified": false,
+        "keys": [
+          {
+            "key": "BACKEND_PROTECTION_BYPASS",
+            "type": "sensitive",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792711366911,
+            "updated_at": 1793573117514
+          },
+          {
+            "key": "BACKEND_URL",
+            "type": "encrypted",
+            "target": [
+              "preview"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792711366290,
+            "updated_at": 1793573116459
+          }
+        ]
+      },
+      "deployments": {
+        "status": "VALIDADO",
+        "items": [
+          {
+            "id": "dpl_A5EqXg42X4uqUHXyGB73wpwvKLKr",
+            "url": "backstage-staging-lvl95b9b0-franciscogloopez-8505s-projects.vercel.app",
+            "ready_state": "READY",
+            "target": "preview",
+            "created_at": 1793573123486,
+            "source": "cli",
+            "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+            "git_commit": null
+          },
+          {
+            "id": "dpl_UBW2Kz1weV2SJpyHf8p4Xnq2UE5B",
+            "url": "backstage-staging-28p0d8mjs-franciscogloopez-8505s-projects.vercel.app",
+            "ready_state": "READY",
+            "target": "preview",
+            "created_at": 1793571939470,
+            "source": "cli",
+            "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+            "git_commit": null
+          },
+          {
+            "id": "dpl_9BiZwcZoY5P5N1VSU76Sze7HqwKu",
+            "url": "backstage-staging-11wbor7p2-franciscogloopez-8505s-projects.vercel.app",
+            "ready_state": "READY",
+            "target": "preview",
+            "created_at": 1793139349528,
+            "source": "cli",
+            "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+            "git_commit": null
+          },
+          {
+            "id": "dpl_6c168X4e52wSU4DdvmKCmSkjFt6K",
+            "url": "backstage-staging-2umpgob6o-franciscogloopez-8505s-projects.vercel.app",
+            "ready_state": "READY",
+            "target": "preview",
+            "created_at": 1793068655012,
+            "source": "cli",
+            "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+            "git_commit": "ce18b6d7b79867d940e1689d61755446acbf974c"
+          },
+          {
+            "id": "dpl_84mL7n9tzpACuuaY94U9cLopoHRa",
+            "url": "backstage-staging-nprveif20-franciscogloopez-8505s-projects.vercel.app",
+            "ready_state": "READY",
+            "target": "production",
+            "created_at": 1792711370832,
+            "source": "cli",
+            "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+            "git_commit": "ce18b6d7b79867d940e1689d61755446acbf974c"
+          }
+        ]
+      },
+      "domains": {
+        "status": "VALIDADO",
+        "items": [
+          {
+            "name": "backstage-staging-web.vercel.app",
+            "redirect": null,
+            "branch_specific": false
+          }
+        ]
+      }
+    },
+    "production_api": {
+      "project_id": "prj_jjeZc5dTOxYm4yD5jgfGfdEAAB4O",
+      "mutations": 0,
+      "secret_values_retained": false,
+      "project": {
+        "status": "VALIDADO",
+        "name": "backstage-api",
+        "id": "prj_jjeZc5dTOxYm4yD5jgfGfdEAAB4O",
+        "team_matches": true,
+        "protection": null,
+        "password_protection_configured": false,
+        "ip_protection_configured": false,
+        "repository_connected": false,
+        "production_target": {
+          "id": "dpl_FfGqHQQk5CEXGjcsje9yqaUSC1VE",
+          "url": "backstage-g5ybf1315-franciscogloopez-8505s-projects.vercel.app",
+          "ready_state": "READY"
+        }
+      },
+      "environment": {
+        "status": "VALIDADO",
+        "metadata_only": true,
+        "secret_value_equality_certified": false,
+        "keys": [
+          {
+            "key": "AUTH_PUBLIC_APP_URL",
+            "type": "encrypted",
+            "target": [
+              "production"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1793070254919,
+            "updated_at": 1793070254919
+          },
+          {
+            "key": "BACKSTAGE_DATA_STORE",
+            "type": "encrypted",
+            "target": [
+              "production"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792619060040,
+            "updated_at": 1792619060040
+          },
+          {
+            "key": "BSIE_REQUEST_WORKER",
+            "type": "encrypted",
+            "target": [
+              "production"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792619054280,
+            "updated_at": 1792619054280
+          },
+          {
+            "key": "DATABASE_URL",
+            "type": "sensitive",
+            "target": [
+              "production"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1791747106731,
+            "updated_at": 1791747106731
+          },
+          {
+            "key": "HEBRA_ACTIVE_KEY_ID",
+            "type": "encrypted",
+            "target": [
+              "production"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1793070254294,
+            "updated_at": 1793070254294
+          },
+          {
+            "key": "HEBRA_ENCRYPTION_KEYS",
+            "type": "sensitive",
+            "target": [
+              "production"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1793070254590,
+            "updated_at": 1793070254590
+          },
+          {
+            "key": "JWT_ISSUER",
+            "type": "sensitive",
+            "target": [
+              "production"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1791747130696,
+            "updated_at": 1791747130696
+          },
+          {
+            "key": "JWT_SECRET",
+            "type": "sensitive",
+            "target": [
+              "production"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1791747112671,
+            "updated_at": 1791747112671
+          },
+          {
+            "key": "MONGODB_SPATIAL_DB",
+            "type": "encrypted",
+            "target": [
+              "production"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1791761256446,
+            "updated_at": 1791761256446
+          },
+          {
+            "key": "MONGODB_URI",
+            "type": "sensitive",
+            "target": [
+              "production"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1791748049762,
+            "updated_at": 1791761393690
+          },
+          {
+            "key": "NODE_ENV",
+            "type": "sensitive",
+            "target": [
+              "production"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1791747119337,
+            "updated_at": 1791747119337
+          },
+          {
+            "key": "SOI_SCIENCE_RPC_SECRET",
+            "type": "sensitive",
+            "target": [
+              "production"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792619046857,
+            "updated_at": 1792619046857
+          },
+          {
+            "key": "SOI_SCIENCE_RPC_URL",
+            "type": "encrypted",
+            "target": [
+              "production"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792619050647,
+            "updated_at": 1792619629712
+          },
+          {
+            "key": "SPATIAL_STORE",
+            "type": "sensitive",
+            "target": [
+              "production"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1791747125679,
+            "updated_at": 1791747125679
+          },
+          {
+            "key": "VERCEL_SUPPORT_LARGE_FUNCTIONS",
+            "type": "encrypted",
+            "target": [
+              "production"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1792619064267,
+            "updated_at": 1792619064267
+          }
+        ]
+      },
+      "deployments": {
+        "status": "VALIDADO",
+        "items": [
+          {
+            "id": "dpl_FfGqHQQk5CEXGjcsje9yqaUSC1VE",
+            "url": "backstage-g5ybf1315-franciscogloopez-8505s-projects.vercel.app",
+            "ready_state": "READY",
+            "target": "production",
+            "created_at": 1792866518319,
+            "source": "cli",
+            "project_id": "prj_jjeZc5dTOxYm4yD5jgfGfdEAAB4O",
+            "git_commit": "ce18b6d7b79867d940e1689d61755446acbf974c"
+          },
+          {
+            "id": "dpl_93uunWbhwbeQdh3WtqkLxwmrdEjF",
+            "url": "backstage-1hobsk9pw-franciscogloopez-8505s-projects.vercel.app",
+            "ready_state": "READY",
+            "target": "production",
+            "created_at": 1792626246109,
+            "source": "cli",
+            "project_id": "prj_jjeZc5dTOxYm4yD5jgfGfdEAAB4O",
+            "git_commit": "ce18b6d7b79867d940e1689d61755446acbf974c"
+          },
+          {
+            "id": "dpl_7Ht4yhJnBXuFckEKSnkp2sbgNu4d",
+            "url": "backstage-k477hm7v0-franciscogloopez-8505s-projects.vercel.app",
+            "ready_state": "READY",
+            "target": "production",
+            "created_at": 1792620159239,
+            "source": "cli",
+            "project_id": "prj_jjeZc5dTOxYm4yD5jgfGfdEAAB4O",
+            "git_commit": "ce18b6d7b79867d940e1689d61755446acbf974c"
+          }
+        ]
+      },
+      "domains": {
+        "status": "VALIDADO",
+        "items": [
+          {
+            "name": "backstage-api.vercel.app",
+            "redirect": null,
+            "branch_specific": false
+          }
+        ]
+      }
+    },
+    "production_web": {
+      "project_id": "prj_9IJyARVoFEpyYnhoXmnZ6G0uXtDQ",
+      "mutations": 0,
+      "secret_values_retained": false,
+      "project": {
+        "status": "VALIDADO",
+        "name": "backstage-web",
+        "id": "prj_9IJyARVoFEpyYnhoXmnZ6G0uXtDQ",
+        "team_matches": true,
+        "protection": null,
+        "password_protection_configured": false,
+        "ip_protection_configured": false,
+        "repository_connected": false,
+        "production_target": {
+          "id": "dpl_BCE7C3mvdoR4ftrRAahTiE78XHpo",
+          "url": "backstage-h99ytmh78-franciscogloopez-8505s-projects.vercel.app",
+          "ready_state": "READY"
+        }
+      },
+      "environment": {
+        "status": "VALIDADO",
+        "metadata_only": true,
+        "secret_value_equality_certified": false,
+        "keys": [
+          {
+            "key": "BACKEND_URL",
+            "type": "encrypted",
+            "target": [
+              "production"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1791750235829,
+            "updated_at": 1791761253328
+          },
+          {
+            "key": "VITE_SECURITY_WS_URL",
+            "type": "encrypted",
+            "target": [
+              "production"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1791750197274,
+            "updated_at": 1791750197274
+          },
+          {
+            "key": "VITE_WS_BASE_URL",
+            "type": "encrypted",
+            "target": [
+              "production"
+            ],
+            "branch_specific": false,
+            "custom_environment_count": 0,
+            "created_at": 1791750192893,
+            "updated_at": 1791750192893
+          }
+        ]
+      },
+      "deployments": {
+        "status": "VALIDADO",
+        "items": [
+          {
+            "id": "dpl_BCE7C3mvdoR4ftrRAahTiE78XHpo",
+            "url": "backstage-h99ytmh78-franciscogloopez-8505s-projects.vercel.app",
+            "ready_state": "READY",
+            "target": "production",
+            "created_at": 1792866578831,
+            "source": "cli",
+            "project_id": "prj_9IJyARVoFEpyYnhoXmnZ6G0uXtDQ",
+            "git_commit": "ce18b6d7b79867d940e1689d61755446acbf974c"
+          },
+          {
+            "id": "dpl_5sviMLHKHcFxekswJNmqtWZecp9E",
+            "url": "backstage-637qxqj0n-franciscogloopez-8505s-projects.vercel.app",
+            "ready_state": "READY",
+            "target": "production",
+            "created_at": 1792626293640,
+            "source": "cli",
+            "project_id": "prj_9IJyARVoFEpyYnhoXmnZ6G0uXtDQ",
+            "git_commit": "ce18b6d7b79867d940e1689d61755446acbf974c"
+          },
+          {
+            "id": "dpl_9vMfAvdqVZWhcMzHTjqpKooy3KzP",
+            "url": "backstage-4zme6ymry-franciscogloopez-8505s-projects.vercel.app",
+            "ready_state": "READY",
+            "target": "production",
+            "created_at": 1792620381602,
+            "source": "cli",
+            "project_id": "prj_9IJyARVoFEpyYnhoXmnZ6G0uXtDQ",
+            "git_commit": "ce18b6d7b79867d940e1689d61755446acbf974c"
+          }
+        ]
+      },
+      "domains": {
+        "status": "VALIDADO",
+        "items": [
+          {
+            "name": "backstage-web-seven.vercel.app",
+            "redirect": null,
+            "branch_specific": false
+          }
+        ]
+      }
+    }
+  },
+  "metadata_fingerprint": "743b03ff9e650d37248a07a8ad6d509b3683caf95f831414c0e37c5ac426e14b"
+}

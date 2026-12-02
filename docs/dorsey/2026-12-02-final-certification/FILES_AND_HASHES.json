@@ -1,0 +1,387 @@
+{
+  "generated_at": "2026-12-02T17:49:01.172Z",
+  "baseline_commit": "b6c522d801a769689f38717980a43416149ceae2",
+  "runtime_implementation_commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+  "harness_fix_commit": "2dd6ef03d38867adb062694c7c287dc981cb5afb",
+  "algorithm": "SHA-256",
+  "excludes_self": true,
+  "previous_certification_directory_unchanged": true,
+  "private_connection_and_JWT_patterns_found": 0,
+  "files": [
+    {
+      "path": "docs/backstage-2.0/READINESS_REPORT.md",
+      "bytes": 50043,
+      "sha256": "426a50f0c3d21142adad15a9954f93c91836308a4a1092cece1b3277851879b9"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/BACKEND_CERTIFICATION.md",
+      "bytes": 13964,
+      "sha256": "e3339070b0f4156ac482432715f0ebe3b7610a64b50a64fbc13598981b561c8a"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/FRONTEND_CERTIFICATION.md",
+      "bytes": 8728,
+      "sha256": "7d1a3ab09dc652b548c798c4020ecd394f3f383abb0769c062ddcf99690f4d59"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/FRONTEND_EVIDENCE.json",
+      "bytes": 11340,
+      "sha256": "d2b5ab8f2e37fe2e5e93ffa170e1d18e26c5b2bd9450f2fc0f600d7b4e155bce"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/HOSTED_SECURITY.md",
+      "bytes": 5371,
+      "sha256": "51522025ded38caeca050a9e53037f0a53f5454f8b4baa8f866019208094e01a"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/HUMAN_ACCEPTANCE.md",
+      "bytes": 13621,
+      "sha256": "b02e1e2a245acc1f265a9e5d1e9626305a55b7a0d3ad8dbf7d054653dadf8052"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/HUMAN_ACCEPTANCE_RECORD.json",
+      "bytes": 3420,
+      "sha256": "23b387e2c4d2a1dfa2acac9b0a8bd579f4da8fee530e2819292f36d3d8fa21a2"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/REPORT.md",
+      "bytes": 10679,
+      "sha256": "d1fd6c339b6182cadc62d5d69658dfab59e015fc65a0474a97f3bf945096ea79"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/ROLLBACK.md",
+      "bytes": 18175,
+      "sha256": "2c9a6c158b2cbc96b552b8d8746e4bb6cc9354fc8465ca2e7e8da67650020323"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/VISUAL_REVIEW.md",
+      "bytes": 5108,
+      "sha256": "92cc9ff51917bbe61b85d85f78232d76b468ad09a237e20ff14bd42a327c6249"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/.gitattributes",
+      "bytes": 90,
+      "sha256": "2968d6f8dfd4f2b59d9bdb37f34bbed4245e98ec476207a4533354cf17e17af5"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/continuity-hashes.json",
+      "bytes": 379,
+      "sha256": "45a111a747f084cc9bf2d5ba7d568484ae7b83b9e7fd30da6852a4114ace34b1"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/core-source-hashes.json",
+      "bytes": 5457,
+      "sha256": "2a52e3bf3640be69c415a316958851e1426d292ff60a0c565c323854b6723fe2"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression-run.json",
+      "bytes": 576,
+      "sha256": "4f138fdc772f5188637cc6849bf13b8568f8ec098c12ba0d61f5960afd7a6437"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+      "bytes": 83036,
+      "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+      "bytes": 53906,
+      "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-execution.json",
+      "bytes": 675,
+      "sha256": "c7bb017ebad3479257ac7b38351d2709df6e2dfe3eca64b9a08dfd16c37e3384"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-map-desktop.png",
+      "bytes": 793107,
+      "sha256": "f6edf649d0ab4d0668cf82e0dcea4ac6a43eae73b2b70c62f9c552b674903e5c"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-person-desktop.png",
+      "bytes": 79869,
+      "sha256": "5dbede8dfd8e9e9c3ab120a7a6453eb13445d46c3def1014dc256f7d3285d293"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-person-mobile-320.png",
+      "bytes": 29394,
+      "sha256": "51fc87bf456f5c1914d3efce4ddd60d269140d157e3e340fa057e9887fe69da5"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-person-mobile-390.png",
+      "bytes": 37200,
+      "sha256": "7bf1132ef1b427e150c0ec0729316b0571d6fd84a9ca046fd03ca3e13d42f469"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-project-desktop.png",
+      "bytes": 820537,
+      "sha256": "9af6c1f9a91dfb26a7d4848924441193141e44bd9de5e59431b9739590420a30"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-project-mobile-320.png",
+      "bytes": 63203,
+      "sha256": "33425791294a42aa973fa8ba33d4e1d4881227c0b72372fc189666456935f381"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-project-mobile-390.png",
+      "bytes": 114486,
+      "sha256": "52667ea4b931d421ce6d50d608b2a757b05738366f7c4a216ea4194a0aeb6f18"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-project-tablet-768.png",
+      "bytes": 400501,
+      "sha256": "bedfb4577a34bfca45cb1aa686deb1374456c2d884a572517c23a382f8bfa421"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey.txt",
+      "bytes": 37271,
+      "sha256": "63613b53bad1a2372a249b2c872c70771fb4e173f06c55d127f036c78044303f"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/dependencies/audit-run.json",
+      "bytes": 711,
+      "sha256": "70ffb2b600dc7df33bdcbe53b343f14bc40a575d6507877eff682a40d02d9af5"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/dependencies/backend-audit.json",
+      "bytes": 362,
+      "sha256": "fa9a8a5622f026ba226454e51890c0053ec1d1cedfeb53ebad453c2cd1c09f24"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/dependencies/frontend-audit.json",
+      "bytes": 364,
+      "sha256": "9dac14f49af5749dfff24522568b7c9effc568e83c9a8bf2306d4b20139cf0e4"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/frontend/build-execution.json",
+      "bytes": 610,
+      "sha256": "4025dc98aa6d98c7dbdaea6e50677826f30e6b110bdd609ea025f5c15090fea2"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/frontend/build.txt",
+      "bytes": 5949,
+      "sha256": "adf150be25486b6241b16ea82de1f77476a7b31b8ca82f82a25e83f452390f82"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/frontend/prior-hashes.json",
+      "bytes": 205,
+      "sha256": "433cd5c3fb1747e38cd94c0f8397934e99bffe217c2f7e55b214c9c8368730f5"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/frontend/test-execution.json",
+      "bytes": 595,
+      "sha256": "e82c65ee0e9ec5ec9f373f66898d2c163f9bb09ef06560b8ebfb795626e4c755"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/frontend/test.txt",
+      "bytes": 15141,
+      "sha256": "ee14d1b2757761171e2c7caa1d78ec9394c80b9e197091e486412ad87c8d5ea2"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/hosted/alias-deployments.json",
+      "bytes": 1052,
+      "sha256": "04e5ba836d96b8ab622e81411b9bf8940521da0f5170f000eb0ab13f69438978"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/hosted/anonymous-protection.json",
+      "bytes": 1922,
+      "sha256": "c647e8450f464f80b1efe7b2587a98947fc980f257b97da075ddbf5e1f5824d5"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/hosted/atlas-control-plane.json",
+      "bytes": 1419,
+      "sha256": "81cfbae5a9774997d4214a2cb60b5ad9aa8d47fde16c4e9991c947cad7a67eb9"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/hosted/provider-metadata-attempt-01.json",
+      "bytes": 25601,
+      "sha256": "6faff7886aa75ab5cdaf20d04440601035949b07f6bf6bfb0cbf2f9e80c2af32"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/hosted/provider-metadata.json",
+      "bytes": 26177,
+      "sha256": "50785ab37d2c12bcbd31f36e543467244e1ada1897b558d55b6808955a5492ab"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/hosted/stability-and-aliases.json",
+      "bytes": 1903,
+      "sha256": "d9c8f2fb72936ce3886bf3d3ad616962ffc6aca37537e4c5873d28a2746eee3c"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/account-security-browser.json",
+      "bytes": 950,
+      "sha256": "8ff04baebb3d170a91f99fe1d2645f0f70579cc6a62c6e39dad06c69da0fe9fc"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/account-security-ui/account-security-mobile.png",
+      "bytes": 23378,
+      "sha256": "3ec7f6d49722e534dafd6b0b39099421e04d080bea56f2c1127098e071e4be7e"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/account-security-ui/login-desktop.png",
+      "bytes": 67140,
+      "sha256": "7618105d78ca49b38c998ed3de11db467fbfccedfce4e390c922c9ef44f28018"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/account-security-ui/recovery-mobile.png",
+      "bytes": 61859,
+      "sha256": "d0ae1638b4cd9a556b2f73ff26f88bdb6eed83fd50736932dfb2e9810af92ce4"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/account-security-ui/reset-confirmed-mobile.png",
+      "bytes": 84077,
+      "sha256": "32bbba901842605e8c98872867afe9fdae7533e0378d0a354be3fbc9778c8778"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/comparison-regression.json",
+      "bytes": 494,
+      "sha256": "c444aee247082e5b1750bf6347f4d218f79a6154b031cd386ee501bf8ab7c933"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/explorer-execution.json",
+      "bytes": 704,
+      "sha256": "8bf190376e9cbf5cc376864add843536648fe9f31ef1a0dafdaf198bf12c2269"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/explorer.txt",
+      "bytes": 1633,
+      "sha256": "3df49d5fb8c875bb80723e609ffa9dc4c7f9228a84f319a946f668dfb7cafa97"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/explorer/explorer-layout-latest.json",
+      "bytes": 5423,
+      "sha256": "e220fcfe2dbdeaaea74cbd6b696056f65066520f06d40daa3f9eca36cc86447b"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/explorer/explorer-phase2-browser.json",
+      "bytes": 37839,
+      "sha256": "d7f5840cac618d30e6da71c77a337e1e55a2a9be961f718bb1a31dc024f9062b"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/identity-continuity-browser.json",
+      "bytes": 815,
+      "sha256": "78dc9c60d0e36b1c14029ccade96223d5fc42d2337541543944219dd3074df3a"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/identity-continuity-ui/invitation-rejected.png",
+      "bytes": 41434,
+      "sha256": "a1e298f8a5144a095d73a39044d82f574773595271e39963d8001b53f4ba136e"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/identity-continuity-ui/personal-account-mobile.png",
+      "bytes": 15516,
+      "sha256": "6f1824c7cf5b8dc811d72cf899b7742375161e84f22d1a4ee99a226dd2739276"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/identity-continuity-ui/personal-technical-permission.png",
+      "bytes": 88453,
+      "sha256": "2a0201d45b59e290b0a78dd3ebb7380452decb1a5986eb649db81346f98f4694"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/native-attempt-01-execution.json",
+      "bytes": 685,
+      "sha256": "eac576c27536cf339844aac8480c9959300aa3e4c2b73b93d89fa2a098684197"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/native-attempt-01.txt",
+      "bytes": 2005,
+      "sha256": "32f60a55460035a9e9f3b69ba830ed30fa15b4d92ea26096d69d11f2c3da8692"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/native-attempt-02-execution.json",
+      "bytes": 685,
+      "sha256": "44fb960054dc27f678acdb0fa04868f47571be7b2f377193da4b3890b0a4fc94"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/native-attempt-02.txt",
+      "bytes": 2005,
+      "sha256": "32f60a55460035a9e9f3b69ba830ed30fa15b4d92ea26096d69d11f2c3da8692"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/native-execution.json",
+      "bytes": 683,
+      "sha256": "00acd662daa28ab58a402095c48fd95117fa8f4578bc6c6109312fb8ba6699dc"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/native.txt",
+      "bytes": 4958,
+      "sha256": "57796daf91f0b93b447c37532cfbac0a085f2e8ec31a6853f8d5f4d5e3b29d8b"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/origin-browser.json",
+      "bytes": 1626,
+      "sha256": "8ce82ad0142b0a094f0910de6dc717ae352c38615d4f9f098d0d8d81b13fe031"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/origin-ui/explorer-1440.png",
+      "bytes": 73481,
+      "sha256": "009067e2d89d5739b275cd3687fd822cb444a586e5234e5f559113c17da091d4"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/origin-ui/explorer-1920.png",
+      "bytes": 75047,
+      "sha256": "555ccff43e5736428ca4f5eeebca2a0ce87527740818783fff606b0a52fb349c"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/origin-ui/explorer-320.png",
+      "bytes": 40132,
+      "sha256": "ceab222cc83c0fd68e9f4694baa7ff000ccc1fc27991fb0d19b91dbf05a2e865"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/origin-ui/explorer-390.png",
+      "bytes": 41055,
+      "sha256": "777aeb51a530d0d70bd36a857f4c7dacb551ff99819b8f09784450d021ad3149"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/origin-ui/explorer-768.png",
+      "bytes": 37485,
+      "sha256": "ccab02b1ada63b1cc2795d4adfd41a150a57d316ac3b4f5abf66166c0cd049e9"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/origin-ui/explorer-desktop.png",
+      "bytes": 73481,
+      "sha256": "009067e2d89d5739b275cd3687fd822cb444a586e5234e5f559113c17da091d4"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/package-integrity.json",
+      "bytes": 771,
+      "sha256": "131b2c347120124669e7dc56844cbc1dc0c83a65e60a6a01f002b0a285f0aee9"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/rollback/legacy-plan-only.json",
+      "bytes": 436,
+      "sha256": "e72cf5eef3ce689a395a76426c6e7c38aee9d62bc33d1b9d2935920befd5a7fb"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/rollback/local-inventory.json",
+      "bytes": 6980,
+      "sha256": "9c4dee2cb84115c9c0a06b4f8700aa2d68418c630bb43e971bb8cee9a4b0639b"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/rollback/local-rehearsal-initial-guard.json",
+      "bytes": 796,
+      "sha256": "754b0a437b5539ac90ed24552ccf4214eb58402e7a2b0bd42467cc9246f309ab"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/rollback/local-rehearsal.json",
+      "bytes": 6634,
+      "sha256": "eba2397f9c123fbf0613fe04526b64ff6e04581f09a0795b8815a5bb61472f0d"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/rollback/rehearse-local.cjs",
+      "bytes": 16614,
+      "sha256": "040ad067e6e98e6312b740144aa8c405aa7be66cb841a2e8ee40a2a163ec34b7"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/workspace-preservation.json",
+      "bytes": 375,
+      "sha256": "a93c0cfdeb2d91575b742d23552cccd35bd638e4d4e1596ab769a49d24bf27e0"
+    },
+    {
+      "path": "frontend/scripts/origin-browser-scenarios.mjs",
+      "bytes": 11237,
+      "sha256": "30ad88b95ea25ce9554217d8f110eeeb0fab1cf9ec8c57c81f46b66ddebaee20"
+    }
+  ]
+}

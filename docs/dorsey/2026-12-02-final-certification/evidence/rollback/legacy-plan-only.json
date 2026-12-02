@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-02T17:41:04.511Z",
+  "command": "node scripts/verify-staging-rollback.js",
+  "executed_apply": false,
+  "result": {
+    "mode": "plan_only",
+    "precondition": "accepted_pair_validated_and_assigned_to_both_staging_aliases",
+    "scope": "staging_only",
+    "rollback": "previous_known_pair",
+    "finally": "restore_and_verify_accepted_pair",
+    "data_restore": false,
+    "production_changes": false
+  }
+}

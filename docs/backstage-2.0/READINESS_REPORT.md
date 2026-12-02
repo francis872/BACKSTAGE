@@ -1,3 +1,11 @@
+# Certificaci?n final DORSEY ? 2 de diciembre de 2026
+
+**DORSEY: BLOQUEADO para certificaci?n integral. PREVIEW: NO LISTO. PRODUCCI?N: NO APTA.** Nueva ejecuci?n: 630 pruebas backend, 100 frontend y 80 comprobaciones de navegador aprobadas; build correcto y auditor?as completas sin avisos conocidos. N?cleo DORSEY validado; escenarios profesionales A/B parciales y aceptaci?n humana de escritorio/m?vil f?sico pendiente.
+
+Vercel confirma protecci?n y ?mbitos Preview, pero falta la referencia productiva del destino y evidencia de custodia/separaci?n alojada. Atlas confirma usuario m?nimo, una /32 y ausencia de residuos del ensayo anterior. Ocho comprobaciones locales de compatibilidad de reversi?n aprobadas; rollback alojado bloqueado. ?nica correcci?n: sincronizaci?n del harness, commit local `2dd6ef0`. Sin funciones nuevas, push, merge, despliegue ni cambios de producci?n. [Matriz, decisiones y evidencias finales](../dorsey/2026-12-02-final-certification/REPORT.md). Los apartados siguientes son hist?ricos.
+
+---
+
 # DORSEY: validaci?n t?cnica con Atlas de pruebas ? 2 de diciembre de 2026
 
 C?digo local `9c0d1a6`, sobre la rama `feature/dorsey-20261115`. Pasaron **630 pruebas backend, 100 frontend, 65 comprobaciones nativas de navegador, 15 DORSEY y 25 verificaciones reales en Atlas**; una integraci?n externa opcional omitida. Build correcto y auditor?as completas de dependencias sin avisos conocidos. Se comprobaron cifrado, reinicio, TTL, concurrencia, revocaci?n, aislamiento y auditor?a. Registros sint?ticos, usuarios temporales y regla de red propia retirados.

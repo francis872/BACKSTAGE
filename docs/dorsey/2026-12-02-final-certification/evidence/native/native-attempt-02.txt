@@ -1,0 +1,37 @@
+Origin UI: four_primary_destinations
+Origin UI: webgl_disabled_failure_is_local_and_navigation_survives
+Origin UI: geographic_selection_preserves_structured_source_without_crash
+Origin UI: project_creation_reuses_selected_territory
+Origin UI: capability_switch_retains_map_host_and_project
+Origin UI: both_comparison_initializations_survive_provider_metadata
+Origin UI: route_stops_are_visual_with_coordinates_progressively_disclosed
+Origin UI: sanitary_capability_remains_available
+Origin UI: account_profile_persists_without_operational_controls
+Origin UI: account_readability_preference_survives_reload
+Origin UI: organization_is_distinct_from_territory_and_account
+Origin UI: organization_admin_has_no_technical_tab_or_duplicate_navigation
+Origin UI: feed_post_and_refresh_use_api_contract
+Origin UI: project_survives_account_organization_and_feed
+Origin UI: provider_unavailable_explains_retry_without_replacing_territory_or_project
+
+--- stderr ---
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(await evaluate(`(()=>{const menu=document.querySelector('[aria-controls=explorer-tool-menu]');if(menu?.getAttribute('aria-expanded')!=='true')menu?.click();return !!menu;})()`))
+
+    at tool (file:///C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/scripts/origin-browser-scenarios.mjs:10:28)
+    at async runOriginScenarios (file:///C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/scripts/origin-browser-scenarios.mjs:50:3)
+    at async file:///C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/scripts/soi-browser-smoke.mjs:213:97 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.13.0

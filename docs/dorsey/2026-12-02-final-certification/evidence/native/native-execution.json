@@ -1,0 +1,19 @@
+{
+  "stage": "native",
+  "started_at": "2026-12-02T17:36:50.920Z",
+  "completed_at": "2026-12-02T17:37:14.098Z",
+  "command": [
+    "C:\\nvm4w\\nodejs\\node.exe",
+    "C:\\Users\\Usuario\\OneDrive\\Escritorio\\backstage_v310\\BACKSTAGE-3.1.0\\.vercel\\github-publication\\repository\\frontend\\scripts\\core-browser-regression.mjs"
+  ],
+  "cwd": "C:\\Users\\Usuario\\OneDrive\\Escritorio\\backstage_v310\\BACKSTAGE-3.1.0\\.vercel\\github-publication\\repository",
+  "exit_code": 0,
+  "signal": null,
+  "error_code": null,
+  "stdout_bytes": 4958,
+  "stderr_bytes": 0,
+  "encoding": "UTF-8 without BOM",
+  "real_Atlas_test": false,
+  "deployment": false,
+  "human_acceptance": false
+}

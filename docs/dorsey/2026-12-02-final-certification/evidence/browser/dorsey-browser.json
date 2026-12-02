@@ -1,0 +1,2537 @@
+{
+  "started_at": "2026-12-02T17:34:11.998Z",
+  "status": "passed",
+  "mode": "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+  "API_interception": false,
+  "controlled_loopback_fault_injection": [
+    {
+      "method": "GET",
+      "path": "/api/auth/mfa/status",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/sessions",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/sessions",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/mfa/status",
+      "status": 503
+    }
+  ],
+  "precalculated_manifests": false,
+  "Atlas_certified": false,
+  "human_acceptance": false,
+  "physical_mobile_or_GPS_certified": false,
+  "synthetic_business_records_only": true,
+  "checks": [
+    "01_person_without_organization_prepares_real_manifest_without_business_writes_or_private_lists",
+    "02_intentional_activation_suspends_and_recovers_encrypted_feed_draft_without_mounting_map",
+    "02a_open_suspend_recover_have_explicit_focus_targets_and_typing_keeps_focus",
+    "03_world_state_is_Hebra_encrypted_and_business_objects_remain_canonical",
+    "04_network_failure_preserves_draft_retry_and_reload_restore_saved_state",
+    "05_new_declared_profession_recomposes_registered_capabilities_without_granting_membership",
+    "06_keyboard_and_three_responsive_viewports_remain_operable",
+    "06a_sessions_and_MFA_real_route_retries_are_independent_honest_and_keep_last_valid_results_on_controlled_503",
+    "07_sensitive_forms_block_abandonment_without_persisting_their_values",
+    "08_personal_map_reuses_real_Explorer_without_organization_or_demo_APIs",
+    "09_organization_project_and_asset_drafts_suspend_and_recover_without_creating_business_records",
+    "09a_owner_explicit_update_grant_saves_same_canonical_project_twice_without_losing_form_status_or_metadata",
+    "10_external_professional_sees_only_same_canonical_project_through_explicit_read_grant",
+    "11_grant_revocation_rejects_recovery_and_removes_project_data_on_revalidation",
+    "12_personal_identity_accepts_native_invitation_without_duplicate_account_or_organization_admin_rights"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/recommendation/example",
+      "status": 200,
+      "duration_ms": 6
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/contexts",
+      "status": 200,
+      "duration_ms": 5
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "duration_ms": 5
+    },
+    {
+      "method": "GET",
+      "path": "/api/recommendation/example",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/catalog",
+      "status": 200,
+      "duration_ms": 9
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/preferences",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/prepare",
+      "status": 200,
+      "duration_ms": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/activate",
+      "status": 200,
+      "duration_ms": 17
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed",
+      "status": 200,
+      "duration_ms": 6
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed/capabilities",
+      "status": 200,
+      "duration_ms": 4
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/worlds/dorsey_cd956330904c9a3d09091e985a16b8719e11158efe160891fdb65a907a2c9bd1/suspend",
+      "status": 200,
+      "duration_ms": 19
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed",
+      "status": 200,
+      "duration_ms": 5
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed/capabilities",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/worlds/dorsey_cd956330904c9a3d09091e985a16b8719e11158efe160891fdb65a907a2c9bd1/recover",
+      "status": 200,
+      "duration_ms": 11
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed/capabilities",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dorsey/worlds/dorsey_cd956330904c9a3d09091e985a16b8719e11158efe160891fdb65a907a2c9bd1/state",
+      "status": 503,
+      "duration_ms": 2
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dorsey/worlds/dorsey_cd956330904c9a3d09091e985a16b8719e11158efe160891fdb65a907a2c9bd1/state",
+      "status": 200,
+      "duration_ms": 18
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed/capabilities",
+      "status": 200,
+      "duration_ms": 7
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/contexts",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/recommendation/example",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/catalog",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/preferences",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/worlds/dorsey_cd956330904c9a3d09091e985a16b8719e11158efe160891fdb65a907a2c9bd1",
+      "status": 200,
+      "duration_ms": 17
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed/capabilities",
+      "status": 200,
+      "duration_ms": 4
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/worlds/dorsey_cd956330904c9a3d09091e985a16b8719e11158efe160891fdb65a907a2c9bd1/suspend",
+      "status": 200,
+      "duration_ms": 14
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed",
+      "status": 200,
+      "duration_ms": 5
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed/capabilities",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dorsey/preferences",
+      "status": 200,
+      "duration_ms": 7
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/prepare",
+      "status": 200,
+      "duration_ms": 12
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/activate",
+      "status": 200,
+      "duration_ms": 12
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed",
+      "status": 200,
+      "duration_ms": 4
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed/capabilities",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed/capabilities",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/worlds/dorsey_9fdd7bc6f837c5fc9568328a8aa8067e9c81298146c5749d0ef503c95e783af9",
+      "status": 200,
+      "duration_ms": 13
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/worlds/dorsey_9fdd7bc6f837c5fc9568328a8aa8067e9c81298146c5749d0ef503c95e783af9/suspend",
+      "status": 200,
+      "duration_ms": 11
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed/capabilities",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/prepare",
+      "status": 200,
+      "duration_ms": 22
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/activate",
+      "status": 200,
+      "duration_ms": 13
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/mfa/status",
+      "status": 503,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/sessions",
+      "status": 503,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/capabilities",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/sessions",
+      "status": 200,
+      "duration_ms": 5
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/mfa/status",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/sessions",
+      "status": 503,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/mfa/status",
+      "status": 503,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/sessions",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/mfa/status",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/worlds/dorsey_80c3a3bd674d9e38d48d137b87c6a6461bbe106660e95826457b4e7f420dbc85/suspend",
+      "status": 200,
+      "duration_ms": 10
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/prepare",
+      "status": 200,
+      "duration_ms": 7
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/activate",
+      "status": 200,
+      "duration_ms": 13
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/geography/capabilities",
+      "status": 200,
+      "duration_ms": 4
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/geography/geocode",
+      "status": 200,
+      "duration_ms": 4
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dorsey/worlds/dorsey_46b8235e80960c87a4d3f33de56b087f4542ea9469925d1c4abfef89545deceb/state",
+      "status": 200,
+      "duration_ms": 18
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/contexts",
+      "status": 200,
+      "duration_ms": 5
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/recommendation/example",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/catalog",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/preferences",
+      "status": 200,
+      "duration_ms": 6
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/worlds/dorsey_46b8235e80960c87a4d3f33de56b087f4542ea9469925d1c4abfef89545deceb",
+      "status": 200,
+      "duration_ms": 9
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/contexts",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/recommendation/example",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/catalog",
+      "status": 200,
+      "duration_ms": 4
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/preferences",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/worlds/dorsey_46b8235e80960c87a4d3f33de56b087f4542ea9469925d1c4abfef89545deceb",
+      "status": 200,
+      "duration_ms": 10
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/contexts",
+      "status": 200,
+      "duration_ms": 5
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/recommendation/example",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/catalog",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/preferences",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/prepare",
+      "status": 200,
+      "duration_ms": 11
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/activate",
+      "status": 200,
+      "duration_ms": 11
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed",
+      "status": 200,
+      "duration_ms": 6
+    },
+    {
+      "method": "GET",
+      "path": "/api/feed/capabilities",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis",
+      "status": 200,
+      "duration_ms": 5
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/worlds/dorsey_413f755e2aa80daa5cc582f8c30982ae2d4a10be7ec8bca028afbda1ad717c3d/suspend",
+      "status": 200,
+      "duration_ms": 20
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/prepare",
+      "status": 200,
+      "duration_ms": 12
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/activate",
+      "status": 200,
+      "duration_ms": 26
+    },
+    {
+      "method": "GET",
+      "path": "/api/retail-zones",
+      "status": 200,
+      "duration_ms": 6
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis",
+      "status": 200,
+      "duration_ms": 4
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets/layers/horizontal-property/geojson",
+      "status": 200,
+      "duration_ms": 4
+    },
+    {
+      "method": "GET",
+      "path": "/api/official/layers",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis",
+      "status": 200,
+      "duration_ms": 6
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/worlds/dorsey_59cf326aad3e10ea5c3d2e879717f1c07115b9e5729042bfe288cee04af15dce/suspend",
+      "status": 200,
+      "duration_ms": 17
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis",
+      "status": 200,
+      "duration_ms": 6
+    },
+    {
+      "method": "GET",
+      "path": "/api/retail-zones",
+      "status": 200,
+      "duration_ms": 4
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets/layers/horizontal-property/geojson",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/official/layers",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/worlds/dorsey_59cf326aad3e10ea5c3d2e879717f1c07115b9e5729042bfe288cee04af15dce/recover",
+      "status": 200,
+      "duration_ms": 19
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets/layers/horizontal-property/geojson",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/official/layers",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/retail-zones",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/worlds/dorsey_59cf326aad3e10ea5c3d2e879717f1c07115b9e5729042bfe288cee04af15dce/suspend",
+      "status": 200,
+      "duration_ms": 16
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets/layers/horizontal-property/geojson",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/official/layers",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/retail-zones",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/prepare",
+      "status": 200,
+      "duration_ms": 12
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/activate",
+      "status": 200,
+      "duration_ms": 19
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets/layers/horizontal-property/geojson",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/official/layers",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/worlds/dorsey_3539361bded96ec449e11ecc2412c15ac34fb0e26837a2fcb8e775ccf7b5d9f4/suspend",
+      "status": 200,
+      "duration_ms": 20
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets/layers/horizontal-property/geojson",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/official/layers",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/worlds/dorsey_3539361bded96ec449e11ecc2412c15ac34fb0e26837a2fcb8e775ccf7b5d9f4/recover",
+      "status": 200,
+      "duration_ms": 18
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets/layers/horizontal-property/geojson",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/official/layers",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis",
+      "status": 200,
+      "duration_ms": 4
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/worlds/dorsey_3539361bded96ec449e11ecc2412c15ac34fb0e26837a2fcb8e775ccf7b5d9f4/suspend",
+      "status": 200,
+      "duration_ms": 22
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/prepare",
+      "status": 200,
+      "duration_ms": 12
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/activate",
+      "status": 200,
+      "duration_ms": 14
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/assets",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/projects/107",
+      "status": 200,
+      "duration_ms": 6
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dorsey/projects/107",
+      "status": 200,
+      "duration_ms": 7
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dorsey/projects/107",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/contexts",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "duration_ms": 18
+    },
+    {
+      "method": "GET",
+      "path": "/api/recommendation/example",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/catalog",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/preferences",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/worlds/dorsey_2dc1a8fad5c746f3503e8ff90c5fa6bbf893e38f152730ac02b3e36f81a1ae06",
+      "status": 200,
+      "duration_ms": 8
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/projects/107",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/contexts",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/recommendation/example",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/catalog",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/preferences",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/prepare",
+      "status": 200,
+      "duration_ms": 9
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/prepare",
+      "status": 200,
+      "duration_ms": 8
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/activate",
+      "status": 200,
+      "duration_ms": 10
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/projects/107",
+      "status": 200,
+      "duration_ms": 22
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/worlds/dorsey_481eac6bf092581c37dbded20ac0596c8b75db8f18cd87eca82fe180d971af9a",
+      "status": 404,
+      "duration_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/contexts",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/recommendation/example",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/catalog",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/preferences",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/prepare",
+      "status": 200,
+      "duration_ms": 8
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/contexts",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/recommendation/example",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/catalog",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/preferences",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/prepare",
+      "status": 200,
+      "duration_ms": 9
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/contexts",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/recommendation/example",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/catalog",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/preferences",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/prepare",
+      "status": 200,
+      "duration_ms": 6
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/activate",
+      "status": 200,
+      "duration_ms": 9
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/mfa/status",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/sessions",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/capabilities",
+      "status": 200,
+      "duration_ms": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/invitations/inspect",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/invitations/accept",
+      "status": 200,
+      "duration_ms": 7
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/contexts",
+      "status": 200,
+      "duration_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/catalog",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/dorsey/preferences",
+      "status": 200,
+      "duration_ms": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/dorsey/prepare",
+      "status": 200,
+      "duration_ms": 9
+    }
+  ],
+  "runtime_errors": [],
+  "public_cartography": [
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "status": 200
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "dorsey-person-desktop.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 79869,
+      "actual_map_rendered": false
+    },
+    {
+      "file": "dorsey-person-mobile-390.png",
+      "width": 390,
+      "height": 700,
+      "bytes": 37200,
+      "actual_map_rendered": false
+    },
+    {
+      "file": "dorsey-person-mobile-320.png",
+      "width": 320,
+      "height": 568,
+      "bytes": 29394,
+      "actual_map_rendered": false
+    },
+    {
+      "file": "dorsey-map-desktop.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 793107,
+      "actual_map_rendered": true
+    },
+    {
+      "file": "dorsey-project-desktop.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 820537,
+      "actual_map_rendered": true
+    },
+    {
+      "file": "dorsey-project-tablet-768.png",
+      "width": 768,
+      "height": 960,
+      "bytes": 400501,
+      "actual_map_rendered": true
+    },
+    {
+      "file": "dorsey-project-mobile-390.png",
+      "width": 390,
+      "height": 700,
+      "bytes": 114486,
+      "actual_map_rendered": true
+    },
+    {
+      "file": "dorsey-project-mobile-320.png",
+      "width": 320,
+      "height": 568,
+      "bytes": 63203,
+      "actual_map_rendered": true
+    }
+  ],
+  "accessibility_reviews": [
+    {
+      "checkpoint": "intentional_feed_open",
+      "status": "PASS",
+      "checks": 12,
+      "findings": [],
+      "focus": {
+        "tag": "div",
+        "in_materialized_content": true,
+        "on_recover_control": false
+      },
+      "limitation": "bounded_live_DOM_checks_not_complete_accessibility_or_human_certification"
+    },
+    {
+      "checkpoint": "intentional_feed_suspend",
+      "status": "PASS",
+      "checks": 8,
+      "findings": [],
+      "focus": {
+        "tag": "button",
+        "in_materialized_content": false,
+        "on_recover_control": true
+      },
+      "limitation": "bounded_live_DOM_checks_not_complete_accessibility_or_human_certification"
+    },
+    {
+      "checkpoint": "intentional_feed_recover",
+      "status": "PASS",
+      "checks": 12,
+      "findings": [],
+      "focus": {
+        "tag": "div",
+        "in_materialized_content": true,
+        "on_recover_control": false
+      },
+      "limitation": "bounded_live_DOM_checks_not_complete_accessibility_or_human_certification"
+    },
+    {
+      "checkpoint": "dorsey-person-desktop",
+      "status": "PASS",
+      "checks": 13,
+      "findings": [],
+      "focus": {
+        "tag": "div",
+        "in_materialized_content": true,
+        "on_recover_control": false
+      },
+      "limitation": "bounded_live_DOM_checks_not_complete_accessibility_or_human_certification"
+    },
+    {
+      "checkpoint": "dorsey-person-mobile-390",
+      "status": "PASS",
+      "checks": 13,
+      "findings": [],
+      "focus": {
+        "tag": "div",
+        "in_materialized_content": true,
+        "on_recover_control": false
+      },
+      "limitation": "bounded_live_DOM_checks_not_complete_accessibility_or_human_certification"
+    },
+    {
+      "checkpoint": "dorsey-person-mobile-320",
+      "status": "PASS",
+      "checks": 13,
+      "findings": [],
+      "focus": {
+        "tag": "div",
+        "in_materialized_content": true,
+        "on_recover_control": false
+      },
+      "limitation": "bounded_live_DOM_checks_not_complete_accessibility_or_human_certification"
+    },
+    {
+      "checkpoint": "security_read_failures_keep_last_valid_results",
+      "status": "PASS",
+      "checks": 40,
+      "findings": [],
+      "focus": {
+        "tag": "body",
+        "in_materialized_content": false,
+        "on_recover_control": false
+      },
+      "limitation": "bounded_live_DOM_checks_not_complete_accessibility_or_human_certification"
+    },
+    {
+      "checkpoint": "dorsey-map-desktop",
+      "status": "PASS",
+      "checks": 22,
+      "findings": [],
+      "focus": {
+        "tag": "body",
+        "in_materialized_content": false,
+        "on_recover_control": false
+      },
+      "limitation": "bounded_live_DOM_checks_not_complete_accessibility_or_human_certification"
+    },
+    {
+      "checkpoint": "canonical_project_after_two_renames",
+      "status": "PASS",
+      "checks": 23,
+      "findings": [],
+      "focus": {
+        "tag": "body",
+        "in_materialized_content": false,
+        "on_recover_control": false
+      },
+      "limitation": "bounded_live_DOM_checks_not_complete_accessibility_or_human_certification"
+    },
+    {
+      "checkpoint": "dorsey-project-desktop",
+      "status": "PASS",
+      "checks": 21,
+      "findings": [],
+      "focus": {
+        "tag": "body",
+        "in_materialized_content": false,
+        "on_recover_control": false
+      },
+      "limitation": "bounded_live_DOM_checks_not_complete_accessibility_or_human_certification"
+    },
+    {
+      "checkpoint": "dorsey-project-tablet-768",
+      "status": "PASS",
+      "checks": 21,
+      "findings": [],
+      "focus": {
+        "tag": "body",
+        "in_materialized_content": false,
+        "on_recover_control": false
+      },
+      "limitation": "bounded_live_DOM_checks_not_complete_accessibility_or_human_certification"
+    },
+    {
+      "checkpoint": "dorsey-project-mobile-390",
+      "status": "PASS",
+      "checks": 21,
+      "findings": [],
+      "focus": {
+        "tag": "body",
+        "in_materialized_content": false,
+        "on_recover_control": false
+      },
+      "limitation": "bounded_live_DOM_checks_not_complete_accessibility_or_human_certification"
+    },
+    {
+      "checkpoint": "dorsey-project-mobile-320",
+      "status": "PASS",
+      "checks": 21,
+      "findings": [],
+      "focus": {
+        "tag": "body",
+        "in_materialized_content": false,
+        "on_recover_control": false
+      },
+      "limitation": "bounded_live_DOM_checks_not_complete_accessibility_or_human_certification"
+    }
+  ],
+  "production_modified": false,
+  "deployed": false,
+  "first_active_feed_ms": 801,
+  "map_layout_checks": [
+    {
+      "file": "dorsey-map-desktop",
+      "map": {
+        "left": 176,
+        "right": 1440,
+        "top": 242.984375,
+        "bottom": 1000,
+        "width": 1264,
+        "height": 757.015625
+      },
+      "views": {
+        "left": 190,
+        "right": 330,
+        "top": 326.984375,
+        "bottom": 370.984375,
+        "width": 140,
+        "height": 44
+      },
+      "card": null,
+      "navigation": {
+        "left": 1374,
+        "right": 1418,
+        "top": 330.984375,
+        "bottom": 462.984375,
+        "width": 44,
+        "height": 132
+      },
+      "project_overlaps_views": false,
+      "project_overlaps_toolbar": false,
+      "project_overlaps_navigation": false,
+      "views_overlap_toolbar": false,
+      "views_overlap_navigation": false,
+      "note_overlaps_attribution": false,
+      "controls_outside_viewport": false
+    },
+    {
+      "file": "dorsey-project-desktop",
+      "map": {
+        "left": 176,
+        "right": 1440,
+        "top": 181.59375,
+        "bottom": 1000,
+        "width": 1264,
+        "height": 818.40625
+      },
+      "views": {
+        "left": 190,
+        "right": 330,
+        "top": 265.59375,
+        "bottom": 309.59375,
+        "width": 140,
+        "height": 44
+      },
+      "card": {
+        "left": 1023,
+        "right": 1358,
+        "top": 259.59375,
+        "bottom": 496.96875,
+        "width": 335,
+        "height": 237.375
+      },
+      "navigation": {
+        "left": 1374,
+        "right": 1418,
+        "top": 269.59375,
+        "bottom": 401.59375,
+        "width": 44,
+        "height": 132
+      },
+      "project_overlaps_views": false,
+      "project_overlaps_toolbar": false,
+      "project_overlaps_navigation": false,
+      "views_overlap_toolbar": false,
+      "views_overlap_navigation": false,
+      "note_overlaps_attribution": false,
+      "controls_outside_viewport": false
+    },
+    {
+      "file": "dorsey-project-tablet-768",
+      "map": {
+        "left": 0,
+        "right": 768,
+        "top": 225.59375,
+        "bottom": 960,
+        "width": 768,
+        "height": 734.40625
+      },
+      "views": {
+        "left": 14,
+        "right": 152,
+        "top": 303.59375,
+        "bottom": 347.59375,
+        "width": 138,
+        "height": 44
+      },
+      "card": {
+        "left": 10,
+        "right": 758,
+        "top": 727.21875,
+        "bottom": 902,
+        "width": 748,
+        "height": 174.78125
+      },
+      "navigation": {
+        "left": 628,
+        "right": 760,
+        "top": 297.59375,
+        "bottom": 341.59375,
+        "width": 132,
+        "height": 44
+      },
+      "project_overlaps_views": false,
+      "project_overlaps_toolbar": false,
+      "project_overlaps_navigation": false,
+      "views_overlap_toolbar": false,
+      "views_overlap_navigation": false,
+      "note_overlaps_attribution": false,
+      "controls_outside_viewport": false
+    },
+    {
+      "file": "dorsey-project-mobile-390",
+      "map": {
+        "left": 0,
+        "right": 390,
+        "top": 273.59375,
+        "bottom": 700,
+        "width": 390,
+        "height": 426.40625
+      },
+      "views": {
+        "left": 14,
+        "right": 152,
+        "top": 351.59375,
+        "bottom": 395.59375,
+        "width": 138,
+        "height": 44
+      },
+      "card": {
+        "left": 10,
+        "right": 380,
+        "top": 462.921875,
+        "bottom": 642,
+        "width": 370,
+        "height": 179.078125
+      },
+      "navigation": {
+        "left": 250,
+        "right": 382,
+        "top": 345.59375,
+        "bottom": 389.59375,
+        "width": 132,
+        "height": 44
+      },
+      "project_overlaps_views": false,
+      "project_overlaps_toolbar": false,
+      "project_overlaps_navigation": false,
+      "views_overlap_toolbar": false,
+      "views_overlap_navigation": false,
+      "note_overlaps_attribution": false,
+      "controls_outside_viewport": false
+    },
+    {
+      "file": "dorsey-project-mobile-320",
+      "map": {
+        "left": 0,
+        "right": 320,
+        "top": 288.375,
+        "bottom": 568,
+        "width": 320,
+        "height": 279.625
+      },
+      "views": {
+        "left": 14,
+        "right": 152,
+        "top": 385.375,
+        "bottom": 429.375,
+        "width": 138,
+        "height": 44
+      },
+      "card": {
+        "left": 10,
+        "right": 310,
+        "top": 440,
+        "bottom": 510,
+        "width": 300,
+        "height": 70
+      },
+      "navigation": {
+        "left": 180,
+        "right": 312,
+        "top": 379.375,
+        "bottom": 423.375,
+        "width": 132,
+        "height": 44
+      },
+      "project_overlaps_views": false,
+      "project_overlaps_toolbar": false,
+      "project_overlaps_navigation": false,
+      "views_overlap_toolbar": false,
+      "views_overlap_navigation": false,
+      "note_overlaps_attribution": false,
+      "controls_outside_viewport": false
+    }
+  ],
+  "manifests_composed_by_real_server": 43,
+  "component_decisions": [
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "feed.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "feed.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "feed.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "feed.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "feed.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "feed.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "feed.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "feed.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "feed.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "feed.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "feed.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "account.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "account.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "account.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "explorer.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "explorer.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "explorer.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "explorer.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "explorer.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "explorer.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "explorer.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "explorer.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "explorer.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "explorer.read"
+      ]
+    },
+    {
+      "context": "organization",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "feed.read"
+      ]
+    },
+    {
+      "context": "organization",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "feed.read"
+      ]
+    },
+    {
+      "context": "organization",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "feed.read"
+      ]
+    },
+    {
+      "context": "organization",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "assets.read",
+        "explorer.read",
+        "feed.read",
+        "organization.read",
+        "projects.read"
+      ],
+      "materialized": [
+        "explorer.read",
+        "projects.read"
+      ]
+    },
+    {
+      "context": "organization",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "assets.read",
+        "explorer.read",
+        "feed.read",
+        "organization.read",
+        "projects.read"
+      ],
+      "materialized": [
+        "explorer.read",
+        "projects.read"
+      ]
+    },
+    {
+      "context": "organization",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "assets.read",
+        "explorer.read",
+        "feed.read",
+        "organization.read",
+        "projects.read"
+      ],
+      "materialized": [
+        "explorer.read",
+        "projects.read"
+      ]
+    },
+    {
+      "context": "organization",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "assets.read",
+        "explorer.read",
+        "feed.read",
+        "organization.read",
+        "projects.read"
+      ],
+      "materialized": [
+        "explorer.read",
+        "projects.read"
+      ]
+    },
+    {
+      "context": "organization",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "assets.read",
+        "explorer.read",
+        "feed.read",
+        "organization.read",
+        "projects.read"
+      ],
+      "materialized": [
+        "explorer.read",
+        "projects.read"
+      ]
+    },
+    {
+      "context": "organization",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "assets.read",
+        "comparison.read",
+        "explorer.read",
+        "feed.read",
+        "organization.read",
+        "projects.read"
+      ],
+      "materialized": [
+        "assets.read",
+        "explorer.read"
+      ]
+    },
+    {
+      "context": "organization",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "assets.read",
+        "comparison.read",
+        "explorer.read",
+        "feed.read",
+        "organization.read",
+        "projects.read"
+      ],
+      "materialized": [
+        "assets.read",
+        "explorer.read"
+      ]
+    },
+    {
+      "context": "organization",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "assets.read",
+        "comparison.read",
+        "explorer.read",
+        "feed.read",
+        "organization.read",
+        "projects.read"
+      ],
+      "materialized": [
+        "assets.read",
+        "explorer.read"
+      ]
+    },
+    {
+      "context": "organization",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "assets.read",
+        "comparison.read",
+        "explorer.read",
+        "feed.read",
+        "organization.read",
+        "projects.read"
+      ],
+      "materialized": [
+        "assets.read",
+        "explorer.read"
+      ]
+    },
+    {
+      "context": "organization",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "assets.read",
+        "comparison.read",
+        "explorer.read",
+        "feed.read",
+        "organization.read",
+        "projects.read"
+      ],
+      "materialized": [
+        "assets.read",
+        "explorer.read"
+      ]
+    },
+    {
+      "context": "project",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "explorer.read",
+        "projects.read"
+      ],
+      "materialized": [
+        "explorer.read",
+        "projects.read"
+      ]
+    },
+    {
+      "context": "project",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "explorer.read",
+        "projects.read"
+      ],
+      "materialized": [
+        "explorer.read",
+        "projects.read"
+      ]
+    },
+    {
+      "context": "project",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "explorer.read",
+        "projects.read"
+      ],
+      "materialized": [
+        "explorer.read",
+        "projects.read"
+      ]
+    },
+    {
+      "context": "organization",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "feed.read"
+      ]
+    },
+    {
+      "context": "project",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "explorer.read",
+        "projects.read"
+      ],
+      "materialized": [
+        "explorer.read",
+        "projects.read"
+      ]
+    },
+    {
+      "context": "project",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "explorer.read",
+        "projects.read"
+      ],
+      "materialized": [
+        "explorer.read",
+        "projects.read"
+      ]
+    },
+    {
+      "context": "organization",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "explorer.read"
+      ],
+      "materialized": [
+        "explorer.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read",
+        "feed.read"
+      ],
+      "materialized": [
+        "feed.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read"
+      ],
+      "materialized": [
+        "account.read"
+      ]
+    },
+    {
+      "context": "personal",
+      "status": "ready",
+      "selected": [
+        "account.read"
+      ],
+      "materialized": [
+        "account.read"
+      ]
+    },
+    {
+      "context": "organization",
+      "status": "ready",
+      "selected": [
+        "account.read"
+      ],
+      "materialized": [
+        "account.read"
+      ]
+    }
+  ],
+  "local_API_timing": {
+    "requests": 184,
+    "p50_ms": 3,
+    "p95_ms": 19,
+    "production_load_test": false
+  },
+  "final_business_records": {
+    "canonical_projects": 1,
+    "memberships": 3
+  },
+  "completed_at": "2026-12-02T17:34:44.189Z"
+}

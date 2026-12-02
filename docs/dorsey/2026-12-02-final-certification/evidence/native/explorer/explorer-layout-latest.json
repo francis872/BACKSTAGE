@@ -1,0 +1,250 @@
+{
+  "checked_at": "2026-12-02T17:40:03.296Z",
+  "viewports": [
+    {
+      "css_width": 320,
+      "css_height": 1000,
+      "device_pixel_ratio": 1,
+      "panel": {
+        "left": 8,
+        "right": 312,
+        "top": 456,
+        "bottom": 936
+      },
+      "controls": [
+        {
+          "selector": ".explorer-toolbar",
+          "left": 8,
+          "right": 312,
+          "top": 80,
+          "bottom": 154.78125
+        },
+        {
+          "selector": "[aria-label=\"Vista del mapa\"]",
+          "left": 13,
+          "right": 172.125,
+          "top": 170,
+          "bottom": 214
+        },
+        {
+          "selector": ".maplibregl-ctrl-group",
+          "left": 180,
+          "right": 312,
+          "top": 165,
+          "bottom": 209
+        }
+      ],
+      "panel_overlaps_controls": false
+    },
+    {
+      "css_width": 390,
+      "css_height": 1000,
+      "device_pixel_ratio": 1,
+      "panel": {
+        "left": 8,
+        "right": 382,
+        "top": 456,
+        "bottom": 936
+      },
+      "controls": [
+        {
+          "selector": ".explorer-toolbar",
+          "left": 8,
+          "right": 382,
+          "top": 80,
+          "bottom": 136
+        },
+        {
+          "selector": "[aria-label=\"Vista del mapa\"]",
+          "left": 13,
+          "right": 172.125,
+          "top": 151,
+          "bottom": 195
+        },
+        {
+          "selector": ".maplibregl-ctrl-group",
+          "left": 250,
+          "right": 382,
+          "top": 146,
+          "bottom": 190
+        }
+      ],
+      "panel_overlaps_controls": false
+    },
+    {
+      "css_width": 768,
+      "css_height": 1000,
+      "device_pixel_ratio": 1,
+      "panel": {
+        "left": 8,
+        "right": 760,
+        "top": 456,
+        "bottom": 936
+      },
+      "controls": [
+        {
+          "selector": ".explorer-toolbar",
+          "left": 8,
+          "right": 760,
+          "top": 80,
+          "bottom": 136
+        },
+        {
+          "selector": "[aria-label=\"Vista del mapa\"]",
+          "left": 13,
+          "right": 172.125,
+          "top": 151,
+          "bottom": 195
+        },
+        {
+          "selector": ".maplibregl-ctrl-group",
+          "left": 628,
+          "right": 760,
+          "top": 146,
+          "bottom": 190
+        }
+      ],
+      "panel_overlaps_controls": false
+    },
+    {
+      "css_width": 1440,
+      "css_height": 1000,
+      "device_pixel_ratio": 1,
+      "panel": {
+        "left": 988,
+        "right": 1428,
+        "top": 154,
+        "bottom": 928
+      },
+      "controls": [
+        {
+          "selector": ".explorer-toolbar",
+          "left": 188,
+          "right": 577,
+          "top": 88,
+          "bottom": 146
+        },
+        {
+          "selector": "[aria-label=\"Vista del mapa\"]",
+          "left": 1263.875,
+          "right": 1423,
+          "top": 93,
+          "bottom": 137
+        },
+        {
+          "selector": ".maplibregl-ctrl-group",
+          "left": 922,
+          "right": 966,
+          "top": 164,
+          "bottom": 296
+        }
+      ],
+      "panel_overlaps_controls": false
+    },
+    {
+      "css_width": 1920,
+      "css_height": 1000,
+      "device_pixel_ratio": 0.75,
+      "panel": {
+        "left": 1468,
+        "right": 1908,
+        "top": 154,
+        "bottom": 928
+      },
+      "controls": [
+        {
+          "selector": ".explorer-toolbar",
+          "left": 188,
+          "right": 577,
+          "top": 88,
+          "bottom": 146
+        },
+        {
+          "selector": "[aria-label=\"Vista del mapa\"]",
+          "left": 1743.875,
+          "right": 1903,
+          "top": 93,
+          "bottom": 137
+        },
+        {
+          "selector": ".maplibregl-ctrl-group",
+          "left": 1402,
+          "right": 1446,
+          "top": 164,
+          "bottom": 296
+        }
+      ],
+      "panel_overlaps_controls": false
+    },
+    {
+      "css_width": 320,
+      "css_height": 568,
+      "device_pixel_ratio": 1,
+      "panel": {
+        "left": 8,
+        "right": 312,
+        "top": 231.375,
+        "bottom": 504
+      },
+      "controls": [
+        {
+          "selector": ".explorer-toolbar",
+          "left": 8,
+          "right": 312,
+          "top": 80,
+          "bottom": 154.78125
+        },
+        {
+          "selector": "[aria-label=\"Vista del mapa\"]",
+          "left": 13,
+          "right": 172.125,
+          "top": 170,
+          "bottom": 214
+        },
+        {
+          "selector": ".maplibregl-ctrl-group",
+          "left": 180,
+          "right": 312,
+          "top": 165,
+          "bottom": 209
+        }
+      ],
+      "panel_overlaps_controls": false
+    },
+    {
+      "css_width": 390,
+      "css_height": 700,
+      "device_pixel_ratio": 1,
+      "panel": {
+        "left": 8,
+        "right": 382,
+        "top": 300,
+        "bottom": 636
+      },
+      "controls": [
+        {
+          "selector": ".explorer-toolbar",
+          "left": 8,
+          "right": 382,
+          "top": 80,
+          "bottom": 136
+        },
+        {
+          "selector": "[aria-label=\"Vista del mapa\"]",
+          "left": 13,
+          "right": 172.125,
+          "top": 151,
+          "bottom": 195
+        },
+        {
+          "selector": ".maplibregl-ctrl-group",
+          "left": 250,
+          "right": 382,
+          "top": 146,
+          "bottom": 190
+        }
+      ],
+      "panel_overlaps_controls": false
+    }
+  ]
+}

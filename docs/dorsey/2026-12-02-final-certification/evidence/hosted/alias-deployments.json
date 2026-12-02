@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-12-02T17:42:14.099Z",
+  "mutations": 0,
+  "deployments": [
+    {
+      "project": "preview_api",
+      "alias": "backstage-staging-api.vercel.app",
+      "id": "dpl_3UCZHLatCJz2cnQ3EsA6gv9VNmnv",
+      "url": "backstage-staging-qfa549cd9-franciscogloopez-8505s-projects.vercel.app",
+      "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+      "expected_project_matches": true,
+      "ready_state": "READY",
+      "target": "preview",
+      "created_at": 1793068592521,
+      "git_commit": "ce18b6d7b79867d940e1689d61755446acbf974c"
+    },
+    {
+      "project": "preview_web",
+      "alias": "backstage-staging-web.vercel.app",
+      "id": "dpl_6c168X4e52wSU4DdvmKCmSkjFt6K",
+      "url": "backstage-staging-2umpgob6o-franciscogloopez-8505s-projects.vercel.app",
+      "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+      "expected_project_matches": true,
+      "ready_state": "READY",
+      "target": "preview",
+      "created_at": 1793068655012,
+      "git_commit": "ce18b6d7b79867d940e1689d61755446acbf974c"
+    }
+  ]
+}

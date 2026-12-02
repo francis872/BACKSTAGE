@@ -1,0 +1,172 @@
+{
+  "started_at": "2026-12-02T17:47:23.885Z",
+  "status": "VALIDADO",
+  "scope": "offline_local_source_and_declared_adapter_only",
+  "dependency_environment": "existing_current_installation_not_rebuilt_from_previous_lockfile",
+  "previous_source": "fc0a0b544a5dfeea84c831ed0dc69b465a717405",
+  "candidate_source": "9c0d1a60ab613678baab5641898100a64cb85142",
+  "observed_HEAD": "2dd6ef03d38867adb062694c7c287dc981cb5afb",
+  "checks": [
+    {
+      "name": "unchanged_storage_cipher_schema_indexes_and_transport_sources",
+      "status": "VALIDADO",
+      "evidence": {
+        "files": [
+          {
+            "path": "backend/repositories/dorseyWorlds.repository.js",
+            "sha256": "2c9e41d117061a118a80676ec36303f81b891dd3fb317fbe606ce042577cdbb3"
+          },
+          {
+            "path": "backend/domain/dorseyState.js",
+            "sha256": "0935de47e737df2373b7d66b7bea2b2c23d892757902fea1115f3d5672740029"
+          },
+          {
+            "path": "backend/services/hebraCipher.service.js",
+            "sha256": "c6378820297167477b4d38e7340b092e6568e750d14a42cb8c95eb964cf0ade1"
+          },
+          {
+            "path": "backend/services/intelligenceContract.service.js",
+            "sha256": "01320af37a7b6ef0df84eefe39f1fd8d0959a9752b038143f2c0ae9772be152e"
+          },
+          {
+            "path": "backend/utils/ApiError.js",
+            "sha256": "63787684e9108b6030b0e3486637c8461fd2ef1bd6c3ba229fb6748c03935d16"
+          },
+          {
+            "path": "backend/infrastructure/platformMongo.js",
+            "sha256": "dbdabb3ec97aae6c46736f7be19bb5cf5e73697813648468ed8f92a12b69a8d9"
+          },
+          {
+            "path": "backend/infrastructure/mongoIndexRegistry.js",
+            "sha256": "33a5a7345b1ab3aef799d4df1f51cccb73ec0e80e818c4c09027bb24487d3629"
+          },
+          {
+            "path": "backend/services/accountSecurity.service.js",
+            "sha256": "7e089ad78b5d095651aa65d4eacd78af27d7d7c0f5b9ecca1decca679f9dcb2b"
+          },
+          {
+            "path": "backend/services/identityMfa.service.js",
+            "sha256": "7521fbf2215d2d4d995f9cdf01209d5d05260576df1c58625b06a3907835d2c7"
+          },
+          {
+            "path": "backend/routes/dorsey.routes.js",
+            "sha256": "438694bb171b9d1db171701b85dc805e001542f8ef6613189a9b7475a5b39aa6"
+          },
+          {
+            "path": "frontend/src/lib/dorseyClient.mjs",
+            "sha256": "358c0ae22ab1fd8831b0069195e6c9d406036a0a70eb96d4c9f4438706321097"
+          },
+          {
+            "path": "frontend/api/index.js",
+            "sha256": "2d52194d4d07b699f39bc6ec1a81fa7a84839724fdd9eae2cb9012c9c41734a0"
+          },
+          {
+            "path": "deployment/vercel-api.json",
+            "sha256": "66727c77812333b18824df06966d1ddce840712048888dd00c0bbd61c3df9778"
+          },
+          {
+            "path": "backend/infrastructure/runtimeConfiguration.js",
+            "sha256": "f6b2626d4308c33659fe15cffc00c0d9a41fffad7bf39d6ba499c0e9d9ca6ad7"
+          },
+          {
+            "path": "scripts/stagingContract.js",
+            "sha256": "e22138ce1310d1bdba7fcfb5a81bfd6d3d7bd2e48a5a9c68faf7fe6ac83c3e9b"
+          }
+        ],
+        "schema_version": 2,
+        "comparison_only": true,
+        "applied_migration": false
+      }
+    },
+    {
+      "name": "candidate_writes_encrypted_suspended_state_in_declared_adapter",
+      "status": "VALIDADO",
+      "evidence": {
+        "encrypted": true,
+        "state": "SUSPENDIDO",
+        "persisted_in": "declared_in_memory_test_double",
+        "real_Atlas": false
+      }
+    },
+    {
+      "name": "previous_source_recovers_candidate_state_without_data_reset",
+      "status": "VALIDADO",
+      "evidence": {
+        "source_loaded_from_git": "fc0a0b544a5dfeea84c831ed0dc69b465a717405",
+        "service_instance_replaced": true,
+        "same_world_and_state": true,
+        "active_key_id": "prior",
+        "schema_or_collection_reset": false
+      }
+    },
+    {
+      "name": "candidate_source_restored_and_recovers_previous_written_state",
+      "status": "VALIDADO",
+      "evidence": {
+        "source": "9c0d1a60ab613678baab5641898100a64cb85142",
+        "current_service_recreated": true,
+        "same_world_and_state": true,
+        "active_key_id": "current"
+      }
+    },
+    {
+      "name": "historical_key_absence_rejects_and_retained_ring_recovers_without_rewrite",
+      "status": "VALIDADO",
+      "evidence": {
+        "missing_wrapping_key_denied": true,
+        "ciphertext_unchanged": true,
+        "retained_synthetic_ring_reads": true,
+        "hosted_keys_certified": false
+      }
+    },
+    {
+      "name": "preferences_cross_source_continuity",
+      "status": "VALIDADO",
+      "evidence": {
+        "own_preferences_recovered": true,
+        "same_identity": true
+      }
+    },
+    {
+      "name": "historical_staging_pair_contract_accepts_recorded_shapes_only",
+      "status": "VALIDADO",
+      "evidence": {
+        "historical_record_date": "2026-10-24T16:14:44.512Z",
+        "record_format_valid": true,
+        "foreign_and_production_rejected": true,
+        "deployment_exists_now_verified": false,
+        "alias_switched": false
+      }
+    },
+    {
+      "name": "local_rehearsal_performed_no_network_or_canonical_business_creation",
+      "status": "VALIDADO",
+      "evidence": {
+        "network_attempts": 0,
+        "canonical_projects_created": 0,
+        "canonical_assets_created": 0,
+        "Feed_publications_created": 0,
+        "adapter_discarded_with_process": true
+      }
+    }
+  ],
+  "hosted_rollback_executed": false,
+  "independent_process_restart": false,
+  "Atlas_accessed": false,
+  "provider_accessed": false,
+  "business_data_used": false,
+  "production_modified": false,
+  "deployed": false,
+  "runtime_sources_match_candidate": true,
+  "test_only_source_changes_outside_release": [
+    "frontend/scripts/origin-browser-scenarios.mjs"
+  ],
+  "limitations": [
+    "Local service-source replacement with an explicitly declared adapter; not an executed Vercel rollback.",
+    "The current dependency installation is reused; this is not a full reconstruction of the previous lockfile environment.",
+    "Previous code still contains confirmed defects and earlier dependency advisories; compatibility does not make it an approved rollback target.",
+    "Synthetic ephemeral key retention does not certify hosted key custody or recovery.",
+    "No Mongo transaction, physical TTL, independent Node restart, backup restoration or provider artifact recovery is certified by this rehearsal."
+  ],
+  "finished_at": "2026-12-02T17:47:27.188Z"
+}

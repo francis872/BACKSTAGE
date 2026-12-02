@@ -1,0 +1,56 @@
+{
+  "checked_at": "2026-12-02T17:35:53.408Z",
+  "status": "VALIDADO",
+  "scope": "existing_deployments_only_not_local_DORSEY_candidate",
+  "mutations": 0,
+  "probes": [
+    {
+      "project": "preview_api",
+      "deployment_id": "dpl_4mqxrPZZ6f6XdSmoommPx6JMmQkc",
+      "url": "backstage-staging-o8dpwgy6d-franciscogloopez-8505s-projects.vercel.app",
+      "checked_at": "2026-12-02T17:35:51.384Z",
+      "HTTP_status": 302,
+      "provider_login_redirect": true,
+      "status": "VALIDADO",
+      "credentials_sent": false,
+      "redirect_followed": false,
+      "response_body_retained": false
+    },
+    {
+      "project": "preview_api",
+      "deployment_id": "dpl_G9LT67FngUh463xxKtrnsNKVcpXF",
+      "url": "backstage-staging-nj4ppfj8c-franciscogloopez-8505s-projects.vercel.app",
+      "checked_at": "2026-12-02T17:35:51.971Z",
+      "HTTP_status": 302,
+      "provider_login_redirect": true,
+      "status": "VALIDADO",
+      "credentials_sent": false,
+      "redirect_followed": false,
+      "response_body_retained": false
+    },
+    {
+      "project": "preview_web",
+      "deployment_id": "dpl_A5EqXg42X4uqUHXyGB73wpwvKLKr",
+      "url": "backstage-staging-lvl95b9b0-franciscogloopez-8505s-projects.vercel.app",
+      "checked_at": "2026-12-02T17:35:52.669Z",
+      "HTTP_status": 302,
+      "provider_login_redirect": true,
+      "status": "VALIDADO",
+      "credentials_sent": false,
+      "redirect_followed": false,
+      "response_body_retained": false
+    },
+    {
+      "project": "preview_web",
+      "deployment_id": "dpl_UBW2Kz1weV2SJpyHf8p4Xnq2UE5B",
+      "url": "backstage-staging-28p0d8mjs-franciscogloopez-8505s-projects.vercel.app",
+      "checked_at": "2026-12-02T17:35:53.404Z",
+      "HTTP_status": 302,
+      "provider_login_redirect": true,
+      "status": "VALIDADO",
+      "credentials_sent": false,
+      "redirect_followed": false,
+      "response_body_retained": false
+    }
+  ]
+}
