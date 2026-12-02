@@ -122,7 +122,11 @@ function createDorseyAuthorizationService({ infrastructure, now = Date.now } = {
   async function evaluateMany(user, requested, requirements, options = {}) {
     if (!Array.isArray(requirements) || requirements.length > 200) throw new ApiError(400, 'Demasiados permisos solicitados.');
     const db = await database(options), resolved = await resolveIn(db, user, requested, options.session);
-    return Promise.all(requirements.map(async entry => { const { _resource, ...decision } = await decisionIn(db, resolved, entry.operation || entry.action, entry.resource, options.session); return decision; }));
+    const evaluateEntry = async entry => { const { _resource, ...decision } = await decisionIn(db, resolved, entry.operation || entry.action, entry.resource, options.session); return decision; };
+    // MongoDB's driver does not support concurrent operations on one transaction
+    // session. Independent nontransactional reads may still run in parallel.
+    if (options.session) { const decisions = []; for (const entry of requirements) decisions.push(await evaluateEntry(entry)); return decisions; }
+    return Promise.all(requirements.map(evaluateEntry));
   }
   async function requireAccess(user, requested, operation, resource, options = {}) {
     const db = await database(options), resolved = await resolveIn(db, user, requested, options.session);

@@ -124,7 +124,9 @@ function createDorseyWorldService({ infrastructure, env = process.env, now = Dat
     const metadata = await db.collection(WORLDS).findOne({ user_id: Number(user.user_id), world_id: id, expires_at: { $gt: new Date(now()) } }, { session });
     if (!metadata) throw new ApiError(404, 'El entorno no está disponible.');
     await auth.requireAccess(user, metadata.context, 'read', anchor(metadata.context, user), { db, session });
-    return repository.readWorld(db, Number(user.user_id), id, session);
+    const current = await repository.readWorld(db, Number(user.user_id), id, session);
+    if (!current) throw new ApiError(404, 'El entorno no está disponible.');
+    return current;
   }
   async function getWorld(user, id) {
     const db = await optionsDb(), stored = await storedIn(db, user, id);

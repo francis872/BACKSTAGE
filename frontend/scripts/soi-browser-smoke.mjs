@@ -121,6 +121,10 @@ try {
         else if(originTest&&endpoint==='/feed'&&request.method==='POST'){const input=JSON.parse(request.postData);const row={...input,operational_event_id:feedPosts.length+1,created_at:new Date().toISOString(),author_name:user.name,comments:[]};feedPosts.unshift(row);body=row;status=201;}
         else if(originTest&&endpoint==='/feed'){body={data:feedPosts};}
         else if (endpoint === '/auth/me'){body=profileStatus===200?user:{error:'Access revoked (fixture)'};status=profileStatus;}
+        // Native account readers require explicit DTOs. An unmatched {} must
+        // not masquerade as a successful session list or disabled MFA.
+        else if(endpoint==='/auth/sessions'&&request.method==='GET')body={data:[],legacy_sessions_may_exist:false};
+        else if(endpoint==='/auth/mfa/status'&&request.method==='GET')body={enabled:false,available:false,recovery_codes_remaining:0};
         else if(endpoint==='/users')body=members;
         else if(endpoint==='/users/invitations'&&request.method==='POST'){
           const input=JSON.parse(request.postData);const row={...input,invitation_id:'00000000-0000-4000-8000-'+String(invitations.length+1).padStart(12,'0'),status:'pending',expires_at:'2026-10-29T12:00:00Z'};invitations.push(row);body={invitation:row,token:'a'.repeat(43)};status=201;

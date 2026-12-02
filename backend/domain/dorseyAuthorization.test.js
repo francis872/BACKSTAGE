@@ -53,6 +53,27 @@ test('[Dorsey/policy] the executable boolean formula denies each failed term and
   assert.equal(policy.organizationAllows('admin', 'project', 'sign'), false);
 });
 
+test('[Dorsey transaction session] concrete project decisions never overlap database operations on the same session', async () => {
+  const f = await actors(), session = { controlled_session: true };
+  let concurrent = 0, maximum = 0;
+  const wrapped = { collection(name) {
+    const collection = f.db.collection(name);
+    return name !== 'analysis_runs' ? collection : new Proxy(collection, { get(target, property) {
+      if (property !== 'findOne') return typeof target[property] === 'function' ? target[property].bind(target) : target[property];
+      return async (...args) => { concurrent++; maximum = Math.max(maximum, concurrent); try { await new Promise(resolve => setImmediate(resolve)); return await target.findOne(...args); } finally { concurrent--; } };
+    } });
+  } };
+  const authorization = createDorseyAuthorizationService({ infrastructure: f.infra });
+  const requirements = [701, 702].map(id => ({ action: 'read', resource: resource(id) }));
+  const decisions = await authorization.evaluateMany(user(f.owner), organizationContext(f.owner), requirements, { db: wrapped, session });
+  assert(decisions.every(decision => decision.allowed));
+  assert.equal(maximum, 1, 'MongoDB does not support parallel operations in one transaction session');
+  maximum = 0;
+  const outside = await authorization.evaluateMany(user(f.owner), organizationContext(f.owner), requirements, { db: wrapped });
+  assert(outside.every(decision => decision.allowed));
+  assert.equal(maximum, 2, 'Independent reads outside a transaction remain bounded and parallel');
+});
+
 test('[Dorsey/live authorization with isolated Mongo] external read grant addresses the same canonical project only, and read/edit/revoke remain separate', async () => {
   const { authorization: a, owner, outsider, f } = await actors();
   await assert.rejects(a.resolveContext(user(outsider), projectContext(701)), { statusCode: 404 });

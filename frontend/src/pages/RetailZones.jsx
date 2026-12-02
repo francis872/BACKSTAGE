@@ -1,7 +1,7 @@
 import { contextFromProject } from '../lib/projectContext.mjs';
 import { getSessionUser } from '../lib/auth';
 import { useLiveResource, useLiveRefresh } from '../lib/useLiveResource';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { coordinatesOf } from '../lib/territory';
 import { apiRequest } from '../lib/api';
 import { submitProject } from '../lib/projectCreation';
@@ -55,7 +55,16 @@ const projectProfiles = {
   custom: [],
 };
 
-function RetailZones({ operationalContext, onNavigate, canManageProjects = false, initialDraft={}, onDraftChange }) {
+export function RetailZoneActions({ zone, canEdit = false, canDelete = false, onEdit, onDelete }) {
+  if (!canEdit && !canDelete) return null;
+  return <div className="card-actions">
+    {canEdit && <button type="button" onClick={() => onEdit?.(zone)}>Editar</button>}
+    {canDelete && <button type="button" className="secondary" onClick={() => onDelete?.(zone.retail_zone_id)}>Eliminar</button>}
+  </div>;
+}
+
+function RetailZones({ operationalContext, onNavigate, canManageProjects = false, canDeleteZones = false, initialDraft={}, onDraftChange }) {
+  const formId = useId();
   const [zones, setZones] = useState([]);
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -250,14 +259,14 @@ function RetailZones({ operationalContext, onNavigate, canManageProjects = false
         <h3>Nuevo proyecto</h3>
         <p className="auth-hint">El perfil propone criterios y fuentes automáticas; cualquier dato que falte se conserva como insuficiente, no se rellena con valores inventados.</p>
         <form className="entity-form" onSubmit={createProject}>
-          <div className="field-row"><label>1. Nombre del proyecto</label><input value={projectName} onChange={(event) => setProjectName(event.target.value)} required placeholder="Nombre del proyecto" /></div>
-          <div className="field-row"><label>2. Tipo de proyecto</label><select value={projectType} onChange={(event) => setProjectType(event.target.value)}>{projectTypes.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div>
-          <div className="field-row"><label>3. Objetivo</label><textarea value={projectObjective} onChange={(event) => setProjectObjective(event.target.value)} required maxLength={500} placeholder="Evaluar este predio para un proyecto residencial." /></div>
+          <div className="field-row"><label htmlFor={`${formId}-project-name`}>1. Nombre del proyecto</label><input id={`${formId}-project-name`} value={projectName} onChange={(event) => setProjectName(event.target.value)} required placeholder="Nombre del proyecto" /></div>
+          <div className="field-row"><label htmlFor={`${formId}-project-type`}>2. Tipo de proyecto</label><select id={`${formId}-project-type`} value={projectType} onChange={(event) => setProjectType(event.target.value)}>{projectTypes.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div>
+          <div className="field-row"><label htmlFor={`${formId}-project-objective`}>3. Objetivo</label><textarea id={`${formId}-project-objective`} value={projectObjective} onChange={(event) => setProjectObjective(event.target.value)} required maxLength={500} placeholder="Evaluar este predio para un proyecto residencial." /></div>
           <div className="field-row">
-            <label>4. Lugar del proyecto</label>
+            <label htmlFor={`${formId}-project-query`}>4. Lugar del proyecto</label>
             {projectTerritory && <p>Se usará {projectTerritory.displayName || projectTerritory.name}. El lugar seleccionado ya está incluido.</p>}
             <details open={!projectTerritory}><summary>{projectTerritory ? 'Cambiar lugar' : 'Elegir lugar del proyecto'}</summary>
-            <input value={projectQuery} onChange={(event) => setProjectQuery(event.target.value)} placeholder="Ciudad, dirección o lugar" />
+            <input id={`${formId}-project-query`} value={projectQuery} onChange={(event) => setProjectQuery(event.target.value)} placeholder="Ciudad, dirección o lugar" />
             <div className="form-actions">
               <button type="button" className="secondary" disabled={projectQuery.trim().length < 2} onClick={() => { setSubmittedProjectQuery(projectQuery.trim()); setProjectSearchVersion((v) => v + 1); }}>Buscar territorio</button>
               <button type="button" className="secondary" disabled={!operationalContext?.territory} onClick={() => setProjectTerritory(operationalContext?.territory || null)}>Usar territorio activo</button>
@@ -275,8 +284,8 @@ function RetailZones({ operationalContext, onNavigate, canManageProjects = false
             </details>
           </div>
           <div className="field-row">
-            <label>5. Perfil de análisis</label>
-            <div className="candidate-list">
+            <span id={`${formId}-project-profile-label`}>5. Perfil de análisis</span>
+            <div className="candidate-list" role="group" aria-labelledby={`${formId}-project-profile-label`}>
               {(projectProfiles[projectType] || []).length ? projectProfiles[projectType].map((criterion) => <div className="candidate-item" key={criterion}><span>{projectCriterionLabels[criterion] || criterion.replace(/_/g, ' ')}</span><small>Fuente automática · resolverá al crear</small></div>) : <p className="auth-hint">Perfil personalizado: se resolverán únicamente los datos disponibles para el territorio.</p>}
             </div>
           </div>
@@ -315,40 +324,40 @@ function RetailZones({ operationalContext, onNavigate, canManageProjects = false
 
       <details className="form-section">
         <summary>Zonas Retail (herramientas secundarias)</summary>
-      <div>
+      {canManageProjects ? <div>
         <h3>{editingId ? 'Editar zona retail' : 'Crear nueva zona retail'}</h3>
         <form onSubmit={handleSubmit} className="entity-form">
           <div className="field-row">
-            <label>Nombre</label>
-            <input name="name" value={form.name} onChange={handleChange} required />
+            <label htmlFor={`${formId}-zone-name`}>Nombre</label>
+            <input id={`${formId}-zone-name`} name="name" value={form.name} onChange={handleChange} required />
           </div>
           <div className="field-row">
-            <label>Ciudad</label>
-            <input name="city" value={form.city} onChange={handleChange} required />
+            <label htmlFor={`${formId}-zone-city`}>Ciudad</label>
+            <input id={`${formId}-zone-city`} name="city" value={form.city} onChange={handleChange} required />
           </div>
           <div className="field-row">
-            <label>Región</label>
-            <input name="region" value={form.region} onChange={handleChange} />
+            <label htmlFor={`${formId}-zone-region`}>Región</label>
+            <input id={`${formId}-zone-region`} name="region" value={form.region} onChange={handleChange} />
           </div>
           <div className="field-row">
-            <label>País</label>
-            <input name="country" value={form.country} onChange={handleChange} />
+            <label htmlFor={`${formId}-zone-country`}>País</label>
+            <input id={`${formId}-zone-country`} name="country" value={form.country} onChange={handleChange} />
           </div>
           <div className="field-row">
-            <label>Densidad poblacional</label>
-            <input name="population_density" type="number" value={form.population_density} onChange={handleChange} />
+            <label htmlFor={`${formId}-zone-population-density`}>Densidad poblacional</label>
+            <input id={`${formId}-zone-population-density`} name="population_density" type="number" value={form.population_density} onChange={handleChange} />
           </div>
           <div className="field-row">
-            <label>Puntaje peatones</label>
-            <input name="pedestrian_traffic_score" type="number" value={form.pedestrian_traffic_score} onChange={handleChange} />
+            <label htmlFor={`${formId}-zone-pedestrian-score`}>Puntaje peatones</label>
+            <input id={`${formId}-zone-pedestrian-score`} name="pedestrian_traffic_score" type="number" value={form.pedestrian_traffic_score} onChange={handleChange} />
           </div>
           <div className="field-row">
-            <label>Puntaje vehicular</label>
-            <input name="vehicle_traffic_score" type="number" value={form.vehicle_traffic_score} onChange={handleChange} />
+            <label htmlFor={`${formId}-zone-vehicle-score`}>Puntaje vehicular</label>
+            <input id={`${formId}-zone-vehicle-score`} name="vehicle_traffic_score" type="number" value={form.vehicle_traffic_score} onChange={handleChange} />
           </div>
           <div className="field-row">
-            <label>Poder adquisitivo</label>
-            <input name="purchasing_power_index" type="number" value={form.purchasing_power_index} onChange={handleChange} />
+            <label htmlFor={`${formId}-zone-purchasing-power`}>Poder adquisitivo</label>
+            <input id={`${formId}-zone-purchasing-power`} name="purchasing_power_index" type="number" value={form.purchasing_power_index} onChange={handleChange} />
           </div>
           <div className="form-actions">
             <button type="submit">{editingId ? 'Actualizar' : 'Crear'}</button>
@@ -356,7 +365,7 @@ function RetailZones({ operationalContext, onNavigate, canManageProjects = false
           </div>
         </form>
         {message && <p className="message">{message}</p>}
-      </div>
+      </div> : <p>Tu acceso a las zonas es de consulta. Crear o modificar zonas requiere permisos de analista; eliminarlas requiere administración.</p>}
 
       {loading ? (
         <p>Cargando zonas retail...</p>
@@ -370,10 +379,7 @@ function RetailZones({ operationalContext, onNavigate, canManageProjects = false
               <p>{zone.city}, {zone.region}</p>
               <p>Puntaje de peatones: {zone.pedestrian_traffic_score}</p>
               <p>Puntaje de compra: {zone.purchasing_power_index}</p>
-              <div className="card-actions">
-                <button onClick={() => handleEdit(zone)}>Editar</button>
-                <button className="secondary" onClick={() => handleDelete(zone.retail_zone_id)}>Eliminar</button>
-              </div>
+              <RetailZoneActions zone={zone} canEdit={canManageProjects} canDelete={canDeleteZones} onEdit={handleEdit} onDelete={handleDelete}/>
             </div>
           ))}
         </div>

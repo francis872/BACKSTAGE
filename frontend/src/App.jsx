@@ -279,7 +279,7 @@ const BackstageApp = () => {
       case 'portfolio-assets':
         return <AssetsWorkspace operationalContext={extras.operationalContext||operationalContext} onNavigate={navigateOperational} canManageAssets={['admin','analyst'].includes(sessionUser?.role)} initialDraft={extras.initialDraft} onDraftChange={extras.onDraftChange} onPendingChanges={extras.onPendingChanges}/>;
       case 'portfolio-projects':
-        return <RetailZones operationalContext={extras.operationalContext||operationalContext} onNavigate={navigateOperational} canManageProjects={['admin', 'analyst'].includes(sessionUser?.role)} initialDraft={extras.initialDraft} onDraftChange={extras.onDraftChange}/>;
+        return <RetailZones operationalContext={extras.operationalContext||operationalContext} onNavigate={navigateOperational} canManageProjects={['admin', 'analyst'].includes(sessionUser?.role)} canDeleteZones={sessionUser?.role==='admin'} initialDraft={extras.initialDraft} onDraftChange={extras.onDraftChange}/>;
       case 'portfolio-comparator':
         return <AdvancedComparator operationalContext={extras.operationalContext||operationalContext} onNavigate={navigateOperational} />;
       case 'profile':

@@ -28,8 +28,12 @@ async function createDorseyBrowserFixture() {
   await db.collection('analysis_runs').insertOne({ analysis_run_id: projectId, organization_id: accounts.owner.user.organization_id, requested_by_user_id: accounts.owner.user.user_id, project_name: 'Proyecto de ensayo Quibdó', status: 'pending', created_at: new Date(), metadata: { analysis_type: 'operational_project', synthetic_test_fixture: true, territory: { name: 'Quibdó, Chocó, Colombia — ubicación aportada de ensayo', coordinates: [-76.658, 5.694], source: 'APORTADO · fixture de aceptación', geometry: { type: 'Point', coordinates: [-76.658, 5.694] } } } });
   const { createDorseyAuthorizationService } = require('../../services/dorseyAuthorization.service'), authorization = createDorseyAuthorizationService({ infrastructure });
   const grant = await authorization.grant(actor(accounts.owner), { kind: 'project', id: String(projectId) }, String(projectId), { subject_user_id: accounts.professional.user.user_id, operations: ['read'] });
+  // Project contexts are explicit even for the owner. This separate grant
+  // permits the real browser form to exercise two native canonical updates;
+  // the external professional's existing read-only grant remains unchanged.
+  const ownerGrant = await authorization.grant(actor(accounts.owner), { kind: 'project', id: String(projectId) }, String(projectId), { subject_user_id: accounts.owner.user.user_id, operations: ['read', 'update'] });
   const invitation = await identity.createInvitation({ email: inputs.person.email, role: 'viewer' }, accounts.owner.user.organization_id, accounts.owner.user.user_id);
   const app = require('../../index');
-  return { app, f, infrastructure, identity, inputs, accounts, actor, projectId, grant, invitation, authorization, atlas: false, business_objects_are_synthetic_fixtures: true };
+  return { app, f, infrastructure, identity, inputs, accounts, actor, projectId, grant, ownerGrant, invitation, authorization, atlas: false, business_objects_are_synthetic_fixtures: true };
 }
 module.exports = { createDorseyBrowserFixture };

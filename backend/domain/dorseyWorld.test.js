@@ -77,6 +77,25 @@ test('[Dorsey integration/isolated Mongo] encrypted CAS state survives a recreat
   assert.equal(f.f.data().dorsey_worlds.length, 1, 'Logical expiry must not depend on physical TTL cleanup');
 });
 
+test('[Dorsey expiry boundary] expiry between metadata authorization and encrypted state read is unavailable, never an internal error', async () => {
+  const f = setup(), user = f.user(1), svc = f.service();
+  const resolution = await svc.resolve(user, { context: personal, task: 'read-feed' });
+  await svc.activate(user, activate(resolution, 'expiry_boundary_activation'));
+  const collection = f.db.collection.bind(f.db);
+  let expired = false;
+  f.db.collection = name => {
+    const methods = collection(name);
+    if (name !== 'dorsey_worlds') return methods;
+    return { ...methods, findOne: async (...args) => {
+      const value = await methods.findOne(...args);
+      if (value && !expired) { expired = true; f.advance(RETENTION_MS + 1000); }
+      return value;
+    } };
+  };
+  await assert.rejects(svc.getWorld(user, resolution.manifest.world_id), { statusCode: 404 });
+  assert.equal(expired, true);
+});
+
 test('[Dorsey integration/isolated Mongo] same project is shared by explicit read grant without membership, editing and direct recovery are denied after revocation', async () => {
   const f = setup(), svc = f.service(), owner = f.user(1), outsider = f.user(3), context = { kind: 'project', id: '100' };
   await assert.rejects(svc.project(outsider, '100'), { statusCode: 404 });
