@@ -1,0 +1,697 @@
+{
+  "reviewed_at": "2026-12-02T18:08:09.686Z",
+  "review_kind": "read_only_evidence_traceability_no_new_tests_or_render",
+  "head_at_start": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+  "owner_claim_source": {
+    "attachment_id": "4bda9d58-620e-4039-9fe8-578d80e35f6b",
+    "sha256": "befecc3af3024a1c2394ee59c5d84da6cff56dc814056c1a5d9b8b840f0f48e6",
+    "preliminary_criteria": 15
+  },
+  "verified_index": {
+    "path": "docs/dorsey/2026-12-02-final-certification/FRONTEND_EVIDENCE.json",
+    "sha256": "d2b5ab8f2e37fe2e5e93ffa170e1d18e26c5b2bd9450f2fc0f600d7b4e155bce",
+    "artifact_count": 45,
+    "errors": 0,
+    "certified_harness_hash_matches": true
+  },
+  "owner_session": {
+    "version": null,
+    "commit": null,
+    "environment": null,
+    "url": null,
+    "device": null,
+    "operating_system": null,
+    "browser": null,
+    "executed_at": null,
+    "artifact_paths": [],
+    "incidents": "SIN INFORMACIÓN DOCUMENTADA",
+    "formal_conformity": null
+  },
+  "criteria_support": {
+    "A-01": {
+      "checks": [
+        "01_person_without_organization_prepares_real_manifest_without_business_writes_or_private_lists",
+        "personal_feed_is_explicitly_available_without_loading_organization_resources"
+      ],
+      "scope": "Personal Feed without organization; automated local support only",
+      "references": [
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/identity-continuity-browser.json",
+          "sha256": "78dc9c60d0e36b1c14029ccade96223d5fc42d2337541543944219dd3074df3a"
+        }
+      ],
+      "acceptance_claim_state": "DECLARADO POR EL PROPIETARIO",
+      "formally_accepted": false
+    },
+    "A-02": {
+      "checks": [
+        "05_new_declared_profession_recomposes_registered_capabilities_without_granting_membership"
+      ],
+      "scope": "Declared profession does not grant membership or verified professional authority",
+      "references": [
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1"
+        },
+        {
+          "path": "backend/infrastructure/dorseyCatalog.js",
+          "sha256": "df9ac146cf1bf7a3e5583a184b08b4147af8328c6af97f4702faf415dedb5893"
+        }
+      ],
+      "acceptance_claim_state": "DECLARADO POR EL PROPIETARIO",
+      "formally_accepted": false
+    },
+    "A-03": {
+      "checks": [],
+      "scope": "Catalog offers discovery via Feed; this does not demonstrate complete professional discovery or personal opportunities",
+      "references": [
+        {
+          "path": "backend/infrastructure/dorseyCatalog.js",
+          "sha256": "df9ac146cf1bf7a3e5583a184b08b4147af8328c6af97f4702faf415dedb5893"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/FRONTEND_CERTIFICATION.md",
+          "sha256": "7d1a3ab09dc652b548c798c4020ecd394f3f383abb0769c062ddcf99690f4d59"
+        }
+      ],
+      "acceptance_claim_state": "DECLARADO POR EL PROPIETARIO",
+      "formally_accepted": false
+    },
+    "A-04": {
+      "checks": [
+        "09a_owner_explicit_update_grant_saves_same_canonical_project_twice_without_losing_form_status_or_metadata",
+        "10_external_professional_sees_only_same_canonical_project_through_explicit_read_grant",
+        "11_grant_revocation_rejects_recovery_and_removes_project_data_on_revalidation"
+      ],
+      "scope": "Explicit canonical-project read/update authorization and revocation",
+      "references": [
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1"
+        }
+      ],
+      "acceptance_claim_state": "DECLARADO POR EL PROPIETARIO",
+      "formally_accepted": false
+    },
+    "A-05": {
+      "checks": [
+        "02_intentional_activation_suspends_and_recovers_encrypted_feed_draft_without_mounting_map",
+        "04_network_failure_preserves_draft_retry_and_reload_restore_saved_state"
+      ],
+      "scope": "Permitted draft/state continuity in isolated browser; owner session not identified",
+      "references": [
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/identity-continuity-browser.json",
+          "sha256": "78dc9c60d0e36b1c14029ccade96223d5fc42d2337541543944219dd3074df3a"
+        }
+      ],
+      "acceptance_claim_state": "DECLARADO POR EL PROPIETARIO",
+      "formally_accepted": false
+    },
+    "B-01": {
+      "checks": [
+        "2D_3D_globe_and_existing_relief_slope_contours_keep_the_same_map"
+      ],
+      "scope": "Registered tools only; no certified professional appraisal claim",
+      "references": [
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/explorer/explorer-phase2-browser.json",
+          "sha256": "d7f5840cac618d30e6da71c77a337e1e55a2a9be961f718bb1a31dc024f9062b"
+        },
+        {
+          "path": "backend/infrastructure/dorseyCatalog.js",
+          "sha256": "df9ac146cf1bf7a3e5583a184b08b4147af8328c6af97f4702faf415dedb5893"
+        }
+      ],
+      "acceptance_claim_state": "DECLARADO POR EL PROPIETARIO",
+      "formally_accepted": false
+    },
+    "B-02": {
+      "checks": [
+        "09a_owner_explicit_update_grant_saves_same_canonical_project_twice_without_losing_form_status_or_metadata"
+      ],
+      "scope": "Canonical project persistence does not by itself demonstrate a complete professional dossier",
+      "references": [
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/FRONTEND_CERTIFICATION.md",
+          "sha256": "7d1a3ab09dc652b548c798c4020ecd394f3f383abb0769c062ddcf99690f4d59"
+        },
+        {
+          "path": "backend/infrastructure/dorseyCatalog.js",
+          "sha256": "df9ac146cf1bf7a3e5583a184b08b4147af8328c6af97f4702faf415dedb5893"
+        }
+      ],
+      "acceptance_claim_state": "DECLARADO POR EL PROPIETARIO",
+      "formally_accepted": false
+    },
+    "B-03": {
+      "checks": [
+        "12_personal_identity_accepts_native_invitation_without_duplicate_account_or_organization_admin_rights"
+      ],
+      "scope": "Explicit invitation and authorized project collaboration, not proof of every professional workflow",
+      "references": [
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/identity-continuity-browser.json",
+          "sha256": "78dc9c60d0e36b1c14029ccade96223d5fc42d2337541543944219dd3074df3a"
+        }
+      ],
+      "acceptance_claim_state": "DECLARADO POR EL PROPIETARIO",
+      "formally_accepted": false
+    },
+    "B-04": {
+      "checks": [
+        "10_external_professional_sees_only_same_canonical_project_through_explicit_read_grant",
+        "11_grant_revocation_rejects_recovery_and_removes_project_data_on_revalidation"
+      ],
+      "scope": "External read grant remains distinct from administration",
+      "references": [
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1"
+        }
+      ],
+      "acceptance_claim_state": "DECLARADO POR EL PROPIETARIO",
+      "formally_accepted": false
+    },
+    "B-05": {
+      "checks": [
+        "02_intentional_activation_suspends_and_recovers_encrypted_feed_draft_without_mounting_map",
+        "09_organization_project_and_asset_drafts_suspend_and_recover_without_creating_business_records"
+      ],
+      "scope": "Permitted recovery of browser work, not backup restoration or physical phone continuity",
+      "references": [
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1"
+        }
+      ],
+      "acceptance_claim_state": "DECLARADO POR EL PROPIETARIO",
+      "formally_accepted": false
+    },
+    "D-01": {
+      "checks": [],
+      "scope": "Real Express/policy/composer manifests consumed by real UI; declared isolated Mongo storage",
+      "references": [
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/FRONTEND_CERTIFICATION.md",
+          "sha256": "7d1a3ab09dc652b548c798c4020ecd394f3f383abb0769c062ddcf99690f4d59"
+        }
+      ],
+      "acceptance_claim_state": "DECLARADO POR EL PROPIETARIO",
+      "formally_accepted": false
+    },
+    "D-02": {
+      "checks": [
+        "01_person_without_organization_prepares_real_manifest_without_business_writes_or_private_lists",
+        "02a_open_suspend_recover_have_explicit_focus_targets_and_typing_keeps_focus"
+      ],
+      "scope": "Intentional activation and static preload without implicit business writes",
+      "references": [
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1"
+        }
+      ],
+      "acceptance_claim_state": "DECLARADO POR EL PROPIETARIO",
+      "formally_accepted": false
+    },
+    "D-03": {
+      "checks": [
+        "11_grant_revocation_rejects_recovery_and_removes_project_data_on_revalidation",
+        "12_personal_identity_accepts_native_invitation_without_duplicate_account_or_organization_admin_rights"
+      ],
+      "scope": "Contextual access/revalidation in automated browser, not owner-session observation",
+      "references": [
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/identity-continuity-browser.json",
+          "sha256": "78dc9c60d0e36b1c14029ccade96223d5fc42d2337541543944219dd3074df3a"
+        }
+      ],
+      "acceptance_claim_state": "DECLARADO POR EL PROPIETARIO",
+      "formally_accepted": false
+    },
+    "D-04": {
+      "checks": [],
+      "scope": "Agent visual inspection and bounded DOM geometry; human desktop acceptance separate",
+      "references": [
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/VISUAL_REVIEW.md",
+          "sha256": "92cc9ff51917bbe61b85d85f78232d76b468ad09a237e20ff14bd42a327c6249"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-person-desktop.png",
+          "sha256": "5dbede8dfd8e9e9c3ab120a7a6453eb13445d46c3def1014dc256f7d3285d293"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-map-desktop.png",
+          "sha256": "f6edf649d0ab4d0668cf82e0dcea4ac6a43eae73b2b70c62f9c552b674903e5c"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-project-desktop.png",
+          "sha256": "9af6c1f9a91dfb26a7d4848924441193141e44bd9de5e59431b9739590420a30"
+        }
+      ],
+      "acceptance_claim_state": "DECLARADO POR EL PROPIETARIO",
+      "formally_accepted": false
+    },
+    "D-05": {
+      "checks": [],
+      "scope": "Emulated viewport evidence only; no physical mobile artifact identified",
+      "references": [
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/VISUAL_REVIEW.md",
+          "sha256": "92cc9ff51917bbe61b85d85f78232d76b468ad09a237e20ff14bd42a327c6249"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-person-mobile-320.png",
+          "sha256": "51fc87bf456f5c1914d3efce4ddd60d269140d157e3e340fa057e9887fe69da5"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-project-mobile-390.png",
+          "sha256": "52667ea4b931d421ce6d50d608b2a757b05738366f7c4a216ea4194a0aeb6f18"
+        }
+      ],
+      "acceptance_claim_state": "DECLARADO POR EL PROPIETARIO",
+      "formally_accepted": false
+    }
+  },
+  "verified_artifacts": [
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/frontend/build-execution.json",
+      "bytes": 610,
+      "sha256": "4025dc98aa6d98c7dbdaea6e50677826f30e6b110bdd609ea025f5c15090fea2",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_record_or_report"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/frontend/build.txt",
+      "bytes": 5949,
+      "sha256": "adf150be25486b6241b16ea82de1f77476a7b31b8ca82f82a25e83f452390f82",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_execution_log"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/frontend/prior-hashes.json",
+      "bytes": 205,
+      "sha256": "433cd5c3fb1747e38cd94c0f8397934e99bffe217c2f7e55b214c9c8368730f5",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_record_or_report"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/frontend/test-execution.json",
+      "bytes": 595,
+      "sha256": "e82c65ee0e9ec5ec9f373f66898d2c163f9bb09ef06560b8ebfb795626e4c755",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_record_or_report"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/frontend/test.txt",
+      "bytes": 15141,
+      "sha256": "ee14d1b2757761171e2c7caa1d78ec9394c80b9e197091e486412ad87c8d5ea2",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_execution_log"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+      "bytes": 53906,
+      "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_record_or_report"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-execution.json",
+      "bytes": 675,
+      "sha256": "c7bb017ebad3479257ac7b38351d2709df6e2dfe3eca64b9a08dfd16c37e3384",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_record_or_report"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-map-desktop.png",
+      "bytes": 793107,
+      "sha256": "f6edf649d0ab4d0668cf82e0dcea4ac6a43eae73b2b70c62f9c552b674903e5c",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 1440,
+      "raster_height_px": 1000,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-person-desktop.png",
+      "bytes": 79869,
+      "sha256": "5dbede8dfd8e9e9c3ab120a7a6453eb13445d46c3def1014dc256f7d3285d293",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 1440,
+      "raster_height_px": 1000,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-person-mobile-320.png",
+      "bytes": 29394,
+      "sha256": "51fc87bf456f5c1914d3efce4ddd60d269140d157e3e340fa057e9887fe69da5",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 320,
+      "raster_height_px": 568,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-person-mobile-390.png",
+      "bytes": 37200,
+      "sha256": "7bf1132ef1b427e150c0ec0729316b0571d6fd84a9ca046fd03ca3e13d42f469",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 390,
+      "raster_height_px": 700,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-project-desktop.png",
+      "bytes": 820537,
+      "sha256": "9af6c1f9a91dfb26a7d4848924441193141e44bd9de5e59431b9739590420a30",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 1440,
+      "raster_height_px": 1000,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-project-mobile-320.png",
+      "bytes": 63203,
+      "sha256": "33425791294a42aa973fa8ba33d4e1d4881227c0b72372fc189666456935f381",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 320,
+      "raster_height_px": 568,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-project-mobile-390.png",
+      "bytes": 114486,
+      "sha256": "52667ea4b931d421ce6d50d608b2a757b05738366f7c4a216ea4194a0aeb6f18",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 390,
+      "raster_height_px": 700,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-project-tablet-768.png",
+      "bytes": 400501,
+      "sha256": "bedfb4577a34bfca45cb1aa686deb1374456c2d884a572517c23a382f8bfa421",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 768,
+      "raster_height_px": 960,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey.txt",
+      "bytes": 37271,
+      "sha256": "63613b53bad1a2372a249b2c872c70771fb4e173f06c55d127f036c78044303f",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_execution_log"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/account-security-browser.json",
+      "bytes": 950,
+      "sha256": "8ff04baebb3d170a91f99fe1d2645f0f70579cc6a62c6e39dad06c69da0fe9fc",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_record_or_report"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/account-security-ui/account-security-mobile.png",
+      "bytes": 23378,
+      "sha256": "3ec7f6d49722e534dafd6b0b39099421e04d080bea56f2c1127098e071e4be7e",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 390,
+      "raster_height_px": 844,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/account-security-ui/login-desktop.png",
+      "bytes": 67140,
+      "sha256": "7618105d78ca49b38c998ed3de11db467fbfccedfce4e390c922c9ef44f28018",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 764,
+      "raster_height_px": 485,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/account-security-ui/recovery-mobile.png",
+      "bytes": 61859,
+      "sha256": "d0ae1638b4cd9a556b2f73ff26f88bdb6eed83fd50736932dfb2e9810af92ce4",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 390,
+      "raster_height_px": 844,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/account-security-ui/reset-confirmed-mobile.png",
+      "bytes": 84077,
+      "sha256": "32bbba901842605e8c98872867afe9fdae7533e0378d0a354be3fbc9778c8778",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 390,
+      "raster_height_px": 844,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/comparison-regression.json",
+      "bytes": 494,
+      "sha256": "c444aee247082e5b1750bf6347f4d218f79a6154b031cd386ee501bf8ab7c933",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_record_or_report"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/explorer/explorer-layout-latest.json",
+      "bytes": 5423,
+      "sha256": "e220fcfe2dbdeaaea74cbd6b696056f65066520f06d40daa3f9eca36cc86447b",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_record_or_report"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/explorer/explorer-phase2-browser.json",
+      "bytes": 37839,
+      "sha256": "d7f5840cac618d30e6da71c77a337e1e55a2a9be961f718bb1a31dc024f9062b",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_record_or_report"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/explorer-execution.json",
+      "bytes": 704,
+      "sha256": "8bf190376e9cbf5cc376864add843536648fe9f31ef1a0dafdaf198bf12c2269",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_record_or_report"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/explorer.txt",
+      "bytes": 1633,
+      "sha256": "3df49d5fb8c875bb80723e609ffa9dc4c7f9228a84f319a946f668dfb7cafa97",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_execution_log"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/identity-continuity-browser.json",
+      "bytes": 815,
+      "sha256": "78dc9c60d0e36b1c14029ccade96223d5fc42d2337541543944219dd3074df3a",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_record_or_report"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/identity-continuity-ui/invitation-rejected.png",
+      "bytes": 41434,
+      "sha256": "a1e298f8a5144a095d73a39044d82f574773595271e39963d8001b53f4ba136e",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 1440,
+      "raster_height_px": 1000,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/identity-continuity-ui/personal-account-mobile.png",
+      "bytes": 15516,
+      "sha256": "6f1824c7cf5b8dc811d72cf899b7742375161e84f22d1a4ee99a226dd2739276",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 390,
+      "raster_height_px": 844,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/identity-continuity-ui/personal-technical-permission.png",
+      "bytes": 88453,
+      "sha256": "2a0201d45b59e290b0a78dd3ebb7380452decb1a5986eb649db81346f98f4694",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 1425,
+      "raster_height_px": 2391,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/native-attempt-01-execution.json",
+      "bytes": 685,
+      "sha256": "eac576c27536cf339844aac8480c9959300aa3e4c2b73b93d89fa2a098684197",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_record_or_report"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/native-attempt-01.txt",
+      "bytes": 2005,
+      "sha256": "32f60a55460035a9e9f3b69ba830ed30fa15b4d92ea26096d69d11f2c3da8692",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_execution_log"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/native-attempt-02-execution.json",
+      "bytes": 685,
+      "sha256": "44fb960054dc27f678acdb0fa04868f47571be7b2f377193da4b3890b0a4fc94",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_record_or_report"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/native-attempt-02.txt",
+      "bytes": 2005,
+      "sha256": "32f60a55460035a9e9f3b69ba830ed30fa15b4d92ea26096d69d11f2c3da8692",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_execution_log"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/native-execution.json",
+      "bytes": 683,
+      "sha256": "00acd662daa28ab58a402095c48fd95117fa8f4578bc6c6109312fb8ba6699dc",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_record_or_report"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/native.txt",
+      "bytes": 4958,
+      "sha256": "57796daf91f0b93b447c37532cfbac0a085f2e8ec31a6853f8d5f4d5e3b29d8b",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_execution_log"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/origin-browser.json",
+      "bytes": 1626,
+      "sha256": "8ce82ad0142b0a094f0910de6dc717ae352c38615d4f9f098d0d8d81b13fe031",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_record_or_report"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/origin-ui/explorer-1440.png",
+      "bytes": 73481,
+      "sha256": "009067e2d89d5739b275cd3687fd822cb444a586e5234e5f559113c17da091d4",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 1440,
+      "raster_height_px": 1000,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/origin-ui/explorer-1920.png",
+      "bytes": 75047,
+      "sha256": "555ccff43e5736428ca4f5eeebca2a0ce87527740818783fff606b0a52fb349c",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 1920,
+      "raster_height_px": 1000,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/origin-ui/explorer-320.png",
+      "bytes": 40132,
+      "sha256": "ceab222cc83c0fd68e9f4694baa7ff000ccc1fc27991fb0d19b91dbf05a2e865",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 320,
+      "raster_height_px": 1000,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/origin-ui/explorer-390.png",
+      "bytes": 41055,
+      "sha256": "777aeb51a530d0d70bd36a857f4c7dacb551ff99819b8f09784450d021ad3149",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 390,
+      "raster_height_px": 1000,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/origin-ui/explorer-768.png",
+      "bytes": 37485,
+      "sha256": "ccab02b1ada63b1cc2795d4adfd41a150a57d316ac3b4f5abf66166c0cd049e9",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 768,
+      "raster_height_px": 1000,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/origin-ui/explorer-desktop.png",
+      "bytes": 73481,
+      "sha256": "009067e2d89d5739b275cd3687fd822cb444a586e5234e5f559113c17da091d4",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "automated_browser_capture",
+      "raster_width_px": 1440,
+      "raster_height_px": 1000,
+      "physical_device_evidence": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/FRONTEND_CERTIFICATION.md",
+      "bytes": 8728,
+      "sha256": "7d1a3ab09dc652b548c798c4020ecd394f3f383abb0769c062ddcf99690f4d59",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_record_or_report"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/VISUAL_REVIEW.md",
+      "bytes": 5108,
+      "sha256": "92cc9ff51917bbe61b85d85f78232d76b468ad09a237e20ff14bd42a327c6249",
+      "state": "EVIDENCIA VERIFICADA",
+      "kind": "technical_record_or_report"
+    }
+  ],
+  "human_acceptance_state": "DECLARADO POR EL PROPIETARIO",
+  "physical_mobile_observed_by_agent": false,
+  "new_browser_runs": 0,
+  "new_tests": 0,
+  "new_captures": 0,
+  "cloud_access": false,
+  "deployed": false
+}

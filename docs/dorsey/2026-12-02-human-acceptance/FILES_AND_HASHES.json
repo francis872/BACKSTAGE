@@ -1,0 +1,99 @@
+{
+  "generated_at": "2026-12-02T18:19:41.138Z",
+  "baseline_commit": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+  "runtime_implementation_commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+  "source_changes": 0,
+  "new_test_executions": 0,
+  "new_cloud_requests": 0,
+  "hash_algorithm": "SHA-256",
+  "excludes_self": true,
+  "historical_reports_preserved": true,
+  "private_connection_and_JWT_patterns_found": 0,
+  "files": [
+    {
+      "path": "docs/backstage-2.0/READINESS_REPORT.md",
+      "bytes": 51154,
+      "sha256": "429fed57586c879486bb3cd1e3d1ddf23d065bf745e6af06867532a25ed6eb42"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-human-acceptance/ACCEPTANCE_MATRIX.json",
+      "bytes": 110091,
+      "sha256": "2327ff4af5b07148118cb0c9149ef1e19bf99c5be1a6c7e3fbefbabdb4ad9081"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-human-acceptance/ACCEPTANCE_MATRIX.md",
+      "bytes": 2644,
+      "sha256": "9c0cd126ab8a3f16b64ca5c149a084fbd35e3a16ddc06d70187fa46cc948ba30"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-human-acceptance/CERTIFICATION_DECISION.md",
+      "bytes": 2044,
+      "sha256": "26d9756e19e080fee83908caa67bb58ed91653870d2cf2952023fbbb88f9f9a2"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-human-acceptance/DESKTOP_REPORT.md",
+      "bytes": 4894,
+      "sha256": "479b922390c243cb530d2cc4fa3cee26b685a28738245476a6308c289dc38486"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-human-acceptance/EVIDENCE_INDEX.json",
+      "bytes": 40549,
+      "sha256": "68a06ae5c015d29af8a86e2bb22a2a0d868a9ee6a71aec5df63ff8a5450b9967"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-human-acceptance/HOSTED_CUSTODY_REPORT.md",
+      "bytes": 5547,
+      "sha256": "fcfbb6e5e609d70931647ac8aa60ff4edf4826c3822d282b1ed27206c231b7f4"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-human-acceptance/INCIDENTS.json",
+      "bytes": 8833,
+      "sha256": "e8cf0cad7393a1ce08efbf38825f9f4e7f3cac7308dccf5b45f6c3a49c596e25"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-human-acceptance/INCIDENTS.md",
+      "bytes": 2116,
+      "sha256": "c6c95d7a6d693317d4593c5af3f8d2cf9fbe82440d78b6c52fe3f01ececafbb1"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-human-acceptance/PHYSICAL_MOBILE_REPORT.md",
+      "bytes": 4875,
+      "sha256": "b11041a2f991534305ac2bea3f1bb9a616004db10e7e1dae039bb02773eecf86"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-human-acceptance/READINESS_MATRIX.md",
+      "bytes": 3035,
+      "sha256": "a82429ccbb19b4ac95b980b673b3c4d4b06382a29d81a1c7888f7ad879958933"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-human-acceptance/REPORT.md",
+      "bytes": 7660,
+      "sha256": "f1289042e859ad4f14c5ee1f39320eb5724f05111d678fa59dcdee89a9a058e8"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-human-acceptance/ROLLBACK_REPORT.md",
+      "bytes": 7490,
+      "sha256": "9bfb0c105f17f9d92e49a69384870f4c5323878ee62dfcc7a3acfc853ba28767"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/hosted-rollback-reuse.json",
+      "bytes": 4652,
+      "sha256": "0a2465a20df4a0078c1f10c7f1f8b304e49d2168ab8d323c6a35489690a5a293"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+      "bytes": 820,
+      "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/technical-ab.json",
+      "bytes": 54905,
+      "sha256": "6c07907f08a2baeaf0aadfd5d08c69e3d3e4abb1858450d8fda45219154e8972"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/visual-traceability.json",
+      "bytes": 29567,
+      "sha256": "afd80adacef7d64b70f757b3bbd505e103642ae44f69c1df0d676a5963d0544d"
+    }
+  ]
+}

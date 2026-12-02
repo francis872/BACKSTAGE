@@ -1,0 +1,2059 @@
+{
+  "schema": "dorsey-human-acceptance-traceability-1",
+  "review_date": "2026-12-02",
+  "allowed_states": [
+    "DECLARADO POR EL PROPIETARIO",
+    "EVIDENCIA LOCALIZADA",
+    "EVIDENCIA VERIFICADA",
+    "ACEPTADO FORMALMENTE",
+    "INCIDENCIA ABIERTA",
+    "BLOQUEADO"
+  ],
+  "owner_execution_metadata_pending": true,
+  "formal_owner_conformity_received": false,
+  "scope_requires_complete_A_B": true,
+  "new_tests_executed": 0,
+  "rows": [
+    {
+      "identificador": "A-01",
+      "descripcion": "Acceso al Feed sin crear organización.",
+      "requisito_funcional_asociado": "Identidad personal independiente de membresías organizacionales.",
+      "resultado_esperado": "Acceso al Feed sin crear organización. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "resultado_observado": {
+        "declaracion_propietario": "Comprobado preliminarmente según mandato adjunto.",
+        "tecnico": {
+          "implementado": [
+            "Registro y sesión nativos de una cuenta personal sin crear organización ni membresía.",
+            "Feed personal con lectura, publicaciones privadas por defecto y comentarios; cifrado y separación de audiencias."
+          ],
+          "pendiente": [],
+          "limites": [
+            "Atlas acredita el ensayo sintético identificado; no una nueva revisión humana ni operación del candidato alojado.",
+            "La declaración preliminar del propietario no equivale a aceptación formal acreditada por estas pruebas automatizadas.",
+            "Se conservan fechas y entornos originales: no se ejecutaron pruebas nuevas, cambios de producto, mutaciones de red ni despliegues."
+          ]
+        },
+        "sesion_humana": "SIN INFORMACIÓN DOCUMENTADA adicional a la declaración preliminar."
+      },
+      "version_commit_evaluado": {
+        "propietario": null,
+        "runtime_referenciado": "9c0d1a60ab613678baab5641898100a64cb85142",
+        "harness": "2dd6ef03d38867adb062694c7c287dc981cb5afb",
+        "base_documental": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+        "commits_artefactos": [
+          "b6c522d801a769689f38717980a43416149ceae2",
+          "9c0d1a60ab613678baab5641898100a64cb85142"
+        ]
+      },
+      "entorno": {
+        "propietario": null,
+        "artefactos": [
+          "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+          "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "Authorized BACKSTAGE-STAGING disposable Atlas database; real Mongo transactions, native services, TLS and synthetic records"
+        ]
+      },
+      "dispositivo_navegador": {
+        "propietario": {
+          "escritorio": null,
+          "movil_fisico": null,
+          "navegador": null
+        },
+        "artefactos": {
+          "navegador": "Chrome headless en los registros de navegador; versión no atribuida al propietario",
+          "movil": "Viewports emulados cuando corresponde",
+          "dispositivo_fisico_acreditado": false
+        }
+      },
+      "fecha_ejecucion": {
+        "propietario": null,
+        "artefactos": [
+          "2026-12-02T17:33:29.375Z",
+          "2026-12-02T17:34:44.189Z",
+          "2026-12-02T17:14:10.512Z"
+        ],
+        "fecha_revision": "2026-12-02"
+      },
+      "evidencia": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "kind": "declaración preliminar identificada por fuente",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "execution_date": null,
+          "commit": null,
+          "environment": null,
+          "automated": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[Dorsey/native identity] personal registration creates one identity, no organization or membership, and preserves explicit personal context after memberships exist",
+          "execution_date": "2026-12-02T17:33:29.375Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression-run.json"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[Dorsey/HTTP native Feed] account without organization reaches its Feed, cannot forge organizational context, and revoked native sessions are rejected",
+          "execution_date": "2026-12-02T17:33:29.375Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression-run.json"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "01_person_without_organization_prepares_real_manifest_without_business_writes_or_private_lists",
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-execution.json",
+          "human_acceptance": false,
+          "physical_device": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "HTTP_personal_Feed_encrypted_persistence_and_isolation",
+          "execution_date": "2026-12-02T17:14:10.512Z",
+          "commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+          "environment": "Authorized BACKSTAGE-STAGING disposable Atlas database; real Mongo transactions, native services, TLS and synthetic records",
+          "automated": true,
+          "historical_execution": true,
+          "commit_attribution": "Runtime content attributed by the preserved certification report and unchanged sources. Execution JSON has no Git HEAD and predates creation of the implementation commit.",
+          "human_acceptance": false
+        }
+      ],
+      "incidencias": {
+        "propietario": "SIN INFORMACIÓN DOCUMENTADA",
+        "registro_tecnico": []
+      },
+      "severidad": {
+        "propietario": null,
+        "tecnica": [],
+        "no_informada_no_equivale_a_cero": true
+      },
+      "responsable_aceptacion": "Propietario de BACKSTAGE; conformidad formal e identificación de la sesión pendientes.",
+      "estado": "EVIDENCIA VERIFICADA",
+      "justificacion_cierre": "Artefactos técnicos existentes localizados y verificados; este estado no sustituye aceptación humana ni conformidad expresa.",
+      "declaracion_propietario": "DECLARADO POR EL PROPIETARIO",
+      "aceptacion_humana_formal": false,
+      "referencia_conformidad_formal": null
+    },
+    {
+      "identificador": "A-02",
+      "descripcion": "Activación del perfil profesional sin elevación de privilegios.",
+      "requisito_funcional_asociado": "Perfil declarado como preferencia, autorización vigente resuelta por el servidor.",
+      "resultado_esperado": "Activación del perfil profesional sin elevación de privilegios. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "resultado_observado": {
+        "declaracion_propietario": "Comprobado preliminarmente según mandato adjunto.",
+        "tecnico": {
+          "implementado": [
+            "Una identidad conserva hasta ocho perfiles declarados y un perfil activo; preferencias cifradas y versionadas.",
+            "La profesión influye en relevancia; permisos, membresías y concesiones provienen del servidor."
+          ],
+          "pendiente": [],
+          "limites": [
+            "Activar un perfil no verifica títulos, habilitación profesional ni autoridad administrativa.",
+            "La declaración preliminar del propietario no equivale a aceptación formal acreditada por estas pruebas automatizadas.",
+            "Se conservan fechas y entornos originales: no se ejecutaron pruebas nuevas, cambios de producto, mutaciones de red ni despliegues."
+          ]
+        },
+        "sesion_humana": "SIN INFORMACIÓN DOCUMENTADA adicional a la declaración preliminar."
+      },
+      "version_commit_evaluado": {
+        "propietario": null,
+        "runtime_referenciado": "9c0d1a60ab613678baab5641898100a64cb85142",
+        "harness": "2dd6ef03d38867adb062694c7c287dc981cb5afb",
+        "base_documental": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+        "commits_artefactos": [
+          "b6c522d801a769689f38717980a43416149ceae2",
+          "b8fccf00fb2c51f0b71d18210d727c426b2ddde7"
+        ]
+      },
+      "entorno": {
+        "propietario": null,
+        "artefactos": [
+          "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+          "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "Static current-source inspection; not functional execution or human observation"
+        ]
+      },
+      "dispositivo_navegador": {
+        "propietario": {
+          "escritorio": null,
+          "movil_fisico": null,
+          "navegador": null
+        },
+        "artefactos": {
+          "navegador": "Chrome headless en los registros de navegador; versión no atribuida al propietario",
+          "movil": "Viewports emulados cuando corresponde",
+          "dispositivo_fisico_acreditado": false
+        }
+      },
+      "fecha_ejecucion": {
+        "propietario": null,
+        "artefactos": [
+          "2026-12-02T17:33:29.375Z",
+          "2026-12-02T17:34:44.189Z",
+          "2026-12-02T18:10:31.082Z"
+        ],
+        "fecha_revision": "2026-12-02"
+      },
+      "evidencia": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "kind": "declaración preliminar identificada por fuente",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "execution_date": null,
+          "commit": null,
+          "environment": null,
+          "automated": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[Dorsey/policy] the executable boolean formula denies each failed term and profession never supplies a grant",
+          "execution_date": "2026-12-02T17:33:29.375Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression-run.json"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[Dorsey integration/isolated Mongo] resolver and preload perform no writes and profession alters relevance without expanding authority",
+          "execution_date": "2026-12-02T17:33:29.375Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression-run.json"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "05_new_declared_profession_recomposes_registered_capabilities_without_granting_membership",
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-execution.json",
+          "human_acceptance": false,
+          "physical_device": false
+        },
+        {
+          "path": "backend/domain/dorseyState.js",
+          "sha256": "0935de47e737df2373b7d66b7bea2b2c23d892757902fea1115f3d5672740029",
+          "check": "validateSettings: perfiles declarados limitados, active_profile válido y rechazo de campos de autoridad",
+          "execution_date": "2026-12-02T18:10:31.082Z",
+          "commit": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+          "environment": "Static current-source inspection; not functional execution or human observation",
+          "automated": true,
+          "inspection_only": true,
+          "runtime_implementation_commit": "9c0d1a60ab613678baab5641898100a64cb85142"
+        }
+      ],
+      "incidencias": {
+        "propietario": "SIN INFORMACIÓN DOCUMENTADA",
+        "registro_tecnico": []
+      },
+      "severidad": {
+        "propietario": null,
+        "tecnica": [],
+        "no_informada_no_equivale_a_cero": true
+      },
+      "responsable_aceptacion": "Propietario de BACKSTAGE; conformidad formal e identificación de la sesión pendientes.",
+      "estado": "EVIDENCIA VERIFICADA",
+      "justificacion_cierre": "Artefactos técnicos existentes localizados y verificados; este estado no sustituye aceptación humana ni conformidad expresa.",
+      "declaracion_propietario": "DECLARADO POR EL PROPIETARIO",
+      "aceptacion_humana_formal": false,
+      "referencia_conformidad_formal": null
+    },
+    {
+      "identificador": "A-03",
+      "descripcion": "Descubrimiento de oportunidades y profesionales.",
+      "requisito_funcional_asociado": "Recorrido completo A/B de descubrimiento profesional y oportunidades, sin sustitución por un alcance reducido.",
+      "resultado_esperado": "Descubrimiento de oportunidades y profesionales. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "resultado_observado": {
+        "declaracion_propietario": "Comprobado preliminarmente según mandato adjunto.",
+        "tecnico": {
+          "implementado": [
+            "Feed de publicaciones autorizadas; las tareas find-professionals y offer-services abren el Feed y declaran límites.",
+            "Ranking territorial de oportunidades sobre factores registrados, con contexto organizacional obligatorio."
+          ],
+          "pendiente": [
+            "No se localizó evidencia específica de un recorrido completo de descubrimiento de profesionales y oportunidades personales que satisfaga A-03.",
+            "El alias hacia el Feed y las pruebas localizadas no acreditan por sí solos el alcance completo declarado.",
+            "El ranking territorial organizacional no equivale al descubrimiento profesional requerido."
+          ],
+          "limites": [
+            "El bloqueo corresponde al alcance no acreditado: no se impone un directorio, licencia o certificación profesional que A-03 no especifica.",
+            "Se detiene este punto; no se desarrolla otra función ni se reduce el alcance del primer Preview.",
+            "La declaración preliminar del propietario no equivale a aceptación formal acreditada por estas pruebas automatizadas.",
+            "Se conservan fechas y entornos originales: no se ejecutaron pruebas nuevas, cambios de producto, mutaciones de red ni despliegues."
+          ]
+        },
+        "sesion_humana": "SIN INFORMACIÓN DOCUMENTADA adicional a la declaración preliminar."
+      },
+      "version_commit_evaluado": {
+        "propietario": null,
+        "runtime_referenciado": "9c0d1a60ab613678baab5641898100a64cb85142",
+        "harness": "2dd6ef03d38867adb062694c7c287dc981cb5afb",
+        "base_documental": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+        "commits_artefactos": [
+          "b8fccf00fb2c51f0b71d18210d727c426b2ddde7"
+        ]
+      },
+      "entorno": {
+        "propietario": null,
+        "artefactos": [
+          "Static current-source inspection; not functional execution or human observation"
+        ]
+      },
+      "dispositivo_navegador": {
+        "propietario": {
+          "escritorio": null,
+          "movil_fisico": null,
+          "navegador": null
+        },
+        "artefactos": {
+          "navegador": "Chrome headless en los registros de navegador; versión no atribuida al propietario",
+          "movil": "Viewports emulados cuando corresponde",
+          "dispositivo_fisico_acreditado": false
+        }
+      },
+      "fecha_ejecucion": {
+        "propietario": null,
+        "artefactos": [
+          "2026-12-02T18:10:31.082Z"
+        ],
+        "fecha_revision": "2026-12-02"
+      },
+      "evidencia": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "kind": "declaración preliminar identificada por fuente",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "execution_date": null,
+          "commit": null,
+          "environment": null,
+          "automated": false
+        },
+        {
+          "path": "backend/infrastructure/dorseyCatalog.js",
+          "sha256": "df9ac146cf1bf7a3e5583a184b08b4147af8328c6af97f4702faf415dedb5893",
+          "check": "find-professionals exige cobertura feed y declara ausencia de buscador profesional verificado y contratación automática",
+          "execution_date": "2026-12-02T18:10:31.082Z",
+          "commit": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+          "environment": "Static current-source inspection; not functional execution or human observation",
+          "automated": true,
+          "inspection_only": true,
+          "runtime_implementation_commit": "9c0d1a60ab613678baab5641898100a64cb85142"
+        },
+        {
+          "path": "frontend/src/components/DorseyWorkspace.jsx",
+          "sha256": "abde1d81266fe9daff1b20a7213b649bf0a5f476e4c8d8c22ba043dab6d97335",
+          "check": "TASK_PAGE dirige find-professionals y offer-services al Feed",
+          "execution_date": "2026-12-02T18:10:31.082Z",
+          "commit": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+          "environment": "Static current-source inspection; not functional execution or human observation",
+          "automated": true,
+          "inspection_only": true,
+          "runtime_implementation_commit": "9c0d1a60ab613678baab5641898100a64cb85142"
+        },
+        {
+          "path": "backend/domain/opportunities.js",
+          "sha256": "15cf639c36c609985330a404488dfddfa428be38822bc523616876eccbb74041",
+          "check": "buildOpportunityRanking utiliza arithmetic-mean-market-factors-v1",
+          "execution_date": "2026-12-02T18:10:31.082Z",
+          "commit": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+          "environment": "Static current-source inspection; not functional execution or human observation",
+          "automated": true,
+          "inspection_only": true,
+          "runtime_implementation_commit": "9c0d1a60ab613678baab5641898100a64cb85142"
+        },
+        {
+          "path": "backend/routes/insights.routes.js",
+          "sha256": "6107b505b405db2032e4ab150daec1b1c3904dacf04de8dd0211e0a835a3cf64",
+          "check": "GET /opportunities exige authenticate, requireOrganizationContext y roles organizacionales",
+          "execution_date": "2026-12-02T18:10:31.082Z",
+          "commit": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+          "environment": "Static current-source inspection; not functional execution or human observation",
+          "automated": true,
+          "inspection_only": true,
+          "runtime_implementation_commit": "9c0d1a60ab613678baab5641898100a64cb85142"
+        }
+      ],
+      "incidencias": {
+        "propietario": "SIN INFORMACIÓN DOCUMENTADA",
+        "registro_tecnico": [
+          "INC-A03"
+        ]
+      },
+      "severidad": {
+        "propietario": null,
+        "tecnica": [
+          {
+            "id": "INC-A03",
+            "severidad": "Alta"
+          }
+        ],
+        "no_informada_no_equivale_a_cero": true
+      },
+      "responsable_aceptacion": "Propietario de BACKSTAGE; conformidad formal e identificación de la sesión pendientes.",
+      "estado": "BLOQUEADO",
+      "justificacion_cierre": "La evidencia positiva parcial no acredita el alcance obligatorio completo; no se cierra formalmente ni se desarrolla una capacidad nueva.",
+      "declaracion_propietario": "DECLARADO POR EL PROPIETARIO",
+      "aceptacion_humana_formal": false,
+      "referencia_conformidad_formal": null
+    },
+    {
+      "identificador": "A-04",
+      "descripcion": "Acceso a proyectos y recursos autorizados.",
+      "requisito_funcional_asociado": "Permisos efectivos por organización, recurso y concesión.",
+      "resultado_esperado": "Acceso a proyectos y recursos autorizados. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "resultado_observado": {
+        "declaracion_propietario": "Comprobado preliminarmente según mandato adjunto.",
+        "tecnico": {
+          "implementado": [
+            "El externo consulta el mismo proyecto canónico mediante concesión explícita.",
+            "Lectura y edición son independientes; no se crea membresía ni se abren listas ajenas.",
+            "Rutas heredadas y nuevas vuelven a comprobar permisos y revocación."
+          ],
+          "pendiente": [],
+          "limites": [
+            "Una concesión sobre el proyecto no otorga autoridad genérica sobre todos los documentos o recursos de la organización.",
+            "La declaración preliminar del propietario no equivale a aceptación formal acreditada por estas pruebas automatizadas.",
+            "Se conservan fechas y entornos originales: no se ejecutaron pruebas nuevas, cambios de producto, mutaciones de red ni despliegues."
+          ]
+        },
+        "sesion_humana": "SIN INFORMACIÓN DOCUMENTADA adicional a la declaración preliminar."
+      },
+      "version_commit_evaluado": {
+        "propietario": null,
+        "runtime_referenciado": "9c0d1a60ab613678baab5641898100a64cb85142",
+        "harness": "2dd6ef03d38867adb062694c7c287dc981cb5afb",
+        "base_documental": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+        "commits_artefactos": [
+          "b6c522d801a769689f38717980a43416149ceae2",
+          "9c0d1a60ab613678baab5641898100a64cb85142"
+        ]
+      },
+      "entorno": {
+        "propietario": null,
+        "artefactos": [
+          "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+          "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "Authorized BACKSTAGE-STAGING disposable Atlas database; real Mongo transactions, native services, TLS and synthetic records"
+        ]
+      },
+      "dispositivo_navegador": {
+        "propietario": {
+          "escritorio": null,
+          "movil_fisico": null,
+          "navegador": null
+        },
+        "artefactos": {
+          "navegador": "Chrome headless en los registros de navegador; versión no atribuida al propietario",
+          "movil": "Viewports emulados cuando corresponde",
+          "dispositivo_fisico_acreditado": false
+        }
+      },
+      "fecha_ejecucion": {
+        "propietario": null,
+        "artefactos": [
+          "2026-12-02T17:33:29.375Z",
+          "2026-12-02T17:34:44.189Z",
+          "2026-12-02T17:14:10.512Z"
+        ],
+        "fecha_revision": "2026-12-02"
+      },
+      "evidencia": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "kind": "declaración preliminar identificada por fuente",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "execution_date": null,
+          "commit": null,
+          "environment": null,
+          "automated": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[Dorsey/live authorization with isolated Mongo] external read grant addresses the same canonical project only, and read/edit/revoke remain separate",
+          "execution_date": "2026-12-02T17:33:29.375Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression-run.json"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[Dorsey/legacy project HTTP] explicit denials also block native project links and remove list/Feed project references",
+          "execution_date": "2026-12-02T17:33:29.375Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression-run.json"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "10_external_professional_sees_only_same_canonical_project_through_explicit_read_grant",
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-execution.json",
+          "human_acceptance": false,
+          "physical_device": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "HTTP_canonical_persistence_and_cross_organization_rejection",
+          "execution_date": "2026-12-02T17:14:10.512Z",
+          "commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+          "environment": "Authorized BACKSTAGE-STAGING disposable Atlas database; real Mongo transactions, native services, TLS and synthetic records",
+          "automated": true,
+          "historical_execution": true,
+          "commit_attribution": "Runtime content attributed by the preserved certification report and unchanged sources. Execution JSON has no Git HEAD and predates creation of the implementation commit.",
+          "human_acceptance": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "HTTP_explicit_grant_then_revocation",
+          "execution_date": "2026-12-02T17:14:10.512Z",
+          "commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+          "environment": "Authorized BACKSTAGE-STAGING disposable Atlas database; real Mongo transactions, native services, TLS and synthetic records",
+          "automated": true,
+          "historical_execution": true,
+          "commit_attribution": "Runtime content attributed by the preserved certification report and unchanged sources. Execution JSON has no Git HEAD and predates creation of the implementation commit.",
+          "human_acceptance": false
+        }
+      ],
+      "incidencias": {
+        "propietario": "SIN INFORMACIÓN DOCUMENTADA",
+        "registro_tecnico": []
+      },
+      "severidad": {
+        "propietario": null,
+        "tecnica": [],
+        "no_informada_no_equivale_a_cero": true
+      },
+      "responsable_aceptacion": "Propietario de BACKSTAGE; conformidad formal e identificación de la sesión pendientes.",
+      "estado": "EVIDENCIA VERIFICADA",
+      "justificacion_cierre": "Artefactos técnicos existentes localizados y verificados; este estado no sustituye aceptación humana ni conformidad expresa.",
+      "declaracion_propietario": "DECLARADO POR EL PROPIETARIO",
+      "aceptacion_humana_formal": false,
+      "referencia_conformidad_formal": null
+    },
+    {
+      "identificador": "A-05",
+      "descripcion": "Persistencia de datos y navegación entre contextos.",
+      "requisito_funcional_asociado": "Continuidad de estado permitido y preferencias sin mezclar contextos.",
+      "resultado_esperado": "Persistencia de datos y navegación entre contextos. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "resultado_observado": {
+        "declaracion_propietario": "Comprobado preliminarmente según mandato adjunto.",
+        "tecnico": {
+          "implementado": [
+            "Preferencias, perfiles y estado permitido con cifrado, revisión y CAS.",
+            "Navegación contextual cancela o descarta respuestas privadas antiguas; conserva borradores, cámara, selección y filtros admitidos.",
+            "Atlas recuperó el estado desde otro proceso Node y mediante otra conexión autenticada."
+          ],
+          "pendiente": [],
+          "limites": [
+            "La persistencia cubre campos admitidos y retención del estado de interfaz; no todo formulario ni respaldo completo.",
+            "Contraseñas, MFA e invitaciones no se serializan como borradores.",
+            "La declaración preliminar del propietario no equivale a aceptación formal acreditada por estas pruebas automatizadas.",
+            "Se conservan fechas y entornos originales: no se ejecutaron pruebas nuevas, cambios de producto, mutaciones de red ni despliegues."
+          ]
+        },
+        "sesion_humana": "SIN INFORMACIÓN DOCUMENTADA adicional a la declaración preliminar."
+      },
+      "version_commit_evaluado": {
+        "propietario": null,
+        "runtime_referenciado": "9c0d1a60ab613678baab5641898100a64cb85142",
+        "harness": "2dd6ef03d38867adb062694c7c287dc981cb5afb",
+        "base_documental": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+        "commits_artefactos": [
+          "b6c522d801a769689f38717980a43416149ceae2",
+          "9c0d1a60ab613678baab5641898100a64cb85142"
+        ]
+      },
+      "entorno": {
+        "propietario": null,
+        "artefactos": [
+          "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+          "Local frontend unit/contract tests; no hosted deployment or human observation",
+          "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "Authorized BACKSTAGE-STAGING disposable Atlas database; real Mongo transactions, native services, TLS and synthetic records"
+        ]
+      },
+      "dispositivo_navegador": {
+        "propietario": {
+          "escritorio": null,
+          "movil_fisico": null,
+          "navegador": null
+        },
+        "artefactos": {
+          "navegador": "Chrome headless en los registros de navegador; versión no atribuida al propietario",
+          "movil": "Viewports emulados cuando corresponde",
+          "dispositivo_fisico_acreditado": false
+        }
+      },
+      "fecha_ejecucion": {
+        "propietario": null,
+        "artefactos": [
+          "2026-12-02T17:33:29.375Z",
+          "2026-12-02T17:32:31.528Z",
+          "2026-12-02T17:34:44.189Z",
+          "2026-12-02T17:14:10.512Z"
+        ],
+        "fecha_revision": "2026-12-02"
+      },
+      "evidencia": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "kind": "declaración preliminar identificada por fuente",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "execution_date": null,
+          "commit": null,
+          "environment": null,
+          "automated": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[Dorsey integration/isolated Mongo] encrypted CAS state survives a recreated service, suspension and intentional recovery; retries are idempotent",
+          "execution_date": "2026-12-02T17:33:29.375Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression-run.json"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/frontend/test.txt",
+          "sha256": "ee14d1b2757761171e2c7caa1d78ec9394c80b9e197091e486412ad87c8d5ea2",
+          "check": "private cache ownership includes identity, context, resource, parameters and authorization versions",
+          "execution_date": "2026-12-02T17:32:31.528Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Local frontend unit/contract tests; no hosted deployment or human observation",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/frontend/test-execution.json"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/frontend/test.txt",
+          "sha256": "ee14d1b2757761171e2c7caa1d78ec9394c80b9e197091e486412ad87c8d5ea2",
+          "check": "late private responses are discarded across contexts and a later explicit task wins over an older pending resolution",
+          "execution_date": "2026-12-02T17:32:31.528Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Local frontend unit/contract tests; no hosted deployment or human observation",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/frontend/test-execution.json"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "04_network_failure_preserves_draft_retry_and_reload_restore_saved_state",
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-execution.json",
+          "human_acceptance": false,
+          "physical_device": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "independent_process_restart_persistence",
+          "execution_date": "2026-12-02T17:14:10.512Z",
+          "commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+          "environment": "Authorized BACKSTAGE-STAGING disposable Atlas database; real Mongo transactions, native services, TLS and synthetic records",
+          "automated": true,
+          "historical_execution": true,
+          "commit_attribution": "Runtime content attributed by the preserved certification report and unchanged sources. Execution JSON has no Git HEAD and predates creation of the implementation commit.",
+          "human_acceptance": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "real_client_close_and_reconnection",
+          "execution_date": "2026-12-02T17:14:10.512Z",
+          "commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+          "environment": "Authorized BACKSTAGE-STAGING disposable Atlas database; real Mongo transactions, native services, TLS and synthetic records",
+          "automated": true,
+          "historical_execution": true,
+          "commit_attribution": "Runtime content attributed by the preserved certification report and unchanged sources. Execution JSON has no Git HEAD and predates creation of the implementation commit.",
+          "human_acceptance": false
+        }
+      ],
+      "incidencias": {
+        "propietario": "SIN INFORMACIÓN DOCUMENTADA",
+        "registro_tecnico": []
+      },
+      "severidad": {
+        "propietario": null,
+        "tecnica": [],
+        "no_informada_no_equivale_a_cero": true
+      },
+      "responsable_aceptacion": "Propietario de BACKSTAGE; conformidad formal e identificación de la sesión pendientes.",
+      "estado": "EVIDENCIA VERIFICADA",
+      "justificacion_cierre": "Artefactos técnicos existentes localizados y verificados; este estado no sustituye aceptación humana ni conformidad expresa.",
+      "declaracion_propietario": "DECLARADO POR EL PROPIETARIO",
+      "aceptacion_humana_formal": false,
+      "referencia_conformidad_formal": null
+    },
+    {
+      "identificador": "B-01",
+      "descripcion": "Acceso a herramientas especializadas implementadas.",
+      "requisito_funcional_asociado": "Herramientas existentes conectadas con servicios reales, con sus límites declarados.",
+      "resultado_esperado": "Acceso a herramientas especializadas implementadas. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "resultado_observado": {
+        "declaracion_propietario": "Comprobado preliminarmente según mandato adjunto.",
+        "tecnico": {
+          "implementado": [
+            "Composición de Cuenta, Feed, Explorador, Proyectos, Activos, Comparación y Organización conforme al contexto y autoridad.",
+            "El profesional externo usa proyecto y mapa autorizados; herramientas organizacionales requieren sus permisos reales."
+          ],
+          "pendiente": [],
+          "limites": [
+            "Valida herramientas implementadas, no todas las prácticas de una profesión.",
+            "No acredita avalúos certificados, firma profesional, contratación ni capacidades ausentes.",
+            "La declaración preliminar del propietario no equivale a aceptación formal acreditada por estas pruebas automatizadas.",
+            "Se conservan fechas y entornos originales: no se ejecutaron pruebas nuevas, cambios de producto, mutaciones de red ni despliegues."
+          ]
+        },
+        "sesion_humana": "SIN INFORMACIÓN DOCUMENTADA adicional a la declaración preliminar."
+      },
+      "version_commit_evaluado": {
+        "propietario": null,
+        "runtime_referenciado": "9c0d1a60ab613678baab5641898100a64cb85142",
+        "harness": "2dd6ef03d38867adb062694c7c287dc981cb5afb",
+        "base_documental": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+        "commits_artefactos": [
+          "b6c522d801a769689f38717980a43416149ceae2",
+          "b8fccf00fb2c51f0b71d18210d727c426b2ddde7"
+        ]
+      },
+      "entorno": {
+        "propietario": null,
+        "artefactos": [
+          "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+          "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "Static current-source inspection; not functional execution or human observation"
+        ]
+      },
+      "dispositivo_navegador": {
+        "propietario": {
+          "escritorio": null,
+          "movil_fisico": null,
+          "navegador": null
+        },
+        "artefactos": {
+          "navegador": "Chrome headless en los registros de navegador; versión no atribuida al propietario",
+          "movil": "Viewports emulados cuando corresponde",
+          "dispositivo_fisico_acreditado": false
+        }
+      },
+      "fecha_ejecucion": {
+        "propietario": null,
+        "artefactos": [
+          "2026-12-02T17:33:29.375Z",
+          "2026-12-02T17:34:44.189Z",
+          "2026-12-02T18:10:31.082Z"
+        ],
+        "fecha_revision": "2026-12-02"
+      },
+      "evidencia": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "kind": "declaración preliminar identificada por fuente",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "execution_date": null,
+          "commit": null,
+          "environment": null,
+          "automated": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[DORSEY context] a project collaborator receives only the canonical bound project and a read variant",
+          "execution_date": "2026-12-02T17:33:29.375Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression-run.json"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[DORSEY extensibility] a new profession is a set of task signals, without a profession-specific dashboard or authorization branch",
+          "execution_date": "2026-12-02T17:33:29.375Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression-run.json"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "08_personal_map_reuses_real_Explorer_without_organization_or_demo_APIs",
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-execution.json",
+          "human_acceptance": false,
+          "physical_device": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "10_external_professional_sees_only_same_canonical_project_through_explicit_read_grant",
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-execution.json",
+          "human_acceptance": false,
+          "physical_device": false
+        },
+        {
+          "path": "backend/infrastructure/dorseyCatalog.js",
+          "sha256": "df9ac146cf1bf7a3e5583a184b08b4147af8328c6af97f4702faf415dedb5893",
+          "check": "UNAVAILABLE: professional-verification, professional-appraisal, automatic-hiring y external-project-comparison",
+          "execution_date": "2026-12-02T18:10:31.082Z",
+          "commit": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+          "environment": "Static current-source inspection; not functional execution or human observation",
+          "automated": true,
+          "inspection_only": true,
+          "runtime_implementation_commit": "9c0d1a60ab613678baab5641898100a64cb85142"
+        }
+      ],
+      "incidencias": {
+        "propietario": "SIN INFORMACIÓN DOCUMENTADA",
+        "registro_tecnico": []
+      },
+      "severidad": {
+        "propietario": null,
+        "tecnica": [],
+        "no_informada_no_equivale_a_cero": true
+      },
+      "responsable_aceptacion": "Propietario de BACKSTAGE; conformidad formal e identificación de la sesión pendientes.",
+      "estado": "EVIDENCIA VERIFICADA",
+      "justificacion_cierre": "Artefactos técnicos existentes localizados y verificados; este estado no sustituye aceptación humana ni conformidad expresa.",
+      "declaracion_propietario": "DECLARADO POR EL PROPIETARIO",
+      "aceptacion_humana_formal": false,
+      "referencia_conformidad_formal": null
+    },
+    {
+      "identificador": "B-02",
+      "descripcion": "Creación o gestión de un expediente profesional.",
+      "requisito_funcional_asociado": "Expediente profesional identificado, persistente y recuperable en un contrato/recorrido verificable.",
+      "resultado_esperado": "Creación o gestión de un expediente profesional. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "resultado_observado": {
+        "declaracion_propietario": "Comprobado preliminarmente según mandato adjunto.",
+        "tecnico": {
+          "implementado": [
+            "Hay proyectos canónicos persistentes en analysis_runs, con nombre, objetivo, territorio, candidatos y referencias de análisis según flujo nativo.",
+            "Una prueba HTTP crea y recupera el proyecto; navegador verifica dos cambios sobre el mismo registro sin perder formulario, estado ni metadatos.",
+            "El proyecto compartido tiene backend y persistencia reales; no es una pantalla de demostración sin almacenamiento."
+          ],
+          "pendiente": [
+            "No se localizó un contrato y recorrido de aceptación que definan y acrediten ese registro como expediente profesional completo para B-02.",
+            "Falta identificar el expediente concreto y vincular sus operaciones exigidas con el proyecto persistente; no se puede confirmar cobertura completa a partir de un cambio de nombre o de la persistencia genérica."
+          ],
+          "limites": [
+            "No se niega la persistencia existente: falta acreditar la completitud profesional solicitada.",
+            "No se presupone que todo expediente requiera avalúo ni que una estimación automática sea un avalúo profesional certificado.",
+            "Se detiene este punto sin crear otra función ni sustituir el requisito por un cambio de etiqueta.",
+            "La declaración preliminar del propietario no equivale a aceptación formal acreditada por estas pruebas automatizadas.",
+            "Se conservan fechas y entornos originales: no se ejecutaron pruebas nuevas, cambios de producto, mutaciones de red ni despliegues."
+          ]
+        },
+        "sesion_humana": "SIN INFORMACIÓN DOCUMENTADA adicional a la declaración preliminar."
+      },
+      "version_commit_evaluado": {
+        "propietario": null,
+        "runtime_referenciado": "9c0d1a60ab613678baab5641898100a64cb85142",
+        "harness": "2dd6ef03d38867adb062694c7c287dc981cb5afb",
+        "base_documental": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+        "commits_artefactos": [
+          "b6c522d801a769689f38717980a43416149ceae2",
+          "b8fccf00fb2c51f0b71d18210d727c426b2ddde7"
+        ]
+      },
+      "entorno": {
+        "propietario": null,
+        "artefactos": [
+          "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+          "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "Static current-source inspection; not functional execution or human observation"
+        ]
+      },
+      "dispositivo_navegador": {
+        "propietario": {
+          "escritorio": null,
+          "movil_fisico": null,
+          "navegador": null
+        },
+        "artefactos": {
+          "navegador": "Chrome headless en los registros de navegador; versión no atribuida al propietario",
+          "movil": "Viewports emulados cuando corresponde",
+          "dispositivo_fisico_acreditado": false
+        }
+      },
+      "fecha_ejecucion": {
+        "propietario": null,
+        "artefactos": [
+          "2026-12-02T17:33:29.375Z",
+          "2026-12-02T17:34:44.189Z",
+          "2026-12-02T18:10:31.082Z"
+        ],
+        "fecha_revision": "2026-12-02"
+      },
+      "evidencia": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "kind": "declaración preliminar identificada por fuente",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "execution_date": null,
+          "commit": null,
+          "environment": null,
+          "automated": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "HTTP workflow registers an asset, saves evidence, creates and recovers the original scoped project",
+          "execution_date": "2026-12-02T17:33:29.375Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression-run.json"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "09a_owner_explicit_update_grant_saves_same_canonical_project_twice_without_losing_form_status_or_metadata",
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-execution.json",
+          "human_acceptance": false,
+          "physical_device": false
+        },
+        {
+          "path": "backend/services/analysis.service.js",
+          "sha256": "35d79ef213aef5f4e5c7b35074d58759d672a3d9453df2dc29b441a293a56c2a",
+          "check": "createProject valida el nombre y conserva el proyecto y sus parámetros mediante el repositorio nativo",
+          "execution_date": "2026-12-02T18:10:31.082Z",
+          "commit": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+          "environment": "Static current-source inspection; not functional execution or human observation",
+          "automated": true,
+          "inspection_only": true,
+          "runtime_implementation_commit": "9c0d1a60ab613678baab5641898100a64cb85142"
+        },
+        {
+          "path": "backend/services/dorseyWorld.service.js",
+          "sha256": "4601f42e9b59d2b0c4c6b1e8b8aa76cb3896661e91b51a084872530d542648a3",
+          "check": "project/updateProject consultan o actualizan la misma analysis_runs y devuelven canonical_resource:true",
+          "execution_date": "2026-12-02T18:10:31.082Z",
+          "commit": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+          "environment": "Static current-source inspection; not functional execution or human observation",
+          "automated": true,
+          "inspection_only": true,
+          "runtime_implementation_commit": "9c0d1a60ab613678baab5641898100a64cb85142"
+        },
+        {
+          "path": "frontend/src/pages/RetailZones.jsx",
+          "sha256": "1d0b73db75f0533d4cdda83e4d0e6b2ace57b4a34319485b6698a13afb39676c",
+          "check": "Creación nativa con nombre, objetivo y territorio; no genera otra identidad de proyecto",
+          "execution_date": "2026-12-02T18:10:31.082Z",
+          "commit": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+          "environment": "Static current-source inspection; not functional execution or human observation",
+          "automated": true,
+          "inspection_only": true,
+          "runtime_implementation_commit": "9c0d1a60ab613678baab5641898100a64cb85142"
+        }
+      ],
+      "incidencias": {
+        "propietario": "SIN INFORMACIÓN DOCUMENTADA",
+        "registro_tecnico": [
+          "INC-B02"
+        ]
+      },
+      "severidad": {
+        "propietario": null,
+        "tecnica": [
+          {
+            "id": "INC-B02",
+            "severidad": "Media"
+          }
+        ],
+        "no_informada_no_equivale_a_cero": true
+      },
+      "responsable_aceptacion": "Propietario de BACKSTAGE; conformidad formal e identificación de la sesión pendientes.",
+      "estado": "BLOQUEADO",
+      "justificacion_cierre": "La evidencia positiva parcial no acredita el alcance obligatorio completo; no se cierra formalmente ni se desarrolla una capacidad nueva.",
+      "declaracion_propietario": "DECLARADO POR EL PROPIETARIO",
+      "aceptacion_humana_formal": false,
+      "referencia_conformidad_formal": null
+    },
+    {
+      "identificador": "B-03",
+      "descripcion": "Colaboración con usuarios y organizaciones.",
+      "requisito_funcional_asociado": "Colaboración contextual autorizada entre identidades y organizaciones.",
+      "resultado_esperado": "Colaboración con usuarios y organizaciones. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "resultado_observado": {
+        "declaracion_propietario": "Comprobado preliminarmente según mandato adjunto.",
+        "tecnico": {
+          "implementado": [
+            "Colaboración sobre el mismo proyecto con concesiones explícitas a usuarios externos de otra organización.",
+            "Invitaciones nativas conservan identidad y asignan únicamente membresía/rol aceptados.",
+            "Revocación impide reutilizar autoridad anterior incluso tras una carrera con escritura."
+          ],
+          "pendiente": [],
+          "limites": [
+            "Acredita concesión/invitación contextual, no contratación, firma ni cualquier procedimiento interorganizacional no implementado.",
+            "La declaración preliminar del propietario no equivale a aceptación formal acreditada por estas pruebas automatizadas.",
+            "Se conservan fechas y entornos originales: no se ejecutaron pruebas nuevas, cambios de producto, mutaciones de red ni despliegues."
+          ]
+        },
+        "sesion_humana": "SIN INFORMACIÓN DOCUMENTADA adicional a la declaración preliminar."
+      },
+      "version_commit_evaluado": {
+        "propietario": null,
+        "runtime_referenciado": "9c0d1a60ab613678baab5641898100a64cb85142",
+        "harness": "2dd6ef03d38867adb062694c7c287dc981cb5afb",
+        "base_documental": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+        "commits_artefactos": [
+          "b6c522d801a769689f38717980a43416149ceae2",
+          "9c0d1a60ab613678baab5641898100a64cb85142"
+        ]
+      },
+      "entorno": {
+        "propietario": null,
+        "artefactos": [
+          "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "Authorized BACKSTAGE-STAGING disposable Atlas database; real Mongo transactions, native services, TLS and synthetic records"
+        ]
+      },
+      "dispositivo_navegador": {
+        "propietario": {
+          "escritorio": null,
+          "movil_fisico": null,
+          "navegador": null
+        },
+        "artefactos": {
+          "navegador": "Chrome headless en los registros de navegador; versión no atribuida al propietario",
+          "movil": "Viewports emulados cuando corresponde",
+          "dispositivo_fisico_acreditado": false
+        }
+      },
+      "fecha_ejecucion": {
+        "propietario": null,
+        "artefactos": [
+          "2026-12-02T17:34:44.189Z",
+          "2026-12-02T17:14:10.512Z"
+        ],
+        "fecha_revision": "2026-12-02"
+      },
+      "evidencia": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "kind": "declaración preliminar identificada por fuente",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "execution_date": null,
+          "commit": null,
+          "environment": null,
+          "automated": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "09a_owner_explicit_update_grant_saves_same_canonical_project_twice_without_losing_form_status_or_metadata",
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-execution.json",
+          "human_acceptance": false,
+          "physical_device": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "10_external_professional_sees_only_same_canonical_project_through_explicit_read_grant",
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-execution.json",
+          "human_acceptance": false,
+          "physical_device": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "12_personal_identity_accepts_native_invitation_without_duplicate_account_or_organization_admin_rights",
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-execution.json",
+          "human_acceptance": false,
+          "physical_device": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "revocation_between_authorization_and_write",
+          "execution_date": "2026-12-02T17:14:10.512Z",
+          "commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+          "environment": "Authorized BACKSTAGE-STAGING disposable Atlas database; real Mongo transactions, native services, TLS and synthetic records",
+          "automated": true,
+          "historical_execution": true,
+          "commit_attribution": "Runtime content attributed by the preserved certification report and unchanged sources. Execution JSON has no Git HEAD and predates creation of the implementation commit.",
+          "human_acceptance": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "recovery_after_grant_revocation",
+          "execution_date": "2026-12-02T17:14:10.512Z",
+          "commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+          "environment": "Authorized BACKSTAGE-STAGING disposable Atlas database; real Mongo transactions, native services, TLS and synthetic records",
+          "automated": true,
+          "historical_execution": true,
+          "commit_attribution": "Runtime content attributed by the preserved certification report and unchanged sources. Execution JSON has no Git HEAD and predates creation of the implementation commit.",
+          "human_acceptance": false
+        }
+      ],
+      "incidencias": {
+        "propietario": "SIN INFORMACIÓN DOCUMENTADA",
+        "registro_tecnico": []
+      },
+      "severidad": {
+        "propietario": null,
+        "tecnica": [],
+        "no_informada_no_equivale_a_cero": true
+      },
+      "responsable_aceptacion": "Propietario de BACKSTAGE; conformidad formal e identificación de la sesión pendientes.",
+      "estado": "EVIDENCIA VERIFICADA",
+      "justificacion_cierre": "Artefactos técnicos existentes localizados y verificados; este estado no sustituye aceptación humana ni conformidad expresa.",
+      "declaracion_propietario": "DECLARADO POR EL PROPIETARIO",
+      "aceptacion_humana_formal": false,
+      "referencia_conformidad_formal": null
+    },
+    {
+      "identificador": "B-04",
+      "descripcion": "Separación entre permisos profesionales y administrativos.",
+      "requisito_funcional_asociado": "Separación de autoridad profesional declarada y administración de organización.",
+      "resultado_esperado": "Separación entre permisos profesionales y administrativos. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "resultado_observado": {
+        "declaracion_propietario": "Comprobado preliminarmente según mandato adjunto.",
+        "tecnico": {
+          "implementado": [
+            "Autorización por sesión, contexto, recurso, condiciones y denegación explícita.",
+            "La declaración profesional y preferencias no crean autoridad administrativa, membresía ni permiso global.",
+            "Lectura/edición externas permanecen separadas de gestionar una organización."
+          ],
+          "pendiente": [],
+          "limites": [
+            "Las declaraciones profesionales no son credenciales verificadas y nunca sustituyen un permiso.",
+            "La declaración preliminar del propietario no equivale a aceptación formal acreditada por estas pruebas automatizadas.",
+            "Se conservan fechas y entornos originales: no se ejecutaron pruebas nuevas, cambios de producto, mutaciones de red ni despliegues."
+          ]
+        },
+        "sesion_humana": "SIN INFORMACIÓN DOCUMENTADA adicional a la declaración preliminar."
+      },
+      "version_commit_evaluado": {
+        "propietario": null,
+        "runtime_referenciado": "9c0d1a60ab613678baab5641898100a64cb85142",
+        "harness": "2dd6ef03d38867adb062694c7c287dc981cb5afb",
+        "base_documental": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+        "commits_artefactos": [
+          "b6c522d801a769689f38717980a43416149ceae2",
+          "9c0d1a60ab613678baab5641898100a64cb85142"
+        ]
+      },
+      "entorno": {
+        "propietario": null,
+        "artefactos": [
+          "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+          "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "Authorized BACKSTAGE-STAGING disposable Atlas database; real Mongo transactions, native services, TLS and synthetic records"
+        ]
+      },
+      "dispositivo_navegador": {
+        "propietario": {
+          "escritorio": null,
+          "movil_fisico": null,
+          "navegador": null
+        },
+        "artefactos": {
+          "navegador": "Chrome headless en los registros de navegador; versión no atribuida al propietario",
+          "movil": "Viewports emulados cuando corresponde",
+          "dispositivo_fisico_acreditado": false
+        }
+      },
+      "fecha_ejecucion": {
+        "propietario": null,
+        "artefactos": [
+          "2026-12-02T17:33:29.375Z",
+          "2026-12-02T17:34:44.189Z",
+          "2026-12-02T17:14:10.512Z"
+        ],
+        "fecha_revision": "2026-12-02"
+      },
+      "evidencia": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "kind": "declaración preliminar identificada por fuente",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "execution_date": null,
+          "commit": null,
+          "environment": null,
+          "automated": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[DORSEY permission invariant] profiles, preferences and scores cannot create eligibility or optional editing rights",
+          "execution_date": "2026-12-02T17:33:29.375Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression-run.json"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[Dorsey/authorization] explicit denials dominate organization access; expiry and session revocation invalidate decisions from current storage",
+          "execution_date": "2026-12-02T17:33:29.375Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression-run.json"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "05_new_declared_profession_recomposes_registered_capabilities_without_granting_membership",
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-execution.json",
+          "human_acceptance": false,
+          "physical_device": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "12_personal_identity_accepts_native_invitation_without_duplicate_account_or_organization_admin_rights",
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-execution.json",
+          "human_acceptance": false,
+          "physical_device": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "expired_and_revoked_native_session_reuse_rejected",
+          "execution_date": "2026-12-02T17:14:10.512Z",
+          "commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+          "environment": "Authorized BACKSTAGE-STAGING disposable Atlas database; real Mongo transactions, native services, TLS and synthetic records",
+          "automated": true,
+          "historical_execution": true,
+          "commit_attribution": "Runtime content attributed by the preserved certification report and unchanged sources. Execution JSON has no Git HEAD and predates creation of the implementation commit.",
+          "human_acceptance": false
+        }
+      ],
+      "incidencias": {
+        "propietario": "SIN INFORMACIÓN DOCUMENTADA",
+        "registro_tecnico": []
+      },
+      "severidad": {
+        "propietario": null,
+        "tecnica": [],
+        "no_informada_no_equivale_a_cero": true
+      },
+      "responsable_aceptacion": "Propietario de BACKSTAGE; conformidad formal e identificación de la sesión pendientes.",
+      "estado": "EVIDENCIA VERIFICADA",
+      "justificacion_cierre": "Artefactos técnicos existentes localizados y verificados; este estado no sustituye aceptación humana ni conformidad expresa.",
+      "declaracion_propietario": "DECLARADO POR EL PROPIETARIO",
+      "aceptacion_humana_formal": false,
+      "referencia_conformidad_formal": null
+    },
+    {
+      "identificador": "B-05",
+      "descripcion": "Recuperación del trabajo sin pérdida de información.",
+      "requisito_funcional_asociado": "Recuperación del estado permitido con revisión y autorización vigentes.",
+      "resultado_esperado": "Recuperación del trabajo sin pérdida de información. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "resultado_observado": {
+        "declaracion_propietario": "Comprobado preliminarmente según mandato adjunto.",
+        "tecnico": {
+          "implementado": [
+            "Suspensión, recuperación y recarga del estado permitido; un fallo de red conserva el borrador para reintentar.",
+            "CAS, idempotencia y rollback evitan confirmar parcialmente comandos fallidos y conservan el objeto canónico.",
+            "Recuperar revalida sesión, concesiones, versiones y vencimiento."
+          ],
+          "pendiente": [],
+          "limites": [
+            "Cubre datos/campos y fallos enumerados; no una garantía universal contra toda pérdida ni restauración integral del producto.",
+            "Denegar recuperación por revocación o caducidad es el comportamiento esperado.",
+            "No extiende esta evidencia a la completitud del expediente todavía bloqueada en B-02.",
+            "La declaración preliminar del propietario no equivale a aceptación formal acreditada por estas pruebas automatizadas.",
+            "Se conservan fechas y entornos originales: no se ejecutaron pruebas nuevas, cambios de producto, mutaciones de red ni despliegues."
+          ]
+        },
+        "sesion_humana": "SIN INFORMACIÓN DOCUMENTADA adicional a la declaración preliminar."
+      },
+      "version_commit_evaluado": {
+        "propietario": null,
+        "runtime_referenciado": "9c0d1a60ab613678baab5641898100a64cb85142",
+        "harness": "2dd6ef03d38867adb062694c7c287dc981cb5afb",
+        "base_documental": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+        "commits_artefactos": [
+          "b6c522d801a769689f38717980a43416149ceae2",
+          "9c0d1a60ab613678baab5641898100a64cb85142"
+        ]
+      },
+      "entorno": {
+        "propietario": null,
+        "artefactos": [
+          "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "Local frontend unit/contract tests; no hosted deployment or human observation",
+          "Authorized BACKSTAGE-STAGING disposable Atlas database; real Mongo transactions, native services, TLS and synthetic records"
+        ]
+      },
+      "dispositivo_navegador": {
+        "propietario": {
+          "escritorio": null,
+          "movil_fisico": null,
+          "navegador": null
+        },
+        "artefactos": {
+          "navegador": "Chrome headless en los registros de navegador; versión no atribuida al propietario",
+          "movil": "Viewports emulados cuando corresponde",
+          "dispositivo_fisico_acreditado": false
+        }
+      },
+      "fecha_ejecucion": {
+        "propietario": null,
+        "artefactos": [
+          "2026-12-02T17:34:44.189Z",
+          "2026-12-02T17:32:31.528Z",
+          "2026-12-02T17:14:10.512Z"
+        ],
+        "fecha_revision": "2026-12-02"
+      },
+      "evidencia": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "kind": "declaración preliminar identificada por fuente",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "execution_date": null,
+          "commit": null,
+          "environment": null,
+          "automated": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "02_intentional_activation_suspends_and_recovers_encrypted_feed_draft_without_mounting_map",
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-execution.json",
+          "human_acceptance": false,
+          "physical_device": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "04_network_failure_preserves_draft_retry_and_reload_restore_saved_state",
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-execution.json",
+          "human_acceptance": false,
+          "physical_device": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "09_organization_project_and_asset_drafts_suspend_and_recover_without_creating_business_records",
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-execution.json",
+          "human_acceptance": false,
+          "physical_device": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/frontend/test.txt",
+          "sha256": "ee14d1b2757761171e2c7caa1d78ec9394c80b9e197091e486412ad87c8d5ea2",
+          "check": "server revocation invalidates the active scope but a CAS save conflict preserves the caller draft and remains recoverable",
+          "execution_date": "2026-12-02T17:32:31.528Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Local frontend unit/contract tests; no hosted deployment or human observation",
+          "automated": true,
+          "execution_metadata": "docs/dorsey/2026-12-02-final-certification/evidence/frontend/test-execution.json"
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "suspend_and_recover",
+          "execution_date": "2026-12-02T17:14:10.512Z",
+          "commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+          "environment": "Authorized BACKSTAGE-STAGING disposable Atlas database; real Mongo transactions, native services, TLS and synthetic records",
+          "automated": true,
+          "historical_execution": true,
+          "commit_attribution": "Runtime content attributed by the preserved certification report and unchanged sources. Execution JSON has no Git HEAD and predates creation of the implementation commit.",
+          "human_acceptance": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "rollback_after_audit_insert",
+          "execution_date": "2026-12-02T17:14:10.512Z",
+          "commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+          "environment": "Authorized BACKSTAGE-STAGING disposable Atlas database; real Mongo transactions, native services, TLS and synthetic records",
+          "automated": true,
+          "historical_execution": true,
+          "commit_attribution": "Runtime content attributed by the preserved certification report and unchanged sources. Execution JSON has no Git HEAD and predates creation of the implementation commit.",
+          "human_acceptance": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "state_identical_command_race",
+          "execution_date": "2026-12-02T17:14:10.512Z",
+          "commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+          "environment": "Authorized BACKSTAGE-STAGING disposable Atlas database; real Mongo transactions, native services, TLS and synthetic records",
+          "automated": true,
+          "historical_execution": true,
+          "commit_attribution": "Runtime content attributed by the preserved certification report and unchanged sources. Execution JSON has no Git HEAD and predates creation of the implementation commit.",
+          "human_acceptance": false
+        }
+      ],
+      "incidencias": {
+        "propietario": "SIN INFORMACIÓN DOCUMENTADA",
+        "registro_tecnico": []
+      },
+      "severidad": {
+        "propietario": null,
+        "tecnica": [],
+        "no_informada_no_equivale_a_cero": true
+      },
+      "responsable_aceptacion": "Propietario de BACKSTAGE; conformidad formal e identificación de la sesión pendientes.",
+      "estado": "EVIDENCIA VERIFICADA",
+      "justificacion_cierre": "Artefactos técnicos existentes localizados y verificados; este estado no sustituye aceptación humana ni conformidad expresa.",
+      "declaracion_propietario": "DECLARADO POR EL PROPIETARIO",
+      "aceptacion_humana_formal": false,
+      "referencia_conformidad_formal": null
+    },
+    {
+      "identificador": "D-01",
+      "descripcion": "Composición dinámica real desde el backend.",
+      "requisito_funcional_asociado": "Elegibilidad, selección matemática, dependencias y manifiestos ejecutados y consumidos por la UI.",
+      "resultado_esperado": "Composición dinámica real desde el backend. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "resultado_observado": {
+        "declaracion_propietario": "Comprobado preliminarmente según mandato adjunto.",
+        "tecnico": "El registro existente contiene 43 manifiestos compuestos por el servidor y 7 selecciones distintas de capacidades; Express/compositor y renderer reales, con adaptador Mongo aislado declarado. Las pruebas matemáticas y del manifiesto están registradas en la regresión.",
+        "sesion_humana": "SIN INFORMACIÓN DOCUMENTADA adicional a la declaración preliminar."
+      },
+      "version_commit_evaluado": {
+        "propietario": null,
+        "runtime_referenciado": "9c0d1a60ab613678baab5641898100a64cb85142",
+        "harness": "2dd6ef03d38867adb062694c7c287dc981cb5afb",
+        "base_documental": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+        "commits_artefactos": [
+          "b6c522d801a769689f38717980a43416149ceae2"
+        ]
+      },
+      "entorno": {
+        "propietario": null,
+        "artefactos": [
+          "Real Express/policy/composer manifests consumed by real UI; declared isolated Mongo storage",
+          "Ensayo local declarado; no sesión del propietario"
+        ]
+      },
+      "dispositivo_navegador": {
+        "propietario": {
+          "escritorio": null,
+          "movil_fisico": null,
+          "navegador": null
+        },
+        "artefactos": {
+          "navegador": "Chrome headless en los registros de navegador; versión no atribuida al propietario",
+          "movil": "Viewports emulados cuando corresponde",
+          "dispositivo_fisico_acreditado": false
+        }
+      },
+      "fecha_ejecucion": {
+        "propietario": null,
+        "artefactos": [
+          "2026-12-02T17:34:44.189Z",
+          "2026-12-02T17:33:29.375Z"
+        ],
+        "fecha_revision": "2026-12-02"
+      },
+      "evidencia": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "kind": "declaración preliminar identificada por fuente",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "execution_date": null,
+          "commit": null,
+          "environment": null,
+          "automated": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "kind": "apoyo técnico visual original",
+          "check": [],
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "date_kind": "browser_run_finished_at_not_capture_timestamp",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Real Express/policy/composer manifests consumed by real UI; declared isolated Mongo storage",
+          "automated": true
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/FRONTEND_CERTIFICATION.md",
+          "sha256": "7d1a3ab09dc652b548c798c4020ecd394f3f383abb0769c062ddcf99690f4d59",
+          "kind": "apoyo técnico visual original",
+          "check": [],
+          "execution_date": null,
+          "date_kind": "report_not_execution",
+          "commit": null,
+          "environment": "Real Express/policy/composer manifests consumed by real UI; declared isolated Mongo storage",
+          "automated": true
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[DORSEY math] weighted relevance, normalized cost and objective match independent known arithmetic",
+          "kind": "registro técnico",
+          "execution_date": "2026-12-02T17:33:29.375Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Ensayo local declarado; no sesión del propietario",
+          "automated": true
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[DORSEY reproducibility] equal set-like inputs, versions and grants produce exact manifests with stable tie breaks",
+          "kind": "registro técnico",
+          "execution_date": "2026-12-02T17:33:29.375Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Ensayo local declarado; no sesión del propietario",
+          "automated": true
+        }
+      ],
+      "incidencias": {
+        "propietario": "SIN INFORMACIÓN DOCUMENTADA",
+        "registro_tecnico": []
+      },
+      "severidad": {
+        "propietario": null,
+        "tecnica": [],
+        "no_informada_no_equivale_a_cero": true
+      },
+      "responsable_aceptacion": "Propietario de BACKSTAGE; conformidad formal e identificación de la sesión pendientes.",
+      "estado": "EVIDENCIA VERIFICADA",
+      "justificacion_cierre": "Artefactos técnicos existentes localizados y verificados; este estado no sustituye aceptación humana ni conformidad expresa.",
+      "declaracion_propietario": "DECLARADO POR EL PROPIETARIO",
+      "aceptacion_humana_formal": false,
+      "referencia_conformidad_formal": null
+    },
+    {
+      "identificador": "D-02",
+      "descripcion": "Activación intencional y precarga sin efectos de negocio.",
+      "requisito_funcional_asociado": "Preparar/precargar no activa ni ejecuta operaciones de negocio; apertura intencional.",
+      "resultado_esperado": "Activación intencional y precarga sin efectos de negocio. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "resultado_observado": {
+        "declaracion_propietario": "Comprobado preliminarmente según mandato adjunto.",
+        "tecnico": "Preparación sin escrituras de negocio, apertura explícita, suspensión/recuperación y plan de precarga estático con business_operations vacío comprobados; no se convierte una predicción en activación.",
+        "sesion_humana": "SIN INFORMACIÓN DOCUMENTADA adicional a la declaración preliminar."
+      },
+      "version_commit_evaluado": {
+        "propietario": null,
+        "runtime_referenciado": "9c0d1a60ab613678baab5641898100a64cb85142",
+        "harness": "2dd6ef03d38867adb062694c7c287dc981cb5afb",
+        "base_documental": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+        "commits_artefactos": [
+          "b6c522d801a769689f38717980a43416149ceae2"
+        ]
+      },
+      "entorno": {
+        "propietario": null,
+        "artefactos": [
+          "Intentional activation and static preload without implicit business writes",
+          "Ensayo local declarado; no sesión del propietario"
+        ]
+      },
+      "dispositivo_navegador": {
+        "propietario": {
+          "escritorio": null,
+          "movil_fisico": null,
+          "navegador": null
+        },
+        "artefactos": {
+          "navegador": "Chrome headless en los registros de navegador; versión no atribuida al propietario",
+          "movil": "Viewports emulados cuando corresponde",
+          "dispositivo_fisico_acreditado": false
+        }
+      },
+      "fecha_ejecucion": {
+        "propietario": null,
+        "artefactos": [
+          "2026-12-02T17:34:44.189Z",
+          "2026-12-02T17:33:29.375Z"
+        ],
+        "fecha_revision": "2026-12-02"
+      },
+      "evidencia": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "kind": "declaración preliminar identificada por fuente",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "execution_date": null,
+          "commit": null,
+          "environment": null,
+          "automated": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "kind": "apoyo técnico visual original",
+          "check": [
+            "01_person_without_organization_prepares_real_manifest_without_business_writes_or_private_lists",
+            "02a_open_suspend_recover_have_explicit_focus_targets_and_typing_keeps_focus"
+          ],
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "date_kind": "browser_run_finished_at_not_capture_timestamp",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Intentional activation and static preload without implicit business writes",
+          "automated": true
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[DORSEY preloading] speculative plans contain only registered static modules, no writes, and honor data-saving and residual budgets",
+          "kind": "registro técnico",
+          "execution_date": "2026-12-02T17:33:29.375Z",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Ensayo local declarado; no sesión del propietario",
+          "automated": true
+        }
+      ],
+      "incidencias": {
+        "propietario": "SIN INFORMACIÓN DOCUMENTADA",
+        "registro_tecnico": []
+      },
+      "severidad": {
+        "propietario": null,
+        "tecnica": [],
+        "no_informada_no_equivale_a_cero": true
+      },
+      "responsable_aceptacion": "Propietario de BACKSTAGE; conformidad formal e identificación de la sesión pendientes.",
+      "estado": "EVIDENCIA VERIFICADA",
+      "justificacion_cierre": "Artefactos técnicos existentes localizados y verificados; este estado no sustituye aceptación humana ni conformidad expresa.",
+      "declaracion_propietario": "DECLARADO POR EL PROPIETARIO",
+      "aceptacion_humana_formal": false,
+      "referencia_conformidad_formal": null
+    },
+    {
+      "identificador": "D-03",
+      "descripcion": "Cambio de contexto sin filtración de información.",
+      "requisito_funcional_asociado": "Aislamiento y revocación revalidados por backend y cliente al cambiar/recuperar contexto.",
+      "resultado_esperado": "Cambio de contexto sin filtración de información. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "resultado_observado": {
+        "declaracion_propietario": "Comprobado preliminarmente según mandato adjunto.",
+        "tecnico": "Los registros existentes prueban concesiones limitadas al proyecto, rechazo de identificadores/contextos ajenos y retirada de contenido tras revocación/revalidación. No se afirma ausencia de toda vulnerabilidad posible.",
+        "sesion_humana": "SIN INFORMACIÓN DOCUMENTADA adicional a la declaración preliminar."
+      },
+      "version_commit_evaluado": {
+        "propietario": null,
+        "runtime_referenciado": "9c0d1a60ab613678baab5641898100a64cb85142",
+        "harness": "2dd6ef03d38867adb062694c7c287dc981cb5afb",
+        "base_documental": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+        "commits_artefactos": [
+          "b6c522d801a769689f38717980a43416149ceae2"
+        ]
+      },
+      "entorno": {
+        "propietario": null,
+        "artefactos": [
+          "Contextual access/revalidation in automated browser, not owner-session observation"
+        ]
+      },
+      "dispositivo_navegador": {
+        "propietario": {
+          "escritorio": null,
+          "movil_fisico": null,
+          "navegador": null
+        },
+        "artefactos": {
+          "navegador": "Chrome headless en los registros de navegador; versión no atribuida al propietario",
+          "movil": "Viewports emulados cuando corresponde",
+          "dispositivo_fisico_acreditado": false
+        }
+      },
+      "fecha_ejecucion": {
+        "propietario": null,
+        "artefactos": [
+          "2026-12-02T17:34:44.189Z"
+        ],
+        "fecha_revision": "2026-12-02"
+      },
+      "evidencia": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "kind": "declaración preliminar identificada por fuente",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "execution_date": null,
+          "commit": null,
+          "environment": null,
+          "automated": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "kind": "apoyo técnico visual original",
+          "check": [
+            "11_grant_revocation_rejects_recovery_and_removes_project_data_on_revalidation",
+            "12_personal_identity_accepts_native_invitation_without_duplicate_account_or_organization_admin_rights"
+          ],
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "date_kind": "browser_run_finished_at_not_capture_timestamp",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Contextual access/revalidation in automated browser, not owner-session observation",
+          "automated": true
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/identity-continuity-browser.json",
+          "sha256": "78dc9c60d0e36b1c14029ccade96223d5fc42d2337541543944219dd3074df3a",
+          "kind": "apoyo técnico visual original",
+          "check": [
+            "11_grant_revocation_rejects_recovery_and_removes_project_data_on_revalidation",
+            "12_personal_identity_accepts_native_invitation_without_duplicate_account_or_organization_admin_rights"
+          ],
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "date_kind": "browser_run_finished_at_not_capture_timestamp",
+          "commit": null,
+          "environment": "Contextual access/revalidation in automated browser, not owner-session observation",
+          "automated": true
+        }
+      ],
+      "incidencias": {
+        "propietario": "SIN INFORMACIÓN DOCUMENTADA",
+        "registro_tecnico": []
+      },
+      "severidad": {
+        "propietario": null,
+        "tecnica": [],
+        "no_informada_no_equivale_a_cero": true
+      },
+      "responsable_aceptacion": "Propietario de BACKSTAGE; conformidad formal e identificación de la sesión pendientes.",
+      "estado": "EVIDENCIA VERIFICADA",
+      "justificacion_cierre": "Artefactos técnicos existentes localizados y verificados; este estado no sustituye aceptación humana ni conformidad expresa.",
+      "declaracion_propietario": "DECLARADO POR EL PROPIETARIO",
+      "aceptacion_humana_formal": false,
+      "referencia_conformidad_formal": null
+    },
+    {
+      "identificador": "D-04",
+      "descripcion": "Interfaz de escritorio sin solapamientos ni navegación duplicada.",
+      "requisito_funcional_asociado": "Jerarquía, navegación, paneles y controles utilizables en escritorio.",
+      "resultado_esperado": "Interfaz de escritorio sin solapamientos ni navegación duplicada. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "resultado_observado": {
+        "declaracion_propietario": "Comprobado preliminarmente según mandato adjunto.",
+        "tecnico": "Capturas, mediciones geométricas y 13 auditorías DOM de los ensayos existentes respaldan controles sin solapamiento en los viewports probados y navegación nativa; no observación de la sesión del propietario.",
+        "sesion_humana": "SIN INFORMACIÓN DOCUMENTADA adicional a la declaración preliminar."
+      },
+      "version_commit_evaluado": {
+        "propietario": null,
+        "runtime_referenciado": "9c0d1a60ab613678baab5641898100a64cb85142",
+        "harness": "2dd6ef03d38867adb062694c7c287dc981cb5afb",
+        "base_documental": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+        "commits_artefactos": [
+          "b6c522d801a769689f38717980a43416149ceae2"
+        ]
+      },
+      "entorno": {
+        "propietario": null,
+        "artefactos": [
+          "Agent visual inspection and bounded DOM geometry; human desktop acceptance separate"
+        ]
+      },
+      "dispositivo_navegador": {
+        "propietario": {
+          "escritorio": null,
+          "movil_fisico": null,
+          "navegador": null
+        },
+        "artefactos": {
+          "navegador": "Chrome headless en los registros de navegador; versión no atribuida al propietario",
+          "movil": "Viewports emulados cuando corresponde",
+          "dispositivo_fisico_acreditado": false
+        }
+      },
+      "fecha_ejecucion": {
+        "propietario": null,
+        "artefactos": [
+          "2026-12-02T17:34:44.189Z"
+        ],
+        "fecha_revision": "2026-12-02"
+      },
+      "evidencia": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "kind": "declaración preliminar identificada por fuente",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "execution_date": null,
+          "commit": null,
+          "environment": null,
+          "automated": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/VISUAL_REVIEW.md",
+          "sha256": "92cc9ff51917bbe61b85d85f78232d76b468ad09a237e20ff14bd42a327c6249",
+          "kind": "apoyo técnico visual original",
+          "check": [],
+          "execution_date": null,
+          "date_kind": "report_not_execution",
+          "commit": null,
+          "environment": "Agent visual inspection and bounded DOM geometry; human desktop acceptance separate",
+          "automated": true
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "kind": "apoyo técnico visual original",
+          "check": [],
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "date_kind": "browser_run_finished_at_not_capture_timestamp",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Agent visual inspection and bounded DOM geometry; human desktop acceptance separate",
+          "automated": true
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-person-desktop.png",
+          "sha256": "5dbede8dfd8e9e9c3ab120a7a6453eb13445d46c3def1014dc256f7d3285d293",
+          "kind": "apoyo técnico visual original",
+          "check": [],
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "date_kind": "browser_run_finished_at_not_capture_timestamp",
+          "commit": null,
+          "environment": "Agent visual inspection and bounded DOM geometry; human desktop acceptance separate",
+          "automated": true
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-map-desktop.png",
+          "sha256": "f6edf649d0ab4d0668cf82e0dcea4ac6a43eae73b2b70c62f9c552b674903e5c",
+          "kind": "apoyo técnico visual original",
+          "check": [],
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "date_kind": "browser_run_finished_at_not_capture_timestamp",
+          "commit": null,
+          "environment": "Agent visual inspection and bounded DOM geometry; human desktop acceptance separate",
+          "automated": true
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-project-desktop.png",
+          "sha256": "9af6c1f9a91dfb26a7d4848924441193141e44bd9de5e59431b9739590420a30",
+          "kind": "apoyo técnico visual original",
+          "check": [],
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "date_kind": "browser_run_finished_at_not_capture_timestamp",
+          "commit": null,
+          "environment": "Agent visual inspection and bounded DOM geometry; human desktop acceptance separate",
+          "automated": true
+        }
+      ],
+      "incidencias": {
+        "propietario": "SIN INFORMACIÓN DOCUMENTADA",
+        "registro_tecnico": [
+          "INC-TEST-01"
+        ]
+      },
+      "severidad": {
+        "propietario": null,
+        "tecnica": [
+          {
+            "id": "INC-TEST-01",
+            "severidad": "Baja"
+          }
+        ],
+        "no_informada_no_equivale_a_cero": true
+      },
+      "responsable_aceptacion": "Propietario de BACKSTAGE; conformidad formal e identificación de la sesión pendientes.",
+      "estado": "EVIDENCIA VERIFICADA",
+      "justificacion_cierre": "Artefactos técnicos existentes localizados y verificados; este estado no sustituye aceptación humana ni conformidad expresa.",
+      "declaracion_propietario": "DECLARADO POR EL PROPIETARIO",
+      "aceptacion_humana_formal": false,
+      "referencia_conformidad_formal": null
+    },
+    {
+      "identificador": "D-05",
+      "descripcion": "Móvil físico: navegación, legibilidad, interacción y accesibilidad.",
+      "requisito_funcional_asociado": "Aceptación identificable en dispositivo móvil físico; emulación insuficiente.",
+      "resultado_esperado": "Móvil físico: navegación, legibilidad, interacción y accesibilidad. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "resultado_observado": {
+        "declaracion_propietario": "Comprobado preliminarmente según mandato adjunto.",
+        "tecnico": "El propietario declara la comprobación física. Los únicos artefactos móviles localizados son capturas emuladas; no se identificó evidencia física vinculada a su sesión. No se niega su declaración ni se inventa el dispositivo.",
+        "sesion_humana": "SIN INFORMACIÓN DOCUMENTADA adicional a la declaración preliminar."
+      },
+      "version_commit_evaluado": {
+        "propietario": null,
+        "runtime_referenciado": "9c0d1a60ab613678baab5641898100a64cb85142",
+        "harness": "2dd6ef03d38867adb062694c7c287dc981cb5afb",
+        "base_documental": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+        "commits_artefactos": [
+          "b6c522d801a769689f38717980a43416149ceae2"
+        ]
+      },
+      "entorno": {
+        "propietario": null,
+        "artefactos": [
+          "Emulated viewport evidence only; no physical mobile artifact identified"
+        ]
+      },
+      "dispositivo_navegador": {
+        "propietario": {
+          "escritorio": null,
+          "movil_fisico": null,
+          "navegador": null
+        },
+        "artefactos": {
+          "navegador": "Chrome headless en los registros de navegador; versión no atribuida al propietario",
+          "movil": "Viewports emulados cuando corresponde",
+          "dispositivo_fisico_acreditado": false
+        }
+      },
+      "fecha_ejecucion": {
+        "propietario": null,
+        "artefactos": [
+          "2026-12-02T17:34:44.189Z"
+        ],
+        "fecha_revision": "2026-12-02"
+      },
+      "evidencia": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "kind": "declaración preliminar identificada por fuente",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "execution_date": null,
+          "commit": null,
+          "environment": null,
+          "automated": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/VISUAL_REVIEW.md",
+          "sha256": "92cc9ff51917bbe61b85d85f78232d76b468ad09a237e20ff14bd42a327c6249",
+          "kind": "apoyo técnico visual original",
+          "check": [],
+          "execution_date": null,
+          "date_kind": "report_not_execution",
+          "commit": null,
+          "environment": "Emulated viewport evidence only; no physical mobile artifact identified",
+          "automated": true
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "kind": "apoyo técnico visual original",
+          "check": [],
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "date_kind": "browser_run_finished_at_not_capture_timestamp",
+          "commit": "b6c522d801a769689f38717980a43416149ceae2",
+          "environment": "Emulated viewport evidence only; no physical mobile artifact identified",
+          "automated": true
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-person-mobile-320.png",
+          "sha256": "51fc87bf456f5c1914d3efce4ddd60d269140d157e3e340fa057e9887fe69da5",
+          "kind": "apoyo técnico visual original",
+          "check": [],
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "date_kind": "browser_run_finished_at_not_capture_timestamp",
+          "commit": null,
+          "environment": "Emulated viewport evidence only; no physical mobile artifact identified",
+          "automated": true
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-project-mobile-390.png",
+          "sha256": "52667ea4b931d421ce6d50d608b2a757b05738366f7c4a216ea4194a0aeb6f18",
+          "kind": "apoyo técnico visual original",
+          "check": [],
+          "execution_date": "2026-12-02T17:34:44.189Z",
+          "date_kind": "browser_run_finished_at_not_capture_timestamp",
+          "commit": null,
+          "environment": "Emulated viewport evidence only; no physical mobile artifact identified",
+          "automated": true
+        }
+      ],
+      "incidencias": {
+        "propietario": "SIN INFORMACIÓN DOCUMENTADA",
+        "registro_tecnico": [
+          "INC-HUM-01"
+        ]
+      },
+      "severidad": {
+        "propietario": null,
+        "tecnica": [
+          {
+            "id": "INC-HUM-01",
+            "severidad": "Media"
+          }
+        ],
+        "no_informada_no_equivale_a_cero": true
+      },
+      "responsable_aceptacion": "Propietario de BACKSTAGE; conformidad formal e identificación de la sesión pendientes.",
+      "estado": "DECLARADO POR EL PROPIETARIO",
+      "justificacion_cierre": "Se conserva la declaración física sin convertir emulación en prueba de un dispositivo real; cierre formal pendiente.",
+      "declaracion_propietario": "DECLARADO POR EL PROPIETARIO",
+      "aceptacion_humana_formal": false,
+      "referencia_conformidad_formal": null
+    }
+  ]
+}

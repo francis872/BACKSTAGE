@@ -1,3 +1,11 @@
+# DORSEY: trazabilidad de aceptaci?n preliminar ? 2 de diciembre de 2026
+
+Se registran los 15 criterios declarados preliminarmente por el propietario y su decisi?n de exigir A/B completos en el primer Preview. La matriz identifica respaldo t?cnico verificado para 12, bloqueos de alcance/evidencia en A-03/B-02 y declaraci?n f?sica D-05 todav?a sin artefacto vinculado. Ning?n criterio se marca ACEPTADO FORMALMENTE. Los metadatos de la sesi?n, evidencias e incidencias del propietario fueron solicitados; no se inventan.
+
+**DORSEY: BLOQUEADO. PREVIEW: NO LISTO. PRODUCCI?N: NO APTA.** Custodia/separaci?n y configuraci?n alojada pendientes; rollback alojado BLOQUEADO POR AUTORIZACI?N. Se reutilizan artefactos identificados, sin pruebas nuevas, funciones, consultas cloud, push, merge, despliegue ni cambios de producci?n. [Informe y entregables](../dorsey/2026-12-02-human-acceptance/REPORT.md), [matriz de 15 criterios](../dorsey/2026-12-02-human-acceptance/ACCEPTANCE_MATRIX.md), [decisiones](../dorsey/2026-12-02-human-acceptance/CERTIFICATION_DECISION.md). Los apartados siguientes son hist?ricos.
+
+---
+
 # Certificaci?n final DORSEY ? 2 de diciembre de 2026
 
 **DORSEY: BLOQUEADO para certificaci?n integral. PREVIEW: NO LISTO. PRODUCCI?N: NO APTA.** Nueva ejecuci?n: 630 pruebas backend, 100 frontend y 80 comprobaciones de navegador aprobadas; build correcto y auditor?as completas sin avisos conocidos. N?cleo DORSEY validado; escenarios profesionales A/B parciales y aceptaci?n humana de escritorio/m?vil f?sico pendiente.

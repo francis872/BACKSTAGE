@@ -1,0 +1,106 @@
+{
+  "reviewed_at": "2026-12-02T18:06:13.560Z",
+  "review_commit": "b8fccf00fb2c51f0b71d18210d727c426b2ddde7",
+  "mode": "local_evidence_hash_and_record_review_only",
+  "prior_manifest": {
+    "path": "docs/dorsey/2026-12-02-final-certification/FILES_AND_HASHES.json",
+    "sha256": "52792bfc30b6012656e62267affcd832449acf188fdd55ac9fbd222d33c5768d"
+  },
+  "cloud_requests": 0,
+  "new_tests_executed": 0,
+  "new_human_observations": 0,
+  "hosted_rollback_authorized": false,
+  "hosted_rollback_executed": false,
+  "references": [
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/REPORT.md",
+      "sha256": "d1fd6c339b6182cadc62d5d69658dfab59e015fc65a0474a97f3bf945096ea79",
+      "status": "EVIDENCIA VERIFICADA",
+      "review_scope": "local_bytes_match_prior_committed_manifest"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/HOSTED_SECURITY.md",
+      "sha256": "51522025ded38caeca050a9e53037f0a53f5454f8b4baa8f866019208094e01a",
+      "status": "EVIDENCIA VERIFICADA",
+      "review_scope": "local_bytes_match_prior_committed_manifest"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/ROLLBACK.md",
+      "sha256": "2c9a6c158b2cbc96b552b8d8746e4bb6cc9354fc8465ca2e7e8da67650020323",
+      "status": "EVIDENCIA VERIFICADA",
+      "review_scope": "local_bytes_match_prior_committed_manifest"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/hosted/provider-metadata.json",
+      "sha256": "50785ab37d2c12bcbd31f36e543467244e1ada1897b558d55b6808955a5492ab",
+      "status": "EVIDENCIA VERIFICADA",
+      "review_scope": "local_bytes_match_prior_committed_manifest"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/hosted/anonymous-protection.json",
+      "sha256": "c647e8450f464f80b1efe7b2587a98947fc980f257b97da075ddbf5e1f5824d5",
+      "status": "EVIDENCIA VERIFICADA",
+      "review_scope": "local_bytes_match_prior_committed_manifest"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/hosted/stability-and-aliases.json",
+      "sha256": "d9c8f2fb72936ce3886bf3d3ad616962ffc6aca37537e4c5873d28a2746eee3c",
+      "status": "EVIDENCIA VERIFICADA",
+      "review_scope": "local_bytes_match_prior_committed_manifest"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/hosted/alias-deployments.json",
+      "sha256": "04e5ba836d96b8ab622e81411b9bf8940521da0f5170f000eb0ab13f69438978",
+      "status": "EVIDENCIA VERIFICADA",
+      "review_scope": "local_bytes_match_prior_committed_manifest"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/hosted/atlas-control-plane.json",
+      "sha256": "81cfbae5a9774997d4214a2cb60b5ad9aa8d47fde16c4e9991c947cad7a67eb9",
+      "status": "EVIDENCIA VERIFICADA",
+      "review_scope": "local_bytes_match_prior_committed_manifest"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/rollback/local-rehearsal.json",
+      "sha256": "eba2397f9c123fbf0613fe04526b64ff6e04581f09a0795b8815a5bb61472f0d",
+      "status": "EVIDENCIA VERIFICADA",
+      "review_scope": "local_bytes_match_prior_committed_manifest"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/rollback/local-inventory.json",
+      "sha256": "9c4dee2cb84115c9c0a06b4f8700aa2d68418c630bb43e971bb8cee9a4b0639b",
+      "status": "EVIDENCIA VERIFICADA",
+      "review_scope": "local_bytes_match_prior_committed_manifest"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/rollback/legacy-plan-only.json",
+      "sha256": "e72cf5eef3ce689a395a76426c6e7c38aee9d62bc33d1b9d2935920befd5a7fb",
+      "status": "EVIDENCIA VERIFICADA",
+      "review_scope": "local_bytes_match_prior_committed_manifest"
+    }
+  ],
+  "recorded_facts": {
+    "provider_checked_at": "2026-12-02T17:33:06.941Z",
+    "preview_protection_all": true,
+    "preview_variable_counts": {
+      "api": 23,
+      "web": 2
+    },
+    "production_target_fingerprint_key_present": false,
+    "secret_values_decrypted": false,
+    "anonymous_probe_count": 4,
+    "anonymous_all_302_provider_redirect": true,
+    "Atlas_checked_at": "2026-12-02T17:37:23.935Z",
+    "Atlas_minimum_role": true,
+    "Atlas_acl_entries": 1,
+    "Atlas_unrestricted": false,
+    "Atlas_certification_users_remaining": 0,
+    "Atlas_own_rule_remaining": false,
+    "provider_backups_enabled": false,
+    "restore_drill_verified": false,
+    "local_rollback_executed_at": "2026-12-02T17:47:23.885Z",
+    "local_rollback_checks": 8,
+    "local_rollback_all_validated": true,
+    "original_hosted_keys_certified": false
+  }
+}

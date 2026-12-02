@@ -1,0 +1,154 @@
+{
+  "review_date": "2026-12-02",
+  "owner_incidents": {
+    "estado": "SIN INFORMACIÓN DOCUMENTADA",
+    "items": null,
+    "zero_incidents_asserted": false
+  },
+  "severity_basis": "Impacto sobre aceptación y cierre, no puntuación de vulnerabilidad ni afirmación de explotación.",
+  "technical_register": [
+    {
+      "id": "INC-A03",
+      "escenario_afectado": "A-03",
+      "naturaleza": "Brecha funcional del alcance obligatorio",
+      "severidad": "Alta",
+      "pasos_reproduccion": [
+        "Consultar find-professionals/offer-services en el catálogo DORSEY.",
+        "Contrastar sus componentes y servicios con el descubrimiento profesional/personal solicitado."
+      ],
+      "comportamiento_esperado": "Recorrido implementado verificable de descubrimiento de profesionales y oportunidades personales.",
+      "comportamiento_observado": "El catálogo deriva a Feed y declara sus límites. El ranking territorial organizacional existente no acredita ese recorrido profesional completo.",
+      "impacto": "Impide cerrar A/B y la certificación integral del primer Preview.",
+      "evidencia": [
+        "backend/infrastructure/dorseyCatalog.js",
+        "docs/dorsey/2026-12-02-final-certification/BACKEND_CERTIFICATION.md"
+      ],
+      "estado": "INCIDENCIA ABIERTA",
+      "correccion": "No se desarrolla ni se sustituye por otro recorrido en esta revisión.",
+      "prueba_regresion": "No se crea una prueba redundante para una capacidad no acreditada; se conservan contrato y pruebas existentes.",
+      "atribuida_al_propietario": false
+    },
+    {
+      "id": "INC-B02",
+      "escenario_afectado": "B-02",
+      "naturaleza": "Brecha de contrato y evidencia de expediente completo",
+      "severidad": "Media",
+      "pasos_reproduccion": [
+        "Examinar el proyecto canónico y el caso 09a del recorrido DORSEY.",
+        "Buscar contrato y evidencia que lo identifiquen como expediente profesional completo."
+      ],
+      "comportamiento_esperado": "Expediente profesional identificado, persistente, recuperable y aceptado en su alcance.",
+      "comportamiento_observado": "Hay proyecto persistente, metadatos y dos ediciones verificadas. No se aportó contrato/recorrido que cierre el expediente profesional completo; tampoco se atribuye certificación de avalúo.",
+      "impacto": "B-02 permanece bloqueado para cierre completo, sin negar la persistencia real.",
+      "evidencia": [
+        "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+        "backend/services/dorseyWorld.service.js"
+      ],
+      "estado": "BLOQUEADO",
+      "correccion": "Requiere vinculación del expediente/recorrido y alcance por el responsable; no se implementa una capacidad nueva.",
+      "prueba_regresion": "El caso 09a existente respalda dos guardados del mismo proyecto, no certificación profesional.",
+      "atribuida_al_propietario": false
+    },
+    {
+      "id": "INC-HUM-01",
+      "escenario_afectado": "A-01…A-05; B-01…B-05; D-01…D-05",
+      "naturaleza": "Falta de trazabilidad de sesión humana y conformidad formal",
+      "severidad": "Media",
+      "pasos_reproduccion": [
+        "Comparar declaración preliminar con los metadatos y artefactos aportados."
+      ],
+      "comportamiento_esperado": "Versión/URL, entorno, fecha, dispositivos/navegadores, evidencias e incidencias vinculados y conformidad expresa de cierre.",
+      "comportamiento_observado": "Los 15 criterios están declarados preliminarmente. No se aportaron esos datos ni conformidad formal adicional; preguntas abiertas en la conversación.",
+      "impacto": "No permite marcar ACEPTADO FORMALMENTE. Para D-05 no acredita un dispositivo físico.",
+      "evidencia": [
+        "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json"
+      ],
+      "estado": "BLOQUEADO",
+      "correccion": "Pendiente de información y revisión del propietario; no se sustituye con automatización.",
+      "prueba_regresion": "Las capturas y 13 auditorías DOM existentes son apoyo técnico exclusivamente.",
+      "atribuida_al_propietario": false
+    },
+    {
+      "id": "INC-PREVIEW-01",
+      "escenario_afectado": "Configuración de Preview",
+      "naturaleza": "Referencia de destino requerida ausente",
+      "severidad": "Alta",
+      "pasos_reproduccion": [
+        "Revisar inventario de variables Preview de la API y contrato del candidato."
+      ],
+      "comportamiento_esperado": "Referencia BACKSTAGE_PRODUCTION_TARGET_SHA256 sustentada en configuración autorizada vigente.",
+      "comportamiento_observado": "No figura ese nombre en la metadata auditada; no se inventó su valor.",
+      "impacto": "Configuración completa y separación del candidato no acreditadas.",
+      "evidencia": [
+        "docs/dorsey/2026-12-02-final-certification/evidence/hosted/provider-metadata.json"
+      ],
+      "estado": "INCIDENCIA ABIERTA",
+      "correccion": "Pendiente de referencia productiva verificable y operación separada de configuración; no se cambió ningún valor.",
+      "prueba_regresion": "Comparación metadata/contrato existente; no se repite una prueba sin nueva configuración.",
+      "atribuida_al_propietario": false
+    },
+    {
+      "id": "INC-CUSTODY-01",
+      "escenario_afectado": "Seguridad alojada",
+      "naturaleza": "Evidencia de custodia y separación insuficiente",
+      "severidad": "Alta",
+      "pasos_reproduccion": [
+        "Contrastar nombres/ámbitos de variables con la evidencia disponible del almacén y anillos."
+      ],
+      "comportamiento_esperado": "Separación de destinos/claves y recuperación/rotación acreditadas sin divulgar secretos.",
+      "comportamiento_observado": "Proyectos y ámbitos distintos están documentados; valores, custodia y recuperación no están acreditados.",
+      "impacto": "Bloquea cierre de seguridad. No se afirma una intrusión ni una vulnerabilidad explotada.",
+      "evidencia": [
+        "docs/dorsey/2026-12-02-human-acceptance/HOSTED_CUSTODY_REPORT.md"
+      ],
+      "estado": "BLOQUEADO",
+      "correccion": "Requiere atestación del custodio y ensayos autorizados. No se leen ni modifican credenciales en este cierre.",
+      "prueba_regresion": "Los ensayos con claves sintéticas no certifican el anillo alojado.",
+      "atribuida_al_propietario": false
+    },
+    {
+      "id": "INC-ROLLBACK-01",
+      "escenario_afectado": "Reversión alojada",
+      "naturaleza": "Autorización y ejecución alojada pendientes",
+      "severidad": "Alta",
+      "pasos_reproduccion": [
+        "Revisar ocho checks locales y autorización específica disponible."
+      ],
+      "comportamiento_esperado": "Ensayo de reversión de la pareja alojada autorizado, ejecutado y verificado.",
+      "comportamiento_observado": "Ocho comprobaciones de compatibilidad locales verificadas; no hay autorización específica ni resultado de reversión alojada.",
+      "impacto": "Preview no queda listo para solicitar autorización de despliegue.",
+      "evidencia": [
+        "docs/dorsey/2026-12-02-final-certification/evidence/rollback/local-rehearsal.json",
+        "docs/dorsey/2026-12-02-human-acceptance/ROLLBACK_REPORT.md"
+      ],
+      "estado": "BLOQUEADO POR AUTORIZACIÓN",
+      "correccion": "No se ejecuta ni se mueve ningún alias.",
+      "prueba_regresion": "El ensayo local no sustituye el rollback alojado.",
+      "atribuida_al_propietario": false
+    },
+    {
+      "id": "INC-TEST-01",
+      "escenario_afectado": "Navegación de escritorio; D-04",
+      "naturaleza": "Incidente técnico anterior del harness",
+      "severidad": "Baja",
+      "pasos_reproduccion": [
+        "Consultar los intentos01/02 de origin tras recarga.",
+        "Comparar con el recorrido posterior y commit2dd6ef0."
+      ],
+      "comportamiento_esperado": "Esperar al control visible antes de pulsar herramientas.",
+      "comportamiento_observado": "Dos aserciones inmediatas fallaron. La espera acotada existente se aplicó al menú; el recorrido posterior aprobó80 comprobaciones de navegador.",
+      "impacto": "Incidente corregido del ensayo, sin defecto de runtime atribuido al propietario.",
+      "evidencia": [
+        "docs/dorsey/2026-12-02-final-certification/evidence/native/native-attempt-01-execution.json",
+        "docs/dorsey/2026-12-02-final-certification/evidence/native/native-attempt-02-execution.json",
+        "docs/dorsey/2026-12-02-final-certification/FRONTEND_EVIDENCE.json"
+      ],
+      "estado": "EVIDENCIA VERIFICADA",
+      "correccion": "Corrección anterior en 2dd6ef0, sin aumentar timeout ni retirar aserciones; no se modifica ahora.",
+      "prueba_regresion": "Recorridos aprobados registrados en FRONTEND_EVIDENCE.json.",
+      "atribuida_al_propietario": false
+    }
+  ],
+  "new_product_changes": 0,
+  "new_tests": 0
+}
