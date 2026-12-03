@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-02T19:20:09.548Z",
+  "status": "PASS",
+  "project_is_authorized_staging": true,
+  "ip_service_explicitly_authorized": true,
+  "ip_disclosed": false,
+  "ip_sha256": "633a34ae64115632b7eaba51a030f612f336e193863a617d65c98964b7b2d750",
+  "existing_rules_preserved": true,
+  "unrestricted_rule_present": false,
+  "added_entries": 1,
+  "comment": "BACKSTAGE DORSEY certification 55149dbcef78f2ca",
+  "expires_at": "2026-12-02T21:20:09.553Z"
+}

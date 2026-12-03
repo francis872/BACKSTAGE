@@ -1,0 +1,189 @@
+{
+  "reviewed_at": "2026-12-02T19:13:26.607Z",
+  "kind": "read_only_hash_verification_of_existing_evidence",
+  "source_matrix": {
+    "path": "docs/dorsey/2026-12-02-human-acceptance/ACCEPTANCE_MATRIX.json",
+    "sha256": "2327ff4af5b07148118cb0c9149ef1e19bf99c5be1a6c7e3fbefbabdb4ad9081"
+  },
+  "new_tests": 0,
+  "new_Atlas_calls": 0,
+  "new_browser_runs": 0,
+  "artifacts": [
+    {
+      "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+      "bytes": 820,
+      "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+      "criteria": [
+        "A-01",
+        "A-03"
+      ],
+      "original_checks": [
+        "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana"
+      ],
+      "execution_dates": [],
+      "environment": null,
+      "automated": false,
+      "inspection_only": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+      "bytes": 83036,
+      "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+      "criteria": [
+        "A-01"
+      ],
+      "original_checks": [
+        "[Dorsey/native identity] personal registration creates one identity, no organization or membership, and preserves explicit personal context after memberships exist",
+        "[Dorsey/HTTP native Feed] account without organization reaches its Feed, cannot forge organizational context, and revoked native sessions are rejected"
+      ],
+      "execution_dates": [
+        "2026-12-02T17:33:29.375Z"
+      ],
+      "environment": "Local Node backend regression; declared isolated Mongo adapters and existing Python engines",
+      "automated": true,
+      "inspection_only": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+      "bytes": 53906,
+      "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+      "criteria": [
+        "A-01"
+      ],
+      "original_checks": [
+        "01_person_without_organization_prepares_real_manifest_without_business_writes_or_private_lists"
+      ],
+      "execution_dates": [
+        "2026-12-02T17:34:44.189Z"
+      ],
+      "environment": "real_Express_React_Dorsey_policy_composition_and_Hebra_with_declared_isolated_Mongo_adapter",
+      "automated": true,
+      "inspection_only": false
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+      "bytes": 8306,
+      "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+      "criteria": [
+        "A-01"
+      ],
+      "original_checks": [
+        "HTTP_personal_Feed_encrypted_persistence_and_isolation"
+      ],
+      "execution_dates": [
+        "2026-12-02T17:14:10.512Z"
+      ],
+      "environment": "Authorized BACKSTAGE-STAGING disposable Atlas database; real Mongo transactions, native services, TLS and synthetic records",
+      "automated": true,
+      "inspection_only": false
+    },
+    {
+      "path": "backend/infrastructure/dorseyCatalog.js",
+      "bytes": 9697,
+      "sha256": "df9ac146cf1bf7a3e5583a184b08b4147af8328c6af97f4702faf415dedb5893",
+      "criteria": [
+        "A-03"
+      ],
+      "original_checks": [
+        "find-professionals exige cobertura feed y declara ausencia de buscador profesional verificado y contratación automática"
+      ],
+      "execution_dates": [
+        "2026-12-02T18:10:31.082Z"
+      ],
+      "environment": "Static current-source inspection; not functional execution or human observation",
+      "automated": true,
+      "inspection_only": true
+    },
+    {
+      "path": "frontend/src/components/DorseyWorkspace.jsx",
+      "bytes": 31694,
+      "sha256": "abde1d81266fe9daff1b20a7213b649bf0a5f476e4c8d8c22ba043dab6d97335",
+      "criteria": [
+        "A-03"
+      ],
+      "original_checks": [
+        "TASK_PAGE dirige find-professionals y offer-services al Feed"
+      ],
+      "execution_dates": [
+        "2026-12-02T18:10:31.082Z"
+      ],
+      "environment": "Static current-source inspection; not functional execution or human observation",
+      "automated": true,
+      "inspection_only": true
+    },
+    {
+      "path": "backend/domain/opportunities.js",
+      "bytes": 1319,
+      "sha256": "15cf639c36c609985330a404488dfddfa428be38822bc523616876eccbb74041",
+      "criteria": [
+        "A-03"
+      ],
+      "original_checks": [
+        "buildOpportunityRanking utiliza arithmetic-mean-market-factors-v1"
+      ],
+      "execution_dates": [
+        "2026-12-02T18:10:31.082Z"
+      ],
+      "environment": "Static current-source inspection; not functional execution or human observation",
+      "automated": true,
+      "inspection_only": true
+    },
+    {
+      "path": "backend/routes/insights.routes.js",
+      "bytes": 857,
+      "sha256": "6107b505b405db2032e4ab150daec1b1c3904dacf04de8dd0211e0a835a3cf64",
+      "criteria": [
+        "A-03"
+      ],
+      "original_checks": [
+        "GET /opportunities exige authenticate, requireOrganizationContext y roles organizacionales"
+      ],
+      "execution_dates": [
+        "2026-12-02T18:10:31.082Z"
+      ],
+      "environment": "Static current-source inspection; not functional execution or human observation",
+      "automated": true,
+      "inspection_only": true
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-human-acceptance/ACCEPTANCE_MATRIX.json",
+      "bytes": 110091,
+      "sha256": "2327ff4af5b07148118cb0c9149ef1e19bf99c5be1a6c7e3fbefbabdb4ad9081",
+      "criteria": [
+        "A-03"
+      ],
+      "original_checks": [],
+      "note": "Historical evidence, original scope preserved; no new execution"
+    }
+  ],
+  "Atlas_antecedent": {
+    "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+    "status": "PASS",
+    "started_at": "2026-12-02T17:10:57.489Z",
+    "checks": [
+      {
+        "name": "native_synthetic_identity_creation",
+        "status": "PASS",
+        "evidence": {
+          "identities": 3,
+          "organizations": 2,
+          "personal_memberships": 0,
+          "native_sessions": true
+        }
+      },
+      {
+        "name": "HTTP_personal_Feed_encrypted_persistence_and_isolation",
+        "status": "PASS",
+        "evidence": {
+          "private_post_persisted": true,
+          "owner_comment_recovered": true,
+          "foreign_read_excluded": true,
+          "foreign_comment_rejected": true,
+          "plaintext_absent_in_storage": true
+        }
+      }
+    ]
+  },
+  "complete_discovery_E2E": "BLOQUEADO",
+  "functional_scope_not_inferred_from_partial_checks": true
+}

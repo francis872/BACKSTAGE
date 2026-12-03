@@ -1,0 +1,159 @@
+{
+  "started_at": "2026-12-02T19:23:11.808Z",
+  "criterion": "B-02",
+  "status": "BLOQUEADO",
+  "mode": "native_HTTP_real_Atlas_exclusive_test_namespace",
+  "data_records": "synthetic_test_only",
+  "memory_database_used": false,
+  "secrets_disclosed": false,
+  "active_secrets_modified": false,
+  "production_modified": false,
+  "deployed": false,
+  "checks": [
+    {
+      "id": "B02-01",
+      "status": "PASS",
+      "evidence": {
+        "canonical_collection": "analysis_runs",
+        "existing_model": true,
+        "new_entity": false,
+        "professional_is_native_analyst": true,
+        "professional_declaration_does_not_grant_role": true
+      }
+    },
+    {
+      "id": "B02-02",
+      "status": "PASS",
+      "evidence": {
+        "native_POST_analysis_projects": 201,
+        "creator_role": "analyst",
+        "viewer_creation_denied": 403,
+        "required_name_rejected": 400
+      }
+    },
+    {
+      "id": "B02-03",
+      "status": "PASS",
+      "evidence": {
+        "native_collection_read_matches_HTTP": true,
+        "persisted_objective": true,
+        "persisted_territorial_reference": true,
+        "one_canonical_record": true,
+        "storage_kind": "provided_by_caller"
+      }
+    },
+    {
+      "id": "B02-04",
+      "status": "PASS",
+      "evidence": {
+        "real_logout_then_login": true,
+        "old_session_denied": 401,
+        "new_native_session": true,
+        "identity_preserved": true,
+        "canonical_case_recovered": true,
+        "profile_preference_recovered": true
+      }
+    },
+    {
+      "id": "B02-05",
+      "status": "PASS",
+      "evidence": {
+        "existing_PATCH_contract": true,
+        "canonical_id_retained": true,
+        "revised_name_persisted": true,
+        "revision": 1
+      }
+    },
+    {
+      "id": "B02-06",
+      "status": "PASS",
+      "evidence": {
+        "persisted_organization_membership_checked": true,
+        "viewer_cannot_edit": true,
+        "foreign_organization_denied": true,
+        "foreign_header_cannot_select_owner_organization": true
+      }
+    },
+    {
+      "id": "B02-07",
+      "status": "PASS",
+      "evidence": {
+        "unauthorized_read_denied": true,
+        "unauthorized_edit_denied": true,
+        "explicit_grant_reads_same_case_only": true,
+        "read_grant_cannot_edit": true,
+        "separate_project_not_disclosed": true,
+        "revoked_grant_rejected": true
+      }
+    },
+    {
+      "id": "B02-08",
+      "status": "PASS",
+      "evidence": {
+        "original_creator_and_organization_preserved": true,
+        "objective_and_territory_preserved": true,
+        "metadata_hash_unchanged": true,
+        "no_cloned_business_case": true
+      }
+    },
+    {
+      "id": "B02-09",
+      "status": "PASS",
+      "evidence": {
+        "invalid_name_rejected": 400,
+        "stale_revision_rejected": 409,
+        "missing_case_rejected": 404,
+        "invalid_identifier_rejected": 404,
+        "previous_valid_case_recoverable": true
+      }
+    },
+    {
+      "id": "B02-10",
+      "status": "PASS",
+      "evidence": {
+        "mandatory_operations": 10,
+        "native_HTTP_and_services": true,
+        "simulated_responses": false,
+        "professional_appraisal_certified": false,
+        "no_new_business_entity": true
+      }
+    }
+  ],
+  "target": {
+    "project_is_authorized_staging": true,
+    "cluster_matches_configured_connection": true,
+    "database_name_is_test": true,
+    "minimum_privilege_verified": true,
+    "no_unrestricted_network": true,
+    "host_sha256": "1209941be8d9cf422038bf885d5c6ec7845e3929b4b166cdf9f0f82f739bec00",
+    "database_sha256": "f69956824e4982f15e1027c7220ff62612df54a0ea45571932bf4b41c4050658",
+    "database_user_sha256": "3127d7eb9fc222f8c26faea1c1d5fa0b3df717a398e5c2b769ada0d694457de2"
+  },
+  "TLS": {
+    "required": true,
+    "invalid_certificates_allowed": false,
+    "invalid_hostnames_allowed": false,
+    "authenticated": true,
+    "transactional_topology": true
+  },
+  "run_id": "dorsey-cert-20261202-cc954d4e0ff7",
+  "model": "analysis_runs canonical operational_project",
+  "professional_appraisal_certified": false,
+  "hosted_candidate_certified": false,
+  "test_keys_only": true,
+  "data_cleanup": {
+    "status": "VALIDADO",
+    "owned_namespace_only": true,
+    "collections_removed": 14,
+    "dropDatabase_used": false
+  },
+  "user_cleanup": {
+    "status": "VALIDADO",
+    "only_owned_principal_removed": true
+  },
+  "network_cleanup": {
+    "status": "BLOQUEADO",
+    "autoexpiry_configured": true
+  },
+  "finished_at": "2026-12-02T19:24:47.355Z"
+}

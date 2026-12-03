@@ -1,3 +1,13 @@
+# Cierre dirigido DORSEY · 2 de diciembre de 2026
+
+**B-02: VALIDADO técnicamente** sobre el modelo existente: diez operaciones reales en Atlas y 27 regresiones relacionadas aprobadas. Datos, usuario efímero y regla de red propios retirados. El verificador está fijado en el commit local `4ee1e99`; no cambió el código del producto.
+
+**A-03 permanece BLOQUEADO por decisión expresa del propietario, sin desarrollo.** INF-01 FALLIDO e INF-02 BLOQUEADO por referencias/configuración efectiva y custodia no acreditadas. HUM-01 PENDIENTE de aceptación formal. OPS-01 recibió autorización condicionada; el preflight alojado verificó ocho condiciones de metadatos y dejó tres bloqueadas, con cero cambios de alias y sin reversión ejecutada.
+
+**DORSEY: BLOQUEADO. PREVIEW: NO LISTO. PRODUCCIÓN: NO APTA.** Sin push, merge, despliegue ni cambios de producción. [Informe y evidencias](../dorsey/2026-12-02-blocker-closure/REPORT.md), [matriz de seis requisitos](../dorsey/2026-12-02-blocker-closure/REQUIREMENTS_MATRIX.md), [conformidad pendiente](../dorsey/2026-12-02-blocker-closure/CONFORMITY_SHEET.md). Los apartados siguientes son históricos y conservan los estados de cada entrega.
+
+---
+
 # DORSEY: trazabilidad de aceptaci?n preliminar ? 2 de diciembre de 2026
 
 Se registran los 15 criterios declarados preliminarmente por el propietario y su decisi?n de exigir A/B completos en el primer Preview. La matriz identifica respaldo t?cnico verificado para 12, bloqueos de alcance/evidencia en A-03/B-02 y declaraci?n f?sica D-05 todav?a sin artefacto vinculado. Ning?n criterio se marca ACEPTADO FORMALMENTE. Los metadatos de la sesi?n, evidencias e incidencias del propietario fueron solicitados; no se inventan.

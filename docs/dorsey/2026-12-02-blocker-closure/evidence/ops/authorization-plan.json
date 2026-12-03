@@ -1,0 +1,202 @@
+{
+  "schema": "ops01-isolated-rollback-authorization-plan-1",
+  "prepared_at": "2026-12-02T19:10:48.457Z",
+  "request_id": "OPS01-STAGING-20261202",
+  "status": "BLOQUEADO POR PRECONDICIONES",
+  "authorization": {
+    "owner_approved": true,
+    "owner_alias": null,
+    "approved_at": null,
+    "one_rehearsal_only": true,
+    "proposed_maximum_minutes": 20,
+    "conditional": true,
+    "owner_response": "continua",
+    "question_call": "call_bfd2cdd6ef2148ebb18edb6a481a56cb",
+    "approval_time_not_fabricated": true
+  },
+  "scope": {
+    "environment": "protected_dedicated_staging_projects_only",
+    "new_deployments": false,
+    "production_changes": false,
+    "secret_changes": false,
+    "network_changes": false,
+    "business_record_mutations": false,
+    "provider_requests_in_this_preparation": 0,
+    "alias_changes_in_this_preparation": 0
+  },
+  "provisional_references": {
+    "observed_alias_baseline": {
+      "api": {
+        "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+        "project_name": "backstage-staging-api",
+        "alias": "backstage-staging-api.vercel.app",
+        "deployment_id": "dpl_3UCZHLatCJz2cnQ3EsA6gv9VNmnv",
+        "url": "backstage-staging-qfa549cd9-franciscogloopez-8505s-projects.vercel.app",
+        "documented_target": "preview",
+        "documented_ready_state": "READY"
+      },
+      "web": {
+        "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+        "project_name": "backstage-staging-web",
+        "alias": "backstage-staging-web.vercel.app",
+        "deployment_id": "dpl_6c168X4e52wSU4DdvmKCmSkjFt6K",
+        "url": "backstage-staging-2umpgob6o-franciscogloopez-8505s-projects.vercel.app",
+        "documented_target": "preview",
+        "documented_ready_state": "READY"
+      }
+    },
+    "rehearsal_source_existing_immutable": {
+      "api": {
+        "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+        "project_name": "backstage-staging-api",
+        "alias": "backstage-staging-api.vercel.app",
+        "deployment_id": "dpl_4mqxrPZZ6f6XdSmoommPx6JMmQkc",
+        "url": "backstage-staging-o8dpwgy6d-franciscogloopez-8505s-projects.vercel.app",
+        "documented_target": "preview",
+        "documented_ready_state": "READY"
+      },
+      "web": {
+        "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+        "project_name": "backstage-staging-web",
+        "alias": "backstage-staging-web.vercel.app",
+        "deployment_id": "dpl_A5EqXg42X4uqUHXyGB73wpwvKLKr",
+        "url": "backstage-staging-lvl95b9b0-franciscogloopez-8505s-projects.vercel.app",
+        "documented_target": "preview",
+        "documented_ready_state": "READY"
+      }
+    },
+    "rehearsal_destination_existing_immutable": {
+      "api": {
+        "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+        "project_name": "backstage-staging-api",
+        "alias": "backstage-staging-api.vercel.app",
+        "deployment_id": "dpl_3UCZHLatCJz2cnQ3EsA6gv9VNmnv",
+        "url": "backstage-staging-qfa549cd9-franciscogloopez-8505s-projects.vercel.app",
+        "documented_target": "preview",
+        "documented_ready_state": "READY"
+      },
+      "web": {
+        "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+        "project_name": "backstage-staging-web",
+        "alias": "backstage-staging-web.vercel.app",
+        "deployment_id": "dpl_6c168X4e52wSU4DdvmKCmSkjFt6K",
+        "url": "backstage-staging-2umpgob6o-franciscogloopez-8505s-projects.vercel.app",
+        "documented_target": "preview",
+        "documented_ready_state": "READY"
+      }
+    },
+    "other_existing_immutable_inventory": {
+      "api": {
+        "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+        "project_name": "backstage-staging-api",
+        "alias": "backstage-staging-api.vercel.app",
+        "deployment_id": "dpl_G9LT67FngUh463xxKtrnsNKVcpXF",
+        "url": "backstage-staging-nj4ppfj8c-franciscogloopez-8505s-projects.vercel.app",
+        "documented_target": "preview",
+        "documented_ready_state": "READY"
+      },
+      "web": {
+        "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+        "project_name": "backstage-staging-web",
+        "alias": "backstage-staging-web.vercel.app",
+        "deployment_id": "dpl_UBW2Kz1weV2SJpyHf8p4Xnq2UE5B",
+        "url": "backstage-staging-28p0d8mjs-franciscogloopez-8505s-projects.vercel.app",
+        "documented_target": "preview",
+        "documented_ready_state": "READY"
+      }
+    }
+  },
+  "binding": {
+    "provisional_only": true,
+    "fresh_provider_read_required": true,
+    "fresh_alias_capture_required": true,
+    "source_and_destination_compatibility_required": true,
+    "API_web_effective_binding_required": true,
+    "DORSEY_candidate_deployed": false,
+    "DORSEY_candidate_rollback_certified": false,
+    "reference_drift_requires_revised_scope": true,
+    "distinct_version_references": "temporary_1f84_source_to_ce18_baseline_pending_source_attestation",
+    "other_1f84_pair_inventory_only": true,
+    "current_unmet_prerequisites_block_before_any_mutation": true,
+    "fresh_provider_read_last_completed_at": "2026-12-02T19:45:03.838Z",
+    "fresh_provider_read_evidence": "evidence/ops/preflight-authorized.json"
+  },
+  "conditional_phases": [
+    "revalidate_all_prerequisites_and_capture_original_served_baseline_without_writes",
+    "only_after_all_preconditions_pass_assign_already_authorized_existing_1f84_source_pair_temporarily",
+    "rollback_to_captured_ce18_baseline_and_verify_services_data_and_permissions",
+    "finally_verify_baseline_idempotently_and_restore_only_if_partial_failure"
+  ],
+  "nominal_alias_assignments_if_all_preconditions_pass": 4,
+  "data": {
+    "synthetic_preexisting_owned_canary_only": true,
+    "canary_reference_sha256": null,
+    "authorized_native_test_accounts_required": true,
+    "no_new_users_or_memberships": true,
+    "no_document_create_update_delete": true,
+    "ordinary_technical_logs_may_be_generated": true,
+    "no_production_user_data": true
+  },
+  "abort_if": [
+    "authorization_missing_or_scope_unclear",
+    "fresh_alias_or_deployment_ids_drift",
+    "project_target_protection_or_backend_binding_mismatch",
+    "hosted_key_or_database_isolation_not_proven",
+    "no_preexisting_authorized_synthetic_canary_or_accounts",
+    "health_or_state_or_permission_validation_fails",
+    "any_partial_alias_assignment_failure"
+  ],
+  "recovery": {
+    "restore_original_served_pair_always": true,
+    "no_data_restore_or_counter_rewind": true,
+    "no_arbitrary_alternative_deployment": true,
+    "if_original_return_fails": "Stop further phases, preserve sanitized errors and captured IDs, notify designated operator; no production action.",
+    "maximum_additional_alias_assignments": 2,
+    "skip_write_if_baseline_already_matches": true,
+    "no_further_unapproved_writes_after_scope_exhausted": true
+  },
+  "local_antecedent": {
+    "executed_at": "2026-12-02T17:47:23.885Z",
+    "checks": 8,
+    "result": "VALIDADO",
+    "record_sha256": "eba2397f9c123fbf0613fe04526b64ff6e04581f09a0795b8815a5bb61472f0d",
+    "scope": "offline_local_source_and_declared_adapter_only",
+    "hosted_rollback_executed": false
+  },
+  "result": {
+    "hosted_run_id": null,
+    "started_at": null,
+    "finished_at": null,
+    "hosted_errors": "SIN INFORMACIÓN DOCUMENTADA",
+    "execution_evidence": [],
+    "read_only_preflight": {
+      "evidence": "evidence/ops/preflight-authorized.json",
+      "started_at": "2026-12-02T19:44:46.918Z",
+      "finished_at": "2026-12-02T19:45:03.838Z",
+      "validated_conditions": 8,
+      "blocked_conditions": 3,
+      "alias_mutations": 0,
+      "rollback_executed": false,
+      "abort_before_first_alias_assignment": true,
+      "blockers": [
+        "canary_and_native_test_accounts_identified",
+        "effective_pair_configuration_and_historical_key_compatibility",
+        "complete_isolation_and_custody_attested"
+      ]
+    }
+  },
+  "local_candidate_runtime": "9c0d1a60ab613678baab5641898100a64cb85142",
+  "maximum_additional_baseline_restoration_assignments_on_failure": 2,
+  "maximum_total_alias_assignments": 6,
+  "current_preconditions_accredited": {
+    "owner_authorization": true,
+    "effective_pairing_and_configuration": false,
+    "hosted_key_compatibility": false,
+    "authorized_native_test_accounts": false,
+    "preexisting_owned_synthetic_canary": false,
+    "SSO_and_authenticated_health_of_both_pairs": false,
+    "project_protection_and_metadata": true,
+    "current_baseline_alias_mapping": true
+  },
+  "updated_at": "2026-12-03T00:17:20.213Z"
+}

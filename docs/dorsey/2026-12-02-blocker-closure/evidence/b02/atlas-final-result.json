@@ -1,0 +1,51 @@
+{
+  "recorded_at": "2026-12-02T19:28:55.844Z",
+  "criterion": "B-02",
+  "status": "VALIDADO",
+  "model": "analysis_runs operational_project; existing equivalent case model",
+  "execution_started_at": "2026-12-02T19:23:11.808Z",
+  "execution_finished_at": "2026-12-02T19:24:47.355Z",
+  "mandatory_operations": 10,
+  "all_checks_passed": true,
+  "real_Atlas": true,
+  "HTTP_and_services_native": true,
+  "synthetic_records_only": true,
+  "source_runtime_commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+  "verification_source": {
+    "path": "backend/domain/helpers/dorseyB02Certification.js",
+    "sha256": "1702904882260ee26317306e3591e1eed380d8f43a98f1e555dcbf8d95b05af3",
+    "committed_at_execution": false
+  },
+  "execution_report": {
+    "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/b02/atlas-execution.json",
+    "sha256": "f6017f7c808ba611ab0cdfd7890fb078a85afb0773115174750e06f6be728163",
+    "original_status_retained": "BLOQUEADO",
+    "initial_network_cleanup_unverified": true
+  },
+  "cleanup": {
+    "data": {
+      "status": "VALIDADO",
+      "owned_namespace_only": true,
+      "collections_removed": 14,
+      "dropDatabase_used": false
+    },
+    "user": {
+      "status": "VALIDADO",
+      "only_owned_principal_removed": true
+    },
+    "network": {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/b02/network-cleanup.json",
+      "sha256": "1082a561c49ac7595d4e5fd45f18eba759a23f5a37b2e9b2a5d1da2fda4582ae",
+      "status": "VALIDADO",
+      "own_rule_removed": true,
+      "existing_rules_preserved": true
+    }
+  },
+  "hosted_candidate_certified": false,
+  "professional_appraisal_certified": false,
+  "human_acceptance_formal": false,
+  "active_secrets_modified": false,
+  "production_modified": false,
+  "verification_commit": "4ee1e99ceb48bff0667ac78e5c3a882cf016ca1f",
+  "commit_attribution": "Verification helper commit created after execution; content SHA-256 matches the executed helper."
+}

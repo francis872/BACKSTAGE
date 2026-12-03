@@ -1,0 +1,984 @@
+{
+  "schema": "dorsey-formal-conformity-sheet-1",
+  "prepared_at": "2026-12-02T19:13:26.610Z",
+  "state": "PENDIENTE DE ACEPTACIÓN FORMAL",
+  "reference_repository_head": "2551b4cc87ee1ffadece37b5f562c51090e1f2b1",
+  "reference_runtime_commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+  "reference_harness_commit": "2dd6ef03d38867adb062694c7c287dc981cb5afb",
+  "source_matrix": {
+    "path": "docs/dorsey/2026-12-02-human-acceptance/ACCEPTANCE_MATRIX.json",
+    "sha256": "2327ff4af5b07148118cb0c9149ef1e19bf99c5be1a6c7e3fbefbabdb4ad9081",
+    "previous_review_date": "2026-12-02"
+  },
+  "scope_requires_complete_A_and_B": true,
+  "preliminary_owner_declaration_received": true,
+  "owner": {
+    "name_or_alias": null,
+    "formal_decision": null,
+    "conformity_date": null,
+    "signature_or_explicit_message_reference": null,
+    "full_professional_execution_accepted": null
+  },
+  "sessions": [
+    {
+      "kind": "desktop",
+      "version_or_commit": null,
+      "environment": null,
+      "url": null,
+      "execution_date": null,
+      "device_model": null,
+      "operating_system": null,
+      "browser_and_version": null,
+      "observed_by": null,
+      "physical_device_confirmed": false,
+      "artifacts": [],
+      "incidents": "SIN INFORMACIÓN DOCUMENTADA",
+      "formal_conformity": null
+    },
+    {
+      "kind": "physical_mobile",
+      "version_or_commit": null,
+      "environment": null,
+      "url": null,
+      "execution_date": null,
+      "device_model": null,
+      "operating_system": null,
+      "browser_and_version": null,
+      "observed_by": null,
+      "physical_device_confirmed": null,
+      "artifacts": [],
+      "incidents": "SIN INFORMACIÓN DOCUMENTADA",
+      "formal_conformity": null
+    }
+  ],
+  "criteria": [
+    {
+      "id": "A-01",
+      "description": "Acceso al Feed sin crear organización.",
+      "expected_result": "Acceso al Feed sin crear organización. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "previous_technical_state": "EVIDENCIA VERIFICADA",
+      "source_matrix_row": "A-01",
+      "source_evidence": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "automated": false,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[Dorsey/native identity] personal registration creates one identity, no organization or membership, and preserves explicit personal context after memberships exist",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[Dorsey/HTTP native Feed] account without organization reaches its Feed, cannot forge organizational context, and revoked native sessions are rejected",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "01_person_without_organization_prepares_real_manifest_without_business_writes_or_private_lists",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "HTTP_personal_Feed_encrypted_persistence_and_isolation",
+          "automated": true,
+          "inspection_only": false
+        }
+      ],
+      "preliminary_owner_declaration": "DECLARADO POR EL PROPIETARIO",
+      "acceptance_state": "PENDIENTE DE ACEPTACIÓN FORMAL",
+      "owner_desktop_result": null,
+      "owner_physical_mobile_result": null,
+      "owner_evidence_paths": [],
+      "owner_incidents": null,
+      "formal_owner_conformity": null,
+      "accepted": false,
+      "known_technical_incidents": [],
+      "repeat_decision": "Reutilizar evidencia vigente; no repetir automáticamente la batería.",
+      "current_technical_state": "EVIDENCIA VERIFICADA"
+    },
+    {
+      "id": "A-02",
+      "description": "Activación del perfil profesional sin elevación de privilegios.",
+      "expected_result": "Activación del perfil profesional sin elevación de privilegios. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "previous_technical_state": "EVIDENCIA VERIFICADA",
+      "source_matrix_row": "A-02",
+      "source_evidence": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "automated": false,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[Dorsey/policy] the executable boolean formula denies each failed term and profession never supplies a grant",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[Dorsey integration/isolated Mongo] resolver and preload perform no writes and profession alters relevance without expanding authority",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "05_new_declared_profession_recomposes_registered_capabilities_without_granting_membership",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "backend/domain/dorseyState.js",
+          "sha256": "0935de47e737df2373b7d66b7bea2b2c23d892757902fea1115f3d5672740029",
+          "check": "validateSettings: perfiles declarados limitados, active_profile válido y rechazo de campos de autoridad",
+          "automated": true,
+          "inspection_only": true
+        }
+      ],
+      "preliminary_owner_declaration": "DECLARADO POR EL PROPIETARIO",
+      "acceptance_state": "PENDIENTE DE ACEPTACIÓN FORMAL",
+      "owner_desktop_result": null,
+      "owner_physical_mobile_result": null,
+      "owner_evidence_paths": [],
+      "owner_incidents": null,
+      "formal_owner_conformity": null,
+      "accepted": false,
+      "known_technical_incidents": [],
+      "repeat_decision": "Reutilizar evidencia vigente; no repetir automáticamente la batería.",
+      "current_technical_state": "EVIDENCIA VERIFICADA"
+    },
+    {
+      "id": "A-03",
+      "description": "Descubrimiento de oportunidades y profesionales.",
+      "expected_result": "Descubrimiento de oportunidades y profesionales. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "previous_technical_state": "BLOQUEADO",
+      "source_matrix_row": "A-03",
+      "source_evidence": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "automated": false,
+          "inspection_only": false
+        },
+        {
+          "path": "backend/infrastructure/dorseyCatalog.js",
+          "sha256": "df9ac146cf1bf7a3e5583a184b08b4147af8328c6af97f4702faf415dedb5893",
+          "check": "find-professionals exige cobertura feed y declara ausencia de buscador profesional verificado y contratación automática",
+          "automated": true,
+          "inspection_only": true
+        },
+        {
+          "path": "frontend/src/components/DorseyWorkspace.jsx",
+          "sha256": "abde1d81266fe9daff1b20a7213b649bf0a5f476e4c8d8c22ba043dab6d97335",
+          "check": "TASK_PAGE dirige find-professionals y offer-services al Feed",
+          "automated": true,
+          "inspection_only": true
+        },
+        {
+          "path": "backend/domain/opportunities.js",
+          "sha256": "15cf639c36c609985330a404488dfddfa428be38822bc523616876eccbb74041",
+          "check": "buildOpportunityRanking utiliza arithmetic-mean-market-factors-v1",
+          "automated": true,
+          "inspection_only": true
+        },
+        {
+          "path": "backend/routes/insights.routes.js",
+          "sha256": "6107b505b405db2032e4ab150daec1b1c3904dacf04de8dd0211e0a835a3cf64",
+          "check": "GET /opportunities exige authenticate, requireOrganizationContext y roles organizacionales",
+          "automated": true,
+          "inspection_only": true
+        }
+      ],
+      "preliminary_owner_declaration": "DECLARADO POR EL PROPIETARIO",
+      "acceptance_state": "PENDIENTE DE ACEPTACIÓN FORMAL",
+      "owner_desktop_result": null,
+      "owner_physical_mobile_result": null,
+      "owner_evidence_paths": [],
+      "owner_incidents": null,
+      "formal_owner_conformity": null,
+      "accepted": false,
+      "known_technical_incidents": [
+        "INC-A03"
+      ],
+      "repeat_decision": "Vincular contrato completo y ejecutar solo el recorrido específico faltante si no hay evidencia vigente suficiente.",
+      "current_technical_state": "BLOQUEADO"
+    },
+    {
+      "id": "A-04",
+      "description": "Acceso a proyectos y recursos autorizados.",
+      "expected_result": "Acceso a proyectos y recursos autorizados. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "previous_technical_state": "EVIDENCIA VERIFICADA",
+      "source_matrix_row": "A-04",
+      "source_evidence": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "automated": false,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[Dorsey/live authorization with isolated Mongo] external read grant addresses the same canonical project only, and read/edit/revoke remain separate",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[Dorsey/legacy project HTTP] explicit denials also block native project links and remove list/Feed project references",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "10_external_professional_sees_only_same_canonical_project_through_explicit_read_grant",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "HTTP_canonical_persistence_and_cross_organization_rejection",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "HTTP_explicit_grant_then_revocation",
+          "automated": true,
+          "inspection_only": false
+        }
+      ],
+      "preliminary_owner_declaration": "DECLARADO POR EL PROPIETARIO",
+      "acceptance_state": "PENDIENTE DE ACEPTACIÓN FORMAL",
+      "owner_desktop_result": null,
+      "owner_physical_mobile_result": null,
+      "owner_evidence_paths": [],
+      "owner_incidents": null,
+      "formal_owner_conformity": null,
+      "accepted": false,
+      "known_technical_incidents": [],
+      "repeat_decision": "Reutilizar evidencia vigente; no repetir automáticamente la batería.",
+      "current_technical_state": "EVIDENCIA VERIFICADA"
+    },
+    {
+      "id": "A-05",
+      "description": "Persistencia de datos y navegación entre contextos.",
+      "expected_result": "Persistencia de datos y navegación entre contextos. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "previous_technical_state": "EVIDENCIA VERIFICADA",
+      "source_matrix_row": "A-05",
+      "source_evidence": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "automated": false,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[Dorsey integration/isolated Mongo] encrypted CAS state survives a recreated service, suspension and intentional recovery; retries are idempotent",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/frontend/test.txt",
+          "sha256": "ee14d1b2757761171e2c7caa1d78ec9394c80b9e197091e486412ad87c8d5ea2",
+          "check": "private cache ownership includes identity, context, resource, parameters and authorization versions",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/frontend/test.txt",
+          "sha256": "ee14d1b2757761171e2c7caa1d78ec9394c80b9e197091e486412ad87c8d5ea2",
+          "check": "late private responses are discarded across contexts and a later explicit task wins over an older pending resolution",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "04_network_failure_preserves_draft_retry_and_reload_restore_saved_state",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "independent_process_restart_persistence",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "real_client_close_and_reconnection",
+          "automated": true,
+          "inspection_only": false
+        }
+      ],
+      "preliminary_owner_declaration": "DECLARADO POR EL PROPIETARIO",
+      "acceptance_state": "PENDIENTE DE ACEPTACIÓN FORMAL",
+      "owner_desktop_result": null,
+      "owner_physical_mobile_result": null,
+      "owner_evidence_paths": [],
+      "owner_incidents": null,
+      "formal_owner_conformity": null,
+      "accepted": false,
+      "known_technical_incidents": [],
+      "repeat_decision": "Reutilizar evidencia vigente; no repetir automáticamente la batería.",
+      "current_technical_state": "EVIDENCIA VERIFICADA"
+    },
+    {
+      "id": "B-01",
+      "description": "Acceso a herramientas especializadas implementadas.",
+      "expected_result": "Acceso a herramientas especializadas implementadas. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "previous_technical_state": "EVIDENCIA VERIFICADA",
+      "source_matrix_row": "B-01",
+      "source_evidence": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "automated": false,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[DORSEY context] a project collaborator receives only the canonical bound project and a read variant",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[DORSEY extensibility] a new profession is a set of task signals, without a profession-specific dashboard or authorization branch",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "08_personal_map_reuses_real_Explorer_without_organization_or_demo_APIs",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "10_external_professional_sees_only_same_canonical_project_through_explicit_read_grant",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "backend/infrastructure/dorseyCatalog.js",
+          "sha256": "df9ac146cf1bf7a3e5583a184b08b4147af8328c6af97f4702faf415dedb5893",
+          "check": "UNAVAILABLE: professional-verification, professional-appraisal, automatic-hiring y external-project-comparison",
+          "automated": true,
+          "inspection_only": true
+        }
+      ],
+      "preliminary_owner_declaration": "DECLARADO POR EL PROPIETARIO",
+      "acceptance_state": "PENDIENTE DE ACEPTACIÓN FORMAL",
+      "owner_desktop_result": null,
+      "owner_physical_mobile_result": null,
+      "owner_evidence_paths": [],
+      "owner_incidents": null,
+      "formal_owner_conformity": null,
+      "accepted": false,
+      "known_technical_incidents": [],
+      "repeat_decision": "Reutilizar evidencia vigente; no repetir automáticamente la batería.",
+      "current_technical_state": "EVIDENCIA VERIFICADA"
+    },
+    {
+      "id": "B-02",
+      "description": "Creación o gestión de un expediente profesional.",
+      "expected_result": "Creación o gestión de un expediente profesional. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "previous_technical_state": "BLOQUEADO",
+      "source_matrix_row": "B-02",
+      "source_evidence": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "automated": false,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "HTTP workflow registers an asset, saves evidence, creates and recovers the original scoped project",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "09a_owner_explicit_update_grant_saves_same_canonical_project_twice_without_losing_form_status_or_metadata",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "backend/services/analysis.service.js",
+          "sha256": "35d79ef213aef5f4e5c7b35074d58759d672a3d9453df2dc29b441a293a56c2a",
+          "check": "createProject valida el nombre y conserva el proyecto y sus parámetros mediante el repositorio nativo",
+          "automated": true,
+          "inspection_only": true
+        },
+        {
+          "path": "backend/services/dorseyWorld.service.js",
+          "sha256": "4601f42e9b59d2b0c4c6b1e8b8aa76cb3896661e91b51a084872530d542648a3",
+          "check": "project/updateProject consultan o actualizan la misma analysis_runs y devuelven canonical_resource:true",
+          "automated": true,
+          "inspection_only": true
+        },
+        {
+          "path": "frontend/src/pages/RetailZones.jsx",
+          "sha256": "1d0b73db75f0533d4cdda83e4d0e6b2ace57b4a34319485b6698a13afb39676c",
+          "check": "Creación nativa con nombre, objetivo y territorio; no genera otra identidad de proyecto",
+          "automated": true,
+          "inspection_only": true
+        }
+      ],
+      "preliminary_owner_declaration": "DECLARADO POR EL PROPIETARIO",
+      "acceptance_state": "PENDIENTE DE ACEPTACIÓN FORMAL",
+      "owner_desktop_result": null,
+      "owner_physical_mobile_result": null,
+      "owner_evidence_paths": [],
+      "owner_incidents": null,
+      "formal_owner_conformity": null,
+      "accepted": false,
+      "known_technical_incidents": [
+        "INC-B02"
+      ],
+      "repeat_decision": "Vincular contrato completo y ejecutar solo el recorrido específico faltante si no hay evidencia vigente suficiente.",
+      "current_technical_state": "VALIDADO",
+      "current_technical_evidence": {
+        "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/b02/atlas-final-result.json",
+        "sha256": "cd5816362dbf268b27d6c877f7383fb335e82803935c4eb3029852bfcd3ce3bb"
+      }
+    },
+    {
+      "id": "B-03",
+      "description": "Colaboración con usuarios y organizaciones.",
+      "expected_result": "Colaboración con usuarios y organizaciones. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "previous_technical_state": "EVIDENCIA VERIFICADA",
+      "source_matrix_row": "B-03",
+      "source_evidence": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "automated": false,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "09a_owner_explicit_update_grant_saves_same_canonical_project_twice_without_losing_form_status_or_metadata",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "10_external_professional_sees_only_same_canonical_project_through_explicit_read_grant",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "12_personal_identity_accepts_native_invitation_without_duplicate_account_or_organization_admin_rights",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "revocation_between_authorization_and_write",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "recovery_after_grant_revocation",
+          "automated": true,
+          "inspection_only": false
+        }
+      ],
+      "preliminary_owner_declaration": "DECLARADO POR EL PROPIETARIO",
+      "acceptance_state": "PENDIENTE DE ACEPTACIÓN FORMAL",
+      "owner_desktop_result": null,
+      "owner_physical_mobile_result": null,
+      "owner_evidence_paths": [],
+      "owner_incidents": null,
+      "formal_owner_conformity": null,
+      "accepted": false,
+      "known_technical_incidents": [],
+      "repeat_decision": "Reutilizar evidencia vigente; no repetir automáticamente la batería.",
+      "current_technical_state": "EVIDENCIA VERIFICADA"
+    },
+    {
+      "id": "B-04",
+      "description": "Separación entre permisos profesionales y administrativos.",
+      "expected_result": "Separación entre permisos profesionales y administrativos. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "previous_technical_state": "EVIDENCIA VERIFICADA",
+      "source_matrix_row": "B-04",
+      "source_evidence": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "automated": false,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[DORSEY permission invariant] profiles, preferences and scores cannot create eligibility or optional editing rights",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[Dorsey/authorization] explicit denials dominate organization access; expiry and session revocation invalidate decisions from current storage",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "05_new_declared_profession_recomposes_registered_capabilities_without_granting_membership",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "12_personal_identity_accepts_native_invitation_without_duplicate_account_or_organization_admin_rights",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "expired_and_revoked_native_session_reuse_rejected",
+          "automated": true,
+          "inspection_only": false
+        }
+      ],
+      "preliminary_owner_declaration": "DECLARADO POR EL PROPIETARIO",
+      "acceptance_state": "PENDIENTE DE ACEPTACIÓN FORMAL",
+      "owner_desktop_result": null,
+      "owner_physical_mobile_result": null,
+      "owner_evidence_paths": [],
+      "owner_incidents": null,
+      "formal_owner_conformity": null,
+      "accepted": false,
+      "known_technical_incidents": [],
+      "repeat_decision": "Reutilizar evidencia vigente; no repetir automáticamente la batería.",
+      "current_technical_state": "EVIDENCIA VERIFICADA"
+    },
+    {
+      "id": "B-05",
+      "description": "Recuperación del trabajo sin pérdida de información.",
+      "expected_result": "Recuperación del trabajo sin pérdida de información. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "previous_technical_state": "EVIDENCIA VERIFICADA",
+      "source_matrix_row": "B-05",
+      "source_evidence": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "automated": false,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "02_intentional_activation_suspends_and_recovers_encrypted_feed_draft_without_mounting_map",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "04_network_failure_preserves_draft_retry_and_reload_restore_saved_state",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": "09_organization_project_and_asset_drafts_suspend_and_recover_without_creating_business_records",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/frontend/test.txt",
+          "sha256": "ee14d1b2757761171e2c7caa1d78ec9394c80b9e197091e486412ad87c8d5ea2",
+          "check": "server revocation invalidates the active scope but a CAS save conflict preserves the caller draft and remains recoverable",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "suspend_and_recover",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "rollback_after_audit_insert",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-certification/evidence/atlas/execution.json",
+          "sha256": "b62acd58670ca1b2cfd44c3244ea1b487294810467ca9cd2ef946ee3b56dbe1f",
+          "check": "state_identical_command_race",
+          "automated": true,
+          "inspection_only": false
+        }
+      ],
+      "preliminary_owner_declaration": "DECLARADO POR EL PROPIETARIO",
+      "acceptance_state": "PENDIENTE DE ACEPTACIÓN FORMAL",
+      "owner_desktop_result": null,
+      "owner_physical_mobile_result": null,
+      "owner_evidence_paths": [],
+      "owner_incidents": null,
+      "formal_owner_conformity": null,
+      "accepted": false,
+      "known_technical_incidents": [],
+      "repeat_decision": "Reutilizar evidencia vigente; no repetir automáticamente la batería.",
+      "current_technical_state": "EVIDENCIA VERIFICADA"
+    },
+    {
+      "id": "D-01",
+      "description": "Composición dinámica real desde el backend.",
+      "expected_result": "Composición dinámica real desde el backend. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "previous_technical_state": "EVIDENCIA VERIFICADA",
+      "source_matrix_row": "D-01",
+      "source_evidence": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "automated": false,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": [],
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/FRONTEND_CERTIFICATION.md",
+          "sha256": "7d1a3ab09dc652b548c798c4020ecd394f3f383abb0769c062ddcf99690f4d59",
+          "check": [],
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[DORSEY math] weighted relevance, normalized cost and objective match independent known arithmetic",
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[DORSEY reproducibility] equal set-like inputs, versions and grants produce exact manifests with stable tie breaks",
+          "automated": true,
+          "inspection_only": false
+        }
+      ],
+      "preliminary_owner_declaration": "DECLARADO POR EL PROPIETARIO",
+      "acceptance_state": "PENDIENTE DE ACEPTACIÓN FORMAL",
+      "owner_desktop_result": null,
+      "owner_physical_mobile_result": null,
+      "owner_evidence_paths": [],
+      "owner_incidents": null,
+      "formal_owner_conformity": null,
+      "accepted": false,
+      "known_technical_incidents": [],
+      "repeat_decision": "Reutilizar evidencia vigente; no repetir automáticamente la batería.",
+      "current_technical_state": "EVIDENCIA VERIFICADA"
+    },
+    {
+      "id": "D-02",
+      "description": "Activación intencional y precarga sin efectos de negocio.",
+      "expected_result": "Activación intencional y precarga sin efectos de negocio. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "previous_technical_state": "EVIDENCIA VERIFICADA",
+      "source_matrix_row": "D-02",
+      "source_evidence": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "automated": false,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": [
+            "01_person_without_organization_prepares_real_manifest_without_business_writes_or_private_lists",
+            "02a_open_suspend_recover_have_explicit_focus_targets_and_typing_keeps_focus"
+          ],
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/backend/regression.txt",
+          "sha256": "d8da1ab94706a2a28671f766b9cec2ab7b8e8c64b6691960c01aa74bb8c42e9a",
+          "check": "[DORSEY preloading] speculative plans contain only registered static modules, no writes, and honor data-saving and residual budgets",
+          "automated": true,
+          "inspection_only": false
+        }
+      ],
+      "preliminary_owner_declaration": "DECLARADO POR EL PROPIETARIO",
+      "acceptance_state": "PENDIENTE DE ACEPTACIÓN FORMAL",
+      "owner_desktop_result": null,
+      "owner_physical_mobile_result": null,
+      "owner_evidence_paths": [],
+      "owner_incidents": null,
+      "formal_owner_conformity": null,
+      "accepted": false,
+      "known_technical_incidents": [],
+      "repeat_decision": "Reutilizar evidencia vigente; no repetir automáticamente la batería.",
+      "current_technical_state": "EVIDENCIA VERIFICADA"
+    },
+    {
+      "id": "D-03",
+      "description": "Cambio de contexto sin filtración de información.",
+      "expected_result": "Cambio de contexto sin filtración de información. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "previous_technical_state": "EVIDENCIA VERIFICADA",
+      "source_matrix_row": "D-03",
+      "source_evidence": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "automated": false,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": [
+            "11_grant_revocation_rejects_recovery_and_removes_project_data_on_revalidation",
+            "12_personal_identity_accepts_native_invitation_without_duplicate_account_or_organization_admin_rights"
+          ],
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/native/identity-continuity-browser.json",
+          "sha256": "78dc9c60d0e36b1c14029ccade96223d5fc42d2337541543944219dd3074df3a",
+          "check": [
+            "11_grant_revocation_rejects_recovery_and_removes_project_data_on_revalidation",
+            "12_personal_identity_accepts_native_invitation_without_duplicate_account_or_organization_admin_rights"
+          ],
+          "automated": true,
+          "inspection_only": false
+        }
+      ],
+      "preliminary_owner_declaration": "DECLARADO POR EL PROPIETARIO",
+      "acceptance_state": "PENDIENTE DE ACEPTACIÓN FORMAL",
+      "owner_desktop_result": null,
+      "owner_physical_mobile_result": null,
+      "owner_evidence_paths": [],
+      "owner_incidents": null,
+      "formal_owner_conformity": null,
+      "accepted": false,
+      "known_technical_incidents": [],
+      "repeat_decision": "Reutilizar evidencia vigente; no repetir automáticamente la batería.",
+      "current_technical_state": "EVIDENCIA VERIFICADA"
+    },
+    {
+      "id": "D-04",
+      "description": "Interfaz de escritorio sin solapamientos ni navegación duplicada.",
+      "expected_result": "Interfaz de escritorio sin solapamientos ni navegación duplicada. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "previous_technical_state": "EVIDENCIA VERIFICADA",
+      "source_matrix_row": "D-04",
+      "source_evidence": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "automated": false,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/VISUAL_REVIEW.md",
+          "sha256": "92cc9ff51917bbe61b85d85f78232d76b468ad09a237e20ff14bd42a327c6249",
+          "check": [],
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": [],
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-person-desktop.png",
+          "sha256": "5dbede8dfd8e9e9c3ab120a7a6453eb13445d46c3def1014dc256f7d3285d293",
+          "check": [],
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-map-desktop.png",
+          "sha256": "f6edf649d0ab4d0668cf82e0dcea4ac6a43eae73b2b70c62f9c552b674903e5c",
+          "check": [],
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-project-desktop.png",
+          "sha256": "9af6c1f9a91dfb26a7d4848924441193141e44bd9de5e59431b9739590420a30",
+          "check": [],
+          "automated": true,
+          "inspection_only": false
+        }
+      ],
+      "preliminary_owner_declaration": "DECLARADO POR EL PROPIETARIO",
+      "acceptance_state": "PENDIENTE DE ACEPTACIÓN FORMAL",
+      "owner_desktop_result": null,
+      "owner_physical_mobile_result": null,
+      "owner_evidence_paths": [],
+      "owner_incidents": null,
+      "formal_owner_conformity": null,
+      "accepted": false,
+      "known_technical_incidents": [
+        "INC-TEST-01"
+      ],
+      "repeat_decision": "Reutilizar evidencia vigente; no repetir automáticamente la batería.",
+      "current_technical_state": "EVIDENCIA VERIFICADA"
+    },
+    {
+      "id": "D-05",
+      "description": "Móvil físico: navegación, legibilidad, interacción y accesibilidad.",
+      "expected_result": "Móvil físico: navegación, legibilidad, interacción y accesibilidad. Debe vincularse a versión/entorno, evidencia real y conformidad humana expresa para cierre formal.",
+      "previous_technical_state": "DECLARADO POR EL PROPIETARIO",
+      "source_matrix_row": "D-05",
+      "source_evidence": [
+        {
+          "path": "docs/dorsey/2026-12-02-human-acceptance/evidence/owner-declaration.json",
+          "sha256": "91ac54c54cb25ea1a41a374c8e7227d30348ce80ddaa7fb549ccd92a3826b882",
+          "check": "15 criterios declarados; sin conformidad formal ni metadata de ejecución humana",
+          "automated": false,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/VISUAL_REVIEW.md",
+          "sha256": "92cc9ff51917bbe61b85d85f78232d76b468ad09a237e20ff14bd42a327c6249",
+          "check": [],
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-browser.json",
+          "sha256": "ea5576917b968db4985512153ee3071f41aba658af6a6ce0203ab2ba5158e1c1",
+          "check": [],
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-person-mobile-320.png",
+          "sha256": "51fc87bf456f5c1914d3efce4ddd60d269140d157e3e340fa057e9887fe69da5",
+          "check": [],
+          "automated": true,
+          "inspection_only": false
+        },
+        {
+          "path": "docs/dorsey/2026-12-02-final-certification/evidence/browser/dorsey-project-mobile-390.png",
+          "sha256": "52667ea4b931d421ce6d50d608b2a757b05738366f7c4a216ea4194a0aeb6f18",
+          "check": [],
+          "automated": true,
+          "inspection_only": false
+        }
+      ],
+      "preliminary_owner_declaration": "DECLARADO POR EL PROPIETARIO",
+      "acceptance_state": "PENDIENTE DE ACEPTACIÓN FORMAL",
+      "owner_desktop_result": null,
+      "owner_physical_mobile_result": null,
+      "owner_evidence_paths": [],
+      "owner_incidents": null,
+      "formal_owner_conformity": null,
+      "accepted": false,
+      "known_technical_incidents": [
+        "INC-HUM-01"
+      ],
+      "repeat_decision": "Aportar evidencia del móvil físico; repetir únicamente si no permite acreditar el recorrido.",
+      "current_technical_state": "DECLARADO POR EL PROPIETARIO"
+    }
+  ],
+  "formal_acceptance_received": false,
+  "deploy_authorized": false,
+  "rollback_authorized": true,
+  "production_authorized": false,
+  "current_technical_update": {
+    "recorded_at": "2026-12-02T19:34:09.157Z",
+    "criterion": "B-02",
+    "state": "VALIDADO",
+    "evidence": {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/b02/atlas-final-result.json",
+      "sha256": "cd5816362dbf268b27d6c877f7383fb335e82803935c4eb3029852bfcd3ce3bb"
+    },
+    "limited_to_existing_canonical_case_contract": true,
+    "formal_human_acceptance": false
+  },
+  "owner_response_to_formal_request": {
+    "question_call": "call_bfd2cdd6ef2148ebb18edb6a481a56cb",
+    "response": "hazlo",
+    "formal_metadata_supplied": false,
+    "formal_criterion_conformity_supplied": false
+  },
+  "A03_owner_decision": {
+    "question_call": "call_12411fa036114a7ba74366b82d2b3ce6",
+    "owner_response": "Mantener A-03 bloqueado, sin desarrollarlo",
+    "state": "BLOQUEADO",
+    "development_authorized": false,
+    "full_AB_scope_still_required": true
+  },
+  "rollback_authorization_conditional": true,
+  "rollback_authorization_external_to_this_sheet": true,
+  "rollback_authorization_evidence": "evidence/owner-authorizations.json",
+  "conformity_sheet_itself_grants_rollback_permission": false,
+  "updated_at": "2026-12-03T00:17:20.213Z"
+}

@@ -1,0 +1,123 @@
+{
+  "started_at": "2026-12-02T19:44:46.918Z",
+  "criterion": "OPS-01",
+  "status": "BLOQUEADO",
+  "authorization": {
+    "approved": true,
+    "conditional": true,
+    "owner_response": "continua",
+    "question_call": "call_bfd2cdd6ef2148ebb18edb6a481a56cb",
+    "scope": "staging-only existing pairs 1f84b78 to baseline ce18b6d",
+    "maximum_alias_assignments": 6,
+    "maximum_window_minutes": 20,
+    "deployment": false,
+    "production": false,
+    "secret_changes": false,
+    "network_changes": false,
+    "business_writes": false
+  },
+  "mode": "read_only_preflight_no_rollback_execution",
+  "checks": [
+    {
+      "name": "api_project_protected",
+      "status": "VALIDADO"
+    },
+    {
+      "name": "api_baseline_mapping",
+      "status": "VALIDADO",
+      "actual_deployment_id": "dpl_3UCZHLatCJz2cnQ3EsA6gv9VNmnv"
+    },
+    {
+      "name": "api_source_scope_and_ready",
+      "status": "VALIDADO"
+    },
+    {
+      "name": "api_destination_scope_and_ready",
+      "status": "VALIDADO"
+    },
+    {
+      "name": "web_project_protected",
+      "status": "VALIDADO"
+    },
+    {
+      "name": "web_baseline_mapping",
+      "status": "VALIDADO",
+      "actual_deployment_id": "dpl_6c168X4e52wSU4DdvmKCmSkjFt6K"
+    },
+    {
+      "name": "web_source_scope_and_ready",
+      "status": "VALIDADO"
+    },
+    {
+      "name": "web_destination_scope_and_ready",
+      "status": "VALIDADO"
+    },
+    {
+      "name": "canary_and_native_test_accounts_identified",
+      "status": "BLOQUEADO",
+      "reason": "No pre-existing authorized synthetic canary and matching native accounts were supplied for the served database; B02 records were in a different disposable namespace and are deleted."
+    },
+    {
+      "name": "effective_pair_configuration_and_historical_key_compatibility",
+      "status": "BLOQUEADO",
+      "reason": "Project Config comparison does not attest deployment-captured backend URI, historical key ring or current native permission compatibility."
+    },
+    {
+      "name": "complete_isolation_and_custody_attested",
+      "status": "BLOQUEADO",
+      "reason": "INF-01/INF-02 are not closed; no bypass, Secret value or application dataset was requested by this preflight."
+    }
+  ],
+  "metadata": [
+    {
+      "type": "api",
+      "pair": "source",
+      "id": "dpl_4mqxrPZZ6f6XdSmoommPx6JMmQkc",
+      "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+      "ready_state": "READY",
+      "target": "preview",
+      "git_commit": null
+    },
+    {
+      "type": "api",
+      "pair": "destination",
+      "id": "dpl_3UCZHLatCJz2cnQ3EsA6gv9VNmnv",
+      "project_id": "prj_b8QR9h6618xv5xhAdAWLGheZhJsO",
+      "ready_state": "READY",
+      "target": "preview",
+      "git_commit": "ce18b6d7b79867d940e1689d61755446acbf974c"
+    },
+    {
+      "type": "web",
+      "pair": "source",
+      "id": "dpl_A5EqXg42X4uqUHXyGB73wpwvKLKr",
+      "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+      "ready_state": "READY",
+      "target": "preview",
+      "git_commit": null
+    },
+    {
+      "type": "web",
+      "pair": "destination",
+      "id": "dpl_6c168X4e52wSU4DdvmKCmSkjFt6K",
+      "project_id": "prj_Adl43dUBZ79gEmihyrCVCyYC80eA",
+      "ready_state": "READY",
+      "target": "preview",
+      "git_commit": "ce18b6d7b79867d940e1689d61755446acbf974c"
+    }
+  ],
+  "alias_mutations": 0,
+  "application_data_reads": 0,
+  "application_data_writes": 0,
+  "authorization_gap_closed": true,
+  "mutation_gate_passed": false,
+  "rolled_back": false,
+  "baseline_restoration_needed": false,
+  "abort_before_first_alias_assignment": true,
+  "blockers": [
+    "canary_and_native_test_accounts_identified",
+    "effective_pair_configuration_and_historical_key_compatibility",
+    "complete_isolation_and_custody_attested"
+  ],
+  "finished_at": "2026-12-02T19:45:03.838Z"
+}

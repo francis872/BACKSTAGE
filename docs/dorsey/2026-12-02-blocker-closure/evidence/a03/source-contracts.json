@@ -1,0 +1,783 @@
+{
+  "reviewed_at": "2026-12-02T19:13:26.559Z",
+  "head_at_start": "2551b4cc87ee1ffadece37b5f562c51090e1f2b1",
+  "kind": "targeted_source_contract_inspection_not_end_to_end_execution",
+  "scope_inventory": {
+    "routes": [
+      "communityKnowledge.routes.js",
+      "feed.routes.js",
+      "insights.routes.js",
+      "users.routes.js"
+    ],
+    "views": [
+      "Feed.jsx",
+      "GeoInsights.jsx"
+    ]
+  },
+  "new_runtime_code": false,
+  "new_tests": 0,
+  "new_browser_runs": 0,
+  "overall_A03": "BLOQUEADO",
+  "sources": [
+    {
+      "path": "backend/infrastructure/dorseyCatalog.js",
+      "bytes": 9697,
+      "sha256": "df9ac146cf1bf7a3e5583a184b08b4147af8328c6af97f4702faf415dedb5893",
+      "inspection_only": true,
+      "markers": [
+        "find-professionals",
+        "offer-services",
+        "UNAVAILABLE"
+      ],
+      "fragments": [
+        {
+          "line": 47,
+          "text": "  variant('feed.read', 'feed', 'feed', 'feed.entries', ['read-feed', 'find-professionals', 'offer-services', 'build-home'], { feed: 1 }, { network_kb: 120, memory_mb: 18, compute_ms: 12, visual: 4 }, [operation('feed', 'create', 'feed.entries', 'Crear publicación'), operation('feed', 'publish', 'feed.entries', 'Publicar')]),"
+        },
+        {
+          "line": 56,
+          "text": "  'find-professionals': { id: 'find-professionals', label: 'Buscar apoyo profesional', requirements: [{ key: 'feed', min: 1 }], entry: 'feed.read', limitations: ['El Feed permite explorar publicaciones autorizadas. No existe todavía un buscador de profesionales con credenciales verificadas ni contratación automática.'] },"
+        },
+        {
+          "line": 57,
+          "text": "  'offer-services': { id: 'offer-services', label: 'Ofrecer mis servicios', requirements: [{ key: 'profile', min: 1 }, { key: 'feed', min: 1 }], entry: 'feed.read', limitations: ['El perfil es una declaración. No acredita habilitación profesional ni crea encargos.'] },"
+        },
+        {
+          "line": 67,
+          "text": "const UNAVAILABLE = Object.freeze(["
+        },
+        {
+          "line": 75,
+          "text": "freeze(CATALOG);freeze(COMPONENTS);freeze(SERVICES);freeze(TASKS);freeze(UNAVAILABLE);"
+        },
+        {
+          "line": 76,
+          "text": "module.exports = { VERSION, CATALOG, COMPONENTS, SERVICES, CONTRACTS, RESOURCE_KEYS, TASKS, UNAVAILABLE, getTask };"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/components/DorseyWorkspace.jsx",
+      "bytes": 31694,
+      "sha256": "abde1d81266fe9daff1b20a7213b649bf0a5f476e4c8d8c22ba043dab6d97335",
+      "inspection_only": true,
+      "markers": [
+        "const TASK_PAGE="
+      ],
+      "fragments": [
+        {
+          "line": 13,
+          "text": "const TASK_PAGE={...Object.fromEntries(Object.entries(PAGE_TASK).map(([page,task])=>[task,page])),'professional-work':'portfolio-projects','build-home':'portfolio-projects','find-professionals':'feed','offer-services':'feed'};"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/pages/Feed.jsx",
+      "bytes": 7150,
+      "sha256": "86bd2738cc756f7869170e231d19b9cb11bd1d32ca1b0238f43df30efbd8a07e",
+      "inspection_only": true,
+      "markers": [
+        "personal ?",
+        "author_name",
+        "project_reference",
+        "feed.loading",
+        "feed.error",
+        "data.length === 0"
+      ],
+      "fragments": [
+        {
+          "line": 7,
+          "text": "  const suffix = personal ? '?context=personal' : '?context=organization';"
+        },
+        {
+          "line": 10,
+          "text": "  const projects = useLiveResource(personal ? null : '/analysis?limit=100', 60000);"
+        },
+        {
+          "line": 29,
+          "text": "      await send('/feed', personal ? { content: text, visibility } : { content: text, analysis_run_id: project ? Number(project) : null, shared_organization_ids: shared });"
+        },
+        {
+          "line": 38,
+          "text": "  return <section className=\"feed-workspace\" data-feed-scope={personal ? 'personal' : 'organization'}>"
+        },
+        {
+          "line": 40,
+          "text": "    <p>{personal ? 'Tu espacio para compartir ideas y encontrar publicaciones públicas. No necesitas una organización.' : 'Comparte actualizaciones con tu organización y los espacios autorizados. Cada proyecto conserva sus permisos.'}</p>"
+        },
+        {
+          "line": 44,
+          "text": "      {personal ? <><label htmlFor=\"feed-visibility\">Quién puede verlo</label><select id=\"feed-visibility\" value={visibility} onChange={event => setVisibility(event.target.value)}><option value=\"private\">Solo yo</option><option value=\"public\">Personas que usan BACKSTAGE</option></select><p className=\"auth-hint\">Compartir públicamente requiere elegir esa opción. Tu profesión declarada no acredita una habilitación profesional.</p></> : <>"
+        },
+        {
+          "line": 50,
+          "text": "    {feed.loading && <p role=\"status\">Consultando publicaciones…</p>}"
+        },
+        {
+          "line": 51,
+          "text": "    {feed.error && <div role=\"alert\"><p>{feed.error}</p><button type=\"button\" onClick={feed.refresh}>Volver a consultar</button></div>}"
+        },
+        {
+          "line": 52,
+          "text": "    {Array.isArray(feed.data?.data) && feed.data.data.length === 0 && <p>Todavía no hay publicaciones compartidas contigo.</p>}"
+        },
+        {
+          "line": 54,
+          "text": "      <header><strong>{row.author_name || 'Integrante autorizado'}</strong><small>{new Date(row.created_at).toLocaleString('es-CO')} · {personal ? row.visibility === 'public' ? 'Publicación pública' : 'Solo tú' : row.shared ? 'Compartida entre organizaciones' : 'Tu organización'}</small></header>"
+        },
+        {
+          "line": 56,
+          "text": "      {row.project_reference && <button type=\"button\" className=\"secondary\" onClick={() => onNavigate('portfolio-projects', { analysis_run_id: row.project_reference.analysis_run_id })}>Abrir proyecto autorizado</button>}"
+        },
+        {
+          "line": 57,
+          "text": "      {(row.comments || []).map(value => <p key={value.operational_event_id}><strong>{value.author_name || 'Integrante'}:</strong> {value.content}</p>)}"
+        }
+      ]
+    },
+    {
+      "path": "backend/routes/feed.routes.js",
+      "bytes": 2207,
+      "sha256": "bf01527130a0840b3aaec190a7d0766bc2ff9e135693feeee23da36c784679ce",
+      "inspection_only": true,
+      "markers": [
+        "req.personalFeed=",
+        "router.get",
+        "router.post"
+      ],
+      "fragments": [
+        {
+          "line": 14,
+          "text": "  req.personalFeed=req.query.context==='personal'||req.query.context==null&&req.user.organization_id==null&&!req.get('X-Organization-Id');"
+        },
+        {
+          "line": 18,
+          "text": " router.get('/capabilities',wrap(async(req,res)=>res.json(req.personalFeed?await personal.capabilities(req.user):{scope:'organization',can_read:true,can_publish:['admin','analyst'].includes(req.organization.role),can_comment:['admin','analyst'].includes(req.organization.role)})));"
+        },
+        {
+          "line": 19,
+          "text": " router.get('/',wrap(async(req,res)=>res.json(req.personalFeed?await personal.list(req.user,req.query):await collaboration.list(req.organization.organization_id,req.user.user_id,req.query))));"
+        },
+        {
+          "line": 20,
+          "text": " router.post('/',wrap(async(req,res)=>res.status(201).json(req.personalFeed?await personal.publish(req.user,req.body):await collaboration.publish(req.organization.organization_id,req.user.user_id,req.body))));"
+        },
+        {
+          "line": 21,
+          "text": " router.post('/:id/comments',wrap(async(req,res)=>res.status(201).json(req.personalFeed?await personal.comment(req.user,req.params.id,req.body):await collaboration.comment(req.organization.organization_id,req.user.user_id,req.params.id,req.body))));"
+        }
+      ]
+    },
+    {
+      "path": "backend/services/personalFeed.service.js",
+      "bytes": 7343,
+      "sha256": "ef62dd18500588b426915d77f8fdb49211ed497d2ec313a36ca1506bbf3cb8ed",
+      "inspection_only": true,
+      "markers": [
+        "fields(query, ['context','limit','before'])",
+        "const audience",
+        "project_reference: null",
+        "db.collection('operational_events')",
+        "cipher.seal"
+      ],
+      "fragments": [
+        {
+          "line": 26,
+          "text": "  const audience = userId => ({ $or: [{ owner_user_id: userId }, { visibility: 'public' }] });"
+        },
+        {
+          "line": 29,
+          "text": "    return { operational_event_id: row.operational_event_id, author_name: payload.author_name, content: payload.content, created_at: row.created_at, visibility: row.visibility, shared: row.visibility === 'public', project_reference: null };"
+        },
+        {
+          "line": 37,
+          "text": "    fields(query, ['context','limit','before']);"
+        },
+        {
+          "line": 43,
+          "text": "    const rows = await db.collection('operational_events').find(filter).sort({ operational_event_id: -1 }).limit(limit + 1).toArray();"
+        },
+        {
+          "line": 45,
+          "text": "    const comments = parentIds.length ? await db.collection('operational_events').find({ kind: KIND, entry_type: 'comment', parent_event_id: { $in: parentIds }, deleted: false, ...audience(current.user_id) }).sort({ operational_event_id: -1 }).limit(200).toArray() : [];"
+        },
+        {
+          "line": 55,
+          "text": "      Object.assign(row, cipher.seal({ content, author_name: current.name || 'Persona usuaria' }, binding(row)));"
+        },
+        {
+          "line": 56,
+          "text": "      await db.collection('operational_events').insertOne(row, { session });"
+        },
+        {
+          "line": 65,
+          "text": "      const parent = await db.collection('operational_events').findOne({ kind: KIND, entry_type: 'post', operational_event_id: parentId, deleted: false, ...audience(current.user_id) }, { session });"
+        },
+        {
+          "line": 68,
+          "text": "      await db.collection('operational_events').updateOne({ operational_event_id: parentId, kind: KIND }, { $inc: { comment_revision: 1 } }, { session });"
+        },
+        {
+          "line": 71,
+          "text": "      Object.assign(row, cipher.seal({ content, author_name: current.name || 'Persona usuaria' }, binding(row)));"
+        },
+        {
+          "line": 72,
+          "text": "      await db.collection('operational_events').insertOne(row, { session });"
+        }
+      ]
+    },
+    {
+      "path": "backend/services/collaboration.service.js",
+      "bytes": 8424,
+      "sha256": "51a5377db8fb213f43f90e6f0676afa9708adb026a18ed193be561fdc0eb4557",
+      "inspection_only": true,
+      "markers": [
+        "project_reference",
+        "async function list",
+        "const limit"
+      ],
+      "fragments": [
+        {
+          "line": 20,
+          "text": "    let project_reference=null;"
+        },
+        {
+          "line": 21,
+          "text": "    if(own&&authorizedProjects.has(row.analysis_run_id))project_reference={analysis_run_id:row.analysis_run_id};"
+        },
+        {
+          "line": 22,
+          "text": "    return {operational_event_id:row.operational_event_id,author_name:row.author_name,content:row.content,created_at:row.created_at,shared:Object.keys(row.audience).length>1,project_reference};"
+        },
+        {
+          "line": 30,
+          "text": "  async function list(org,userId,query={}) {"
+        },
+        {
+          "line": 31,
+          "text": "    org=id(org);const limit=query.limit==null?40:id(query.limit);if(limit>100)throw new ApiError(400,'Máximo 100 publicaciones por consulta.');"
+        }
+      ]
+    },
+    {
+      "path": "backend/routes/users.routes.js",
+      "bytes": 1326,
+      "sha256": "6ff48c20537147ac6293330e44fa5e671a293fa2c99ab0783f8f9bd129bfcc99",
+      "inspection_only": true,
+      "markers": [
+        "router.use",
+        "router.get"
+      ],
+      "fragments": [
+        {
+          "line": 9,
+          "text": "router.use(authenticate, requireOrganizationContext, authorizeRoles(ROLES.ADMIN));"
+        },
+        {
+          "line": 12,
+          "text": "router.get('/invitations', wrap(async (req,res) => res.json({data:await identity.listInvitations(req.organization.organization_id)})));"
+        },
+        {
+          "line": 15,
+          "text": "router.get('/', controller.listUsers);"
+        },
+        {
+          "line": 16,
+          "text": "router.get('/:id', controller.getUserById);"
+        }
+      ]
+    },
+    {
+      "path": "backend/controllers/users.controller.js",
+      "bytes": 1609,
+      "sha256": "f28a830db27f3545157bbe20fc1ffba0663489b231b842584b7b83e274baee21",
+      "inspection_only": true,
+      "markers": [
+        "listUsers",
+        "getUserById",
+        "req.organization.organization_id"
+      ],
+      "fragments": [
+        {
+          "line": 5,
+          "text": "const listUsers = asyncHandler(async (req, res) => {"
+        },
+        {
+          "line": 6,
+          "text": "  const rows = await usersService.listUsers(req.organization.organization_id);"
+        },
+        {
+          "line": 10,
+          "text": "const getUserById = asyncHandler(async (req, res) => {"
+        },
+        {
+          "line": 11,
+          "text": "  const row = await usersService.getUserById(req.params.id, req.organization.organization_id);"
+        },
+        {
+          "line": 16,
+          "text": "  const row = await usersService.createUser(req.body || {}, req.organization.organization_id, req.user.user_id);"
+        },
+        {
+          "line": 21,
+          "text": "  const row = await usersService.updateUser(req.params.id, req.body || {}, req.organization.organization_id, req.user.user_id);"
+        },
+        {
+          "line": 30,
+          "text": "  const row = await usersService.updateUserPassword(req.params.id, password, req.organization.organization_id, req.user.user_id);"
+        },
+        {
+          "line": 35,
+          "text": "  const row = await usersService.deleteUser(req.params.id, req.organization.organization_id, req.user.user_id);"
+        },
+        {
+          "line": 39,
+          "text": "module.exports = { listUsers, getUserById, createUser, updateUser, updatePassword, deleteUser };"
+        }
+      ]
+    },
+    {
+      "path": "backend/services/mongoIdentity.service.js",
+      "bytes": 32713,
+      "sha256": "599e773770bcc3abd04854f05d4c10d958066d1f13101da436aec89eb0884a4e",
+      "inspection_only": true,
+      "markers": [
+        "async function updateOwnProfile",
+        "async function listUsers",
+        "async function getUserById",
+        "['name','phone']",
+        "identity_memberships"
+      ],
+      "fragments": [
+        {
+          "line": 13,
+          "text": "  ['identity_memberships', { organization_id: 1, user_id: 1 }, { unique: true }], ['identity_memberships', { user_id: 1 }, {}],"
+        },
+        {
+          "line": 114,
+          "text": "        await db.collection('identity_memberships').insertOne({user_id:userId,organization_id:organization.organization_id,role:roleValue(invitation.role),created_at:now,invitation_id:invitation.invitation_id},{session});"
+        },
+        {
+          "line": 117,
+          "text": "        await auditMutation(db,session,userId,organization.organization_id,'invitation.accepted','identity_memberships',userId,{invitation_id:invitation.invitation_id,role:invitation.role,registration:true});"
+        },
+        {
+          "line": 127,
+          "text": "      await db.collection('identity_memberships').insertOne({ user_id: userId, organization_id: organizationId, role: 'admin', created_at: now }, { session });"
+        },
+        {
+          "line": 164,
+          "text": "  async function updateOwnProfile(userId,org,input={},securityContext) {"
+        },
+        {
+          "line": 165,
+          "text": "    if(Object.keys(input).some(key=>!['name','phone'].includes(key)))throw new ApiError(400,'Solo puedes modificar tu nombre y teléfono desde Cuenta.');"
+        },
+        {
+          "line": 166,
+          "text": "    validateInput(input,['name','phone']);"
+        },
+        {
+          "line": 180,
+          "text": "    const membership = await db.collection('identity_memberships').findOne({ user_id: identifier(userId), organization_id: identifier(org) }, { session });"
+        },
+        {
+          "line": 186,
+          "text": "  async function listUsers(org) {"
+        },
+        {
+          "line": 188,
+          "text": "      const members = await db.collection('identity_memberships').find({ organization_id: identifier(org) }).sort({ user_id: 1 }).limit(1000).toArray();"
+        },
+        {
+          "line": 194,
+          "text": "  async function getUserById(userId, org) { return read((db) => memberIn(db,userId,org)); }"
+        },
+        {
+          "line": 202,
+          "text": "    const membership = await db.collection('identity_memberships').findOne({ user_id: identifier(actor), organization_id: identifier(org), role: 'admin' }, { session });"
+        },
+        {
+          "line": 217,
+          "text": "      await db.collection('identity_memberships').insertOne({ user_id: userId, organization_id: identifier(org), role, created_at: now }, { session });"
+        },
+        {
+          "line": 218,
+          "text": "      await auditMutation(db,session,actor,org,'member.created','identity_memberships',userId,{role});"
+        },
+        {
+          "line": 224,
+          "text": "    const current = await db.collection('identity_memberships').findOne({ user_id: identifier(userId), organization_id: identifier(org) }, { session });"
+        },
+        {
+          "line": 226,
+          "text": "      const admins = await db.collection('identity_memberships').find({ organization_id: identifier(org), role: 'admin' }, { session }).toArray();"
+        },
+        {
+          "line": 242,
+          "text": "      if (Object.keys(changes).length) await db.collection('identity_memberships').updateOne({ user_id: identifier(userId), organization_id: identifier(org) }, { $set: { ...changes, updated_at: new Date() } }, { session });"
+        },
+        {
+          "line": 243,
+          "text": "      await auditMutation(db,session,actor,org,'member.updated','identity_memberships',userId,{previous_role:current.role,role:changes.role||current.role});"
+        },
+        {
+          "line": 252,
+          "text": "      const memberships = await db.collection('identity_memberships').countDocuments({ user_id: identifier(userId) }, { session });"
+        },
+        {
+          "line": 265,
+          "text": "      await db.collection('identity_memberships').deleteOne({ user_id: identifier(userId), organization_id: identifier(org) }, { session });"
+        },
+        {
+          "line": 267,
+          "text": "      await auditMutation(db,session,actor,org,'member.revoked','identity_memberships',userId,{previous_role:current.role,revoked_invitations:invitations.modifiedCount||0});"
+        },
+        {
+          "line": 292,
+          "text": "      if (existing && await db.collection('identity_memberships').findOne({user_id:existing.user_id,organization_id:identifier(org)},{session})) throw new ApiError(409, 'La cuenta ya pertenece a esta organización.');"
+        },
+        {
+          "line": 328,
+          "text": "      if(await db.collection('identity_memberships').findOne({user_id:user.user_id,organization_id:row.organization_id},{session}))throw new ApiError(409,'La cuenta ya pertenece a esta organización.');"
+        },
+        {
+          "line": 329,
+          "text": "      await db.collection('identity_memberships').insertOne({user_id:user.user_id,organization_id:row.organization_id,role:row.role,created_at:new Date(),invitation_id:row.invitation_id},{session});"
+        },
+        {
+          "line": 331,
+          "text": "      await auditMutation(db,session,user.user_id,row.organization_id,'invitation.accepted','identity_memberships',user.user_id,{invitation_id:row.invitation_id,role:row.role});"
+        }
+      ]
+    },
+    {
+      "path": "backend/domain/identity.dto.js",
+      "bytes": 887,
+      "sha256": "1a7499194f7c3954124665490f14c54d93214ec900c53d5a15fab2fb061e355b",
+      "inspection_only": true,
+      "markers": [
+        "function presentIdentity",
+        "email:",
+        "profile?.phone"
+      ],
+      "fragments": [
+        {
+          "line": 3,
+          "text": "function presentIdentity(user, { includeTechnical = false } = {}) {"
+        },
+        {
+          "line": 5,
+          "text": "  return { user_id: user.user_id, email: user.email, name: user.name, mfa_enabled: user.mfa?.enabled === true,"
+        },
+        {
+          "line": 6,
+          "text": "    email_verified: Boolean(user.email_verified_at), ...(user.profile?.phone != null ? { phone: user.profile.phone } : {}),"
+        }
+      ]
+    },
+    {
+      "path": "backend/routes/auth.routes.js",
+      "bytes": 2061,
+      "sha256": "7e119121a6e6c747cc177e83e9ec5b8ff441f8f54c09ad0d741320c29f1cf9de",
+      "inspection_only": true,
+      "markers": [
+        "router.get('/me'",
+        "router.patch('/me'",
+        "requireActiveSession"
+      ],
+      "fragments": [
+        {
+          "line": 10,
+          "text": "const {requireActiveSession}=require('./accountSecurity.routes');"
+        },
+        {
+          "line": 24,
+          "text": "for(const[action,method]of [['accept','acceptInvitation'],['inspect','inspectInvitation'],['reject','rejectInvitation']])router.post(`/invitations/${action}`,authenticate,requireActiveSession,limiter({namespace:'invitation_'+action,windowMs:15*60*1000,max:20}),authController[method]);"
+        },
+        {
+          "line": 25,
+          "text": "router.get('/me', authenticate, requireActiveSession, authController.me);"
+        },
+        {
+          "line": 26,
+          "text": "router.patch('/me',authenticate,requireActiveSession,authController.updateProfile);"
+        },
+        {
+          "line": 27,
+          "text": "router.get('/permissions',authenticate,requireActiveSession,authController.permissions);"
+        },
+        {
+          "line": 28,
+          "text": "router.get('/organizations', authenticate, requireActiveSession, authController.listOrganizations);"
+        },
+        {
+          "line": 29,
+          "text": "router.post('/switch-organization', authenticate, requireActiveSession, authController.switchOrganization);"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/pages/GeoInsights.jsx",
+      "bytes": 9678,
+      "sha256": "339e724afe4e82119444761ed84eac386c22bbedfff348f58f3edcaa18260409",
+      "inspection_only": true,
+      "markers": [
+        "apiRequest('/insights",
+        "const visible =",
+        "onNavigate",
+        "No existen oportunidades",
+        "loading ?"
+      ],
+      "fragments": [
+        {
+          "line": 7,
+          "text": "function GeoInsights({ operationalContext, onNavigate }) {"
+        },
+        {
+          "line": 13,
+          "text": "    Promise.all([apiRequest('/insights/summary'), apiRequest('/insights/opportunities')])"
+        },
+        {
+          "line": 25,
+          "text": "  const visible = rows.filter((row) => {"
+        },
+        {
+          "line": 40,
+          "text": "  const openMap = (row) => onNavigate?.('territorial-explorer', { ...operationalContext, location_id: row.location_id, city: row.city });"
+        },
+        {
+          "line": 47,
+          "text": "      onNavigate?.('mission-control', { analysis_run_id: data.analysis_run_id, project_name: data.project_name, city: row.city, location_id: row.location_id });"
+        },
+        {
+          "line": 66,
+          "text": "        {loading ? <p>Cargando oportunidades…</p> : visible.length === 0 ? <p>No existen oportunidades documentadas que coincidan con los filtros.</p> : <div className=\"card-grid\">{visible.map((row) => ("
+        }
+      ]
+    },
+    {
+      "path": "backend/routes/insights.routes.js",
+      "bytes": 857,
+      "sha256": "6107b505b405db2032e4ab150daec1b1c3904dacf04de8dd0211e0a835a3cf64",
+      "inspection_only": true,
+      "markers": [
+        "router.get",
+        "router.post"
+      ],
+      "fragments": [
+        {
+          "line": 9,
+          "text": "router.get('/summary', authenticate, requireOrganizationContext, authorizeRoles(ROLES.ADMIN, ROLES.ANALYST, ROLES.VIEWER), controller.getSummary);"
+        },
+        {
+          "line": 10,
+          "text": "router.get('/opportunities', authenticate, requireOrganizationContext, authorizeRoles(ROLES.ADMIN, ROLES.ANALYST, ROLES.VIEWER), controller.listOpportunities);"
+        },
+        {
+          "line": 11,
+          "text": "router.post('/opportunities/:locationId/projects', authenticate, requireOrganizationContext, authorizeRoles(ROLES.ADMIN, ROLES.ANALYST), controller.createProjectFromOpportunity);"
+        }
+      ]
+    },
+    {
+      "path": "backend/controllers/insights.controller.js",
+      "bytes": 1334,
+      "sha256": "5f05cd0f9e0397caf4f8919659bd01c941fb0f0cd2d625283e59494ada46e9ab",
+      "inspection_only": true,
+      "markers": [
+        "listOpportunities",
+        "getOpportunity",
+        "createOperationalProject"
+      ],
+      "fragments": [
+        {
+          "line": 10,
+          "text": "const listOpportunities = asyncHandler(async (req, res) => {"
+        },
+        {
+          "line": 11,
+          "text": "  res.json(await insightsService.listOpportunities(req.organization.organization_id));"
+        },
+        {
+          "line": 15,
+          "text": "  const opportunity = await insightsService.getOpportunity(req.params.locationId, req.organization.organization_id);"
+        },
+        {
+          "line": 16,
+          "text": "  const project = await analysisService.createOperationalProject({"
+        },
+        {
+          "line": 25,
+          "text": "module.exports = { getSummary, listOpportunities, createProjectFromOpportunity };"
+        }
+      ]
+    },
+    {
+      "path": "backend/services/insights.service.js",
+      "bytes": 2493,
+      "sha256": "9e8d7b26594aa9bd546219591f6caaa31589b4a85065816e28e4ae2b5bec540a",
+      "inspection_only": true,
+      "markers": [
+        "async function listOpportunities",
+        "async function getOpportunity"
+      ],
+      "fragments": [
+        {
+          "line": 5,
+          "text": "async function listOpportunities(org){const scope=d.org(org);const scores=await d.find('location_market_scores',scope,{location_id:1,score_id:1});const rows=[];for(const s of scores){const l=await d.one('locations',{...scope,location_id:s.location_id});if(!l)continue;const a=await d.one('market_areas',{...scope,market_area_id:s.market_area_id});const r=await d.one('risk_assessments',{...scope,location_id:s.location_id},{assessed_at:-1,risk_id:-1});rows.push({...s,location_name:l.name,location_type:l.type,city:l.city,region:l.region,latitude:l.latitude,longitude:l.longitude,factor_score:s.score,market_area:a?.name,latest_risk_score:r?.score??null});}return buildOpportunityRanking(rows);}"
+        },
+        {
+          "line": 6,
+          "text": "async function getOpportunity(id,org){const row=(await listOpportunities(org)).find(r=>r.location_id===Number(id));if(!row)throw new ApiError(404,'Oportunidad no encontrada en la organización activa.');return row;}"
+        }
+      ]
+    },
+    {
+      "path": "backend/routes/assets.routes.js",
+      "bytes": 3331,
+      "sha256": "609bf7114130bc2be44432026b0e35b05b7484f349094a27ec27e11b13284330",
+      "inspection_only": true,
+      "markers": [
+        "router.use(authenticate",
+        "router.use('/:id/community'"
+      ],
+      "fragments": [
+        {
+          "line": 9,
+          "text": "  router.use(authenticate, createRequireOrganizationContext(organizationService), authorizeRoles(ROLES.ADMIN, ROLES.ANALYST, ROLES.VIEWER));"
+        },
+        {
+          "line": 10,
+          "text": "  router.use('/:id/community', require('./communityKnowledge.routes').createCommunityKnowledgeRouter(community));"
+        }
+      ]
+    },
+    {
+      "path": "backend/routes/communityKnowledge.routes.js",
+      "bytes": 2646,
+      "sha256": "0e7a2793d91402cc8da06acca7d785457fb8ef1a98399bc7eb0151d2b1cd71ae",
+      "inspection_only": true,
+      "markers": [
+        "router.get",
+        "router.post"
+      ],
+      "fragments": [
+        {
+          "line": 8,
+          "text": " router.get('/documents',wrap(async(req,res)=>res.json(await service.list(...ctx(req),req.query))));"
+        },
+        {
+          "line": 9,
+          "text": " router.post('/documents',wrap(async(req,res)=>save(res,service.save(...ctx(req),req.body,req.get('Idempotency-Key')))));"
+        },
+        {
+          "line": 10,
+          "text": " router.get('/documents/:record',wrap(async(req,res)=>res.json(await service.get(...ctx(req),req.params.record))));"
+        },
+        {
+          "line": 11,
+          "text": " router.get('/documents/:record/history',wrap(async(req,res)=>res.json(await service.history(...ctx(req),req.params.record))));"
+        },
+        {
+          "line": 12,
+          "text": " router.post('/documents/:record/analyze',wrap(async(req,res)=>save(res,service.analyze(...ctx(req),req.params.record,req.body,req.get('Idempotency-Key')))));"
+        },
+        {
+          "line": 13,
+          "text": " router.post('/documents/:record/erase',wrap(async(req,res)=>res.json(await service.erase(...ctx(req),req.params.record,req.body))));"
+        },
+        {
+          "line": 14,
+          "text": " router.get('/analyses/:record',wrap(async(req,res)=>res.json(await service.readAnalysis(...ctx(req),req.params.record))));"
+        },
+        {
+          "line": 15,
+          "text": " router.get('/analyses/:record/history',wrap(async(req,res)=>res.json(await service.analysisHistory(...ctx(req),req.params.record))));"
+        },
+        {
+          "line": 16,
+          "text": " router.post('/analyses/:record/reproduce',wrap(async(req,res)=>res.json(await service.reproduce(...ctx(req),req.params.record))));"
+        },
+        {
+          "line": 17,
+          "text": " router.get('/shares',wrap(async(req,res)=>res.json(await service.shares(...ctx(req)))));"
+        },
+        {
+          "line": 18,
+          "text": " router.post('/shares',wrap(async(req,res)=>save(res,service.offer(...ctx(req),req.body,req.get('Idempotency-Key')))));"
+        },
+        {
+          "line": 19,
+          "text": " router.post('/shares/:record/respond',wrap(async(req,res)=>save(res,service.respond(...ctx(req),req.params.record,req.body,req.get('Idempotency-Key')))));"
+        },
+        {
+          "line": 20,
+          "text": " router.get('/shares/:record/document',wrap(async(req,res)=>res.json(await service.shared(...ctx(req),req.params.record))));"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/components/CommunityKnowledgePanel.jsx",
+      "bytes": 17986,
+      "sha256": "216f1c1bb43ada36b94ee227bbb5fcaf1c980a750c9dada1d749fb673bfbe39a",
+      "inspection_only": true,
+      "markers": [
+        "['admin','analyst']",
+        "Buscar palabras",
+        "Filtrar categoría",
+        "No hay intercambios"
+      ],
+      "fragments": [
+        {
+          "line": 10,
+          "text": "export default function CommunityKnowledgePanel(props){return ['admin','analyst'].includes(props.user?.role)?<Knowledge key={`${props.user.user_id}:${props.user.organization_id}:${props.user.role}:${props.locationId}`} {...props}/>:null;}"
+        },
+        {
+          "line": 30,
+          "text": " <form aria-label=\"Buscar en Community\" onSubmit={e=>{e.preventDefault();action(()=>load());}}><Input label=\"Buscar palabras en los documentos\" value={filter.q} maxLength={100} disabled={busy} onChange={e=>setFilter(f=>({...f,q:e.target.value}))}/><Input as=\"select\" label=\"Filtrar categoría sugerida\" value={filter.category} disabled={busy} onChange={e=>setFilter(f=>({...f,category:e.target.value}))}><option value=\"\">Todas las categorías</option>{Object.entries(labels).map(([v,l])=><option key={v} value={v}>{l}</option>)}</Input><Button type=\"submit\" disabled={busy}>Buscar documentos</Button></form>"
+        },
+        {
+          "line": 47,
+          "text": " <h4>Intercambios autorizados</h4><p>Las invitaciones pendientes se muestran a los administradores del destino. Al aceptarlas se vinculan a este objeto territorial.</p>{shares?.data.length===0&&<p>No hay intercambios disponibles en este objeto.</p>}{shares?.truncated&&<p>Se muestran hasta cien intercambios recientes.</p>}{shares?.data.map(s=><article key={s.record_id} aria-label={`Intercambio ${s.record_id}`}><p>{s.direction==='incoming'?'Recibido':'Enviado'} · {({pending:'Pendiente de aceptación',accepted:'Aceptado',rejected:'Rechazado',revoked:'Revocado',expired:'Caducado',source_unavailable:'Fuente cambiada o retirada'})[s.effective_status]||s.effective_status} · versión {s.revision}</p><p>{s.purpose}</p>{s.expires_at&&<p>Caducidad: {new Date(s.expires_at).toLocaleString()}</p>}{s.effective_status==='accepted'&&<Button disabled={busy} variant=\"secondary\" onClick={()=>action(async()=>{const r=await request(`/shares/${s.record_id}/document`);if(alive.current)setSharedDoc(r.data);})}>Leer documento compartido #{s.record_id}</Button>}{user.role==='admin'&&s.effective_status==='pending'&&s.direction==='incoming'&&['accept','reject'].map(decision=><Button key={decision} disabled={busy} onClick={()=>action(async()=>{await post(`/shares/${s.record_id}/respond`,{revision:s.revision,decision});await load();if(alive.current)setMessage(decision==='accept'?'Intercambio aceptado para este [excerpt truncated]"
+        }
+      ]
+    },
+    {
+      "path": "backend/index.js",
+      "bytes": 9524,
+      "sha256": "a93732c2a05069414adef010707849036cfef5df3680b6145a290454b23709f2",
+      "inspection_only": true,
+      "markers": [
+        "app.use('/feed'",
+        "app.use('/dorsey'",
+        "app.use('/users'",
+        "app.use('/insights'",
+        "app.use('/assets'"
+      ],
+      "fragments": [
+        {
+          "line": 77,
+          "text": "app.use('/feed', require('./routes/feed.routes'));"
+        },
+        {
+          "line": 78,
+          "text": "app.use('/dorsey', require('./routes/dorsey.routes').createDorseyRouter());"
+        },
+        {
+          "line": 81,
+          "text": "app.use('/assets', require('./routes/assets.routes'));"
+        },
+        {
+          "line": 86,
+          "text": "app.use('/insights', insightsRoutes);"
+        },
+        {
+          "line": 95,
+          "text": "app.use('/users', usersRoutes);"
+        }
+      ]
+    }
+  ]
+}

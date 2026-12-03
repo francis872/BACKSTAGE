@@ -1,0 +1,79 @@
+{
+  "reviewed_at": "2026-12-02T19:10:48.457Z",
+  "review_commit": "2551b4cc87ee1ffadece37b5f562c51090e1f2b1",
+  "mode": "offline_hash_and_record_review",
+  "provider_requests": 0,
+  "new_tests": 0,
+  "rollback_executed": false,
+  "references": [
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/rollback/local-rehearsal.json",
+      "sha256": "eba2397f9c123fbf0613fe04526b64ff6e04581f09a0795b8815a5bb61472f0d"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/rollback/local-inventory.json",
+      "sha256": "9c4dee2cb84115c9c0a06b4f8700aa2d68418c630bb43e971bb8cee9a4b0639b"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/rollback/legacy-plan-only.json",
+      "sha256": "e72cf5eef3ce689a395a76426c6e7c38aee9d62bc33d1b9d2935920befd5a7fb"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/hosted/provider-metadata.json",
+      "sha256": "50785ab37d2c12bcbd31f36e543467244e1ada1897b558d55b6808955a5492ab"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/hosted/stability-and-aliases.json",
+      "sha256": "d9c8f2fb72936ce3886bf3d3ad616962ffc6aca37537e4c5873d28a2746eee3c"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-final-certification/evidence/hosted/alias-deployments.json",
+      "sha256": "04e5ba836d96b8ab622e81411b9bf8940521da0f5170f000eb0ab13f69438978"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-human-acceptance/ROLLBACK_REPORT.md",
+      "sha256": "9bfb0c105f17f9d92e49a69384870f4c5323878ee62dfcc7a3acfc853ba28767"
+    }
+  ],
+  "local_checks_reused": [
+    {
+      "name": "unchanged_storage_cipher_schema_indexes_and_transport_sources",
+      "status": "VALIDADO"
+    },
+    {
+      "name": "candidate_writes_encrypted_suspended_state_in_declared_adapter",
+      "status": "VALIDADO"
+    },
+    {
+      "name": "previous_source_recovers_candidate_state_without_data_reset",
+      "status": "VALIDADO"
+    },
+    {
+      "name": "candidate_source_restored_and_recovers_previous_written_state",
+      "status": "VALIDADO"
+    },
+    {
+      "name": "historical_key_absence_rejects_and_retained_ring_recovers_without_rewrite",
+      "status": "VALIDADO"
+    },
+    {
+      "name": "preferences_cross_source_continuity",
+      "status": "VALIDADO"
+    },
+    {
+      "name": "historical_staging_pair_contract_accepts_recorded_shapes_only",
+      "status": "VALIDADO"
+    },
+    {
+      "name": "local_rehearsal_performed_no_network_or_canonical_business_creation",
+      "status": "VALIDADO"
+    }
+  ],
+  "limitations": [
+    "Local service-source replacement with an explicitly declared adapter; not an executed Vercel rollback.",
+    "The current dependency installation is reused; this is not a full reconstruction of the previous lockfile environment.",
+    "Previous code still contains confirmed defects and earlier dependency advisories; compatibility does not make it an approved rollback target.",
+    "Synthetic ephemeral key retention does not certify hosted key custody or recovery.",
+    "No Mongo transaction, physical TTL, independent Node restart, backup restoration or provider artifact recovery is certified by this rehearsal."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "reviewed_at": "2026-12-02T19:14:06.068Z",
+  "document_integrity_review_only": true,
+  "formal_acceptance": false,
+  "files": [
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/A03_EVIDENCE.md",
+      "bytes": 7900,
+      "sha256": "322550eb6b1697403acf43108494286da4931cb0e2a3a0e1965e9d5b3349762d"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/CONFORMITY_SHEET.md",
+      "bytes": 5958,
+      "sha256": "dd66c05ced2e1df6fc813717b4e9769263f56a03e88d745a2b28de2663da54f7"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/CONFORMITY_SHEET.json",
+      "bytes": 48140,
+      "sha256": "f06fb27c2f9b1296ff0ea20b938b03dc27841363a17f79a4857834478198b1af"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/a03/source-contracts.json",
+      "bytes": 34933,
+      "sha256": "874065bbfecde8c9302d1a509012c886d7a98c69dd69919a97d7dcf9b434d11a"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/a03/reused-evidence.json",
+      "bytes": 6612,
+      "sha256": "6453d91412def1dd1b9c3f8cb9088619bd2cd43395338db96fdeeb6566124540"
+    }
+  ],
+  "updated_after_owner_decisions_at": "2026-12-03T00:17:58.423Z",
+  "current_hashes_recomputed": true
+}

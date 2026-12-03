@@ -1,0 +1,20 @@
+{
+  "recorded_at": "2026-12-02T19:34:09.149Z",
+  "scope": "selected_related_regression_not_full_suite",
+  "command": [
+    "node",
+    "backend/scripts/run-regression.js",
+    "domain/dorseyB02Certification.test.js",
+    "domain/dorseyAuthorization.test.js",
+    "domain/dorseyHttp.test.js",
+    "domain/dorseyWorld.test.js"
+  ],
+  "tests": 27,
+  "passed": 27,
+  "failed": 0,
+  "skipped": 0,
+  "exit_code": 0,
+  "includes_new_B02_test": true,
+  "verification_commit": "4ee1e99ceb48bff0667ac78e5c3a882cf016ca1f",
+  "log_sha256": "998facf2349768c4fa166bd8f69e95422cc6f9692879bc19d5c6305c2e4d6fdd"
+}

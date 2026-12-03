@@ -1,0 +1,10 @@
+{
+  "status": "VERIFIER_EXPECTATION_CORRECTED",
+  "scope": "local declared isolated Mongo",
+  "observed": {
+    "invalid_project_identifier_HTTP": 404
+  },
+  "initial_expected": 400,
+  "cause": "Native project authorization intentionally hides an invalid or unavailable resource behind 404; no product defect was identified",
+  "product_changed": false
+}

@@ -1,0 +1,48 @@
+{
+  "checked_at": "2026-12-02T19:39:00.041Z",
+  "mode": "read_only_Atlas_control_plane",
+  "status": "VALIDADO",
+  "network_changes": 0,
+  "database_user_changes": 0,
+  "database_data_reads": 0,
+  "database_data_writes": 0,
+  "secrets_disclosed": false,
+  "project": {
+    "status": "VALIDADO",
+    "authorized_staging": true,
+    "project_sha256": "5262758d850a5f2a63823c9d3b3b69b79e93a98503051c59f6ae8e8413db4a5a"
+  },
+  "cluster": {
+    "status": "VALIDADO",
+    "cluster_sha256": "5d073374913a1691c3d7762225532d4e18afbee8d8817da48192ee8b37a97e14",
+    "host_sha256": "1209941be8d9cf422038bf885d5c6ec7845e3929b4b166cdf9f0f82f739bec00",
+    "expected_staging_cluster": true,
+    "state": "IDLE",
+    "paused": false,
+    "tier": null,
+    "provider_backups_enabled": false,
+    "restore_drill_verified": false
+  },
+  "application_principal": {
+    "status": "VALIDADO",
+    "expected_staging_identity_found": true,
+    "only_readWrite_on_expected_database": true,
+    "roles_count": 1,
+    "cluster_scopes": 1,
+    "password_custody_and_rotation_verified": false
+  },
+  "cleanup": {
+    "status": "VALIDADO",
+    "certification_temporary_users_remaining": 0
+  },
+  "network": {
+    "status": "VALIDADO",
+    "entries": 1,
+    "unrestricted_entry_present": false,
+    "prefix_lengths": [
+      32
+    ],
+    "certification_own_rule_remaining": false,
+    "service_account_role_and_secret_expiry_verified": false
+  }
+}

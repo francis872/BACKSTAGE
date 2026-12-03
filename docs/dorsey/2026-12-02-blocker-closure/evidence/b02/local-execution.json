@@ -1,0 +1,10 @@
+{
+  "started_at": "2026-12-02T19:11:41.375Z",
+  "finished_at": "2026-12-02T19:11:43.844Z",
+  "commit": "2551b4cc87ee1ffadece37b5f562c51090e1f2b1",
+  "mode": "native HTTP and services with declared isolated Mongo adapter",
+  "Atlas": false,
+  "exit_code": 0,
+  "product_changed": false,
+  "full_regression_repeated": false
+}

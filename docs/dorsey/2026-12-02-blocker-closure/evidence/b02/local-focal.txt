@@ -1,0 +1,9 @@
+✔ [B02 focused/native HTTP/declared isolated Mongo] canonical professional case supports ten mandatory operations, native relogin and contextual rejection (2203.7759ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2357.4575

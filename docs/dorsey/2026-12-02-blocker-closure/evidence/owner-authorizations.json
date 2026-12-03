@@ -1,0 +1,75 @@
+{
+  "recorded_at": "2026-12-02T19:28:55.862Z",
+  "source": "explicit owner answers in conversation",
+  "question_call": "call_b26d62bb08264cab8675746333cacbb2",
+  "authorized_config_read_only": {
+    "approved": true,
+    "names": [
+      "BACKEND_URL",
+      "MONGODB_DB",
+      "MONGODB_SPATIAL_DB",
+      "BACKSTAGE_RUNTIME_ENV",
+      "BACKSTAGE_STAGING_TARGET_SHA256",
+      "BACKSTAGE_PRODUCTION_TARGET_SHA256",
+      "JWT_ISSUER",
+      "HEBRA_ACTIVE_KEY_ID",
+      "BACKSTAGE_ATLAS_NETWORK_SECRET_EXPIRES_AT"
+    ],
+    "scope": [
+      "staging",
+      "production reference only"
+    ],
+    "values_not_saved_or_shown": true,
+    "excluded": [
+      "MONGODB_URI",
+      "passwords",
+      "JWT_SECRET",
+      "HEBRA_ENCRYPTION_KEYS",
+      "RPC_SECRET",
+      "protection bypass"
+    ]
+  },
+  "authorized_B02": {
+    "approved": true,
+    "project": "BACKSTAGE-STAGING",
+    "temporary_IPv4_prefix": 32,
+    "maximum_hours": 2,
+    "fresh_disposable_database": true,
+    "principal_readWrite_that_database_only": true,
+    "cleanup_required": true
+  },
+  "hosted_rollback_authorized": true,
+  "formal_human_acceptance_received": false,
+  "deployment_authorized": false,
+  "updated_at": "2026-12-03T00:17:20.213Z",
+  "A03_decision": {
+    "question_call": "call_12411fa036114a7ba74366b82d2b3ce6",
+    "owner_response": "Mantener A-03 bloqueado, sin desarrollarlo",
+    "state": "BLOQUEADO",
+    "development_authorized": false,
+    "full_AB_scope_still_required": true
+  },
+  "hosted_rollback_authorization": {
+    "approved": true,
+    "conditional": true,
+    "owner_response": "continua",
+    "question_call": "call_bfd2cdd6ef2148ebb18edb6a481a56cb",
+    "scope": "staging-only existing pairs 1f84b78 to baseline ce18b6d",
+    "maximum_alias_assignments": 6,
+    "maximum_window_minutes": 20,
+    "deployment": false,
+    "production": false,
+    "secret_changes": false,
+    "network_changes": false,
+    "business_writes": false,
+    "preflight_evidence": "evidence/ops/preflight-authorized.json",
+    "mutation_gate_passed": false,
+    "rollback_executed": false
+  },
+  "formal_human_reply": {
+    "question_call": "call_bfd2cdd6ef2148ebb18edb6a481a56cb",
+    "owner_response": "hazlo",
+    "formal_conformity_received": false,
+    "reason": "No criterion decisions, version, session metadata or desktop/physical-mobile evidence supplied."
+  }
+}

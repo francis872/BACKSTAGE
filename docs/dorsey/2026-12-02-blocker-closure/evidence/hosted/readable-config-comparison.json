@@ -1,0 +1,188 @@
+{
+  "checked_at": "2026-12-02T19:19:51.058Z",
+  "mode": "read_only_whitelisted_Config_in_memory_comparison",
+  "mutations": 0,
+  "Secret_values_requested": false,
+  "raw_values_retained": false,
+  "projects": {
+    "preview_api": {
+      "keys": {
+        "MONGODB_DB": {
+          "present": true,
+          "readable_config": true,
+          "read_succeeded": true
+        },
+        "MONGODB_SPATIAL_DB": {
+          "present": true,
+          "readable_config": true,
+          "read_succeeded": true
+        },
+        "BACKSTAGE_RUNTIME_ENV": {
+          "present": true,
+          "readable_config": true,
+          "read_succeeded": true
+        },
+        "BACKSTAGE_STAGING_TARGET_SHA256": {
+          "present": true,
+          "readable_config": true,
+          "read_succeeded": true
+        },
+        "BACKSTAGE_PRODUCTION_TARGET_SHA256": {
+          "present": false
+        },
+        "JWT_ISSUER": {
+          "present": true,
+          "readable_config": true,
+          "read_succeeded": true
+        },
+        "HEBRA_ACTIVE_KEY_ID": {
+          "present": true,
+          "readable_config": true,
+          "read_succeeded": true
+        },
+        "BACKSTAGE_ATLAS_NETWORK_SECRET_EXPIRES_AT": {
+          "present": true,
+          "readable_config": true,
+          "read_succeeded": true
+        },
+        "BACKEND_URL": {
+          "present": false
+        }
+      }
+    },
+    "preview_web": {
+      "keys": {
+        "MONGODB_DB": {
+          "present": false
+        },
+        "MONGODB_SPATIAL_DB": {
+          "present": false
+        },
+        "BACKSTAGE_RUNTIME_ENV": {
+          "present": false
+        },
+        "BACKSTAGE_STAGING_TARGET_SHA256": {
+          "present": false
+        },
+        "BACKSTAGE_PRODUCTION_TARGET_SHA256": {
+          "present": false
+        },
+        "JWT_ISSUER": {
+          "present": false
+        },
+        "HEBRA_ACTIVE_KEY_ID": {
+          "present": false
+        },
+        "BACKSTAGE_ATLAS_NETWORK_SECRET_EXPIRES_AT": {
+          "present": false
+        },
+        "BACKEND_URL": {
+          "present": true,
+          "readable_config": true,
+          "read_succeeded": true
+        }
+      },
+      "backend_reference": {
+        "readable": true,
+        "safe_HTTPS": true,
+        "matches_expected_project_inventory": true,
+        "matches_opposite_environment_inventory": false,
+        "captured_deployment_environment_verified": false
+      }
+    },
+    "production_api": {
+      "keys": {
+        "MONGODB_DB": {
+          "present": false
+        },
+        "MONGODB_SPATIAL_DB": {
+          "present": true,
+          "readable_config": true,
+          "read_succeeded": true
+        },
+        "BACKSTAGE_RUNTIME_ENV": {
+          "present": false
+        },
+        "BACKSTAGE_STAGING_TARGET_SHA256": {
+          "present": false
+        },
+        "BACKSTAGE_PRODUCTION_TARGET_SHA256": {
+          "present": false
+        },
+        "JWT_ISSUER": {
+          "present": true,
+          "readable_config": false,
+          "Secret_read_skipped": true
+        },
+        "HEBRA_ACTIVE_KEY_ID": {
+          "present": true,
+          "readable_config": true,
+          "read_succeeded": true
+        },
+        "BACKSTAGE_ATLAS_NETWORK_SECRET_EXPIRES_AT": {
+          "present": false
+        },
+        "BACKEND_URL": {
+          "present": false
+        }
+      }
+    },
+    "production_web": {
+      "keys": {
+        "MONGODB_DB": {
+          "present": false
+        },
+        "MONGODB_SPATIAL_DB": {
+          "present": false
+        },
+        "BACKSTAGE_RUNTIME_ENV": {
+          "present": false
+        },
+        "BACKSTAGE_STAGING_TARGET_SHA256": {
+          "present": false
+        },
+        "BACKSTAGE_PRODUCTION_TARGET_SHA256": {
+          "present": false
+        },
+        "JWT_ISSUER": {
+          "present": false
+        },
+        "HEBRA_ACTIVE_KEY_ID": {
+          "present": false
+        },
+        "BACKSTAGE_ATLAS_NETWORK_SECRET_EXPIRES_AT": {
+          "present": false
+        },
+        "BACKEND_URL": {
+          "present": true,
+          "readable_config": true,
+          "read_succeeded": true
+        }
+      },
+      "backend_reference": {
+        "readable": true,
+        "safe_HTTPS": true,
+        "matches_expected_project_inventory": true,
+        "matches_opposite_environment_inventory": false,
+        "captured_deployment_environment_verified": false
+      }
+    }
+  },
+  "comparisons": {
+    "staging_database_matches_authorized_name": true,
+    "staging_db_and_spatial_db_consistent": true,
+    "staging_logical_environment_matches": true,
+    "staging_declared_target_matches_control_plane": true,
+    "database_names_differ": true,
+    "production_target_reference_present": false,
+    "actual_MongoDB_URI_separation_verified": false,
+    "JWT_and_Hebra_secret_values_compared": false
+  },
+  "network_identity_expiry": {
+    "configured_date_available": true,
+    "expires_at": "2027-01-25T21:03:27.000Z",
+    "expired": false,
+    "actual_identity_roles_and_secret_binding_verified": false
+  },
+  "status": "PARTIAL_EVIDENCE_NOT_FULL_CUSTODY_CERTIFICATION"
+}

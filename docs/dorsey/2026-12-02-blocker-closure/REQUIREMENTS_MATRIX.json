@@ -1,0 +1,88 @@
+{
+  "schema": "dorsey-blocker-closure-matrix-1",
+  "recorded_at": "2026-12-03T00:17:20.213Z",
+  "client_date": "2026-12-02",
+  "timezone": "America/Bogota",
+  "runtime_commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+  "verifier_commit": "4ee1e99ceb48bff0667ac78e5c3a882cf016ca1f",
+  "criteria": [
+    {
+      "id": "A-03",
+      "requirement": "Descubrimiento profesional",
+      "status": "BLOQUEADO",
+      "reason": "El recorrido no existe; el propietario decidió mantenerlo bloqueado sin desarrollo. Alcance A/B completo obligatorio.",
+      "evidence": [
+        "A03_EVIDENCE.md",
+        "evidence/a03/source-contracts.json",
+        "evidence/owner-authorizations.json"
+      ],
+      "next_actor": "propietario: solo una instrucción posterior que cambie expresamente la decisión permitiría retomarlo"
+    },
+    {
+      "id": "B-02",
+      "requirement": "Expediente profesional equivalente",
+      "status": "VALIDADO",
+      "reason": "Diez operaciones reales aprobadas en Atlas; 27 regresiones relacionadas aprobadas. Limpieza propia confirmada.",
+      "evidence": [
+        "B02_EVIDENCE.md",
+        "evidence/b02/atlas-final-result.json",
+        "evidence/b02/related-regression.json"
+      ],
+      "next_actor": null
+    },
+    {
+      "id": "INF-01",
+      "requirement": "Configuración Preview",
+      "status": "FALLIDO",
+      "reason": "Falta referencia productiva verificada y atestación de configuración efectiva del candidato.",
+      "evidence": [
+        "INFRASTRUCTURE_REPORT.md",
+        "evidence/hosted/readable-config-comparison.json"
+      ],
+      "next_actor": "operador autorizado: referencia no secreta verificada host/base y configuración efectiva; sin modificar Secrets"
+    },
+    {
+      "id": "INF-02",
+      "requirement": "Separación y custodia",
+      "status": "BLOQUEADO",
+      "reason": "La lectura Config no prueba separación efectiva de Secrets, custodia ni recuperación.",
+      "evidence": [
+        "INFRASTRUCTURE_REPORT.md",
+        "evidence/hosted/provider-metadata.json",
+        "evidence/hosted/atlas-after-b02.json"
+      ],
+      "next_actor": "custodio: atestación de separación por entorno, retención de claves históricas, rotación y recuperación"
+    },
+    {
+      "id": "HUM-01",
+      "requirement": "Aceptación humana formal",
+      "status": "PENDIENTE",
+      "reason": "Faltan decisiones por criterio, versión/URL y evidencias de escritorio y móvil físico; no se firma por el propietario.",
+      "evidence": [
+        "CONFORMITY_SHEET.md",
+        "CONFORMITY_SHEET.json"
+      ],
+      "next_actor": "propietario: registrar únicamente recorridos realmente observados y su conformidad"
+    },
+    {
+      "id": "OPS-01",
+      "requirement": "Reversión alojada",
+      "status": "BLOQUEADO",
+      "reason": "Autorización condicionada recibida; preflight once condiciones, ocho verificadas y tres bloqueadas. Cero cambios de alias.",
+      "evidence": [
+        "OPS01_ROLLBACK_PLAN.md",
+        "evidence/ops/authorization-plan.json",
+        "evidence/ops/preflight-authorized.json"
+      ],
+      "next_actor": "operador/custodio: canario y cuentas preexistentes autorizados, compatibilidad y aislamiento/custodia antes del ensayo"
+    }
+  ],
+  "full_A_B_scope_required": true,
+  "decision": {
+    "dorsey": "BLOQUEADO",
+    "preview": "NO LISTO",
+    "production": "NO APTA"
+  },
+  "deployment_authorized": false,
+  "production_changes": false
+}

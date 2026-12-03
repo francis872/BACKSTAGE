@@ -1,0 +1,261 @@
+{
+  "schema": "dorsey-directed-closure-files-1",
+  "created_at": "2026-12-03T00:18:41.132Z",
+  "client_date": "2026-12-02",
+  "timezone": "America/Bogota",
+  "initial_head": "2551b4cc87ee1ffadece37b5f562c51090e1f2b1",
+  "runtime_commit": "9c0d1a60ab613678baab5641898100a64cb85142",
+  "local_source_commits": [
+    {
+      "sha": "4ee1e99ceb48bff0667ac78e5c3a882cf016ca1f",
+      "scope": "verification helper and focal integration test only; no product runtime changes"
+    }
+  ],
+  "documentation_commit": "Resolve the local commit containing this manifest with git log -- docs/dorsey/2026-12-02-blocker-closure/FILES_AND_HASHES.json; own bytes excluded to avoid self-reference.",
+  "scope": {
+    "product_files_changed": 0,
+    "verification_source_files": 2,
+    "closure_delivery_files": 35,
+    "shared_readiness_prefix_changed": true,
+    "older_reports_preserved": true,
+    "older_readiness_hashes_historical": "The shared readiness index now has a new prefix. Older delivery manifests retain their original hashes as historical snapshots."
+  },
+  "files": [
+    {
+      "path": "backend/domain/dorseyB02Certification.test.js",
+      "bytes": 710,
+      "sha256": "5b80de58a28c3e514f329e4b1b0591fa7350445946a7f7cf40152ded78022b1a",
+      "category": "verification source"
+    },
+    {
+      "path": "backend/domain/helpers/dorseyB02Certification.js",
+      "bytes": 11695,
+      "sha256": "1702904882260ee26317306e3591e1eed380d8f43a98f1e555dcbf8d95b05af3",
+      "category": "verification source"
+    },
+    {
+      "path": "docs/backstage-2.0/READINESS_REPORT.md",
+      "bytes": 52355,
+      "sha256": "a15ff04a8ad5f16e7240deeb5365f068338d95c87f1a660f0e94e02a6f809009",
+      "category": "shared readiness index"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/A03_EVIDENCE.md",
+      "bytes": 7900,
+      "sha256": "322550eb6b1697403acf43108494286da4931cb0e2a3a0e1965e9d5b3349762d",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/B02_EVIDENCE.md",
+      "bytes": 8645,
+      "sha256": "ecc50fc9228ee54b86598db6c04cc9a1733efb50d4d12738a38a010926d4cb76",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/CONFORMITY_SHEET.json",
+      "bytes": 48140,
+      "sha256": "f06fb27c2f9b1296ff0ea20b938b03dc27841363a17f79a4857834478198b1af",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/CONFORMITY_SHEET.md",
+      "bytes": 5958,
+      "sha256": "dd66c05ced2e1df6fc813717b4e9769263f56a03e88d745a2b28de2663da54f7",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/INCIDENTS.md",
+      "bytes": 2762,
+      "sha256": "bfc19473f489b530056a9876d434e13cfcca9cbe459f2c4b4900ad1cd4e8cd21",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/INFRASTRUCTURE_REPORT.md",
+      "bytes": 5443,
+      "sha256": "d88d25497aae20c7abdf40623decb1bf8e5e5a4fd6344fd8c70e73956317b906",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/OPS01_ROLLBACK_PLAN.md",
+      "bytes": 12710,
+      "sha256": "724b73b4cce4c2b61685419cd3e0c8b29cea410f9521877dadbb482b76ba4f5a",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/REPORT.md",
+      "bytes": 7416,
+      "sha256": "c0bce898b5137a482381caf237f0386760c68233686face3ea48272de283271a",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/REQUIREMENTS_MATRIX.json",
+      "bytes": 3457,
+      "sha256": "78651dfe491bc4948550861f374d7705ef526bfaf9d477ca5ef47314dca876d6",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/REQUIREMENTS_MATRIX.md",
+      "bytes": 2526,
+      "sha256": "e059bafd0ba52c3ffcdf3ab41535a4797b96db83bc69814b3f2fdef6f5b9619c",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/a03/manifest.json",
+      "bytes": 1234,
+      "sha256": "49c2494d51fd43e6c9bcce23961831d53726dbdc5a3d6726762697a50242876a",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/a03/reused-evidence.json",
+      "bytes": 6612,
+      "sha256": "6453d91412def1dd1b9c3f8cb9088619bd2cd43395338db96fdeeb6566124540",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/a03/source-contracts.json",
+      "bytes": 34933,
+      "sha256": "874065bbfecde8c9302d1a509012c886d7a98c69dd69919a97d7dcf9b434d11a",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/b02/atlas-control-attestation.json",
+      "bytes": 565,
+      "sha256": "cf1289a3cf24afff14f850916a46cda3fcd392319941fe3ecd5dbbba5ebf20b5",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/b02/atlas-execution.json",
+      "bytes": 4558,
+      "sha256": "f6017f7c808ba611ab0cdfd7890fb078a85afb0773115174750e06f6be728163",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/b02/atlas-final-result.json",
+      "bytes": 1951,
+      "sha256": "cd5816362dbf268b27d6c877f7383fb335e82803935c4eb3029852bfcd3ce3bb",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/b02/coordinator-source.txt",
+      "bytes": 11037,
+      "sha256": "c0df7b8559c90a2e5fe2ea74f7fc9fcb8921b527163fb033392dff7a87b75928",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/b02/initial-verifier-expectation.json",
+      "bytes": 355,
+      "sha256": "1deafaf391aeac88095c84bbac48d91dfcd4bf3365f7dab6ef9b606f339f563c",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/b02/local-execution.json",
+      "bytes": 324,
+      "sha256": "efa33e32c27787befd8917e535ab67f6283b664f5a50d26afba09780b4d68260",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/b02/local-focal.txt",
+      "bytes": 285,
+      "sha256": "8d187eeb541468216568da95c0814865b863b43ce9884ba5201dba3d2761043c",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/b02/network-admission.json",
+      "bytes": 464,
+      "sha256": "d6abc15f530217c4ce2347d05253d77be77e71aeb4de6813e83f811495360e78",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/b02/network-cleanup.json",
+      "bytes": 132,
+      "sha256": "1082a561c49ac7595d4e5fd45f18eba759a23f5a37b2e9b2a5d1da2fda4582ae",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/b02/related-regression.json",
+      "bytes": 597,
+      "sha256": "f315330fb9e73eb1fd02209bf7bcee7ce05dc9fe8d811c5d3adab505e0f26556",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/b02/related-regression.txt",
+      "bytes": 4167,
+      "sha256": "998facf2349768c4fa166bd8f69e95422cc6f9692879bc19d5c6305c2e4d6fdd",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/closure-verification.json",
+      "bytes": 1669,
+      "sha256": "daadb7cddb26d764d80fe403956429fed74b1a8e8ba48cd19f542adc6e4bd255",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/hosted/anonymous-protection.json",
+      "bytes": 1922,
+      "sha256": "39698bd003bccf3f4523d28669ceaf0623626521365cd676ff3cba5d9c8940ce",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/hosted/atlas-after-b02.json",
+      "bytes": 1419,
+      "sha256": "8f67062a5392b712f8ad829f8c8cc0773405d395a2938983dea9f8906a6712d7",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/hosted/atlas-control-plane.json",
+      "bytes": 1419,
+      "sha256": "075bb1d2617170b601158ccfc3232a8274cca6e04f0ffd454afc538cfbb99f6f",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/hosted/provider-metadata-attempt-01.json",
+      "bytes": 26020,
+      "sha256": "b7e37aba36881467924f0a7b07458a593f8976ce33a5448af016b1062bffe780",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/hosted/provider-metadata.json",
+      "bytes": 26066,
+      "sha256": "ae1da820ac72ae05ca2b62a0c1afa6b0d2f6f3bc259fe4dfc58c4260348197be",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/hosted/readable-config-comparison.json",
+      "bytes": 5111,
+      "sha256": "6864f4be228b03eaa9167cd0752a8f838aecba119cc0aeb460b3f0b27386cf52",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/ops/authorization-plan.json",
+      "bytes": 8508,
+      "sha256": "7ab223f64617b077d44c65e950fffc3789d064082af513ec32dcb62c97e836cf",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/ops/evidence-reuse.json",
+      "bytes": 3220,
+      "sha256": "46deaff91ab5ec4c2668fd3bdad8c73904aac8582f2601df957ba58cbdf6f61b",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/ops/preflight-authorized.json",
+      "bytes": 3798,
+      "sha256": "be4322e2e1575d6d72877e724340874d906001c848b4b90d8b9e7bdee680f2da",
+      "category": "closure documentation and evidence"
+    },
+    {
+      "path": "docs/dorsey/2026-12-02-blocker-closure/evidence/owner-authorizations.json",
+      "bytes": 2362,
+      "sha256": "b5ea86498af4cc2feffc6ec2555876959010199165d7ec8033d099958079d11e",
+      "category": "closure documentation and evidence"
+    }
+  ],
+  "excludes": [
+    "docs/dorsey/2026-12-02-blocker-closure/FILES_AND_HASHES.json",
+    "private execution workspace, provider credentials, raw responses, active secrets"
+  ],
+  "push": false,
+  "merge": false,
+  "deployment": false,
+  "production_changes": false
+}
