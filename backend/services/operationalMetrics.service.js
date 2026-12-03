@@ -43,17 +43,31 @@ async function mongoHealth() {
   }
 }
 
-async function health() {
-  const database = await mongoHealth();
+async function postgresHealth() {
+  const started = Date.now();
+  try {
+    await require('../infrastructure/postgres18').getPostgres18().verifySchema();
+    return { status: 'healthy', latency_ms: Date.now() - started, postgres_major_version: 18 };
+  } catch {
+    return { status: 'down', latency_ms: Date.now() - started, error: 'PostgreSQL no disponible' };
+  }
+}
+
+async function health({ mongoProbe = mongoHealth, postgresProbe = postgresHealth, env = process.env } = {}) {
+  const required = require('../infrastructure/postgres18').postgresRequired(env);
+  const [database, postgres] = await Promise.all([
+    mongoProbe(), required ? postgresProbe() : Promise.resolve({ status: 'not_configured' })
+  ]);
   const recoveryTotal = runtime.recovery_successes + runtime.recovery_failures;
   const recoveryRate = recoveryTotal
     ? Number(((runtime.recovery_successes / recoveryTotal) * 100).toFixed(1))
     : null;
 
   return {
-    status: database.status === 'healthy' && runtime.supervisor_errors === 0 ? 'healthy' : 'degraded',
+    status: database.status === 'healthy' && (!required || postgres.status === 'healthy') && runtime.supervisor_errors === 0 ? 'healthy' : 'degraded',
     components: {
       mongodb: database,
+      postgresql: postgres,
       supervisor: {
         status: runtime.supervisor_last_completed_at ? 'healthy' : 'starting',
         cycles: runtime.supervisor_cycles,

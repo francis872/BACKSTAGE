@@ -1,3 +1,11 @@
+# PostgreSQL 18: cuotas operativas verificadas · 3 de diciembre de 2026
+
+La implementación usa PostgreSQL 18 para cuotas compartidas de login, MFA, recuperación y APIs existentes, además del demo. Migración explícita v1→v2 sin borrar escenarios ni migrar MongoDB. La salud comprueba permisos de cada consumidor y falla si falta la dependencia SQL, incluso con el demo deshabilitado.
+
+**115 pruebas seleccionadas y seis comprobaciones del servidor nativo aprobadas.** Validación SQL con PostgreSQL 18.6 embebido, sin Docker ni datos reales sensibles. **Neon alojado, TLS real, concurrencia multiconexión y despliegue: pendientes de acceso y aprovisionamiento.** Producción permanece intacta; los bloqueos anteriores no se dan por cerrados. [Informe y evidencias](../deployment/2026-12-03-postgres-operational/REPORT.md). Los apartados siguientes son históricos.
+
+---
+
 # Render y PostgreSQL 18 · 2 de diciembre de 2026
 
 La rama local `deployment/render-20261202` incorpora alojamiento nativo en Render y PostgreSQL 18 complementario para guardar escenarios cifrados del demo existente. La operación empresarial conserva MongoDB Atlas. Pasaron 33 pruebas focales, el build completo y cinco comprobaciones del servidor nativo; las pruebas SQL usan PostgreSQL 18.6 embebido, sin Docker.

@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-03T15:05:34.610Z",
+  "base_commit": "a74036f2c924a58667d353483242d4865a3f6985",
+  "source": "backend/infrastructure/postgres18.js",
+  "comparison": "Exact version1 DDL block with line-ending normalization only",
+  "unchanged": true,
+  "DDL_block_sha256": "9087d478d3f6d64367b71248ff00e5829ae75ec9c2f232dd9ac1ba98d480a87e",
+  "migration1_checksum": "7916fc0c11a7d212a7c73e73f3f589840dd268481e08b685e356f7c4fd4baf3c"
+}

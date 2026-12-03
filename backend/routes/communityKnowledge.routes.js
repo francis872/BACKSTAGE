@@ -2,7 +2,7 @@ const express=require('express'),wrap=require('../utils/asyncHandler');
 function createCommunityKnowledgeRouter(service=require('../services/communityKnowledge.service').createCommunityKnowledgeService()){
  const router=express.Router({mergeParams:true}),context=req=>({organizationId:req.organization.organization_id,userId:req.user.user_id,session:{session_version:req.user.session_version??0,session_id:req.user.session_id||null}});
  router.use((req,res,next)=>{res.set('Cache-Control','no-store');next();});
- const limiter=process.env.VERCEL?require('../middleware/atlasRateLimiter').createAtlasRateLimiter:require('../middleware/platformSecurity').createRateLimiter;
+ const limiter=require('../middleware/rateLimiter').selectRateLimiter();
  router.use(limiter({namespace:'community_knowledge',windowMs:15*60000,max:150,subject:req=>String(req.organization.organization_id)}));
  const save=async(res,work)=>{const r=await work;res.status(r.created?201:200).json(r);},ctx=req=>[context(req),req.params.id];
  router.get('/documents',wrap(async(req,res)=>res.json(await service.list(...ctx(req),req.query))));

@@ -1,0 +1,43 @@
+{
+  "started_at": "2026-12-03T15:02:42.689Z",
+  "finished_at": "2026-12-03T15:02:44.391Z",
+  "status": "PASS",
+  "scope": "actual native entrypoint, compiled unchanged frontend and operational PostgreSQL selected with demo disabled; deliberately unavailable loopback databases",
+  "keys": "synthetic, memory only, never persisted",
+  "no_Atlas_connection": true,
+  "no_Neon_connection": true,
+  "no_business_data": true,
+  "no_hosted_deployment": true,
+  "checks": [
+    {
+      "name": "compiled_dashboard_HTML",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "native_identity_without_token_denied",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "name": "unknown_API_JSON_404",
+      "status": 404,
+      "passed": true
+    },
+    {
+      "name": "operational_PostgreSQL_prevents_green_readiness_without_demo",
+      "status": 503,
+      "passed": true
+    },
+    {
+      "name": "native_login_fails_closed_on_SQL_budget_outage",
+      "status": 503,
+      "passed": true
+    },
+    {
+      "name": "demo_stays_disabled_while_operational_SQL_is_selected",
+      "status": 404,
+      "passed": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Native Node hosting for the existing BACKSTAGE app and API on one origin.
-# Atlas retains existing operations; Neon/PostgreSQL 18 stores encrypted demo
-# scenarios. Both databases must be independently provisioned and authorized.
+# Atlas retains existing operations; Neon/PostgreSQL 18 stores shared API access
+# budgets and encrypted demo scenarios. Both databases must be authorized.
 services:
   - type: web
     name: backstage-staging-20261202
@@ -23,6 +23,8 @@ services:
       - key: BACKSTAGE_DEMO_ENABLED
         value: "true"
       - key: BACKSTAGE_DEMO_STORE
+        value: postgres
+      - key: BACKSTAGE_RATE_LIMIT_STORE
         value: postgres
       - key: BACKSTAGE_RUNTIME_ENV
         value: staging

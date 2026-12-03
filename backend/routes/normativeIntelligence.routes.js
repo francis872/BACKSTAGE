@@ -1,7 +1,7 @@
 const express=require('express'),wrap=require('../utils/asyncHandler');
 function createNormativeIntelligenceRouter(service=require('../services/normativeIntelligence.service').createNormativeIntelligenceService()){
  const router=express.Router({mergeParams:true}),context=req=>({organizationId:req.organization.organization_id,userId:req.user.user_id,session:{session_version:req.user.session_version??0,session_id:req.user.session_id||null}});
- const limiter=process.env.VERCEL?require('../middleware/atlasRateLimiter').createAtlasRateLimiter:require('../middleware/platformSecurity').createRateLimiter;
+ const limiter=require('../middleware/rateLimiter').selectRateLimiter();
  router.use(limiter({namespace:'normative_intelligence',windowMs:15*60000,max:120,subject:req=>String(req.organization.organization_id)}));router.use((req,res,next)=>{res.set('Cache-Control','no-store');next();});
  const save=async(res,work)=>{const r=await work;res.status(r.created?201:200).json(r);};
  router.get('/dictionary',wrap(async(req,res)=>res.json(await service.dictionary(context(req),req.params.id))));

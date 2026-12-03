@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-03T15:05:34.741Z",
+  "mode": "read_only",
+  "head": "ce18b6d7b79867d940e1689d61755446acbf974c",
+  "branch": "recovery/backstage-2-audit-20261021",
+  "grouped_changes": 505,
+  "expanded_changes": 1425,
+  "agent_writes_to_original_checkout": 0
+}

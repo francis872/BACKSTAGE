@@ -1,0 +1,194 @@
+{
+  "schema": "postgres18-operational-delivery-files-1",
+  "recorded_at": "2026-12-03T15:06:23.952Z",
+  "client_date": "2026-12-03",
+  "timezone": "America/Bogota",
+  "base_commit": "a74036f2c924a58667d353483242d4865a3f6985",
+  "branch": "deployment/render-20261202",
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 1195,
+      "sha256": "393160745a8585d0f47dca9361ba936df3adade9c594a91d85c2f45b01aaecfe"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9073,
+      "sha256": "fb1b69665deae944662b67eba8a6ee13aa64dabf27e2707a414812e7253720ec"
+    },
+    {
+      "path": "backend/.env.example",
+      "bytes": 3862,
+      "sha256": "8fa675422a83d9c77fe3b748a7d27bee14221e9953cfe97f47d71246080a713b"
+    },
+    {
+      "path": "backend/domain/postgres18.test.js",
+      "bytes": 19215,
+      "sha256": "506c659ede8ab9dac897b8dc7968474033a3a2a97d2d75b81b11453acf0a1228"
+    },
+    {
+      "path": "backend/domain/postgres18Migration.test.js",
+      "bytes": 14500,
+      "sha256": "e2c291e7fcdcd80fc6f708b97e9c650b989ea24e0d0d525b7b145f41413c885d"
+    },
+    {
+      "path": "backend/domain/postgresOperationalHealth.test.js",
+      "bytes": 1416,
+      "sha256": "86b9d01c1543de76e258a02489c398690ac10e25df104449046bd95ad3be547b"
+    },
+    {
+      "path": "backend/domain/postgresRateLimiter.test.js",
+      "bytes": 10449,
+      "sha256": "91d6042be4532008943519e6abcc1964bbdff748eccada811c086be4558cd703"
+    },
+    {
+      "path": "backend/domain/postgresTestIsolation.test.js",
+      "bytes": 2245,
+      "sha256": "0199bb5ac41602a5820ddca61a6453394bdcd93d1bdbb7b68c9d31b98fb1a7cf"
+    },
+    {
+      "path": "backend/domain/renderHosting.test.js",
+      "bytes": 6841,
+      "sha256": "e2e06ec45f2db762a43923bb216421e8eb1e0d63828d2cddf5d14762acde546f"
+    },
+    {
+      "path": "backend/infrastructure/postgres18.js",
+      "bytes": 22627,
+      "sha256": "b59d95d73a332b018dce346e3dc618e093f8999ffd312ebdad527fd930052ecc"
+    },
+    {
+      "path": "backend/middleware/postgresRateLimiter.js",
+      "bytes": 2833,
+      "sha256": "7dfd67323e30a24498adb43ec3824af233b8bfa9928856b6a16f66f4eeea2984"
+    },
+    {
+      "path": "backend/middleware/rateLimiter.js",
+      "bytes": 948,
+      "sha256": "0fce5cbace1316bf5645b81b9ab4bc078baa601cf936608464827716faaf1bff"
+    },
+    {
+      "path": "backend/package.json",
+      "bytes": 1833,
+      "sha256": "d8b44edfcf5790ea6d9a6ccadf074fe7f73bd147037151fa92e0cb5b65e09923"
+    },
+    {
+      "path": "backend/routes/accountSecurity.routes.js",
+      "bytes": 3462,
+      "sha256": "9cb7a4ef0e036531d04c770a18be66ed60978e1b8621b38ade531e068e7d2731"
+    },
+    {
+      "path": "backend/routes/auth.routes.js",
+      "bytes": 1939,
+      "sha256": "12391c68119af79b0bc873b1482d7e744955de1a7d8119e6ff2d87663a06cad7"
+    },
+    {
+      "path": "backend/routes/communityKnowledge.routes.js",
+      "bytes": 2559,
+      "sha256": "e7ae41937ac61fa9e41533e01b4e0332772ee65cbe41604ee9b29afdb941fab9"
+    },
+    {
+      "path": "backend/routes/computational.routes.js",
+      "bytes": 2596,
+      "sha256": "2ea18bd5e69956a63d628ee17673f8c112738dc4899635a897cfe8ed4539f44c"
+    },
+    {
+      "path": "backend/routes/economicIntelligence.routes.js",
+      "bytes": 1997,
+      "sha256": "2d205a1f9db987b6a0fb2ccab3f48462ed369d271d3007d589484c2f5a6fb66e"
+    },
+    {
+      "path": "backend/routes/identityMfa.routes.js",
+      "bytes": 1349,
+      "sha256": "ee8be6881a50c2d883efc9062c9745ec5e8ab6bbea9f39ff1206b0c44af8065a"
+    },
+    {
+      "path": "backend/routes/normativeIntelligence.routes.js",
+      "bytes": 2523,
+      "sha256": "ca6ca67e1209d1ce248f65b3665838849f95b8ff6880ee2414d58d9d6b5317c0"
+    },
+    {
+      "path": "backend/routes/propertySpatialAnalysis.routes.js",
+      "bytes": 1621,
+      "sha256": "93a9cddc994699de2475b43e6692cd7721c0d56ac3122b00ea11d2059a79cafe"
+    },
+    {
+      "path": "backend/scripts/render-server.js",
+      "bytes": 3845,
+      "sha256": "498505635fbeda394db52fb1cbefea0b339e69e809159d0664fd04045385a16c"
+    },
+    {
+      "path": "backend/scripts/run-regression.js",
+      "bytes": 903,
+      "sha256": "fa02f3a36514f4e9034d89da2461030c953ac69da00aadaac4e6538a4a75c94f"
+    },
+    {
+      "path": "backend/scripts/verify-postgres18.js",
+      "bytes": 1018,
+      "sha256": "ca7230e501f9c8f3d5355864c6440727790d70407195fe2dbee20453e454507e"
+    },
+    {
+      "path": "backend/services/operationalMetrics.service.js",
+      "bytes": 5593,
+      "sha256": "ecc9a5f4bafedc9950dfa34ea1a653e836951f3e48cdaef84dc19dea8f987228"
+    },
+    {
+      "path": "docs/backstage-2.0/READINESS_REPORT.md",
+      "bytes": 54170,
+      "sha256": "29fbe5ac87399101d47ded3d0fc2d9c019052aa1407d47abda41a7f4e16374cc"
+    },
+    {
+      "path": "docs/deployment/2026-12-03-postgres-operational/REPORT.md",
+      "bytes": 7606,
+      "sha256": "010927f8710df642b71d4fb8495ba4cdeaa7af9ac4fe7703525408f6c24ee299"
+    },
+    {
+      "path": "docs/deployment/2026-12-03-postgres-operational/STATUS.json",
+      "bytes": 1539,
+      "sha256": "271ba270b353fddc813f3d2d60e2549c9dda9302afb0cc72b8388e22bc91cb00"
+    },
+    {
+      "path": "docs/deployment/2026-12-03-postgres-operational/evidence/native-smoke.json",
+      "bytes": 1148,
+      "sha256": "3f9ce4e9f03394ed2a0a024c6525d3271b9567bc54fea1c692d5d4f15542d2c8"
+    },
+    {
+      "path": "docs/deployment/2026-12-03-postgres-operational/evidence/original-checkout.json",
+      "bytes": 271,
+      "sha256": "bb981e1db971f44da195c7e55569a43fd20316577e2034b1b76552f0916fb4ca"
+    },
+    {
+      "path": "docs/deployment/2026-12-03-postgres-operational/evidence/plan.json",
+      "bytes": 971,
+      "sha256": "21987f7ba47cc7336f06a8d6cca1e91caa70f8d868d8484fb6ed5b907eb832ba"
+    },
+    {
+      "path": "docs/deployment/2026-12-03-postgres-operational/evidence/regression.json",
+      "bytes": 1540,
+      "sha256": "2d62ff353b20941e587618cb9032b6bd31e1ae93f0686ad5116cb5555dee154a"
+    },
+    {
+      "path": "docs/deployment/2026-12-03-postgres-operational/evidence/regression.txt",
+      "bytes": 17835,
+      "sha256": "d64cbb01fea32d84dfbae96434cf946d9c71b077558892ae5ac4cd708afb9b24"
+    },
+    {
+      "path": "docs/deployment/2026-12-03-postgres-operational/evidence/version1-preservation.json",
+      "bytes": 444,
+      "sha256": "2925440c7459f5307bad346edf5bfa5efacff02ce1696fed5ca6bf8f2248a989"
+    },
+    {
+      "path": "render.yaml",
+      "bytes": 1506,
+      "sha256": "4324eb6dd347b16341724a53e32488cf06ec1ca3d05558fe67360e96e85edb70"
+    }
+  ],
+  "source_syntax_checks": 21,
+  "JSON_parsed": 7,
+  "local_links_checked": 122,
+  "self_excluded": true,
+  "commit_reference": "Resolve the local commit containing this manifest with git log; self-reference excluded",
+  "previous_reports_preserved": true,
+  "shared_readiness_and_README_updated": true,
+  "remote_deployment": false,
+  "production_changes": false
+}

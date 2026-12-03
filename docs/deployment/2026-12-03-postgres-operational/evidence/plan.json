@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-12-03T15:05:34.739Z",
+  "connection_opened": false,
+  "DDL_applied": false,
+  "exit_code": 0,
+  "result": {
+    "mode": "plan",
+    "schema": "backstage_pg18",
+    "version": 2,
+    "checksum": "589a4ceddbf10e912e1582975e9336e2dada6e501390cf60f4c899cb2e55cc81",
+    "migrations": [
+      {
+        "version": 1,
+        "checksum": "7916fc0c11a7d212a7c73e73f3f589840dd268481e08b685e356f7c4fd4baf3c"
+      },
+      {
+        "version": 2,
+        "checksum": "589a4ceddbf10e912e1582975e9336e2dada6e501390cf60f4c899cb2e55cc81"
+      }
+    ],
+    "tables": [
+      "schema_migrations",
+      "demo_sessions",
+      "demo_rate_limits",
+      "auth_rate_limits"
+    ],
+    "automatic_schema_changes": false,
+    "migrates_MongoDB": false,
+    "destructive": false,
+    "automatic_postgres_TTL": false,
+    "expiry_contract": "Demo operations enforce expires_at; access counters atomically reset expired windows. Cleanup is explicit and bounded."
+  }
+}

@@ -6,7 +6,7 @@ const security = require('../services/accountSecurity.service');
 const requireActiveSession = asyncHandler(async (req,res,next) => { await require('../services/mongoIdentity.service').service.validateSession(req.user); next(); });
 function createAccountSecurityRouter(service = security.service, { limiterFactory } = {}) {
   const router = express.Router();
-  const limiter = limiterFactory || (process.env.VERCEL ? require('../middleware/atlasRateLimiter').createAtlasRateLimiter : require('../middleware/platformSecurity').createRateLimiter);
+  const limiter = limiterFactory || require('../middleware/rateLimiter').selectRateLimiter();
   const limit = (namespace, max, subject) => limiter({ namespace, max, windowMs: 15 * 60 * 1000, subject });
   const ip = req => String(req.ip || req.socket?.remoteAddress || 'unknown');
   const identity = req => String(req.user?.user_id || 'unknown');

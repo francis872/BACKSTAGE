@@ -3,19 +3,19 @@ const path = require('node:path');
 const http = require('node:http');
 
 function createRenderListener({ getApp = () => require('../index'), apiHandler = require('../api'), env = process.env,
-  verifyDemoPostgres = () => require('../infrastructure/postgres18').getPostgres18().verify({ requireSchema: true }) } = {}) {
+  verifyPostgres = () => require('../infrastructure/postgres18').getPostgres18().verify({ requireSchema: true }) } = {}) {
   let app;
   return (req, res) => {
     // Keep the established API prefix adapter and its runtime/authentication gates.
     // All other paths retain the app's existing static, SPA and JSON-404 behavior.
     const pathname = new URL(req.url, 'http://localhost').pathname;
-    if (pathname === '/api/health' && env.BACKSTAGE_DEMO_ENABLED === 'true' && env.BACKSTAGE_DEMO_STORE === 'postgres') {
-      return Promise.resolve().then(verifyDemoPostgres).then(() => apiHandler(req, res)).catch(() => {
+    if (pathname === '/api/health' && require('../infrastructure/postgres18').postgresRequired(env)) {
+      return Promise.resolve().then(verifyPostgres).then(() => apiHandler(req, res)).catch(() => {
         if (res.headersSent) return res.end();
         res.statusCode = 503;
         res.setHeader('Content-Type', 'application/json');
         res.setHeader('Cache-Control', 'no-store');
-        res.end(JSON.stringify({ status: 'unavailable', code: 'DEMO_POSTGRES_UNAVAILABLE' }));
+        res.end(JSON.stringify({ status: 'unavailable', code: 'POSTGRES_UNAVAILABLE' }));
       });
     }
     if (/^\/api(?:\/|$)/.test(pathname)) return apiHandler(req, res);
@@ -35,7 +35,7 @@ function start() {
   if (!require('../services/hebraCipher.service').createHebraCipher().configured()) {
     throw new Error('The hosted Hebra encryption key ring is not configured.');
   }
-  if (process.env.BACKSTAGE_DEMO_ENABLED === 'true' && process.env.BACKSTAGE_DEMO_STORE === 'postgres') {
+  if (require('../infrastructure/postgres18').postgresRequired(process.env)) {
     require('../infrastructure/postgres18').getPostgres18().configuration();
   }
   if (!fs.existsSync(path.resolve(__dirname, '../../frontend/dist/index.html'))) {

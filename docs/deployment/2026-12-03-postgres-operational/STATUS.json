@@ -1,0 +1,46 @@
+{
+  "schema": "postgres18-operational-increment-1",
+  "recorded_at": "2026-12-03T15:05:35.051Z",
+  "client_date": "2026-12-03",
+  "timezone": "America/Bogota",
+  "base_commit": "a74036f2c924a58667d353483242d4865a3f6985",
+  "branch": "deployment/render-20261202",
+  "implementation": "VERIFIED_LOCALLY",
+  "PostgreSQL_major": 18,
+  "schema_version": 2,
+  "operational_consumer": "shared native API access budgets",
+  "demo_consumer": "encrypted anonymous scenarios, preserved",
+  "business_data_store": "MongoDB Atlas, preserved",
+  "full_platform_SQL_migration": false,
+  "selected_tests": {
+    "passed": 115,
+    "failed": 0,
+    "skipped": 0,
+    "files": 23
+  },
+  "native_server_checks": 6,
+  "role_DML_checks": "each required permission checked separately by active consumer",
+  "independent_review": {
+    "agent": "/root/pg_operational_audit",
+    "mode": "read_only",
+    "reported_findings_resolved": [
+      "bounded retries for definite transaction aborts",
+      "readiness checks active consumer privileges"
+    ],
+    "new_code_blocker_identified": false,
+    "hosted_certification": false
+  },
+  "live_Neon_verified": false,
+  "live_Render_deployed": false,
+  "production_changes": false,
+  "Atlas_data_or_network_changes": false,
+  "paid_resources_created": false,
+  "GitHub_push": false,
+  "remote_limitations": [
+    "account access/provisioning",
+    "live TLS and role isolation",
+    "multi-connection Neon concurrency",
+    "hosted restart and rollback",
+    "verified Render proxy chain for IP-scoped quotas"
+  ]
+}

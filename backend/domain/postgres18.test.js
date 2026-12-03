@@ -3,15 +3,15 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const ApiError = require('../utils/ApiError');
-const { createPostgres18, postgresTarget, initializePostgres18, migrationPlan, SCHEMA, MIGRATION_CHECKSUM, COLUMN_CONTRACT, CONSTRAINT_CONTRACT, INDEX_CONTRACT } = require('../infrastructure/postgres18');
+const { createPostgres18, postgresTarget, initializePostgres18, migrationPlan, SCHEMA, MIGRATION_CHECKSUM, INITIAL_SCHEMA_STATEMENTS, COLUMN_CONTRACT, CONSTRAINT_CONTRACT, INDEX_CONTRACT, AUTH_RATE_LIMIT_MIGRATION_CHECKSUM, schemaContracts } = require('../infrastructure/postgres18');
 
 // Pool-contract tests use an explicit double, with no network or pg driver.
 // The final schema test additionally runs real embedded PostgreSQL 18 SQL.
 const fixtureUrl = 'postgresql://fixture_user:fixture_secret@database.invalid/demo_stage?sslmode=require';
 const fixtureEnvironment = extra => ({ BACKSTAGE_DEMO_STORE: 'postgres', BACKSTAGE_RUNTIME_ENV: 'staging', DATABASE_URL: fixtureUrl,
   BACKSTAGE_POSTGRES_STAGING_TARGET_SHA256: postgresTarget(fixtureUrl), ...extra });
-const fixtureConstraints = () => Object.entries(CONSTRAINT_CONTRACT).flatMap(([table_name, entries]) => Object.entries(entries).map(([constraint_name, definition]) => ({ table_name, constraint_name, definition, validated: true, enforced: true, deferrable: false })));
-const fixtureIndexes = () => Object.entries(INDEX_CONTRACT).flatMap(([table_name, entries]) => Object.entries(entries).map(([index_name, definition]) => ({ table_name, index_name, definition, valid: true, ready: true })));
+const fixtureConstraints = (version = 1) => Object.entries(schemaContracts(version).constraints).flatMap(([table_name, entries]) => Object.entries(entries).map(([constraint_name, definition]) => ({ table_name, constraint_name, definition, validated: true, enforced: true, deferrable: false })));
+const fixtureIndexes = (version = 1) => Object.entries(schemaContracts(version).indexes).flatMap(([table_name, entries]) => Object.entries(entries).map(([index_name, definition]) => ({ table_name, index_name, definition, valid: true, ready: true })));
 function poolFixture({ version = 180001, fail, respond } = {}) {
   const calls = [], releases = [], configurations = [], handlers = [];
   let pools = 0, closed = 0;
@@ -22,6 +22,8 @@ function poolFixture({ version = 180001, fail, respond } = {}) {
       const response = respond && await respond(text, values);
       if (response) return response;
       if (text.includes("current_setting('server_version_num')")) return { rows: [{ server_version_num: version }] };
+      if (text.includes('AS schema_usage')) return { rows: [{ schema_usage: true, catalog_select: true }] };
+      if (text.includes('AS can_select')) return { rows: [{ can_select: true, can_insert: true, can_update: true, can_delete: true }] };
       return { rows: [{ value: 'contract-result' }], rowCount: 1 };
     },
     release(value) { releases.push(value); },
@@ -55,6 +57,8 @@ test('[PostgreSQL18/config] selection and environment fingerprints are required 
   const actual = postgresTarget(fixtureUrl), other = postgresTarget(fixtureUrl.replace('/demo_stage', '/demo_other'));
   const production = fixtureEnvironment({ BACKSTAGE_RUNTIME_ENV: 'production', BACKSTAGE_POSTGRES_STAGING_TARGET_SHA256: other, BACKSTAGE_POSTGRES_PRODUCTION_TARGET_SHA256: actual });
   const fake = poolFixture(); assert.equal((await createPostgres18({ env: production, Pool: fake.Pool }).verify()).environment, 'production');
+  const operationalOnly = fixtureEnvironment({ BACKSTAGE_DEMO_STORE: 'mongodb', BACKSTAGE_RATE_LIMIT_STORE: 'postgres' });
+  assert.equal((await createPostgres18({ env: operationalOnly, Pool: poolFixture().Pool }).verify()).required_schema_version, 2);
   assert.equal(postgresTarget(fixtureUrl.replace('fixture_secret', 'changed_secret')), actual, 'Fingerprint must identify destination, not credentials');
   assert.notEqual(other, actual);
 });
@@ -140,38 +144,42 @@ test('[PostgreSQL18/retry] only serialization and deadlock aborts replay after r
 test('[PostgreSQL18/health] required schema verification is read-only and rejects missing or drifted structures', async () => {
   const columns = Object.entries(COLUMN_CONTRACT).flatMap(([table_name, entries]) => Object.entries(entries).map(([column_name, data_type]) => ({ table_name, column_name, data_type, is_nullable: 'NO' })));
   const good = poolFixture({ respond: async text => {
-    if (text.startsWith('SELECT checksum')) return { rows: [{ checksum: MIGRATION_CHECKSUM }] };
-    if (text.includes('information_schema.columns')) return { rows: columns };
+    if (text.startsWith('SELECT version, checksum')) return { rows: [{ version: 1, checksum: MIGRATION_CHECKSUM }] };
+    if (text.includes('FROM pg_catalog.pg_attribute')) return { rows: columns };
     if (text.includes('FROM pg_constraint')) return { rows: fixtureConstraints() };
     if (text.includes('FROM pg_index')) return { rows: fixtureIndexes() };
   } });
   const store = createPostgres18({ env: fixtureEnvironment(), Pool: good.Pool });
   assert.equal((await store.verify({ requireSchema: true })).schema_verified, true);
   assert(good.calls.every(call => call.text.startsWith('SELECT')));
-  const mismatch = poolFixture({ respond: async text => text.startsWith('SELECT checksum') ? { rows: [{ checksum: '0'.repeat(64) }] } : undefined });
+  const mismatch = poolFixture({ respond: async text => text.startsWith('SELECT version, checksum') ? { rows: [{ version: 1, checksum: '0'.repeat(64) }] } : undefined });
   await assert.rejects(createPostgres18({ env: fixtureEnvironment(), Pool: mismatch.Pool }).verifySchema(), { code: 'POSTGRES_SCHEMA_CONFLICT' });
   assert.equal(mismatch.releases.length, 1);
 });
 
-function initializationFixture({ present = false, checksum = MIGRATION_CHECKSUM, mutateColumns } = {}) {
+function initializationFixture({ present = false, version = 2, checksum = MIGRATION_CHECKSUM, mutateColumns } = {}) {
   const calls = [];
-  const columns = Object.entries(COLUMN_CONTRACT).flatMap(([table_name, entries]) => Object.entries(entries).map(([column_name, data_type]) => ({ table_name, column_name, data_type, is_nullable: 'NO' })));
-  if (mutateColumns) mutateColumns(columns);
+  let currentVersion = present ? version : 0;
   const infrastructure = { async withTransaction(work) {
     return work({ async query(text, values) {
       calls.push({ text, values });
       if (text.startsWith('SELECT EXISTS')) return { rows: [{ present }] };
-      if (text.startsWith('SELECT checksum')) return { rows: [{ checksum }] };
-      if (text.includes('information_schema.columns')) return { rows: columns };
-      if (text.includes('FROM pg_constraint')) return { rows: fixtureConstraints() };
-      if (text.includes('FROM pg_index')) return { rows: fixtureIndexes() };
+      if (text.startsWith('INSERT INTO ' + SCHEMA + '.schema_migrations')) currentVersion = values[0];
+      if (text.startsWith('SELECT version, checksum')) return { rows: [{ version: 1, checksum }, ...(currentVersion === 2 ? [{ version: 2, checksum: AUTH_RATE_LIMIT_MIGRATION_CHECKSUM }] : [])] };
+      if (text.includes('FROM pg_catalog.pg_attribute')) {
+        const columns = Object.entries(schemaContracts(currentVersion).columns).flatMap(([table_name, entries]) => Object.entries(entries).map(([column_name, data_type]) => ({ table_name, column_name, data_type, is_nullable: 'NO' })));
+        if (mutateColumns) mutateColumns(columns);
+        return { rows: columns };
+      }
+      if (text.includes('FROM pg_constraint')) return { rows: fixtureConstraints(currentVersion) };
+      if (text.includes('FROM pg_index')) return { rows: fixtureIndexes(currentVersion) };
       return { rows: [], rowCount: 0 };
     } });
   } };
   return { infrastructure, calls };
 }
 
-test('[PostgreSQL18/initializer] default is a disconnected plan and explicit apply creates only the dedicated demo namespace', async () => {
+test('[PostgreSQL18/initializer] default is a disconnected plan and explicit apply creates only the dedicated PostgreSQL namespace', async () => {
   const noCalls = { withTransaction() { throw Error('Plan must never open a connection'); } };
   assert.deepEqual(await initializePostgres18({ infrastructure: noCalls }), migrationPlan());
   const fixture = initializationFixture(), result = await initializePostgres18({ apply: true, infrastructure: fixture.infrastructure });
@@ -182,7 +190,8 @@ test('[PostgreSQL18/initializer] default is a disconnected plan and explicit app
   assert.match(statements, /envelope jsonb NOT NULL/); assert.match(statements, /commitment ~ '\^\[a-f0-9\]\{64\}\$'/);
   assert.match(statements, /revision >= 0/); assert.match(statements, /expires_at > created_at/);
   const creation = fixture.calls.filter(call => call.text.startsWith('CREATE TABLE'));
-  assert.equal(creation.length, 3); assert(creation.every(call => call.text.startsWith('CREATE TABLE ' + SCHEMA + '.')));
+  assert.equal(creation.length, 4); assert(creation.every(call => call.text.startsWith('CREATE TABLE ' + SCHEMA + '.')));
+  assert.equal(result.version, 2); assert.deepEqual(result.applied_versions, [1, 2]);
 });
 
 test('[PostgreSQL18/initializer] exact existing version is idempotent and incompatible namespaces are never silently adopted', async () => {

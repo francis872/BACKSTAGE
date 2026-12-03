@@ -1,0 +1,146 @@
+✔ reset sends one private link, keeps only its hash and preserves accounts, membership and administrator role (76.3007ms)
+✔ unknown accounts and cooldown return the same response; missing mail is explicit for every account (8.8001ms)
+✔ tokens expire, have one purpose, and a failed mail delivery cannot leave a usable link (13.4036ms)
+✔ revoking one session preserves another; closing all invalidates tracked and legacy tokens (30.1866ms)
+✔ password change requires current credentials and revokes old access without rotating signing keys (21.258ms)
+✔ audit failure rolls back a password mutation and unknown input cannot modify roles or target another account (14.8688ms)
+✔ session list is bounded and never returns bearer identifiers, hashes or another account sessions (137.0851ms)
+✔ HTTP credentials, protected resources and active WebSockets share session revocation (841.1906ms)
+✔ Community text rules preserve Spanish accents, Unicode offsets, exceptions and uncertain semantics (104.3925ms)
+✔ Community reuses canonical native documents, encrypts text, scopes objects and reproduces analysis (113.3765ms)
+✔ curation is versioned, optimistic, idempotent, structured and cannot silently overwrite human review (36.2843ms)
+✔ sharing requires both organization admins, remains metadata-only until acceptance, pins selected target (61.655ms)
+✔ source version changes and deletion withdraw shared access; analyses contain no copied body or excerpts (55.9287ms)
+✔ expired invitations, disabled organizations and archived source objects deny shared reads (65.8915ms)
+✔ Community HTTP routes enforce native sessions, roles, cache, types and private alert exclusions (2530.4779ms)
+✔ Community generic location documents and analysis history preserve document scope and bindings (21.9608ms)
+✔ analysis failure explicitly preserves the saved document and allows a separate retry (23.247ms)
+(node:19460) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/api/index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Core HTTP and web proxy enforce idempotency, asynchronous execution, current roles and organization isolation (1885.7122ms)
+✔ satellite HTTP uses existing authentication, organization scoping and quotas before provider queries (101.8342ms)
+✔ [demo/local] independent capabilities retain only their own scenario, reject stale revisions, rotate on reset and expire even without TTL cleanup (40.7883ms)
+✔ [demo/Mongo isolated] existing Hebra encrypts payloads, repositories touch only demo collection, restart recovers and reset does not affect operational data (27.0245ms)
+✔ [demo/Mongo isolated] unavailable Mongo never falls back to memory and memory is forbidden in hosted or production runtime (2.6121ms)
+✔ [demo/HTTP isolated] guest APIs require their own capability, reject identity/org scope, enforce JSON/origin/size and isolate visitors (777.1769ms)
+✔ [demo/HTTP isolated] data, analysis and geometry endpoints share scoped capabilities, limits and opaque unknown failures (206.0963ms)
+✔ [demo/HTTP isolated] session creation has a bounded quota and the feature remains disabled by default (165.8342ms)
+{"event":"http.completed","request_id":"5a935fa2-d6e9-403d-907a-7bce7f97d139","method":"GET","route":"/auth/me","status":401,"duration_ms":296.84}
+{"event":"auth.session.rejected","error_type":"JsonWebTokenError","code":"UNEXPECTED_ERROR","request_ref":"b64fcfcf83c5f4282304613d88ff9848"}
+{"event":"http.completed","request_id":"e07e2d05-d389-45d9-b1e3-47f1193998a1","method":"GET","route":"/auth/me","status":401,"duration_ms":4.18}
+{"event":"http.completed","request_id":"66ac9d96-f55d-4b03-a659-8d8f37b5924d","method":"GET","route":"/auth/organizations","status":401,"duration_ms":2}
+{"event":"auth.session.rejected","error_type":"JsonWebTokenError","code":"UNEXPECTED_ERROR","request_ref":"bce415daef19f3c4bf74086cb4e3e1dd"}
+{"event":"http.completed","request_id":"6b7223e9-d46d-49b5-a5e0-6cff45fbda3b","method":"GET","route":"/auth/organizations","status":401,"duration_ms":49.94}
+{"event":"http.completed","request_id":"e166457f-5dc5-46ce-87c2-277823049771","method":"GET","route":"unmatched","status":401,"duration_ms":24.81}
+{"event":"auth.session.rejected","error_type":"JsonWebTokenError","code":"UNEXPECTED_ERROR","request_ref":"5cf01723ce00e386c2dbb1328204fe4a"}
+{"event":"http.completed","request_id":"ef324873-e884-4afd-bc46-d1f98fb2c1a3","method":"GET","route":"unmatched","status":401,"duration_ms":2.77}
+{"event":"http.completed","request_id":"91ac5db0-b426-4bef-818b-823ef5803049","method":"GET","route":"unmatched","status":401,"duration_ms":1.96}
+{"event":"auth.session.rejected","error_type":"JsonWebTokenError","code":"UNEXPECTED_ERROR","request_ref":"ce797cc7952bd7607b00a967a81c6c5d"}
+{"event":"http.completed","request_id":"d9655374-faa6-4684-a886-cc431f42093c","method":"GET","route":"unmatched","status":401,"duration_ms":3.42}
+{"event":"http.completed","request_id":"e6b67720-9d6c-4da2-97fa-7efc5abe8559","method":"GET","route":"unmatched","status":401,"duration_ms":2.8}
+{"event":"auth.session.rejected","error_type":"JsonWebTokenError","code":"UNEXPECTED_ERROR","request_ref":"3d6f41778ff63e5d1a767cdd5fbae271"}
+{"event":"http.completed","request_id":"91a2dad1-d9f6-45b7-aaf1-b9f349bfef4f","method":"GET","route":"unmatched","status":401,"duration_ms":6.2}
+✔ [demo/HTTP actual private routes] guest header and capability cannot become an Identity session or reach private organizations, Feed or projects (6504.9162ms)
+✔ packed Hebra preserves large documents, rejects reordered chunks, wrong binding and oversized content (105.4836ms)
+✔ economic snapshot authenticates versions and preserves receipt/expense reversals as dated bookkeeping events (441.5762ms)
+✔ economic versions are private, idempotent, immutable and use current roles and organization boundaries (57.6676ms)
+✔ planning approval requires current basis, administrator review and preserves ledger without creating charges (187.7685ms)
+✔ budget approval and expense permissions are real, future disbursements and unreviewed allocation are blocked (43.078ms)
+✔ economic writes reject revocation during calculation and corrupted journal audit timestamps (16.3847ms)
+✔ HTTP economic evidence enforces native role/tenant isolation, no-store and private alert exclusions (2558.5588ms)
+(node:17652) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Usuario/OneDrive/Escritorio/backstage_v310/BACKSTAGE-3.1.0/.vercel/github-publication/repository/frontend/api/index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Usuario\OneDrive\Escritorio\backstage_v310\BACKSTAGE-3.1.0\.vercel\github-publication\repository\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ PH layer HTTP and existing proxy enforce authentication, permissions, idempotency and tenant isolation (568.0459ms)
+✔ removing the last membership preserves personal login and permits a consented new invitation without organizational access (161.2442ms)
+✔ personal profile remains editable without a workspace, supports partial input and never assigns technical privileges (27.0611ms)
+✔ an identity with no memberships still requires MFA and can manage its own factor in personal context (116.4017ms)
+✔ technical diagnostics authorization reads current native grants, independently of organization roles or forged JWT fields (1012.385ms)
+✔ an invitation can be inspected only by its recipient and rejected without granting a membership (30.311ms)
+✔ invited registration persists the global identity and existing workspace atomically, without another organization (34.559ms)
+✔ expired and revoked invitations fail closed for registration and acceptance (28.9641ms)
+✔ HTTP invitation inspection, rejection and own permission contracts require the current native session (1034.9903ms)
+✔ Core identity contract composes without losing prior engines and exposes personal and technical authorization explicitly (28.2748ms)
+✔ native TOTP matches all SHA1 RFC6238 vectors and prevents replay of an accepted time step (8.2736ms)
+✔ MFA enrollment requires password and proof, encrypts secrets, renews the native session and revokes older sessions (1317.0042ms)
+✔ password login cannot issue a session without MFA; challenges expire and OTP/recovery consumption is atomic (3110.6258ms)
+✔ repeated MFA failures stay persisted and block the challenge; disabling requires both password and an unused factor (2947.9385ms)
+✔ Mongo identity indexes have no user seeds; registration and login keep public numeric IDs and omit secrets (57.3294ms)
+✔ Mongo registration rolls back organization and user on membership failure, rejects duplicate or role injection (24.1476ms)
+✔ Mongo workspace switching and user admin operations isolate organizations and protect last administrator (41.6653ms)
+✔ Mongo administrator cannot reset a multi-organization password or claim an existing global account by email (45.6569ms)
+✔ HTTP register/login/me/switch and users admin use Mongo fresh memberships without SQL or preseeded accounts (2135.7614ms)
+✔ native normative review requires explicit scoped permission and current organization role (434.7897ms)
+✔ reviewed financial evidence produces explained conditions while unreviewed facts remain pending (175.7168ms)
+✔ private encrypted versions enforce tenant and coproperty boundaries, idempotency and integrity (33.0652ms)
+✔ human disagreements preserve automated history; newer interpretations do not rewrite prior evaluations (233.4971ms)
+✔ document amendment invalidates old fact bindings and erasure removes all payload versions (235.2999ms)
+✔ normative financial integration rejects concurrent mutations, cross-scenario approvals and stale bases (167.5034ms)
+✔ normative HTTP routes and generic alert APIs enforce permissions, cache and private exclusions (3084.2825ms)
+✔ [PostgreSQL18/config] selection and environment fingerprints are required before a pool is constructed (16.0211ms)
+✔ [PostgreSQL18/pool] initialization is lazy, TLS remains verified and server major 18 is checked before application queries (8.5594ms)
+✔ [PostgreSQL18/version] unsupported major versions are rejected and their client is destroyed before application SQL (3.9365ms)
+✔ [PostgreSQL18/transaction] all work uses one serializable transaction, bounded timeouts and a single release (1.7395ms)
+✔ [PostgreSQL18/rollback] failed work rolls back, retains only known SQLSTATE and removes raw database details (1.9668ms)
+✔ [PostgreSQL18/rollback] an unsuccessful rollback discards the physical client (2.7166ms)
+✔ [PostgreSQL18/retry] only serialization and deadlock aborts replay after rollback/release, with three retries maximum (6.5289ms)
+✔ [PostgreSQL18/health] required schema verification is read-only and rejects missing or drifted structures (4.7553ms)
+✔ [PostgreSQL18/initializer] default is a disconnected plan and explicit apply creates only the dedicated PostgreSQL namespace (4.3108ms)
+✔ [PostgreSQL18/initializer] exact existing version is idempotent and incompatible namespaces are never silently adopted (6.8167ms)
+✔ [PostgreSQL18/CLI] plan needs no connection and unknown arguments never trigger initialization (514.4529ms)
+✔ [PostgreSQL18/schema embedded] read-only health detects removed PK, expiry index and weakened checks despite unchanged migration metadata (6985.2455ms)
+✔ [PostgreSQL18/migration embedded] version 1 remains readable, explicit upgrade preserves encrypted sessions, and failed DDL rolls back atomically (7024.8628ms)
+✔ [PostgreSQL18/migration embedded] unversioned relations, unknown migrations and weakened operational constraints are rejected without repair (3957.6791ms)
+✔ [PostgreSQL18/least privilege embedded] auth-only role verifies metadata and operates counters without permission to read demo payloads (3037.5235ms)
+✔ [PostgreSQL18/usage privileges embedded] inactive consumers need no data grants, while enabled demo requires every permission on both demo tables (3006.4591ms)
+✔ [demo/PostgreSQL18 embedded] native sessions encrypt persisted scenarios, isolate visitors and recover through a fresh service instance (7254.736ms)
+✔ [demo/PostgreSQL18 embedded] CAS allows one competing edit; failed token rotation rolls back without losing either visitor (3768.6866ms)
+✔ [demo/PostgreSQL18 embedded] expiry is enforced without cleanup, cleanup stays in demo tables and quotas persist across service instances (2778.4875ms)
+✔ [demo/PostgreSQL18 embedded] initialization is explicit and repeatable; tampered ciphertext fails and outages never select RAM (2784.1073ms)
+✔ [demo/PostgreSQL18 embedded] admission rejects the 1001st active scenario and prunes at most one batch of expired rate buckets (2373.356ms)
+✔ operational health includes required PostgreSQL independently of the demo and never masks a failed Mongo dependency (52.0502ms)
+✔ [PostgreSQL18/access] explicit selection preserves legacy defaults and rejects unsafe or misspelled configurations (3.696ms)
+✔ [PostgreSQL18/access real SQL] separate middleware instances share normalized account budgets across addresses without persisting the account (5231.0092ms)
+✔ [PostgreSQL18/access real SQL] namespaced actor budgets remain independent and only expired database-clock windows reset (2888.9722ms)
+✔ [PostgreSQL18/access real SQL] parallel statements cannot overspend a budget; saturated counters still deny and cleanup stays bounded (2725.9287ms)
+✔ [PostgreSQL18/access] invalid subjects never touch storage and an outage fails closed without exposing its diagnostic or using RAM (1.5727ms)
+✔ [PostgreSQL18/access SQL fault injection] only definite statement aborts retry; an ambiguous transport failure never repeats a write (2446.9064ms)
+✔ [PostgreSQL18/native HTTP] the existing login router uses persistent SQL limits with demo disabled, before rejecting invalid credentials (2624.9275ms)
+✔ the real regression runner prevents a child test from inheriting PostgreSQL or Atlas credentials and target references (872.1752ms)
+✔ the PostgreSQL read-only verifier sanitizes invalid connection settings without creating a resource (284.6346ms)
+✔ readiness returns 503 on dependency failure and recovers to 200 without inventing a store (3.8618ms)
+✔ structured HTTP telemetry preserves correlation and excludes queries, bodies, IDs and tokens (0.9355ms)
+✔ shared account budget survives separate middleware instances and does not retain the account identifier (2.9693ms)
+✔ shared limiter fails closed when Atlas is unavailable and rejects invalid identities before storage (0.6573ms)
+✔ encrypted backup preserves original BSON types and rejects corrupted ciphertext and wrong keys (32.4455ms)
+✔ restore suspends only TTL deletion while preserving all other index options (7.0435ms)
+✔ monitor opens a persistent incident only after repeated failures and resolves after repeated recovery (2.4914ms)
+✔ monitor requires healthy MongoDB, request correlation and denied unprotected access; it never follows redirects (79.0497ms)
+✔ context parameters reject untrusted data, mixed monetary units and invalid temporal hypotheses (6.6861ms)
+✔ captured PH dataset counts recorded zeros and excludes unlocated units without inheriting parent coordinates (195.5954ms)
+✔ spatial financial projection verifies ciphertext and preserves payments, currencies and exact minor units (21.909ms)
+✔ analysis snapshots and results are encrypted, replay is scoped and evidence can reproduce without changing history (176.1424ms)
+✔ territorial evidence authenticates its organization/object binding and refuses publication after role revocation (61.5065ms)
+✔ temporal datasets use verified canonical creation times and reject altered audit rows (11.7289ms)
+✔ same-command concurrent results publish a single encrypted event and missing keys fail closed (18.7958ms)
+✔ HTTP analysis respects current role/tenant and generic alert APIs cannot read or mutate its private evidence (2310.6085ms)
+✔ native hosting preserves API authorization/404, compiled assets and SPA on one origin (243.55ms)
+✔ native API requests retain the existing hosted runtime configuration gate (77.8136ms)
+✔ Render builds exclude hosted credentials and refuse bundled environment files (15.8012ms)
+✔ Render readiness fails for enabled PostgreSQL demo before admitting an otherwise healthy primary API (29.1438ms)
+✔ Render readiness requires operational PostgreSQL even when the demo is disabled (19.5887ms)
+✔ production and Preview configuration cannot omit or bypass target and signing checks (10.8212ms)
+✔ serverless entry rejects unsafe environments before app loading and preserves valid rewritten query routing (365.0045ms)
+✔ generic production errors never copy exception content, stack, causes, untrusted names or request IDs to logs (9.7466ms)
+✔ native sockets enforce tenant, channel, persisted role, revocation and token validity (320.0323ms)
+ℹ tests 115
+ℹ suites 0
+ℹ pass 115
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26017.2177

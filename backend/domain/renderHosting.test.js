@@ -60,7 +60,7 @@ test('Render readiness fails for enabled PostgreSQL demo before admitting an oth
   let available = false, primaryChecks = 0;
   const server = http.createServer(createRenderListener({
     env: { BACKSTAGE_DEMO_ENABLED: 'true', BACKSTAGE_DEMO_STORE: 'postgres' },
-    verifyDemoPostgres: async () => { if (!available) throw Error('private connection diagnostic'); },
+    verifyPostgres: async () => { if (!available) throw Error('private connection diagnostic'); },
     apiHandler: (req, res) => { primaryChecks++; res.end(JSON.stringify({ status: 'primary-fixture-ok' })); }
   }));
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -68,9 +68,23 @@ test('Render readiness fails for enabled PostgreSQL demo before admitting an oth
   const origin = 'http://127.0.0.1:' + server.address().port;
   const unavailable = await fetch(origin + '/api/health');
   assert.equal(unavailable.status, 503);
-  assert.deepEqual(await unavailable.json(), { status: 'unavailable', code: 'DEMO_POSTGRES_UNAVAILABLE' });
+  assert.deepEqual(await unavailable.json(), { status: 'unavailable', code: 'POSTGRES_UNAVAILABLE' });
   assert.equal(primaryChecks, 0);
   available = true;
   assert.equal((await fetch(origin + '/api/health')).status, 200);
   assert.equal(primaryChecks, 1);
+});
+
+test('Render readiness requires operational PostgreSQL even when the demo is disabled', async t => {
+  let checks = 0;
+  const server = http.createServer(createRenderListener({
+    env: { BACKSTAGE_DEMO_ENABLED: 'false', BACKSTAGE_RATE_LIMIT_STORE: 'postgres' },
+    verifyPostgres: async () => { checks++; throw Error('unavailable operational SQL'); },
+    apiHandler: () => assert.fail('primary readiness must not hide failed operational SQL')
+  }));
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const response = await fetch('http://127.0.0.1:' + server.address().port + '/api/health');
+  assert.equal(response.status, 503);
+  assert.equal(checks, 1);
 });

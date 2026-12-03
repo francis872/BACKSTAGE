@@ -7,7 +7,7 @@ const {createComputationalController}=require('../controllers/computational.cont
 function createComputationalRouter({service=require('../services/computationalOrchestrator.service').service,organizationService,limiterFactory,satelliteService=require('../services/satelliteCatalog.service').createSatelliteCatalog()}={}){
  const router=express.Router();router.use(authenticate,createRequireOrganizationContext(organizationService),authorizeRoles('admin','analyst','viewer'));
  const c=createComputationalController(service),writer=authorizeRoles('admin','analyst');
- const limiter=limiterFactory||(process.env.VERCEL?require('../middleware/atlasRateLimiter').createAtlasRateLimiter:require('../middleware/platformSecurity').createRateLimiter);
+ const limiter=limiterFactory||require('../middleware/rateLimiter').selectRateLimiter();
  const budget=limiter({namespace:'bco_commands',windowMs:15*60000,max:30,subject:req=>String(req.user.user_id)});
  const reads=limiter({namespace:'bco_reads',windowMs:60000,max:120,subject:req=>String(req.user.user_id)});
  router.use((req,res,next)=>req.method==='GET'?reads(req,res,next):next());

@@ -1,3 +1,5 @@
+> Actualización local (03/12/2026, Bogotá): soporte **PostgreSQL 18** ampliado a cuotas persistentes de las APIs, además de escenarios cifrados. **115 pruebas y seis comprobaciones nativas aprobadas.** Los datos empresariales permanecen en Atlas. Activación Neon y despliegue alojado pendientes, sin cambios en producción. [Implementación y evidencias](docs/deployment/2026-12-03-postgres-operational/REPORT.md). Las entradas siguientes conservan su estado histórico.
+
 > Estado vigente (27/10/2026, Bogotá): **NO_GO para activar la nueva versión con usuarios y datos reales**. La versión publicada en Vercel se conserva. La regresión local aprobó 470 pruebas backend (una omitida), 41 frontend y compilación; los ensayos de recuperación usan datos sintéticos y no certifican respaldos productivos. Faltan verificaciones administrativas de Atlas, correo, monitoreo independiente y custodia externa. Consulta la [matriz de preparación y evidencias](docs/BACKSTAGE_OPERATIONS_CLOSURE.md) y el [informe final](docs/evidence/operations-closure-postflight.json). Las notas siguientes son históricas y conservan el alcance de cada fecha.
 
 > Origin (24/10/2026, Bogotá): [staging protegido](https://backstage-staging-web.vercel.app) actualizado con explorador persistente, Feed, Cuenta/Organización y rutas vinculadas a proyectos en MongoDB Atlas. Once grupos de integración real y 21 comprobaciones de interfaz aprobados. Producción conserva su versión anterior. Mapbox activo en el backend de staging, con sugerencias y almacenamiento permanente verificados. [Estado y límites](docs/BACKSTAGE_IMPLEMENTATION_STATUS.md), [pruebas](docs/BACKSTAGE_TEST_REPORT.md).
@@ -24,7 +26,7 @@
 
 BACKSTAGE es la plataforma empresarial de inteligencia territorial y operaciones. Conserva su centro de operaciones, explorador, activos, proyectos, AirHeart y comparadores. SOI (Operaciones de Inteligencia Sanitaria) es su módulo sanitario; CleanCom es un caso de referencia con acceso propio.
 
-La persistencia de la aplicación utiliza exclusivamente MongoDB Atlas: identidad, organizaciones, activos, operaciones, residuos, sensores, carbono, análisis y auditoría.
+Los datos empresariales —identidad, organizaciones, activos, operaciones, análisis y auditoría— se conservan en MongoDB Atlas. PostgreSQL 18 complementa la plataforma con escenarios cifrados del demo y límites persistentes de acceso para las APIs existentes; no se ha migrado el conjunto de datos empresarial a SQL.
 
 Web publicada: https://backstage-web-seven.vercel.app
 API publicada: https://backstage-api.vercel.app
@@ -39,6 +41,20 @@ Requiere Node.js 24, MongoDB Atlas con transacciones y Python para los motores c
 4. Ejecuta `npm run setup:scientific` y `npm run dev`.
 
 Los índices se inicializan sin crear usuarios ni datos operativos de ejemplo. El registro crea una cuenta y su organización. Si Atlas no está disponible, las operaciones persistentes fallan explícitamente.
+
+## PostgreSQL 18
+
+Configura `DATABASE_URL` como secreto del servidor, `BACKSTAGE_RUNTIME_ENV` y las huellas `BACKSTAGE_POSTGRES_*_TARGET_SHA256` del entorno autorizado. Activa `BACKSTAGE_RATE_LIMIT_STORE=postgres` para las cuotas de acceso compartidas; el demo puede usarlo independientemente mediante `BACKSTAGE_DEMO_STORE=postgres`. Se exige PostgreSQL 18, TLS validado y esquema versionado; no hay sustitución automática por memoria.
+
+```powershell
+npm run postgres:plan --prefix backend
+# Solo después de verificar el destino y sus permisos de inicialización:
+npm run postgres:init --prefix backend
+npm run postgres:verify --prefix backend
+npm run test:postgres18 --prefix backend
+```
+
+La migración explícita v1→v2 conserva los escenarios y sus claves de referencia; no se aplica al arrancar ni migra MongoDB. [Implementación y pruebas operativas](docs/deployment/2026-12-03-postgres-operational/REPORT.md), [preparación Render/Neon](docs/deployment/2026-12-02-render-neon/REPORT.md). La activación alojada necesita la cuenta Neon conectada y sus recursos autorizados.
 
 ## Verificación
 

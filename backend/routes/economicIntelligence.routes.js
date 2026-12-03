@@ -2,7 +2,7 @@ const express=require('express'),wrap=require('../utils/asyncHandler');
 function createEconomicIntelligenceRouter(service=require('../services/economicIntelligence.service').createEconomicIntelligenceService()){
  const router=express.Router({mergeParams:true});
  const context=req=>({organizationId:req.organization.organization_id,userId:req.user.user_id,session:{session_version:req.user.session_version??0,session_id:req.user.session_id||null}});
- const limiter=process.env.VERCEL?require('../middleware/atlasRateLimiter').createAtlasRateLimiter:require('../middleware/platformSecurity').createRateLimiter;
+ const limiter=require('../middleware/rateLimiter').selectRateLimiter();
  const budget=limiter({namespace:'economic_intelligence',windowMs:15*60000,max:40,subject:req=>String(req.organization.organization_id)});
  router.use((req,res,next)=>{res.set('Cache-Control','no-store');next();});
  router.post('/preview',wrap(async(req,res)=>res.json(await service.preview(context(req),req.params.id,req.body))));
