@@ -1,0 +1,35 @@
+{
+  "recorded_at": "2026-12-03T01:09:51.497Z",
+  "client_date": "2026-12-02",
+  "timezone": "America/Bogota",
+  "owner_requests": [
+    "HAZLO DESPLIEGA EN UN DOMINIO GRATUITO USANDO NEON Y RENDER",
+    "PONLE POSGRES 18 TAMBIEN"
+  ],
+  "deployment_requested": true,
+  "PostgreSQL18_explicitly_requested": true,
+  "implementation_decision": {
+    "by": "engineering",
+    "scope": "Add PostgreSQL18 as a complementary repository for existing anonymous encrypted demo scenarios; retain Atlas operational services",
+    "full_MongoDB_to_PostgreSQL_migration": false,
+    "changes_active_data": false
+  },
+  "latest_confirmed_connections": {
+    "Render": {
+      "available": true,
+      "installed": false,
+      "connected": false
+    },
+    "Neon": {
+      "available": true,
+      "installed": false,
+      "connected": false
+    }
+  },
+  "remote_project_creation": false,
+  "hosted_deployment": false,
+  "new_url_verified": false,
+  "production_changes": false,
+  "Atlas_network_changes": false,
+  "payment_activation": false
+}

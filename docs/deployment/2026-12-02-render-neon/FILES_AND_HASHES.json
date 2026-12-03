@@ -1,0 +1,157 @@
+{
+  "schema": "render-neon-delivery-files-1",
+  "recorded_at": "2026-12-03T01:13:51.138Z",
+  "base_commit": "c4424d1c3802da4006a4968abca7710838ba37a7",
+  "branch": "deployment/render-20261202",
+  "documented_status": "docs/deployment/2026-12-02-render-neon/STATUS.json",
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 1093,
+      "sha256": "596f49dad08a00bbf4af1114feca11573b00ef0fc3d219987fcb10870ecce147"
+    },
+    {
+      "path": "backend/.env.example",
+      "bytes": 3689,
+      "sha256": "813337597d12ded6d4339eb5af2b316f8203018c37ca9c2862762053d7393b12"
+    },
+    {
+      "path": "backend/domain/postgres18.test.js",
+      "bytes": 18079,
+      "sha256": "cc53244967f8232c8aa67b312d5b9653795ded795fd7227883b7044f4c1e73fc"
+    },
+    {
+      "path": "backend/domain/postgresDemoSessions.test.js",
+      "bytes": 8624,
+      "sha256": "eb0aa8010701bd7ae796d0c6a7f5a8fed685a33d0144b6b0fb43fdfad0723537"
+    },
+    {
+      "path": "backend/domain/renderHosting.test.js",
+      "bytes": 6098,
+      "sha256": "2415faf1e05c13a401b59292392e75f6df0921e5dd37ed59f44ec94658f38669"
+    },
+    {
+      "path": "backend/infrastructure/postgres18.js",
+      "bytes": 16405,
+      "sha256": "bafed8c275fbd9bf92ce11c025b9c8f2e542a8ce234a5b53ba0d47ecffe25d63"
+    },
+    {
+      "path": "backend/package-lock.json",
+      "bytes": 62576,
+      "sha256": "9e9ea810415791b19ccc8ca1b8b0790d5db33f7948578593082109909d9fafe5"
+    },
+    {
+      "path": "backend/package.json",
+      "bytes": 1341,
+      "sha256": "1f8b3fcf2f1901334980f5c2a4bfc31b796237c3f28734aad10376e5f0ae9929"
+    },
+    {
+      "path": "backend/repositories/demoSessions.repository.js",
+      "bytes": 5506,
+      "sha256": "1069186c5b44eed7bb7bd8808d5b93a21ca301c46f872e654b5d1c07a92dfda3"
+    },
+    {
+      "path": "backend/repositories/postgresDemoSessions.repository.js",
+      "bytes": 6042,
+      "sha256": "6e5dd3646ec94dc1a7162cb92fcc9f2060c14ae91843daa8950cffbccd5f9320"
+    },
+    {
+      "path": "backend/scripts/initialize-postgres18.js",
+      "bytes": 1077,
+      "sha256": "387817c94db2e66fdf3fe5db988208d5e6ca7924c90e5e7298f505a1c454b89c"
+    },
+    {
+      "path": "backend/scripts/render-server.js",
+      "bytes": 3904,
+      "sha256": "8dcc05aaa0a8a59c0d2594b3f1318edd4e79743714c844bb4a2884bc9bdcaae4"
+    },
+    {
+      "path": "backend/services/demoSession.service.js",
+      "bytes": 4564,
+      "sha256": "f3f051678823c39921bdcad86a37a916a613d139f184f7400d8f21d9e55f632d"
+    },
+    {
+      "path": "docs/backstage-2.0/READINESS_REPORT.md",
+      "bytes": 53291,
+      "sha256": "19b1e40bd4e3d92001714698b8c82e4e8af9aafc8c566539c510654e46a5c9cf"
+    },
+    {
+      "path": "docs/deployment/2026-12-02-render-neon/evidence/authorization-and-access.json",
+      "bytes": 1031,
+      "sha256": "abf05bc73f744aa4e0018f9e9b3935d241e795b40aac25fa382c50e94c87f19e"
+    },
+    {
+      "path": "docs/deployment/2026-12-02-render-neon/evidence/backend-audit.json",
+      "bytes": 618,
+      "sha256": "68e435d4d62153dcaf04ba33f24ade9d6ec58c448ea82da3aa6b518a2e86ee52"
+    },
+    {
+      "path": "docs/deployment/2026-12-02-render-neon/evidence/native-build-raw.json",
+      "bytes": 8459,
+      "sha256": "f1ccbd0249ad38a8a321a5de3e1414e58c7ffc3fb482fd0deda06901c69963a4"
+    },
+    {
+      "path": "docs/deployment/2026-12-02-render-neon/evidence/native-build.json",
+      "bytes": 890,
+      "sha256": "6239979728fc00c7fd1a3e1e30c3044f432f73fee152993d148b9f3797bd01a1"
+    },
+    {
+      "path": "docs/deployment/2026-12-02-render-neon/evidence/native-build.txt",
+      "bytes": 6242,
+      "sha256": "a710e2c0e7b8d003e814b7194047b8833b34242588209cd14ff05ee7ef3b8e53"
+    },
+    {
+      "path": "docs/deployment/2026-12-02-render-neon/evidence/native-smoke.json",
+      "bytes": 944,
+      "sha256": "c255c05a70749fa81fdaa2c6520716190372017f620da46e0aed3845ac6bb768"
+    },
+    {
+      "path": "docs/deployment/2026-12-02-render-neon/evidence/original-checkout.json",
+      "bytes": 229,
+      "sha256": "4c7315a6e33f16638c4737766ac23cb9aec571215e8f707f95f50b5ec7ff2575"
+    },
+    {
+      "path": "docs/deployment/2026-12-02-render-neon/evidence/postgres-plan.json",
+      "bytes": 720,
+      "sha256": "7bf447f17d13da067068cff1fbaa149094cff73292a0b2e0517aede94d810081"
+    },
+    {
+      "path": "docs/deployment/2026-12-02-render-neon/evidence/regression.json",
+      "bytes": 817,
+      "sha256": "a62b678e0d36a577e853aaab2e789e7cfbaf288111ab176da82e3f37ac3e792b"
+    },
+    {
+      "path": "docs/deployment/2026-12-02-render-neon/evidence/regression.txt",
+      "bytes": 6561,
+      "sha256": "996411b1a7f2fb42e22f3755dcb48aa5f3f82bb02dace373b96ab7966989a9ae"
+    },
+    {
+      "path": "docs/deployment/2026-12-02-render-neon/REPORT.md",
+      "bytes": 12061,
+      "sha256": "04b5e3efbe05806a3ee5ebd07563d30a96e02ae9ea9637d0e435bc45f0ec1320"
+    },
+    {
+      "path": "docs/deployment/2026-12-02-render-neon/STATUS.json",
+      "bytes": 2437,
+      "sha256": "a364474ece2789b0c0c245c61a57fd01e699731c93ed8ee83921b5f7b48d659f"
+    },
+    {
+      "path": "render.yaml",
+      "bytes": 1442,
+      "sha256": "d03c3ff450a3ef38a5f74d181f58d62b9d47261459de6b5657ebaaba65ee9e9e"
+    },
+    {
+      "path": "scripts/render-build.cjs",
+      "bytes": 2305,
+      "sha256": "f297d661c6c5fab399510e426b986c3a609e499c6cfb7301e3044493ed9be9ea"
+    }
+  ],
+  "self_excluded": true,
+  "documentary_and_source_commit": "Resolve the commit containing this file using git log; no self-hash reference",
+  "source_syntax_checks": 10,
+  "delivery_JSON_parsed": 9,
+  "local_links_checked": 5,
+  "earlier_reports_preserved": true,
+  "shared_readiness_prefix_evolved": true,
+  "hosted_deployment": false
+}

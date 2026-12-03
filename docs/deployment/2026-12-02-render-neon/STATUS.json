@@ -1,0 +1,68 @@
+{
+  "schema": "backstage-render-neon-preparation-1",
+  "recorded_at": "2026-12-03T01:12:53.597Z",
+  "client_date": "2026-12-02",
+  "timezone": "America/Bogota",
+  "source_base": "c4424d1c3802da4006a4968abca7710838ba37a7",
+  "branch": "deployment/render-20261202",
+  "state": "BLOCKED_EXTERNAL_ACCESS_AND_PROVISIONING",
+  "local_verification": {
+    "selected_tests_passed": 33,
+    "selected_tests_failed": 0,
+    "build_passed": true,
+    "native_smoke_checks_passed": 5,
+    "SQL_engine": "embedded PostgreSQL 18.6",
+    "remote_Neon_validated": false
+  },
+  "data_scope": {
+    "operational_store": "MongoDB Atlas, preserved",
+    "PostgreSQL18_store": "existing anonymous encrypted demo scenarios only",
+    "full_SQL_migration": false,
+    "existing_user_data_migrated": false
+  },
+  "external_requirements": [
+    {
+      "requirement": "Render authenticated account/service creation",
+      "state": "blocked",
+      "permission": "Create/manage a free native web service and read its outbound ranges; no paid plan"
+    },
+    {
+      "requirement": "Neon authenticated project provisioning",
+      "state": "blocked",
+      "permission": "Create an isolated free PostgreSQL18 project/branch and scoped migration/application roles"
+    },
+    {
+      "requirement": "Authorized database targets and custody",
+      "state": "pending",
+      "permission": "Populate verified nonsecret target references and service secrets; no production key copying"
+    },
+    {
+      "requirement": "Atlas Render egress admission",
+      "state": "pending",
+      "permission": "Review the real service regional CIDRs against prior network restrictions before any rule change"
+    },
+    {
+      "requirement": "Hosted acceptance/restart/rollback",
+      "state": "pending",
+      "permission": "Use authorized synthetic records only after deployment targets and accounts exist"
+    }
+  ],
+  "deployment": {
+    "requested": true,
+    "executed": false,
+    "service_id": null,
+    "verified_url": null
+  },
+  "production_changes": false,
+  "Vercel_changes": false,
+  "GitHub_push": false,
+  "Atlas_network_changes": false,
+  "paid_resources_created": false,
+  "previous_DORSEY_certification_blockers_preserved": true,
+  "independent_review": {
+    "agent": "/root/render_preparation",
+    "read_only": true,
+    "new_code_blockers_found": 0,
+    "scope": "Render wrapper, lifecycle, YAML and report consistency; not hosted certification"
+  }
+}

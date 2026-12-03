@@ -1,0 +1,32 @@
+{
+  "recorded_at": "2026-12-03T01:09:51.496Z",
+  "command": [
+    "npm",
+    "audit",
+    "--prefix",
+    "backend",
+    "--json"
+  ],
+  "source": "Exact output of the completed audit in this implementation turn, recorded after execution",
+  "exit_code": 0,
+  "auditReportVersion": 2,
+  "vulnerabilities": {},
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 142,
+      "dev": 1,
+      "optional": 1,
+      "peer": 2,
+      "peerOptional": 0,
+      "total": 145
+    }
+  }
+}

@@ -1,0 +1,56 @@
+✔ [demo/local] independent capabilities retain only their own scenario, reject stale revisions, rotate on reset and expire even without TTL cleanup (29.9326ms)
+✔ [demo/Mongo isolated] existing Hebra encrypts payloads, repositories touch only demo collection, restart recovers and reset does not affect operational data (15.6537ms)
+✔ [demo/Mongo isolated] unavailable Mongo never falls back to memory and memory is forbidden in hosted or production runtime (1.4708ms)
+✔ [demo/HTTP isolated] guest APIs require their own capability, reject identity/org scope, enforce JSON/origin/size and isolate visitors (291.0605ms)
+✔ [demo/HTTP isolated] data, analysis and geometry endpoints share scoped capabilities, limits and opaque unknown failures (75.0035ms)
+✔ [demo/HTTP isolated] session creation has a bounded quota and the feature remains disabled by default (81.7527ms)
+{"event":"http.completed","request_id":"8d36ba56-1402-4b2e-b418-4585e2fe8abd","method":"GET","route":"/auth/me","status":401,"duration_ms":7.53}
+{"event":"auth.session.rejected","error_type":"JsonWebTokenError","code":"UNEXPECTED_ERROR","request_ref":"59d92722f34a4afe9f88ec40d1ba302f"}
+{"event":"http.completed","request_id":"5f5ddfe9-9dc7-4987-aeb5-9dcf2aa4c662","method":"GET","route":"/auth/me","status":401,"duration_ms":4.1}
+{"event":"http.completed","request_id":"aaa6c817-5159-4842-b30f-1317369e3d99","method":"GET","route":"/auth/organizations","status":401,"duration_ms":2.43}
+{"event":"auth.session.rejected","error_type":"JsonWebTokenError","code":"UNEXPECTED_ERROR","request_ref":"744904c8c2d81d3e23eb613d2f5f010d"}
+{"event":"http.completed","request_id":"679630f8-81da-414e-a3b4-1c53abaf6e70","method":"GET","route":"/auth/organizations","status":401,"duration_ms":2.32}
+{"event":"http.completed","request_id":"e3086817-f7e4-41bd-bf9c-c8849574bafb","method":"GET","route":"unmatched","status":401,"duration_ms":1.82}
+{"event":"auth.session.rejected","error_type":"JsonWebTokenError","code":"UNEXPECTED_ERROR","request_ref":"c38225482f3045ed4c68be2fda5774a4"}
+{"event":"http.completed","request_id":"ce8faa29-901b-4c44-b1b7-af6651ae7767","method":"GET","route":"unmatched","status":401,"duration_ms":2.34}
+{"event":"http.completed","request_id":"bd8e6e42-b7e4-421a-97aa-271d8d306502","method":"GET","route":"unmatched","status":401,"duration_ms":2.97}
+{"event":"auth.session.rejected","error_type":"JsonWebTokenError","code":"UNEXPECTED_ERROR","request_ref":"bf13302cdc8f53050aaa030994f83fb0"}
+{"event":"http.completed","request_id":"df3b4eca-a6f9-4ae5-b105-ec46fa953895","method":"GET","route":"unmatched","status":401,"duration_ms":3.55}
+{"event":"http.completed","request_id":"643d54a9-8bc8-48bb-85a4-0c84c2f9d3ac","method":"GET","route":"unmatched","status":401,"duration_ms":6.77}
+{"event":"auth.session.rejected","error_type":"JsonWebTokenError","code":"UNEXPECTED_ERROR","request_ref":"febe7cb84bac376d3d1b3b46ba2a2179"}
+{"event":"http.completed","request_id":"43311a41-feff-4a25-9d9b-f7f005f6b959","method":"GET","route":"unmatched","status":401,"duration_ms":2.95}
+✔ [demo/HTTP actual private routes] guest header and capability cannot become an Identity session or reach private organizations, Feed or projects (1956.5965ms)
+✔ a compiled assets directory cannot redirect the protected assets API into the SPA (163.548ms)
+✔ [PostgreSQL18/config] selection and environment fingerprints are required before a pool is constructed (10.1186ms)
+✔ [PostgreSQL18/pool] initialization is lazy, TLS remains verified and server major 18 is checked before application queries (4.3785ms)
+✔ [PostgreSQL18/version] unsupported major versions are rejected and their client is destroyed before application SQL (7.5061ms)
+✔ [PostgreSQL18/transaction] all work uses one serializable transaction, bounded timeouts and a single release (1.7455ms)
+✔ [PostgreSQL18/rollback] failed work rolls back, retains only known SQLSTATE and removes raw database details (5.2748ms)
+✔ [PostgreSQL18/rollback] an unsuccessful rollback discards the physical client (1.4756ms)
+✔ [PostgreSQL18/retry] only serialization and deadlock aborts replay after rollback/release, with three retries maximum (7.1688ms)
+✔ [PostgreSQL18/health] required schema verification is read-only and rejects missing or drifted structures (3.6712ms)
+✔ [PostgreSQL18/initializer] default is a disconnected plan and explicit apply creates only the dedicated demo namespace (2.4381ms)
+✔ [PostgreSQL18/initializer] exact existing version is idempotent and incompatible namespaces are never silently adopted (2.7844ms)
+✔ [PostgreSQL18/CLI] plan needs no connection and unknown arguments never trigger initialization (449.7954ms)
+✔ [PostgreSQL18/schema embedded] read-only health detects removed PK, expiry index and weakened checks despite unchanged migration metadata (4025.8675ms)
+✔ [demo/PostgreSQL18 embedded] native sessions encrypt persisted scenarios, isolate visitors and recover through a fresh service instance (4123.9186ms)
+✔ [demo/PostgreSQL18 embedded] CAS allows one competing edit; failed token rotation rolls back without losing either visitor (1747.6326ms)
+✔ [demo/PostgreSQL18 embedded] expiry is enforced without cleanup, cleanup stays in demo tables and quotas persist across service instances (1620.9836ms)
+✔ [demo/PostgreSQL18 embedded] initialization is explicit and repeatable; tampered ciphertext fails and outages never select RAM (1594.7458ms)
+✔ [demo/PostgreSQL18 embedded] admission rejects the 1001st active scenario and prunes at most one batch of expired rate buckets (1841.0284ms)
+✔ native hosting preserves API authorization/404, compiled assets and SPA on one origin (219.3841ms)
+✔ native API requests retain the existing hosted runtime configuration gate (23.6574ms)
+✔ Render builds exclude hosted credentials and refuse bundled environment files (7.3945ms)
+✔ Render readiness fails for enabled PostgreSQL demo before admitting an otherwise healthy primary API (17.4802ms)
+✔ production and Preview configuration cannot omit or bypass target and signing checks (5.9975ms)
+✔ serverless entry rejects unsafe environments before app loading and preserves valid rewritten query routing (208.8902ms)
+✔ generic production errors never copy exception content, stack, causes, untrusted names or request IDs to logs (4.6552ms)
+✔ native sockets enforce tenant, channel, persisted role, revocation and token validity (275.6013ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11288.7315

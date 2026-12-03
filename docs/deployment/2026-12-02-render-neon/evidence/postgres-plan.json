@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-03T01:09:51.581Z",
+  "command": [
+    "node",
+    "backend/scripts/initialize-postgres18.js"
+  ],
+  "exit_code": 0,
+  "connection_opened": false,
+  "DDL_applied": false,
+  "plan": {
+    "mode": "plan",
+    "schema": "backstage_pg18",
+    "version": 1,
+    "checksum": "7916fc0c11a7d212a7c73e73f3f589840dd268481e08b685e356f7c4fd4baf3c",
+    "tables": [
+      "schema_migrations",
+      "demo_sessions",
+      "demo_rate_limits"
+    ],
+    "automatic_schema_changes": false,
+    "migrates_MongoDB": false,
+    "destructive": false,
+    "automatic_postgres_TTL": false,
+    "expiry_contract": "Every read/write must enforce expires_at; bounded cleanup is performed by the demo repository."
+  }
+}

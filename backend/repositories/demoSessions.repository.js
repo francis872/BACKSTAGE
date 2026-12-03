@@ -7,6 +7,7 @@ const COLLECTION = 'backstage_demo_sessions';
 const MAX_ACTIVE_SESSIONS = 1000;
 function createDemoSessionsRepository({ infrastructure, env = process.env, now = Date.now } = {}) {
   const mode = env.BACKSTAGE_DEMO_STORE || 'mongodb';
+  if (mode === 'postgres') return require('./postgresDemoSessions.repository').createPostgresDemoSessionsRepository({ infrastructure, env, now });
   if (!['mongodb', 'memory'].includes(mode)) throw new ApiError(503, 'El almacenamiento de la demostración no está configurado.');
   if (mode === 'memory' && (env.VERCEL || env.NODE_ENV === 'production' || env.BACKSTAGE_RUNTIME_ENV === 'production')) throw new ApiError(503, 'El almacenamiento temporal local solo se permite en un equipo de desarrollo.');
   const local = new Map();

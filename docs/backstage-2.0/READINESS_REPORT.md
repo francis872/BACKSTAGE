@@ -1,3 +1,11 @@
+# Render y PostgreSQL 18 · 2 de diciembre de 2026
+
+La rama local `deployment/render-20261202` incorpora alojamiento nativo en Render y PostgreSQL 18 complementario para guardar escenarios cifrados del demo existente. La operación empresarial conserva MongoDB Atlas. Pasaron 33 pruebas focales, el build completo y cinco comprobaciones del servidor nativo; las pruebas SQL usan PostgreSQL 18.6 embebido, sin Docker.
+
+**Despliegue alojado: BLOQUEADO por conexión de cuentas y configuración externa. No hay una URL nueva publicada.** Render y Neon están disponibles, pero aún no instalados/conectados. No se modificaron Vercel, producción, secretos activos ni reglas Atlas. Los bloqueos de certificación anteriores permanecen documentados; este incremento no declara producción lista. [Implementación, evidencias y pasos concretos](../deployment/2026-12-02-render-neon/REPORT.md). Los apartados siguientes son históricos.
+
+---
+
 # Cierre dirigido DORSEY · 2 de diciembre de 2026
 
 **B-02: VALIDADO técnicamente** sobre el modelo existente: diez operaciones reales en Atlas y 27 regresiones relacionadas aprobadas. Datos, usuario efímero y regla de red propios retirados. El verificador está fijado en el commit local `4ee1e99`; no cambió el código del producto.

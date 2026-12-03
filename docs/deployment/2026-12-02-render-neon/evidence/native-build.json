@@ -1,0 +1,22 @@
+{
+  "started_at": "2026-12-03T01:06:06.890Z",
+  "finished_at": "2026-12-03T01:07:03.461Z",
+  "command": [
+    "node",
+    "scripts/render-build.cjs"
+  ],
+  "exit_code": 0,
+  "frontend_html_exists": true,
+  "production_dependency_install": true,
+  "frontend_reproducible_install": true,
+  "build_environment_whitelist": true,
+  "database_initialization": false,
+  "hosted_deployment": false,
+  "log_sha256": "a710e2c0e7b8d003e814b7194047b8833b34242588209cd14ff05ee7ef3b8e53",
+  "raw_log": {
+    "path": "docs/deployment/2026-12-02-render-neon/evidence/native-build-raw.json",
+    "content_sha256": "32892ee11fab5a7e286e788f12f0c3add6f82efcb2618ae2a8c70f5ad3ef5de0",
+    "artifact_sha256": "f1ccbd0249ad38a8a321a5de3e1414e58c7ffc3fb482fd0deda06901c69963a4"
+  },
+  "text_view_normalization": "ANSI controls and trailing spaces removed; exact merged raw output preserved in referenced JSON."
+}

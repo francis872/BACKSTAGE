@@ -29,12 +29,17 @@
     "jsonwebtoken": "^9.0.3",
     "mongodb": "^6.21.0",
     "pbf": "^5.1.2",
+    "pg": "8.23.1",
     "ws": "^8.23.0"
   },
-  "devDependencies": {},
   "overrides": {
     "cross-spawn": "7.1.0",
     "qs": "6.16.1",
-    "@vercel/cli-config": { "zod": "^4.6.6" }
+    "@vercel/cli-config": {
+      "zod": "^4.6.6"
+    }
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.10"
   }
 }

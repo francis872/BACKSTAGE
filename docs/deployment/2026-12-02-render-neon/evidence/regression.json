@@ -1,0 +1,25 @@
+{
+  "started_at": "2026-12-03T01:05:03.175Z",
+  "finished_at": "2026-12-03T01:05:14.604Z",
+  "command": [
+    "node",
+    "backend/scripts/run-regression.js",
+    "domain/postgres18.test.js",
+    "domain/postgresDemoSessions.test.js",
+    "domain/demoSession.test.js",
+    "domain/renderHosting.test.js",
+    "domain/frontendStatic.test.js",
+    "domain/runtimeSafety.test.js",
+    "domain/websocketIsolation.test.js"
+  ],
+  "exit_code": 0,
+  "tests": 33,
+  "passed": 33,
+  "failed": 0,
+  "skipped": 0,
+  "log_sha256": "996411b1a7f2fb42e22f3755dcb48aa5f3f82bb02dace373b96ab7966989a9ae",
+  "live_Neon": false,
+  "live_Render": false,
+  "SQL_engine": "PGlite 0.5.10 / PostgreSQL 18.6 embedded",
+  "notes": "Includes real SQL tests and explicitly injected pool-contract tests; not multi-connection hosted acceptance."
+}

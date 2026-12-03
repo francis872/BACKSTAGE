@@ -1,0 +1,48 @@
+# Native Node hosting for the existing BACKSTAGE app and API on one origin.
+# Atlas retains existing operations; Neon/PostgreSQL 18 stores encrypted demo
+# scenarios. Both databases must be independently provisioned and authorized.
+services:
+  - type: web
+    name: backstage-staging-20261202
+    runtime: node
+    plan: free
+    region: virginia
+    autoDeployTrigger: off
+    buildCommand: node scripts/render-build.cjs
+    startCommand: node backend/scripts/render-server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24.x
+      - key: SPATIAL_STORE
+        value: atlas
+      - key: BACKSTAGE_ATLAS_NETWORK_MODE
+        value: direct
+      - key: BACKSTAGE_DEMO_ENABLED
+        value: "true"
+      - key: BACKSTAGE_DEMO_STORE
+        value: postgres
+      - key: BACKSTAGE_RUNTIME_ENV
+        value: staging
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        sync: false
+      - key: BACKSTAGE_STAGING_TARGET_SHA256
+        sync: false
+      - key: BACKSTAGE_PRODUCTION_TARGET_SHA256
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_ISSUER
+        sync: false
+      - key: HEBRA_ACTIVE_KEY_ID
+        sync: false
+      - key: HEBRA_ENCRYPTION_KEYS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: BACKSTAGE_POSTGRES_STAGING_TARGET_SHA256
+        sync: false

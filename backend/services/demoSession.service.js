@@ -17,7 +17,7 @@ function createDemoSessionService({ repository, env = process.env, now = Date.no
   const binding = row => ({ scope: 'backstage-demo', session_hash: row._id, revision: row.revision, expires_at: row.expires_at.toISOString() });
   function tokenKey(token) { if (typeof token !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(token)) throw invalid(); return digest(token); }
   function present(row) {
-    return { scenario: cipher.open(row.envelope, row.commitment, binding(row)), revision: row.revision, expires_at: row.expires_at.toISOString(), storage: store.storage, scope: 'demo-only', persistent_across_restart: store.mode === 'mongodb' };
+    return { scenario: cipher.open(row.envelope, row.commitment, binding(row)), revision: row.revision, expires_at: row.expires_at.toISOString(), storage: store.storage, scope: 'demo-only', persistent_across_restart: ['mongodb', 'postgres'].includes(store.mode) };
   }
   function newRow() {
     if (!cipher.configured()) throw new ApiError(503, 'La protección cifrada de la demostración no está configurada.');
